@@ -1,7 +1,6 @@
 // Prevents additional console window on Windows in release, DO NOT REMOVE!!
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod caret;
 mod cli;
 mod clipboard;
 mod commands;
@@ -82,7 +81,6 @@ fn main() {
             let database = database::initialization::init(app);
             app.manage(database);
 
-            caret::init();
             tray::setup(app)?;
             window::setup(app);
 
