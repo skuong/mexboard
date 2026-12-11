@@ -8,7 +8,7 @@ pub fn compare_and_insert_text_if_not_exists(
 ) -> Result<(u32, bool), String> {
     let hash = crypto::hash_bytes::hash(text.as_bytes());
 
-    if let Ok(id) = db.check_duplication_by_hash(hash) {
+    if let Some(id) = db.find_id_by_hash(hash)? {
         return Ok((id, false));
     }
 

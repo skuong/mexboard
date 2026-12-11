@@ -1,7 +1,7 @@
 mod bump;
-mod check_duplication_by_hash;
 mod clear;
 mod delete;
+mod find_id_by_hash;
 mod get_all;
 mod get_clipboard_by_id;
 mod get_image_by_id;
