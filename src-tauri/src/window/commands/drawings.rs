@@ -1,0 +1,157 @@
+use serde::Serialize;
+use std::path::PathBuf;
+use tauri::{AppHandle, Emitter, Manager};
+
+#[derive(Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct DrawingFile {
+    pub file_name: String,
+    pub modified_at: String,
+}
+
+fn drawings_dir(app: &AppHandle) -> Result<PathBuf, String> {
+    let dir = app
+        .path()
+        .app_data_dir()
+        .map_err(|error| error.to_string())?
+        .join("drawings");
+    std::fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
+    Ok(dir)
+}
+
+/// Writes to a temp file and renames it into place, so a crash mid-write
+/// can't leave a corrupt file behind.
+fn write_atomically(path: &std::path::Path, bytes: &[u8]) -> Result<(), String> {
+    let mut temp_name = path.as_os_str().to_owned();
+    temp_name.push(".tmp");
+    let temp_path = PathBuf::from(temp_name);
+    std::fs::write(&temp_path, bytes).map_err(|error| error.to_string())?;
+    std::fs::rename(&temp_path, path).map_err(|error| {
+        let _ = std::fs::remove_file(&temp_path);
+        error.to_string()
+    })
+}
+
+const EXTENSION: &str = "excalidraw";
+const INVALID_CHARS: &[char] = &['/', '\\', ':', '*', '?', '"', '<', '>', '|'];
+
+fn has_drawing_extension(path: &std::path::Path) -> bool {
+    path.extension()
+        .and_then(|ext| ext.to_str())
+        .is_some_and(|ext| ext.eq_ignore_ascii_case(EXTENSION))
+}
+
+fn safe_file_name(file_name: &str) -> Result<String, String> {
+    let invalid = || "Enter a valid drawing name".to_string();
+    let name = file_name.trim();
+    if name
+        .chars()
+        .any(|c| INVALID_CHARS.contains(&c) || c.is_control())
+    {
+        return Err(invalid());
+    }
+    // Keep an existing extension's casing so files created elsewhere round-trip.
+    let (stem, extension) = if has_drawing_extension(std::path::Path::new(name)) {
+        name.split_at(name.len() - EXTENSION.len() - 1)
+    } else {
+        (name, ".excalidraw")
+    };
+    let stem = stem.trim();
+    if stem.is_empty() || stem == "." || stem == ".." {
+        return Err(invalid());
+    }
+    Ok(format!("{stem}{extension}"))
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn list_drawings(app: AppHandle) -> Result<Vec<DrawingFile>, String> {
+    let dir = drawings_dir(&app)?;
+    let mut drawings = std::fs::read_dir(dir)
+        .map_err(|error| error.to_string())?
+        .filter_map(Result::ok)
+        .filter_map(|entry| {
+            let path = entry.path();
+            if !has_drawing_extension(&path) {
+                return None;
+            }
+            let metadata = entry.metadata().ok()?;
+            if !metadata.is_file() {
+                return None;
+            }
+            let modified_at = metadata
+                .modified()
+                .ok()
+                .map(chrono::DateTime::<chrono::Utc>::from)
+                .map(|date| date.to_rfc3339())?;
+            Some(DrawingFile {
+                file_name: path.file_name()?.to_string_lossy().into_owned(),
+                modified_at,
+            })
+        })
+        .collect::<Vec<_>>();
+    drawings.sort_by(|a, b| b.modified_at.cmp(&a.modified_at));
+    Ok(drawings)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn read_drawing(app: AppHandle, file_name: String) -> Result<String, String> {
+    let file_name = safe_file_name(&file_name)?;
+    std::fs::read_to_string(drawings_dir(&app)?.join(file_name)).map_err(|error| error.to_string())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn drawing_exists(app: AppHandle, file_name: String) -> Result<bool, String> {
+    let file_name = safe_file_name(&file_name)?;
+    Ok(drawings_dir(&app)?.join(file_name).is_file())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn save_drawing(app: AppHandle, file_name: String, content: String) -> Result<(), String> {
+    let file_name = safe_file_name(&file_name)?;
+    write_atomically(&drawings_dir(&app)?.join(&file_name), content.as_bytes())?;
+    let _ = app.emit("drawings::changed", ());
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::safe_file_name;
+
+    #[test]
+    fn adds_extension_and_trims() {
+        assert_eq!(safe_file_name(" sketch ").unwrap(), "sketch.excalidraw");
+        assert_eq!(
+            safe_file_name("sketch.excalidraw").unwrap(),
+            "sketch.excalidraw"
+        );
+    }
+
+    #[test]
+    fn keeps_existing_extension_casing() {
+        assert_eq!(safe_file_name("Foo.EXCALIDRAW").unwrap(), "Foo.EXCALIDRAW");
+    }
+
+    #[test]
+    fn rejects_unsafe_names() {
+        for name in [
+            "",
+            " ",
+            ".",
+            "..",
+            "../x",
+            "a/b",
+            "a\\b",
+            "a:b",
+            "a*b",
+            "a?b",
+            "..excalidraw",
+            "x\0y",
+        ] {
+            assert!(safe_file_name(name).is_err(), "{name:?} should be rejected");
+        }
+    }
+}
