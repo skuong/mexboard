@@ -69,7 +69,7 @@ fn main() {
         .manage(ClipboardManager::default())
         .manage(clipboard::monitoring::MonitorState::default())
         .manage(shortcuts::ToggleShortcut::default())
-        .manage(WebSocketState::new())
+        .manage(WebSocketState::default())
         .setup(move |app| {
             cli::handle_cli_args(app, None);
             commands::init_keyring().expect("Failed to initialize keyring store");

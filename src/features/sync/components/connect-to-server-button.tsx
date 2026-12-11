@@ -12,9 +12,9 @@ export function ConnectToServerButton() {
 	useEffect(() => {
 		let cancelled = false;
 		async function checkConnection() {
-			const isConnected = await commands.isWebsocketConnected();
+			const result = await commands.isWebsocketConnected();
 			if (!cancelled) {
-				setIsConnected(isConnected);
+				setIsConnected(result.status === 'ok' && result.data);
 			}
 		}
 
