@@ -7,15 +7,13 @@ pub fn handle_cli_args<R: tauri::Runtime>(
     manager: &impl tauri::Manager<R>,
     args: Option<Vec<String>>,
 ) {
-    log::info!("CLI args: {:?}", args);
-
-    if args
-        .as_ref()
-        .is_some_and(|args| contains_deep_link_arg(args))
-    {
+    if args.as_deref().is_some_and(contains_deep_link_arg) {
+        // Deep links are handled by the deep-link plugin. Don't log the
+        // arguments: the link carries the sign-in token.
         log::info!("Skipping CLI parsing for deep link args");
         return;
     }
+    log::info!("CLI args: {args:?}");
 
     let arguments = match args {
         Some(args) => manager.cli().matches_from(args),
@@ -24,20 +22,20 @@ pub fn handle_cli_args<R: tauri::Runtime>(
 
     let matches = match arguments {
         Ok(matches) => matches,
-        Err(err) => {
-            log::error!("Failed to parse CLI matches: {:?}", err);
+        Err(error) => {
+            log::error!("Failed to parse CLI matches: {error:?}");
             return;
         }
     };
 
-    match matches.subcommand {
-        Some(subcommand) if subcommand.name == "show" => {
-            if let Some(window) = manager.get_webview_window("main") {
-                window.show().ok();
-                window.set_focus().ok();
-            }
+    if matches
+        .subcommand
+        .is_some_and(|subcommand| subcommand.name == "show")
+    {
+        if let Some(window) = manager.get_webview_window("main") {
+            window.show().ok();
+            window.set_focus().ok();
         }
-        _ => {}
     }
 }
 
