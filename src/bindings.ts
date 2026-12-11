@@ -47,7 +47,11 @@ export const commands = {
 	getSessionToken: () => __TAURI_INVOKE<string | null>("get_session_token"),
 	saveSessionToken: (token: string) => typedError<null, string>(__TAURI_INVOKE("save_session_token", { token })),
 	deleteSessionToken: () => typedError<null, string>(__TAURI_INVOKE("delete_session_token")),
-	isWebsocketConnected: () => __TAURI_INVOKE<boolean>("is_websocket_connected"),
+	isWebsocketConnected: () => typedError<boolean, string>(__TAURI_INVOKE("is_websocket_connected")),
+	/**
+	 *  Connects to the sync server, replacing any existing connection. Text
+	 *  received from it is saved to the history.
+	 */
 	connectWebsocket: (urlString: string, bearerToken: string) => typedError<null, string>(__TAURI_INVOKE("connect_websocket", { urlString, bearerToken })),
 	disconnectWebsocket: () => typedError<null, string>(__TAURI_INVOKE("disconnect_websocket")),
 	sendTextViaWebsocket: (message: string) => typedError<null, string>(__TAURI_INVOKE("send_text_via_websocket", { message })),
