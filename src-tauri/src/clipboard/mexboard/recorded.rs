@@ -1,4 +1,4 @@
-use crate::database::Database;
+use crate::database::{Database, Result};
 
 /// What recording copied text or an image did to the history.
 pub enum Recorded {
@@ -10,12 +10,12 @@ pub enum Recorded {
 
 /// If content with this hash is already in the history, moves it to the top
 /// and returns `true`. Returns `false` when the content is new.
-pub(super) fn move_existing_to_top(hash: blake3::Hash, db: &Database) -> Result<bool, String> {
-    let Some(id) = db.find_id_by_hash(hash)? else {
+pub(super) fn move_existing_to_top(hash: blake3::Hash, database: &Database) -> Result<bool> {
+    let Some(id) = database.find_id_by_hash(hash)? else {
         return Ok(false);
     };
     // Failing to reorder shouldn't fail the copy: the content is already saved.
-    if let Err(error) = db.move_to_top(id) {
+    if let Err(error) = database.move_to_top(id) {
         log::error!("Failed to move clipboard item {id} to the top: {error}");
     }
     Ok(true)

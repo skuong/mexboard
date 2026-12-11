@@ -1,43 +1,33 @@
-use super::super::utils::*;
-use super::super::Database;
+use super::super::{Database, Result};
 
 impl Database {
-    pub fn clear(&self) -> Result<(), String> {
+    pub fn clear(&self) -> Result<()> {
         let drizzle = self.lock()?;
-        let clipboards = &drizzle.schema.clipboards;
-
-        drizzle
-            .db
-            .delete(*clipboards)
-            .execute()
-            .map_err(error_to_string)?;
-
+        drizzle.db.delete(drizzle.schema.clipboards).execute()?;
         Ok(())
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use crate::database::structs::InsertTextDbParams;
+    use crate::database::Database;
 
     #[test]
-    fn test_clear() {
-        let db = Database::new(":memory:").expect("Failed to create in-memory database");
+    fn removes_every_item() {
+        let database = Database::in_memory().unwrap();
+        database
+            .insert_text(InsertTextDbParams {
+                content: "Test clipboard item".to_string(),
+                hash: vec![1, 2, 3],
+            })
+            .unwrap();
+        assert_eq!(database.get_all(10, 0).unwrap().1, 1);
 
-        let params = InsertTextDbParams {
-            content: "Test clipboard item".to_string(),
-            hash: vec![1, 2, 3],
-        };
-        db.insert_text(params).expect("Failed to insert test item");
+        database.clear().unwrap();
 
-        let (_, count) = db.get_all(10, 0).expect("Failed to get items");
-        assert_eq!(count, 1, "Database should have 1 item before clear");
-
-        db.clear().expect("Failed to clear database");
-
-        let (items, count) = db.get_all(10, 0).expect("Failed to get items after clear");
-        assert_eq!(count, 0, "Database should be empty after clear");
-        assert!(items.is_empty(), "Items vector should be empty");
+        let (items, count) = database.get_all(10, 0).unwrap();
+        assert_eq!(count, 0);
+        assert!(items.is_empty());
     }
 }

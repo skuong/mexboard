@@ -3390,6 +3390,7 @@ dependencies = [
  "tauri-plugin-store",
  "tauri-plugin-updater",
  "tauri-specta",
+ "thiserror 2.0.17",
  "tokio",
  "tokio-tungstenite",
  "url",

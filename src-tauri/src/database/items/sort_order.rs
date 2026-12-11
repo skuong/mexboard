@@ -2,7 +2,7 @@ use crate::database::DrizzleState;
 use drizzle::sqlite::prelude::*;
 use jittered_fractional_indexing::{generate_key_between, Options};
 
-use super::super::utils::*;
+use super::super::Result;
 
 /// Jitter only guards against two writers picking the same key at once. All
 /// writes here go through one mutex, so 16 bits is plenty and keeps keys short.
@@ -15,7 +15,7 @@ pub(super) struct TopItem {
 }
 
 /// The item at the top of the history, or `None` when the history is empty.
-pub(super) fn top_item(drizzle: &DrizzleState) -> Result<Option<TopItem>, String> {
+pub(super) fn top_item(drizzle: &DrizzleState) -> Result<Option<TopItem>> {
     let clipboards = &drizzle.schema.clipboards;
     let rows: Vec<(u32, String)> = drizzle
         .db
@@ -23,8 +23,7 @@ pub(super) fn top_item(drizzle: &DrizzleState) -> Result<Option<TopItem>, String
         .from(*clipboards)
         .order_by(desc(clipboards.sort_order))
         .limit(1)
-        .all()
-        .map_err(error_to_string)?;
+        .all()?;
     Ok(rows
         .into_iter()
         .next()
@@ -32,18 +31,18 @@ pub(super) fn top_item(drizzle: &DrizzleState) -> Result<Option<TopItem>, String
 }
 
 /// A new sort order above every existing item, for putting an item on top.
-pub(super) fn sort_order_above_top(drizzle: &DrizzleState) -> Result<String, String> {
+pub(super) fn sort_order_above_top(drizzle: &DrizzleState) -> Result<String> {
     let top = top_item(drizzle)?;
     key_above(top.as_ref().map(|top| top.sort_order.as_str()))
 }
 
 /// A key above `current_top`, or a first key when there is nothing yet.
-pub(super) fn key_above(current_top: Option<&str>) -> Result<String, String> {
+pub(super) fn key_above(current_top: Option<&str>) -> Result<String> {
     let options = Options {
         jitter_bits: JITTER_BITS,
         ..Options::default()
     };
-    generate_key_between(current_top, None, options).map_err(error_to_string)
+    Ok(generate_key_between(current_top, None, options)?)
 }
 
 #[cfg(test)]

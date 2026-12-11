@@ -12,7 +12,7 @@ pub async fn write_clipboard_item_to_system_clipboard(
     let clipboard_result = db.get_clipboard_by_id(id);
 
     match clipboard_result {
-        Ok(clipboard) => {
+        Ok(Some(clipboard)) => {
             let mexboard = app_handle.state::<ClipboardManager>();
 
             if let Some(content) = clipboard.content {
@@ -34,7 +34,7 @@ pub async fn write_clipboard_item_to_system_clipboard(
                 }
             }
         }
-        Err(_) => {
+        Ok(None) | Err(_) => {
             log::error!("No clipboard in database!");
         }
     }
