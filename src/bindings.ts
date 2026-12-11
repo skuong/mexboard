@@ -39,10 +39,10 @@ export const commands = {
 	isWaylandSession: () => __TAURI_INVOKE<boolean>("is_wayland_session"),
 	isCosmicDataControlEnabled: () => __TAURI_INVOKE<boolean>("is_cosmic_data_control_enabled"),
 	/**
-	 *  Downloads a media URL to a temporary file and returns the file path
-	 *  along with a small PNG icon for the drag preview.
+	 *  Downloads a media URL to a temporary file (once per URL) and makes a small
+	 *  PNG icon for the drag preview.
 	 */
-	downloadMediaToTemp: (url: string) => typedError<[string, string], string>(__TAURI_INVOKE("download_media_to_temp", { url })),
+	downloadMediaToTemp: (url: string) => typedError<DraggableMedia, string>(__TAURI_INVOKE("download_media_to_temp", { url })),
 	setToggleShortcut: (accelerator: string) => typedError<null, string>(__TAURI_INVOKE("set_toggle_shortcut", { accelerator })),
 	getSessionToken: () => __TAURI_INVOKE<string | null>("get_session_token"),
 	saveSessionToken: (token: string) => typedError<null, string>(__TAURI_INVOKE("save_session_token", { token })),
@@ -97,6 +97,12 @@ export type ClipboardImage = {
 export type ClipboardsResponse = {
 	items: Clipboard[],
 	total: number,
+};
+
+/**  A downloaded media file and the small icon shown while dragging it. */
+export type DraggableMedia = {
+	filePath: string,
+	iconPath: string,
 };
 
 export type DrawingFile = {
