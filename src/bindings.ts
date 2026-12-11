@@ -7,6 +7,10 @@ export const commands = {
 	pasteClipboardToOtherApp: (id: number) => typedError<null, string>(__TAURI_INVOKE("paste_clipboard_to_other_app", { id })),
 	writeClipboardItemToSystemClipboard: (id: number) => typedError<null, string>(__TAURI_INVOKE("write_clipboard_item_to_system_clipboard", { id })),
 	openDrawWindow: () => typedError<null, string>(__TAURI_INVOKE("open_draw_window")),
+	listDrawings: () => typedError<DrawingFile[], string>(__TAURI_INVOKE("list_drawings")),
+	readDrawing: (fileName: string) => typedError<string, string>(__TAURI_INVOKE("read_drawing", { fileName })),
+	drawingExists: (fileName: string) => typedError<boolean, string>(__TAURI_INVOKE("drawing_exists", { fileName })),
+	saveDrawing: (fileName: string, content: string) => typedError<null, string>(__TAURI_INVOKE("save_drawing", { fileName, content })),
 	readClipboard: () => typedError<string, string>(__TAURI_INVOKE("read_clipboard")),
 	readClipboardImage: () => typedError<[number[], number, number] | null, string>(__TAURI_INVOKE("read_clipboard_image")),
 	writeClipboard: (text: string) => typedError<null, string>(__TAURI_INVOKE("write_clipboard", { text })),
@@ -60,6 +64,11 @@ export type Clipboard = {
 export type ClipboardsResponse = {
 	items: Clipboard[],
 	total: number,
+};
+
+export type DrawingFile = {
+	fileName: string,
+	modifiedAt: string,
 };
 
 /* Tauri Specta runtime */
