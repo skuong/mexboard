@@ -13,12 +13,7 @@ use image::{ImageBuffer, ImageFormat};
 
 impl Database {
     pub fn insert_image(&self, params: InsertImageDbParams) -> Result<u32, String> {
-        let drizzle = self.lock()?;
-        let clipboards = &drizzle.schema.clipboards;
-
-        let sort_order = sort_order_above_top(&drizzle)?;
-        let now = Utc::now().to_rfc3339();
-
+        // Encode first: it's slow, and other database work shouldn't wait on it.
         let dynamic_image =
             ImageBuffer::<Rgba<u8>, _>::from_raw(params.width, params.height, params.image)
                 .map(DynamicImage::ImageRgba8)
@@ -34,6 +29,11 @@ impl Database {
             .thumbnail(400, 400)
             .write_to(&mut Cursor::new(&mut preview_webp), ImageFormat::WebP)
             .map_err(|err| format!("Failed to encode image to WebP: {}", err))?;
+
+        let drizzle = self.lock()?;
+        let clipboards = &drizzle.schema.clipboards;
+        let sort_order = sort_order_above_top(&drizzle)?;
+        let now = Utc::now().to_rfc3339();
 
         let clipboard = drizzle
             .db
