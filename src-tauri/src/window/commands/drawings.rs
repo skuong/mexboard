@@ -19,6 +19,21 @@ fn drawings_dir(app: &AppHandle) -> Result<PathBuf, String> {
     Ok(dir)
 }
 
+/// Previews live in a hidden subfolder so `list_drawings` never sees them and
+/// the `.excalidraw` files stay plain Excalidraw documents.
+fn thumbnails_dir(app: &AppHandle) -> Result<PathBuf, String> {
+    let dir = drawings_dir(app)?.join(".thumbnails");
+    std::fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
+    Ok(dir)
+}
+
+/// Path of a drawing's preview image. The name is validated, so it can come
+/// straight from a protocol request.
+pub(crate) fn thumbnail_path(app: &AppHandle, file_name: &str) -> Result<PathBuf, String> {
+    let file_name = safe_file_name(file_name)?;
+    Ok(thumbnails_dir(app)?.join(format!("{file_name}.png")))
+}
+
 /// Writes to a temp file and renames it into place, so a crash mid-write
 /// can't leave a corrupt file behind.
 fn write_atomically(path: &std::path::Path, bytes: &[u8]) -> Result<(), String> {
@@ -118,9 +133,31 @@ pub fn drawing_exists(app: AppHandle, file_name: String) -> Result<bool, String>
 
 #[tauri::command]
 #[specta::specta]
-pub fn save_drawing(app: AppHandle, file_name: String, content: String) -> Result<(), String> {
+/// Saves a drawing. `thumbnail` is a base64-encoded PNG preview; `None`
+/// (e.g. an empty canvas) removes any old preview.
+pub fn save_drawing(
+    app: AppHandle,
+    file_name: String,
+    content: String,
+    thumbnail: Option<String>,
+) -> Result<(), String> {
     let file_name = safe_file_name(&file_name)?;
     write_atomically(&drawings_dir(&app)?.join(&file_name), content.as_bytes())?;
+    // The drawing is saved at this point; a preview problem must not fail the save.
+    let preview_path = thumbnail_path(&app, &file_name)?;
+    let preview = thumbnail.and_then(|encoded| {
+        use base64::Engine;
+        base64::engine::general_purpose::STANDARD
+            .decode(encoded)
+            .ok()
+    });
+    let preview_result = match preview {
+        Some(bytes) => write_atomically(&preview_path, &bytes),
+        None => remove_if_exists(&preview_path),
+    };
+    if let Err(error) = preview_result {
+        log::warn!("Could not update preview for {file_name}: {error}");
+    }
     let _ = app.emit("drawings::changed", ());
     Ok(())
 }
@@ -160,6 +197,13 @@ pub fn rename_drawing(
         return Err(format!("A drawing named \"{to}\" already exists"));
     }
     std::fs::rename(&from_path, &to_path).map_err(|error| error.to_string())?;
+    // Move the preview too; a missing one is fine.
+    let from_preview = thumbnail_path(&app, &from)?;
+    if from_preview.is_file() {
+        if let Err(error) = std::fs::rename(&from_preview, thumbnail_path(&app, &to)?) {
+            log::warn!("Could not rename preview for {from}: {error}");
+        }
+    }
     let _ = app.emit_to(
         "draw",
         "drawing::renamed",
@@ -178,6 +222,9 @@ pub fn delete_drawing(app: AppHandle, file_name: String) -> Result<(), String> {
     let file_name = safe_file_name(&file_name)?;
     let path = drawings_dir(&app)?.join(&file_name);
     remove_if_exists(&path)?;
+    if let Err(error) = remove_if_exists(&thumbnail_path(&app, &file_name)?) {
+        log::warn!("Could not delete preview for {file_name}: {error}");
+    }
     let _ = app.emit_to("draw", "drawing::deleted", file_name);
     let _ = app.emit("drawings::changed", ());
     Ok(())

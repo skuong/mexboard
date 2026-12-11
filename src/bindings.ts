@@ -10,7 +10,11 @@ export const commands = {
 	listDrawings: () => typedError<DrawingFile[], string>(__TAURI_INVOKE("list_drawings")),
 	readDrawing: (fileName: string) => typedError<string, string>(__TAURI_INVOKE("read_drawing", { fileName })),
 	drawingExists: (fileName: string) => typedError<boolean, string>(__TAURI_INVOKE("drawing_exists", { fileName })),
-	saveDrawing: (fileName: string, content: string) => typedError<null, string>(__TAURI_INVOKE("save_drawing", { fileName, content })),
+	/**
+	 *  Saves a drawing. `thumbnail` is a base64-encoded PNG preview; `None`
+	 *  (e.g. an empty canvas) removes any old preview.
+	 */
+	saveDrawing: (fileName: string, content: string, thumbnail: string | null) => typedError<null, string>(__TAURI_INVOKE("save_drawing", { fileName, content, thumbnail })),
 	/**
 	 *  Renames a drawing and returns its new file name. Fails if another drawing
 	 *  already uses the new name.
