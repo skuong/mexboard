@@ -1,8 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
+import { platform } from '@tauri-apps/plugin-os';
 import { Ellipsis, FilePlus2, LineSquiggle, Pencil, Search, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { commands } from '@/bindings';
+import { commands, type DrawingFile } from '@/bindings';
 import { Button } from '@/components/ui/button';
 import {
 	Dialog,
@@ -21,6 +22,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { TabsContent } from '@/components/ui/tabs';
+import { cn } from '@/lib/utils';
 
 const displayName = (fileName: string) => fileName.replace(/\.excalidraw$/i, '');
 
@@ -160,23 +162,23 @@ export function DrawingTabsContent() {
 						)}
 					</div>
 				) : (
-					<ul className="space-y-2">
+					<ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
 						{filteredDrawings.map((drawing) => (
 							<li
 								key={drawing.fileName}
-								className="flex items-center gap-1 rounded-md ring ring-accent"
+								className="relative overflow-hidden rounded-lg ring ring-accent"
 							>
 								<Button
 									variant="ghost"
-									className="h-auto min-w-0 flex-1 justify-start px-3 py-3"
+									className="h-auto w-full flex-col items-stretch gap-0 rounded-none p-0"
 									onClick={() => void openDrawing(drawing.fileName)}
 								>
-									<LineSquiggle className="size-5 shrink-0" />
-									<span className="min-w-0 flex-1 truncate text-left">
-										{displayName(drawing.fileName)}
-									</span>
-									<span className="text-xs text-muted-foreground">
-										{new Date(drawing.modifiedAt).toLocaleDateString()}
+									<DrawingPreview drawing={drawing} />
+									<span className="flex min-w-0 items-baseline gap-2 py-2 pl-3 pr-11 text-left">
+										<span className="min-w-0 flex-1 truncate">{displayName(drawing.fileName)}</span>
+										<span className="shrink-0 text-xs font-normal text-muted-foreground">
+											{new Date(drawing.modifiedAt).toLocaleDateString()}
+										</span>
 									</span>
 								</Button>
 								<DropdownMenu>
@@ -185,7 +187,7 @@ export function DrawingTabsContent() {
 											<Button
 												variant="ghost"
 												size="icon-sm"
-												className="mr-1 shrink-0"
+												className="absolute right-1 bottom-0.5"
 												aria-label={`Actions for ${displayName(drawing.fileName)}`}
 											/>
 										}
@@ -279,5 +281,39 @@ export function DrawingTabsContent() {
 				</DialogContent>
 			</Dialog>
 		</TabsContent>
+	);
+}
+
+function drawingPreviewUrl(drawing: DrawingFile) {
+	const base = platform() === 'windows' ? 'http://image.localhost' : 'image://localhost';
+	const query = new URLSearchParams({ name: drawing.fileName, v: drawing.modifiedAt });
+	return `${base}/drawing?${query}`;
+}
+
+/** 16:9 preview from the image protocol, or a placeholder if the drawing has none yet. */
+function DrawingPreview({ drawing }: { drawing: DrawingFile }) {
+	const src = drawingPreviewUrl(drawing);
+	const [failedSrc, setFailedSrc] = useState<string | null>(null);
+	const hasPreview = failedSrc !== src;
+	return (
+		<span
+			className={cn(
+				'flex aspect-video w-full items-center justify-center border-b border-accent',
+				hasPreview ? 'bg-white' : 'bg-muted',
+			)}
+		>
+			{!hasPreview ? (
+				<LineSquiggle className="size-10 text-muted-foreground" />
+			) : (
+				<img
+					src={src}
+					alt=""
+					loading="lazy"
+					draggable={false}
+					className="size-full object-contain"
+					onError={() => setFailedSrc(src)}
+				/>
+			)}
+		</span>
 	);
 }
