@@ -9,7 +9,7 @@ pub fn compare_and_insert_image_if_not_exists(
 ) -> Result<u32, String> {
     let hash = crypto::hash_bytes::hash(&image.0);
 
-    if let Ok(id) = db.check_duplication_by_hash(hash) {
+    if let Some(id) = db.find_id_by_hash(hash)? {
         return Ok(id);
     }
 
