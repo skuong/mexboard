@@ -9,4 +9,3 @@ mod insert_text;
 mod move_to_top;
 mod sort_order;
 mod toggle_favorite;
-mod update_sort_order;
