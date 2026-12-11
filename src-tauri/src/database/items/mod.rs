@@ -3,7 +3,7 @@ mod delete;
 mod find_id_by_hash;
 mod get_all;
 mod get_clipboard_by_id;
-mod get_image_by_id;
+mod get_preview_by_id;
 mod insert_image;
 mod insert_text;
 mod move_to_top;
