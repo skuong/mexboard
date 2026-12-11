@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback, useRef } from 'react';
+import { useCallback } from 'react';
 import type { ClipboardItem } from '@/types/clipboard';
 
 export const CLIPBOARD_HISTORY_KEY = 'clipboard-history';
@@ -31,8 +31,6 @@ export const useClipboardHistoryQuery = (maxItems: number, favoritesFirst: boole
 	});
 
 	const history = data?.pages.flatMap((p) => p.items) ?? [];
-	const historyRef = useRef(history);
-	historyRef.current = history;
 
 	const invalidate = useCallback(() => {
 		queryClient.invalidateQueries({ queryKey: [CLIPBOARD_HISTORY_KEY] });
@@ -44,7 +42,6 @@ export const useClipboardHistoryQuery = (maxItems: number, favoritesFirst: boole
 
 	return {
 		history,
-		historyRef,
 		isLoaded: !isLoading,
 		hasMore: !!hasNextPage,
 		loadMore,
