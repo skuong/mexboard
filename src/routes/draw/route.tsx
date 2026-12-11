@@ -1,18 +1,324 @@
-import { Excalidraw } from '@excalidraw/excalidraw';
+import {
+	CaptureUpdateAction,
+	Excalidraw,
+	getNonDeletedElements,
+	hashElementsVersion,
+	restore,
+	serializeAsJSON,
+} from '@excalidraw/excalidraw';
 import '@excalidraw/excalidraw/index.css';
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { createFileRoute } from '@tanstack/react-router';
+import { getCurrentWindow } from '@tauri-apps/api/window';
 import { useTheme } from 'next-themes';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { commands } from '@/bindings';
+import { Button } from '@/components/ui/button';
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
 
 export const Route = createFileRoute('/draw')({
 	component: RouteComponent,
 });
 
+type PendingTransition = { type: 'close' } | { type: 'open'; fileName: string | null };
+
+function toDrawingFileName(requestedName: string) {
+	const trimmed = requestedName.trim();
+	// Keep an existing extension's casing so files created elsewhere round-trip.
+	const existing = trimmed.match(/\.excalidraw$/i)?.[0];
+	const extension = existing ?? '.excalidraw';
+	const stem = (existing ? trimmed.slice(0, -existing.length) : trimmed).trim();
+	if (!stem || stem === '.' || stem === '..' || /[\\/:*?"<>|]/.test(stem)) return null;
+	return `${stem}${extension}`;
+}
+
 function RouteComponent() {
 	const { resolvedTheme } = useTheme();
+	const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
+	const currentFileRef = useRef<string | null>(null);
+	const savedHashRef = useRef<number | null>(null);
+	const pendingTransitionRef = useRef<PendingTransition | null>(null);
+	const [closePromptOpen, setClosePromptOpen] = useState(false);
+	const [namePromptOpen, setNamePromptOpen] = useState(false);
+	const [fileNameInput, setFileNameInput] = useState('');
+	const [overwriteName, setOverwriteName] = useState<string | null>(null);
+	const [error, setError] = useState<string | null>(null);
+
+	const markClean = useCallback(
+		(fileName: string | null, elements = api?.getSceneElementsIncludingDeleted()) => {
+			currentFileRef.current = fileName;
+			savedHashRef.current = elements ? hashElementsVersion(elements) : null;
+		},
+		[api],
+	);
+
+	const isDirty = useCallback(() => {
+		if (!api) return false;
+		const elements = api.getSceneElementsIncludingDeleted();
+		if (currentFileRef.current === null) return getNonDeletedElements(elements).length > 0;
+		return hashElementsVersion(elements) !== savedHashRef.current;
+	}, [api]);
+
+	const loadDrawing = useCallback(
+		async (fileName: string | null) => {
+			if (!api) return;
+			setError(null);
+			try {
+				if (fileName) {
+					const result = await commands.readDrawing(fileName);
+					if (result.status === 'error') throw new Error(result.error);
+					const data = restore(JSON.parse(result.data), null, null);
+					api.resetScene();
+					api.addFiles(Object.values(data.files));
+					api.updateScene({
+						elements: data.elements,
+						appState: data.appState,
+						captureUpdate: CaptureUpdateAction.NEVER,
+					});
+				} else {
+					api.resetScene();
+				}
+				api.history.clear();
+				markClean(fileName);
+			} catch (loadError) {
+				setError(loadError instanceof Error ? loadError.message : String(loadError));
+			}
+		},
+		[api, markClean],
+	);
+
+	const saveToFile = useCallback(
+		async (requestedName: string, confirmOverwrite = false) => {
+			const name = toDrawingFileName(requestedName);
+			if (!name) {
+				setError('Enter a valid drawing name.');
+				return false;
+			}
+			if (!api) return false;
+			if (name !== currentFileRef.current && !confirmOverwrite) {
+				const exists = await commands.drawingExists(name);
+				if (exists.status === 'error') {
+					setError(exists.error);
+					return false;
+				}
+				if (exists.data) {
+					setOverwriteName(name);
+					return false;
+				}
+			}
+			try {
+				// Snapshot the scene so edits made while saving still count as unsaved.
+				const elements = api.getSceneElementsIncludingDeleted();
+				const appState = api.getAppState();
+				const files = api.getFiles();
+				const content = serializeAsJSON(elements, appState, files, 'local');
+				const result = await commands.saveDrawing(name, content);
+				if (result.status === 'error') throw new Error(result.error);
+				markClean(name, elements);
+				setError(null);
+				setOverwriteName(null);
+				setNamePromptOpen(false);
+				return true;
+			} catch (saveError) {
+				setError(saveError instanceof Error ? saveError.message : String(saveError));
+				return false;
+			}
+		},
+		[api, markClean],
+	);
+
+	const completePendingTransition = useCallback(async () => {
+		const transition = pendingTransitionRef.current;
+		pendingTransitionRef.current = null;
+		setClosePromptOpen(false);
+		if (!transition) return;
+		if (transition.type === 'close') {
+			// destroy() skips the close-requested handler, so it won't prompt again.
+			await getCurrentWindow().destroy();
+		} else {
+			await loadDrawing(transition.fileName);
+		}
+	}, [loadDrawing]);
+
+	const save = useCallback(async () => {
+		if (currentFileRef.current) {
+			const saved = await saveToFile(currentFileRef.current, true);
+			if (saved) await completePendingTransition();
+			return;
+		}
+		setClosePromptOpen(false);
+		setFileNameInput(defaultDrawingName());
+		setOverwriteName(null);
+		setNamePromptOpen(true);
+	}, [completePendingTransition, saveToFile]);
+
+	const requestOpen = useCallback(
+		(fileName: string | null) => {
+			if (isDirty()) {
+				pendingTransitionRef.current = { type: 'open', fileName };
+				setClosePromptOpen(true);
+			} else {
+				void loadDrawing(fileName);
+			}
+		},
+		[isDirty, loadDrawing],
+	);
+
+	// Initial load once the Excalidraw API is ready.
+	const initialLoadDoneRef = useRef(false);
+	useEffect(() => {
+		if (!api || initialLoadDoneRef.current) return;
+		initialLoadDoneRef.current = true;
+		const initialFile = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get(
+			'file_name',
+		);
+		void loadDrawing(initialFile);
+	}, [api, loadDrawing]);
+
+	useEffect(() => {
+		let disposed = false;
+		const unlisteners: (() => void)[] = [];
+		const track = (promise: Promise<() => void>) => {
+			void promise.then((unlisten) => {
+				if (disposed) unlisten();
+				else unlisteners.push(unlisten);
+			});
+		};
+		track(
+			getCurrentWindow().onCloseRequested((event) => {
+				if (!isDirty()) return;
+				event.preventDefault();
+				pendingTransitionRef.current = { type: 'close' };
+				setClosePromptOpen(true);
+			}),
+		);
+		track(
+			getCurrentWindow().listen<string | null>('drawing::open', (event) => {
+				requestOpen(event.payload);
+			}),
+		);
+		return () => {
+			disposed = true;
+			for (const unlisten of unlisteners) unlisten();
+		};
+	}, [isDirty, requestOpen]);
+
+	useEffect(() => {
+		const handleSaveShortcut = (event: KeyboardEvent) => {
+			if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+				event.preventDefault();
+				void save();
+			}
+		};
+		window.addEventListener('keydown', handleSaveShortcut);
+		return () => window.removeEventListener('keydown', handleSaveShortcut);
+	}, [save]);
+
+	const handleNamedSave = async () => {
+		const name = toDrawingFileName(fileNameInput);
+		const saved = await saveToFile(fileNameInput, name !== null && overwriteName === name);
+		if (saved) await completePendingTransition();
+	};
+
+	const cancelTransition = () => {
+		setClosePromptOpen(false);
+		pendingTransitionRef.current = null;
+	};
 
 	return (
 		<div className="h-screen w-screen overflow-hidden">
-			<Excalidraw theme={resolvedTheme === 'dark' ? 'dark' : 'light'} />
+			<Excalidraw theme={resolvedTheme === 'dark' ? 'dark' : 'light'} excalidrawAPI={setApi} />
+			<Dialog
+				open={closePromptOpen}
+				onOpenChange={(open) => {
+					if (!open) cancelTransition();
+				}}
+			>
+				<DialogContent>
+					<DialogHeader>
+						<DialogTitle>Save drawing?</DialogTitle>
+						<DialogDescription>
+							This drawing has not been saved, or has changes since its last save.
+						</DialogDescription>
+					</DialogHeader>
+					{error && <p className="text-sm text-destructive">{error}</p>}
+					<DialogFooter>
+						<Button variant="ghost" onClick={() => void completePendingTransition()}>
+							Discard
+						</Button>
+						<Button variant="outline" onClick={cancelTransition}>
+							Cancel
+						</Button>
+						<Button onClick={() => void save()}>Save</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
+			<Dialog
+				open={namePromptOpen}
+				onOpenChange={(open) => {
+					setNamePromptOpen(open);
+					if (!open) setOverwriteName(null);
+				}}
+			>
+				<DialogContent>
+					<DialogHeader>
+						<DialogTitle>Name drawing</DialogTitle>
+						<DialogDescription>
+							The file will be saved with the .excalidraw extension.
+						</DialogDescription>
+					</DialogHeader>
+					<Input
+						autoFocus
+						value={fileNameInput}
+						onChange={(event) => {
+							setFileNameInput(event.target.value);
+							setOverwriteName(null);
+						}}
+						onKeyDown={(event) => {
+							if (event.key === 'Enter') void handleNamedSave();
+						}}
+					/>
+					{overwriteName && (
+						<p className="text-sm text-destructive">
+							A drawing with this name exists. Save again to overwrite it.
+						</p>
+					)}
+					{error && <p className="text-sm text-destructive">{error}</p>}
+					<DialogFooter>
+						<Button
+							variant="outline"
+							onClick={() => {
+								setNamePromptOpen(false);
+								if (pendingTransitionRef.current) setClosePromptOpen(true);
+							}}
+						>
+							Cancel
+						</Button>
+						<Button onClick={() => void handleNamedSave()}>
+							{overwriteName ? 'Overwrite' : 'Save'}
+						</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
+			{error && !closePromptOpen && !namePromptOpen && (
+				<div className="fixed bottom-4 left-4 z-50 rounded bg-destructive px-3 py-2 text-sm text-destructive-foreground">
+					{error}
+				</div>
+			)}
 		</div>
 	);
+}
+
+function defaultDrawingName() {
+	const date = new Date();
+	const pad = (value: number) => String(value).padStart(2, '0');
+	return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}_${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}`;
 }

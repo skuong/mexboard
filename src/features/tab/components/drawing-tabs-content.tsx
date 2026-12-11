@@ -11,7 +11,7 @@ export function DrawingTabsContent() {
 					<Button
 						variant="ghost"
 						onClick={() => {
-							commands.openDrawWindow();
+							commands.openDrawWindow(null);
 						}}
 						className="cursor-pointer px-4 py-8 flex gap-2 w-full justify-start ring ring-accent"
 					>
