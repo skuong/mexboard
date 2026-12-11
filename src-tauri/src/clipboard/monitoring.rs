@@ -28,11 +28,12 @@ pub fn start(app_handle: &AppHandle) {
         let mut ticker = interval(Duration::from_millis(500));
 
         loop {
+            // Wait on every iteration, paused or not, so pausing doesn't spin.
+            ticker.tick().await;
             let monitor_state = app.state::<MonitorState>();
             if !monitor_state.is_monitoring.load(Ordering::Relaxed) {
                 continue;
             }
-            ticker.tick().await;
 
             let db = app.state::<Database>();
             let socket = app.state::<WebSocketState>();
