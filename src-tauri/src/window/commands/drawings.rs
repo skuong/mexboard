@@ -32,6 +32,14 @@ fn write_atomically(path: &std::path::Path, bytes: &[u8]) -> Result<(), String> 
     })
 }
 
+fn remove_if_exists(path: &std::path::Path) -> Result<(), String> {
+    match std::fs::remove_file(path) {
+        Ok(()) => Ok(()),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(error) => Err(error.to_string()),
+    }
+}
+
 const EXTENSION: &str = "excalidraw";
 const INVALID_CHARS: &[char] = &['/', '\\', ':', '*', '?', '"', '<', '>', '|'];
 
@@ -113,6 +121,64 @@ pub fn drawing_exists(app: AppHandle, file_name: String) -> Result<bool, String>
 pub fn save_drawing(app: AppHandle, file_name: String, content: String) -> Result<(), String> {
     let file_name = safe_file_name(&file_name)?;
     write_atomically(&drawings_dir(&app)?.join(&file_name), content.as_bytes())?;
+    let _ = app.emit("drawings::changed", ());
+    Ok(())
+}
+
+/// Payload of the `drawing::renamed` event sent to the draw window.
+#[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DrawingRenamed {
+    pub from: String,
+    pub to: String,
+}
+
+/// Renames a drawing and returns its new file name. Fails if another drawing
+/// already uses the new name.
+#[tauri::command]
+#[specta::specta]
+pub fn rename_drawing(
+    app: AppHandle,
+    file_name: String,
+    new_name: String,
+) -> Result<String, String> {
+    let from = safe_file_name(&file_name)?;
+    let to = safe_file_name(&new_name)?;
+    if from == to {
+        return Ok(to);
+    }
+    let dir = drawings_dir(&app)?;
+    let from_path = dir.join(&from);
+    let to_path = dir.join(&to);
+    if !from_path.is_file() {
+        return Err(format!("\"{from}\" no longer exists"));
+    }
+    // A case-only rename on a case-insensitive filesystem sees the source as
+    // the "existing" target; that's the same file, so let it through.
+    let case_only = from.eq_ignore_ascii_case(&to);
+    if to_path.exists() && !(case_only && cfg!(not(target_os = "linux"))) {
+        return Err(format!("A drawing named \"{to}\" already exists"));
+    }
+    std::fs::rename(&from_path, &to_path).map_err(|error| error.to_string())?;
+    let _ = app.emit_to(
+        "draw",
+        "drawing::renamed",
+        DrawingRenamed {
+            from,
+            to: to.clone(),
+        },
+    );
+    let _ = app.emit("drawings::changed", ());
+    Ok(to)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn delete_drawing(app: AppHandle, file_name: String) -> Result<(), String> {
+    let file_name = safe_file_name(&file_name)?;
+    let path = drawings_dir(&app)?.join(&file_name);
+    remove_if_exists(&path)?;
+    let _ = app.emit_to("draw", "drawing::deleted", file_name);
     let _ = app.emit("drawings::changed", ());
     Ok(())
 }

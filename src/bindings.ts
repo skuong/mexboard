@@ -11,6 +11,12 @@ export const commands = {
 	readDrawing: (fileName: string) => typedError<string, string>(__TAURI_INVOKE("read_drawing", { fileName })),
 	drawingExists: (fileName: string) => typedError<boolean, string>(__TAURI_INVOKE("drawing_exists", { fileName })),
 	saveDrawing: (fileName: string, content: string) => typedError<null, string>(__TAURI_INVOKE("save_drawing", { fileName, content })),
+	/**
+	 *  Renames a drawing and returns its new file name. Fails if another drawing
+	 *  already uses the new name.
+	 */
+	renameDrawing: (fileName: string, newName: string) => typedError<string, string>(__TAURI_INVOKE("rename_drawing", { fileName, newName })),
+	deleteDrawing: (fileName: string) => typedError<null, string>(__TAURI_INVOKE("delete_drawing", { fileName })),
 	readClipboard: () => typedError<string, string>(__TAURI_INVOKE("read_clipboard")),
 	readClipboardImage: () => typedError<[number[], number, number] | null, string>(__TAURI_INVOKE("read_clipboard_image")),
 	writeClipboard: (text: string) => typedError<null, string>(__TAURI_INVOKE("write_clipboard", { text })),

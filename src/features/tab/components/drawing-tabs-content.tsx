@@ -1,9 +1,24 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
-import { FilePlus2, LineSquiggle, Search } from 'lucide-react';
+import { Ellipsis, FilePlus2, LineSquiggle, Pencil, Search, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from '@/components/ui/dialog';
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Input } from '@/components/ui/input';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { TabsContent } from '@/components/ui/tabs';
 
@@ -16,6 +31,11 @@ export function DrawingTabsContent() {
 	const queryClient = useQueryClient();
 	const [searchQuery, setSearchQuery] = useState('');
 	const [openError, setOpenError] = useState<string | null>(null);
+	const [renameTarget, setRenameTarget] = useState<string | null>(null);
+	const [renameInput, setRenameInput] = useState('');
+	const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
+	const [actionError, setActionError] = useState<string | null>(null);
+	const [actionPending, setActionPending] = useState(false);
 	useEffect(() => {
 		let unlisten: (() => void) | undefined;
 		void getCurrentWebviewWindow()
@@ -52,6 +72,42 @@ export function DrawingTabsContent() {
 			if (result.status === 'error') throw new Error(result.error);
 		} catch (openFailure) {
 			setOpenError(errorMessage(openFailure));
+		}
+	};
+
+	const startRename = (fileName: string) => {
+		setActionError(null);
+		setRenameInput(displayName(fileName));
+		setRenameTarget(fileName);
+	};
+
+	const confirmRename = async () => {
+		if (!renameTarget || actionPending) return;
+		setActionPending(true);
+		setActionError(null);
+		try {
+			const result = await commands.renameDrawing(renameTarget, renameInput);
+			if (result.status === 'error') throw new Error(result.error);
+			setRenameTarget(null);
+		} catch (renameFailure) {
+			setActionError(errorMessage(renameFailure));
+		} finally {
+			setActionPending(false);
+		}
+	};
+
+	const confirmDelete = async () => {
+		if (!deleteTarget || actionPending) return;
+		setActionPending(true);
+		setActionError(null);
+		try {
+			const result = await commands.deleteDrawing(deleteTarget);
+			if (result.status === 'error') throw new Error(result.error);
+			setDeleteTarget(null);
+		} catch (deleteFailure) {
+			setActionError(errorMessage(deleteFailure));
+		} finally {
+			setActionPending(false);
 		}
 	};
 
@@ -106,10 +162,13 @@ export function DrawingTabsContent() {
 				) : (
 					<ul className="space-y-2">
 						{filteredDrawings.map((drawing) => (
-							<li key={drawing.fileName}>
+							<li
+								key={drawing.fileName}
+								className="flex items-center gap-1 rounded-md ring ring-accent"
+							>
 								<Button
 									variant="ghost"
-									className="h-auto w-full justify-start px-3 py-3 ring ring-accent"
+									className="h-auto min-w-0 flex-1 justify-start px-3 py-3"
 									onClick={() => void openDrawing(drawing.fileName)}
 								>
 									<LineSquiggle className="size-5 shrink-0" />
@@ -120,11 +179,105 @@ export function DrawingTabsContent() {
 										{new Date(drawing.modifiedAt).toLocaleDateString()}
 									</span>
 								</Button>
+								<DropdownMenu>
+									<DropdownMenuTrigger
+										render={
+											<Button
+												variant="ghost"
+												size="icon-sm"
+												className="mr-1 shrink-0"
+												aria-label={`Actions for ${displayName(drawing.fileName)}`}
+											/>
+										}
+									>
+										<Ellipsis className="size-4" />
+									</DropdownMenuTrigger>
+									<DropdownMenuContent align="end">
+										<DropdownMenuItem onClick={() => startRename(drawing.fileName)}>
+											<Pencil />
+											Rename
+										</DropdownMenuItem>
+										<DropdownMenuItem
+											variant="destructive"
+											onClick={() => {
+												setActionError(null);
+												setDeleteTarget(drawing.fileName);
+											}}
+										>
+											<Trash2 />
+											Delete
+										</DropdownMenuItem>
+									</DropdownMenuContent>
+								</DropdownMenu>
 							</li>
 						))}
 					</ul>
 				)}
 			</div>
+			<Dialog
+				open={renameTarget !== null}
+				onOpenChange={(open) => {
+					if (!open) setRenameTarget(null);
+				}}
+			>
+				<DialogContent>
+					<DialogHeader>
+						<DialogTitle>Rename drawing</DialogTitle>
+						<DialogDescription>
+							{renameTarget && `Enter a new name for "${displayName(renameTarget)}".`}
+						</DialogDescription>
+					</DialogHeader>
+					<Input
+						autoFocus
+						value={renameInput}
+						aria-label="Drawing name"
+						onChange={(event) => setRenameInput(event.target.value)}
+						onKeyDown={(event) => {
+							if (event.key === 'Enter') void confirmRename();
+						}}
+					/>
+					{actionError && <p className="text-sm text-destructive">{actionError}</p>}
+					<DialogFooter>
+						<Button variant="outline" onClick={() => setRenameTarget(null)}>
+							Cancel
+						</Button>
+						<Button
+							disabled={actionPending || !renameInput.trim()}
+							onClick={() => void confirmRename()}
+						>
+							Rename
+						</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
+			<Dialog
+				open={deleteTarget !== null}
+				onOpenChange={(open) => {
+					if (!open) setDeleteTarget(null);
+				}}
+			>
+				<DialogContent>
+					<DialogHeader>
+						<DialogTitle>Delete drawing?</DialogTitle>
+						<DialogDescription>
+							{deleteTarget && `"${displayName(deleteTarget)}" will be permanently deleted.`}
+						</DialogDescription>
+					</DialogHeader>
+					{actionError && <p className="text-sm text-destructive">{actionError}</p>}
+					<DialogFooter>
+						<Button variant="outline" onClick={() => setDeleteTarget(null)}>
+							Cancel
+						</Button>
+						<Button
+							variant="destructive"
+							disabled={actionPending}
+							onClick={() => void confirmDelete()}
+						>
+							Delete
+						</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
 		</TabsContent>
 	);
 }
