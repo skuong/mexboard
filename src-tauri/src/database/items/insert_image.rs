@@ -1,9 +1,8 @@
 use super::super::structs::InsertImageDbParams;
-use super::super::{Database, Error, Result};
+use super::super::{timestamp_now, Database, Error, Result};
 use super::sort_order::sort_order_above_top;
 use crate::clipboard::OnlyIdSelectClipboards;
 use crate::schema::InsertClipboards;
-use chrono::Utc;
 use image::{DynamicImage, ImageFormat, RgbaImage};
 use std::io::Cursor;
 
@@ -30,7 +29,7 @@ impl Database {
 
         let drizzle = self.lock()?;
         let sort_order = sort_order_above_top(&drizzle)?;
-        let now = Utc::now().to_rfc3339();
+        let now = timestamp_now();
 
         let clipboard: OnlyIdSelectClipboards = drizzle
             .db

@@ -3,6 +3,7 @@ pub use commands::*;
 mod error;
 pub mod initialization;
 mod items;
+mod migrations;
 pub mod structs;
 mod utils;
 
@@ -38,6 +39,7 @@ impl Database {
         let schema = Schema::new();
         let (db, _) = Drizzle::new(connection, ());
         db.push(&schema)?;
+        migrations::run(&db)?;
         Ok(Self {
             drizzle: Mutex::new(DrizzleState { db, schema }),
         })
