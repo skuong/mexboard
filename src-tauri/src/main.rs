@@ -78,8 +78,7 @@ fn main() {
                 env::var("VITE_SETTINGS_FILE_NAME").unwrap_or_else(|_| "settings.json".to_string());
             let _ = app.store(settings_file_name)?;
 
-            let database = database::initialization::init(app);
-            app.manage(database);
+            app.manage(database::initialization::init(app)?);
 
             tray::setup(app)?;
             window::setup(app);

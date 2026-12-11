@@ -1,19 +1,16 @@
-use super::super::utils::*;
-use super::super::Database;
-use drizzle::core::expr::*;
+use super::super::{Database, Result};
+use drizzle::core::expr::eq;
 
 impl Database {
-    pub fn delete(&self, id: i16) -> Result<(), String> {
-        let inner = self.lock()?;
-        let ci = &inner.schema.clipboards;
-
-        inner
+    /// Deletes an item. Deleting an item that doesn't exist is not an error.
+    pub fn delete(&self, id: u32) -> Result<()> {
+        let drizzle = self.lock()?;
+        let clipboards = &drizzle.schema.clipboards;
+        drizzle
             .db
-            .delete(*ci)
-            .r#where(eq(ci.id, id as i64))
-            .execute()
-            .map_err(error_to_string)?;
-
+            .delete(*clipboards)
+            .r#where(eq(clipboards.id, id))
+            .execute()?;
         Ok(())
     }
 }

@@ -1,46 +1,43 @@
-use std::io::Cursor;
-
-use super::super::utils::*;
-use super::super::Database;
+use super::super::structs::InsertImageDbParams;
+use super::super::{Database, Error, Result};
+use super::sort_order::sort_order_above_top;
 use crate::clipboard::OnlyIdSelectClipboards;
-use crate::database::items::sort_order::sort_order_above_top;
-use crate::database::structs::InsertImageDbParams;
 use crate::schema::InsertClipboards;
 use chrono::Utc;
-use image::DynamicImage;
-use image::Rgba;
-use image::{ImageBuffer, ImageFormat};
+use image::{DynamicImage, ImageFormat, RgbaImage};
+use std::io::Cursor;
+
+/// Longest side of the preview shown in the history list.
+const PREVIEW_SIZE: u32 = 400;
 
 impl Database {
-    pub fn insert_image(&self, params: InsertImageDbParams) -> Result<u32, String> {
+    /// Adds an image to the top of the history and returns its id. Stores the
+    /// image and a small preview as WebP.
+    pub fn insert_image(&self, params: InsertImageDbParams) -> Result<u32> {
+        let InsertImageDbParams {
+            hash,
+            image,
+            width,
+            height,
+        } = params;
+
         // Encode first: it's slow, and other database work shouldn't wait on it.
-        let dynamic_image =
-            ImageBuffer::<Rgba<u8>, _>::from_raw(params.width, params.height, params.image)
-                .map(DynamicImage::ImageRgba8)
-                .ok_or_else(|| "Failed to create image buffer from raw bytes".to_string())?;
-
-        let mut image_webp = Vec::new();
-        dynamic_image
-            .write_to(&mut Cursor::new(&mut image_webp), ImageFormat::WebP)
-            .map_err(|err| format!("Failed to encode image to WebP: {}", err))?;
-
-        let mut preview_webp = Vec::new();
-        dynamic_image
-            .thumbnail(400, 400)
-            .write_to(&mut Cursor::new(&mut preview_webp), ImageFormat::WebP)
-            .map_err(|err| format!("Failed to encode image to WebP: {}", err))?;
+        let image = RgbaImage::from_raw(width, height, image)
+            .map(DynamicImage::ImageRgba8)
+            .ok_or(Error::ImageSize { width, height })?;
+        let image_webp = encode_webp(&image)?;
+        let preview_webp = encode_webp(&image.thumbnail(PREVIEW_SIZE, PREVIEW_SIZE))?;
 
         let drizzle = self.lock()?;
-        let clipboards = &drizzle.schema.clipboards;
         let sort_order = sort_order_above_top(&drizzle)?;
         let now = Utc::now().to_rfc3339();
 
-        let clipboard = drizzle
+        let clipboard: OnlyIdSelectClipboards = drizzle
             .db
-            .insert(*clipboards)
+            .insert(drizzle.schema.clipboards)
             .values([InsertClipboards::new(
                 sort_order,
-                params.hash,
+                hash,
                 false,
                 false,
                 false,
@@ -49,12 +46,17 @@ impl Database {
             )
             .with_image(image_webp)
             .with_image_preview(preview_webp)
-            .with_width(params.width)
-            .with_height(params.height)])
+            .with_width(width)
+            .with_height(height)])
             .returning(OnlyIdSelectClipboards::Select)
-            .get()
-            .map_err(error_to_string)?;
+            .get()?;
 
         Ok(clipboard.id)
     }
+}
+
+fn encode_webp(image: &DynamicImage) -> Result<Vec<u8>> {
+    let mut bytes = Vec::new();
+    image.write_to(&mut Cursor::new(&mut bytes), ImageFormat::WebP)?;
+    Ok(bytes)
 }

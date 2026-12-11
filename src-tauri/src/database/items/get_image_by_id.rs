@@ -1,21 +1,18 @@
-use super::super::Database;
+use super::super::{Database, Result};
 use drizzle::core::expr::eq;
 
 impl Database {
-    pub fn get_image_by_id(&self, id: u32) -> Result<Option<Vec<u8>>, String> {
+    /// The WebP image of an item, or `None` if the item doesn't exist or isn't
+    /// an image.
+    pub fn get_image_by_id(&self, id: u32) -> Result<Option<Vec<u8>>> {
         let drizzle = self.lock()?;
         let clipboards = &drizzle.schema.clipboards;
-
-        let clipboard_result: Result<(Option<Vec<u8>>,), _> = drizzle
+        let rows: Vec<(Option<Vec<u8>>,)> = drizzle
             .db
             .select((clipboards.image,))
             .from(*clipboards)
             .r#where(eq(clipboards.id, id))
-            .get();
-
-        match clipboard_result {
-            Ok((image,)) => Ok(image),
-            Err(_) => Ok(None),
-        }
+            .all()?;
+        Ok(rows.into_iter().next().and_then(|(image,)| image))
     }
 }

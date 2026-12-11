@@ -1,14 +1,18 @@
 pub mod commands;
 pub use commands::*;
+mod error;
 pub mod initialization;
 mod items;
+pub mod structs;
 mod utils;
+
 use crate::schema::Schema;
 use drizzle::sqlite::rusqlite::Drizzle;
+pub use error::{Error, Result};
 use rusqlite::Connection;
-use std::sync::Mutex;
+use std::path::Path;
+use std::sync::{Mutex, MutexGuard};
 pub(crate) use utils::*;
-pub mod structs;
 
 pub struct Database {
     drizzle: Mutex<DrizzleState>,
@@ -20,23 +24,26 @@ pub(crate) struct DrizzleState {
 }
 
 impl Database {
-    pub fn new(db_path: &str) -> Result<Self, String> {
-        let conn = Connection::open(db_path).map_err(error_to_string)?;
+    pub fn open(path: &Path) -> Result<Self> {
+        Self::from_connection(Connection::open(path)?)
+    }
 
-        conn.execute_batch("PRAGMA journal_mode=WAL;")
-            .map_err(error_to_string)?;
+    #[cfg(test)]
+    pub fn in_memory() -> Result<Self> {
+        Self::from_connection(Connection::open_in_memory()?)
+    }
 
+    fn from_connection(connection: Connection) -> Result<Self> {
+        connection.execute_batch("PRAGMA journal_mode=WAL;")?;
         let schema = Schema::new();
-        let (db, _) = Drizzle::new(conn, ());
-
-        db.push(&schema).map_err(error_to_string)?;
-
+        let (db, _) = Drizzle::new(connection, ());
+        db.push(&schema)?;
         Ok(Self {
             drizzle: Mutex::new(DrizzleState { db, schema }),
         })
     }
 
-    fn lock(&self) -> Result<std::sync::MutexGuard<'_, DrizzleState>, String> {
-        self.drizzle.lock().map_err(error_to_string)
+    fn lock(&self) -> Result<MutexGuard<'_, DrizzleState>> {
+        self.drizzle.lock().map_err(|_| Error::LockPoisoned)
     }
 }

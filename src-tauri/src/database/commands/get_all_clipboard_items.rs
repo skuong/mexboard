@@ -1,7 +1,5 @@
-use crate::{
-    clipboard::{Clipboard, ClipboardsResponse},
-    database::Database,
-};
+use crate::clipboard::{Clipboard, ClipboardsResponse};
+use crate::database::Database;
 use tauri::State;
 
 #[tauri::command]
@@ -11,10 +9,9 @@ pub fn get_all_clipboard_items(
     offset: u32,
     database: State<'_, Database>,
 ) -> Result<ClipboardsResponse, String> {
-    database
-        .get_all(limit, offset)
-        .map(|(rows, total)| ClipboardsResponse {
-            items: rows.into_iter().map(Clipboard::from).collect(),
-            total,
-        })
+    let (rows, total) = database.get_all(limit, offset)?;
+    Ok(ClipboardsResponse {
+        items: rows.into_iter().map(Clipboard::from).collect(),
+        total,
+    })
 }

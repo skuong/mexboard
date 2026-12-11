@@ -1,24 +1,20 @@
+use super::super::structs::InsertTextDbParams;
+use super::super::{Database, Result};
+use super::sort_order::sort_order_above_top;
 use crate::clipboard::OnlyIdSelectClipboards;
-use crate::database::items::sort_order::sort_order_above_top;
 use crate::schema::InsertClipboards;
-
-use super::super::utils::*;
-use super::super::Database;
 use chrono::Utc;
 
-use super::super::structs::InsertTextDbParams;
-
 impl Database {
-    pub fn insert_text(&self, params: InsertTextDbParams) -> Result<u32, String> {
+    /// Adds text to the top of the history and returns its id.
+    pub fn insert_text(&self, params: InsertTextDbParams) -> Result<u32> {
         let drizzle = self.lock()?;
-        let clipboards = &drizzle.schema.clipboards;
-
         let sort_order = sort_order_above_top(&drizzle)?;
         let now = Utc::now().to_rfc3339();
 
-        let clipboard = drizzle
+        let clipboard: OnlyIdSelectClipboards = drizzle
             .db
-            .insert(*clipboards)
+            .insert(drizzle.schema.clipboards)
             .values([InsertClipboards::new(
                 sort_order,
                 params.hash,
@@ -30,8 +26,7 @@ impl Database {
             )
             .with_content(params.content)])
             .returning(OnlyIdSelectClipboards::Select)
-            .get()
-            .map_err(error_to_string)?;
+            .get()?;
 
         Ok(clipboard.id)
     }

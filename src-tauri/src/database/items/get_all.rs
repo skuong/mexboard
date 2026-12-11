@@ -1,15 +1,11 @@
-use super::super::utils::*;
-use super::super::Database;
+use super::super::{Database, Result};
 use crate::clipboard::PartialSelectClipboards;
 use drizzle::core::expr::{alias, count};
 use drizzle::sqlite::prelude::*;
 
 impl Database {
-    pub fn get_all(
-        &self,
-        limit: u8,
-        offset: u32,
-    ) -> Result<(Vec<PartialSelectClipboards>, u32), String> {
+    /// One page of the history, newest first, plus the total number of items.
+    pub fn get_all(&self, limit: u8, offset: u32) -> Result<(Vec<PartialSelectClipboards>, u32)> {
         let drizzle = self.lock()?;
         let clipboards = &drizzle.schema.clipboards;
 
@@ -18,17 +14,15 @@ impl Database {
             .select(PartialSelectClipboards::Select)
             .from(*clipboards)
             .order_by(desc(clipboards.sort_order))
-            .limit(limit as usize)
+            .limit(usize::from(limit))
             .offset(offset as usize)
-            .all()
-            .map_err(error_to_string)?;
+            .all()?;
 
         let (total,): (u32,) = drizzle
             .db
             .select((alias(count(clipboards.id), "total"),))
             .from(*clipboards)
-            .get()
-            .map_err(error_to_string)?;
+            .get()?;
 
         Ok((items, total))
     }

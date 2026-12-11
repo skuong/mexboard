@@ -1,13 +1,12 @@
-use super::super::utils::*;
-use super::super::Database;
+use super::super::{timestamp_now, Database, Error, Result};
 use super::sort_order::{key_above, top_item};
-use crate::schema::*;
-use drizzle::core::expr::*;
+use crate::schema::UpdateClipboards;
+use drizzle::core::expr::eq;
 
 impl Database {
     /// Moves an item above all others. Returns `false` without writing when it
     /// is already on top, so re-reading an unchanged clipboard costs no write.
-    pub fn move_to_top(&self, id: u32) -> Result<bool, String> {
+    pub fn move_to_top(&self, id: u32) -> Result<bool> {
         let drizzle = self.lock()?;
         let top = top_item(&drizzle)?;
         if top.as_ref().is_some_and(|top| top.id == id) {
@@ -17,7 +16,7 @@ impl Database {
         let sort_order = key_above(top.as_ref().map(|top| top.sort_order.as_str()))?;
         let now = timestamp_now();
         let clipboards = &drizzle.schema.clipboards;
-        drizzle
+        let updated_rows = drizzle
             .db
             .update(*clipboards)
             .set(
@@ -26,8 +25,10 @@ impl Database {
                     .with_updated_at(&now),
             )
             .r#where(eq(clipboards.id, id))
-            .execute()
-            .map_err(error_to_string)?;
+            .execute()?;
+        if updated_rows == 0 {
+            return Err(Error::NotFound(id));
+        }
 
         Ok(true)
     }
@@ -54,7 +55,7 @@ mod tests {
 
     #[test]
     fn newest_insert_is_on_top() {
-        let database = Database::new(":memory:").unwrap();
+        let database = Database::in_memory().unwrap();
         let first = insert(&database, "first");
         let second = insert(&database, "second");
         assert_eq!(ids_top_first(&database), [second, first]);
@@ -62,7 +63,7 @@ mod tests {
 
     #[test]
     fn moves_an_older_item_to_the_top_once() {
-        let database = Database::new(":memory:").unwrap();
+        let database = Database::in_memory().unwrap();
         let first = insert(&database, "first");
         let second = insert(&database, "second");
 
@@ -76,11 +77,18 @@ mod tests {
 
     #[test]
     fn new_items_still_land_above_a_moved_item() {
-        let database = Database::new(":memory:").unwrap();
+        let database = Database::in_memory().unwrap();
         let first = insert(&database, "first");
         let second = insert(&database, "second");
         database.move_to_top(first).unwrap();
         let third = insert(&database, "third");
         assert_eq!(ids_top_first(&database), [third, first, second]);
+    }
+
+    #[test]
+    fn moving_a_missing_item_is_an_error() {
+        let database = Database::in_memory().unwrap();
+        insert(&database, "only");
+        assert!(database.move_to_top(999).is_err());
     }
 }
