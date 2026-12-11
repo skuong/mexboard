@@ -6,7 +6,7 @@ import { invoke as __TAURI_INVOKE } from "@tauri-apps/api/core";
 export const commands = {
 	pasteClipboardToOtherApp: (id: number) => typedError<null, string>(__TAURI_INVOKE("paste_clipboard_to_other_app", { id })),
 	writeClipboardItemToSystemClipboard: (id: number) => typedError<null, string>(__TAURI_INVOKE("write_clipboard_item_to_system_clipboard", { id })),
-	openDrawWindow: () => typedError<null, string>(__TAURI_INVOKE("open_draw_window")),
+	openDrawWindow: (fileName: string | null) => typedError<null, string>(__TAURI_INVOKE("open_draw_window", { fileName })),
 	listDrawings: () => typedError<DrawingFile[], string>(__TAURI_INVOKE("list_drawings")),
 	readDrawing: (fileName: string) => typedError<string, string>(__TAURI_INVOKE("read_drawing", { fileName })),
 	drawingExists: (fileName: string) => typedError<boolean, string>(__TAURI_INVOKE("drawing_exists", { fileName })),
