@@ -27,6 +27,8 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         read_drawing,
         drawing_exists,
         save_drawing,
+        rename_drawing,
+        delete_drawing,
         read_clipboard,
         read_clipboard_image,
         write_clipboard,

@@ -205,6 +205,20 @@ function RouteComponent() {
 				requestOpen(event.payload);
 			}),
 		);
+		track(
+			getCurrentWindow().listen<{ from: string; to: string }>('drawing::renamed', (event) => {
+				if (currentFileRef.current === event.payload.from)
+					currentFileRef.current = event.payload.to;
+			}),
+		);
+		track(
+			getCurrentWindow().listen<string>('drawing::deleted', (event) => {
+				if (currentFileRef.current !== event.payload) return;
+				// Keep the canvas, but treat it as a new, unsaved drawing.
+				currentFileRef.current = null;
+				setError('This drawing was deleted. Save it to keep a copy.');
+			}),
+		);
 		return () => {
 			disposed = true;
 			for (const unlisten of unlisteners) unlisten();
