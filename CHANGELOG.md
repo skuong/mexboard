@@ -1,3 +1,36 @@
+# [1.33.0](https://github.com/skuong/mexboard/compare/v1.32.0...v1.33.0) (2026-12-11)
+
+
+### Bug Fixes
+
+* Always release the paste modifier key ([cae5ceb](https://github.com/skuong/mexboard/commit/cae5ceb0e7183bda5a58a1388f4189474f2ec165))
+* Don't paste when putting the item on the clipboard failed ([2ca39e3](https://github.com/skuong/mexboard/commit/2ca39e3e26520bd969ccc5f1b7e6ed2e8ea6d257))
+* Harden the sync server connection ([3e6a0eb](https://github.com/skuong/mexboard/commit/3e6a0eb502d6959889d6ba72f6c2cb67029fe029))
+* Keep sign-in tokens out of logs and notifications ([0eab51f](https://github.com/skuong/mexboard/commit/0eab51f276ecb0def508b26d2fe45b19c9d2aff4))
+* Make media downloads for dragging more robust ([3484cfc](https://github.com/skuong/mexboard/commit/3484cfcf81c7de78e7383c1c8251bb6bcead6a03))
+* Only start sort keys over when the clipboard history is empty ([3903e3c](https://github.com/skuong/mexboard/commit/3903e3c6ca02f6bafd71fe2aec8a77e77fbe48ef))
+* Report database errors when looking up clipboard items by hash ([c9fa414](https://github.com/skuong/mexboard/commit/c9fa41461498fc1e5d6ff8113a39d58cb7725c53))
+* Respond 404 for unknown image protocol paths ([60fc34c](https://github.com/skuong/mexboard/commit/60fc34cae195e65246450ca903b120c8212185e8))
+* Serve stored image previews in the clipboard list ([2d554d1](https://github.com/skuong/mexboard/commit/2d554d17e370b0df4bfdf4451692c05b8d92a813))
+* Stop the clipboard poll from spinning while monitoring is paused ([2026003](https://github.com/skuong/mexboard/commit/2026003beb2359be8874543a5125a6ae711f4ab4))
+* Store all clipboard timestamps as milliseconds ([952c43b](https://github.com/skuong/mexboard/commit/952c43b82827751fc05d3ef84ce8ed97bbed9f35))
+
+
+### Features
+
+* Add commands to list, read and save drawing files ([2b599f5](https://github.com/skuong/mexboard/commit/2b599f51daa7c7970ffc2e3bc4f0da07e8963d50))
+* Let users check for and install updates from settings ([559b71b](https://github.com/skuong/mexboard/commit/559b71ba1fa09a2ad20eff5fa8cf2960570d9f7b))
+* List and search saved drawings in the drawing tab ([6033c3a](https://github.com/skuong/mexboard/commit/6033c3aea622e60a7dff5024af73ee672ee8b42f))
+* Move re-copied clipboard items to the top ([f9d4759](https://github.com/skuong/mexboard/commit/f9d4759bae0a51aaff5d9653cd2b813c82308328))
+* Rename and delete saved drawings ([407c441](https://github.com/skuong/mexboard/commit/407c4416013da5e0dcb6114dea37bf9fcd13f077))
+* Save and load drawings in the draw window ([b639e04](https://github.com/skuong/mexboard/commit/b639e04c0537488ea00ebf0456f438f910fab959))
+* Show drawing previews in the drawing tab ([f807161](https://github.com/skuong/mexboard/commit/f8071610669267d45bf2c00604e003bf41dec470))
+
+
+### Performance Improvements
+
+* Encode copied images before taking the database lock ([3cbeb7f](https://github.com/skuong/mexboard/commit/3cbeb7f4409c7a3003cfc880427917d991f35abf))
+
 # [1.32.0](https://github.com/skuong/mexboard/compare/v1.31.0...v1.32.0) (2026-10-11)
 
 
