@@ -15,6 +15,7 @@ pub fn image_protocol_handler(
     let path = request.uri().path();
 
     if !path.starts_with("/preview") {
+        responder.respond(status_response(StatusCode::NOT_FOUND));
         return;
     }
 
@@ -62,4 +63,8 @@ pub fn image_protocol_handler(
             );
         }
     }
+}
+
+fn status_response(status: StatusCode) -> Response<Vec<u8>> {
+    Response::builder().status(status).body(Vec::new()).unwrap()
 }
