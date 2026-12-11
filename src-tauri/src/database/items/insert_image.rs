@@ -3,7 +3,7 @@ use std::io::Cursor;
 use super::super::utils::*;
 use super::super::Database;
 use crate::clipboard::OnlyIdSelectClipboards;
-use crate::database::items::get_new_max_sort_order::get_new_max_sort_order;
+use crate::database::items::sort_order::sort_order_above_top;
 use crate::database::structs::InsertImageDbParams;
 use crate::schema::InsertClipboards;
 use chrono::Utc;
@@ -16,7 +16,7 @@ impl Database {
         let drizzle = self.lock()?;
         let clipboards = &drizzle.schema.clipboards;
 
-        let sort_order = get_new_max_sort_order(&drizzle)?;
+        let sort_order = sort_order_above_top(&drizzle)?;
         let now = Utc::now().to_rfc3339();
 
         let dynamic_image =
