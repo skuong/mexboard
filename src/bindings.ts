@@ -43,7 +43,10 @@ export const commands = {
 	disconnectWebsocket: () => typedError<null, string>(__TAURI_INVOKE("disconnect_websocket")),
 	sendTextViaWebsocket: (message: string) => typedError<null, string>(__TAURI_INVOKE("send_text_via_websocket", { message })),
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
-	bumpClipboardItem: (id: number, sortOrder: string) => typedError<null, string>(__TAURI_INVOKE("bump_clipboard_item", { id, sortOrder })),
+	/**
+	 *  Moves a clipboard item to the top of the history.
+	 */
+	bumpClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("bump_clipboard_item", { id })),
 	clearClipboard: () => typedError<null, string>(__TAURI_INVOKE("clear_clipboard")),
 	deleteClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("delete_clipboard_item", { id })),
 	toggleClipboardItemFavorite: (id: number) => typedError<boolean, string>(__TAURI_INVOKE("toggle_clipboard_item_favorite", { id })),

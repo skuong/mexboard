@@ -1,4 +1,4 @@
-use crate::clipboard::compare_and_insert_text_if_not_exists::compare_and_insert_text_if_not_exists;
+use crate::clipboard::record_copied_text;
 use crate::database::Database;
 use crate::websocket::WebSocketState;
 use futures_util::StreamExt;
@@ -44,8 +44,9 @@ pub async fn connect_websocket(
 
                     let db = app.state::<Database>();
 
-                    let _insert_text_result =
-                        compare_and_insert_text_if_not_exists(message.to_string(), &db);
+                    if let Err(error) = record_copied_text(message.to_string(), &db) {
+                        log::error!("Failed to save text received over websocket: {error}");
+                    }
 
                     let _ = app_clone.emit_to("main", "ws::new-clipboard", message.to_string());
                 }

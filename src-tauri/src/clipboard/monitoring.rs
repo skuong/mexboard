@@ -1,6 +1,6 @@
 use crate::websocket::{send_text_via_websocket, WebSocketState};
 use crate::{
-    clipboard::{compare_and_insert_image_if_not_exists, compare_and_insert_text_if_not_exists},
+    clipboard::{record_copied_image, record_copied_text, Recorded},
     database::Database,
 };
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -42,13 +42,13 @@ pub fn start(app_handle: &AppHandle) {
             match clipboard_text {
                 Ok(text) => {
                     if !text.is_empty() {
-                        let insert_text_result =
-                            compare_and_insert_text_if_not_exists(text.clone(), &db);
-
-                        if let Ok((_, inserted)) = insert_text_result {
-                            if inserted {
+                        match record_copied_text(text.clone(), &db) {
+                            // Only share new text; re-copies are already on the other side.
+                            Ok(Recorded::Added) => {
                                 let _result = send_text_via_websocket(socket, text).await;
                             }
+                            Ok(Recorded::MovedToTop) => {}
+                            Err(error) => log::error!("Failed to save copied text: {error}"),
                         }
                     }
                 }
@@ -59,7 +59,9 @@ pub fn start(app_handle: &AppHandle) {
                     match clipboard_image {
                         Ok(image) => {
                             if let Some(image) = image {
-                                let _result = compare_and_insert_image_if_not_exists(image, &db);
+                                if let Err(error) = record_copied_image(image, &db) {
+                                    log::error!("Failed to save copied image: {error}");
+                                }
                             }
                         }
                         Err(err) => {
