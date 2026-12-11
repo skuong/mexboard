@@ -9,16 +9,16 @@ mod database;
 mod deep_link;
 mod media;
 mod schema;
+mod settings;
 mod shortcuts;
 mod tray;
 mod utils;
-pub mod websocket;
+mod websocket;
 mod window;
 
 use clipboard::ClipboardManager;
 use commands::create_command_builder;
 use media::image_protocol_handler;
-use std::env;
 use tauri::Manager;
 use tauri_plugin_store::StoreExt;
 use websocket::WebSocketState;
@@ -60,7 +60,7 @@ fn main() {
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(|_app, shortcut, _event| {
-                    log::info!("Received shortcut: {:?}", shortcut);
+                    log::info!("Received shortcut: {shortcut:?}");
                 })
                 .build(),
         )
@@ -72,11 +72,8 @@ fn main() {
         .manage(WebSocketState::default())
         .setup(move |app| {
             cli::handle_cli_args(app, None);
-            commands::init_keyring().expect("Failed to initialize keyring store");
-
-            let settings_file_name =
-                env::var("VITE_SETTINGS_FILE_NAME").unwrap_or_else(|_| "settings.json".to_string());
-            let _ = app.store(settings_file_name)?;
+            commands::init_keyring()?;
+            app.store(settings::file_name())?;
 
             app.manage(database::initialization::init(app)?);
 
