@@ -1,22 +1,16 @@
-use crate::clipboard::mexboard::with_clipboard::with_clipboard;
-use crate::clipboard::mexboard::MexBoard;
+use super::with_clipboard::with_clipboard;
+use super::{ClipboardImage, ClipboardManager};
+use std::borrow::Cow;
 
-pub async fn write_image(
-    mexboard: &MexBoard,
-    rgba_bytes: Vec<u8>,
-    width: u32,
-    height: u32,
-) -> Result<(), String> {
-    let image_data = arboard::ImageData {
-        width: width as usize,
-        height: height as usize,
-        bytes: rgba_bytes.into(),
-    };
-
-    let result = with_clipboard(mexboard, |clipboard| {
-        clipboard.set_image(image_data.clone())
+pub async fn write_image(manager: &ClipboardManager, image: ClipboardImage) -> Result<(), String> {
+    with_clipboard(manager, |clipboard| {
+        clipboard.set_image(arboard::ImageData {
+            width: image.width as usize,
+            height: image.height as usize,
+            // Borrowed, so a retry doesn't copy the pixels again.
+            bytes: Cow::Borrowed(&image.rgba),
+        })
     })
-    .await;
-
-    result.map_err(|err| format!("Failed to write image: {}", err))
+    .await
+    .map_err(|error| format!("Failed to write clipboard image: {error}"))
 }

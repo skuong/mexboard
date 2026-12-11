@@ -1,80 +1,49 @@
-use crate::clipboard::mexboard::MexBoard;
+use super::ClipboardManager;
 use std::time::Duration;
+use tokio::time::sleep;
 
-pub async fn with_clipboard<F, T>(
-    mexboard: &MexBoard,
-    mut operation: F,
-) -> Result<T, arboard::Error>
-where
-    F: FnMut(&mut arboard::Clipboard) -> Result<T, arboard::Error>,
-{
-    const MAX_RETRIES: u32 = 3;
-    const INITIAL_DELAY_MS: u64 = 50;
+const MAX_ATTEMPTS: u32 = 3;
+const FIRST_RETRY_DELAY: Duration = Duration::from_millis(50);
 
-    for attempt in 0..MAX_RETRIES {
-        if attempt > 0 {
-            let delay_ms = INITIAL_DELAY_MS * (1 << (attempt - 1));
-            tokio::time::sleep(Duration::from_millis(delay_ms)).await;
-        }
-
-        if let Err(err) = mexboard.is_clipboard_instance_exists() {
-            if attempt < MAX_RETRIES - 1 {
-                continue;
-            } else {
-                return Err(arboard::Error::Unknown {
-                    description: format!("No clipboard instance: {}", err),
-                });
-            }
-        }
-
-        let result = {
-            let mut clipboard_mutex_guard = match mexboard.clipboard.lock() {
-                Ok(guard) => guard,
-                Err(err) => {
-                    if attempt < MAX_RETRIES - 1 {
-                        continue;
-                    } else {
-                        return Err(arboard::Error::Unknown {
-                            description: format!("Failed to acquire clipboard lock: {}", err),
-                        });
-                    }
-                }
-            };
-
-            match clipboard_mutex_guard.as_mut() {
-                Some(clipboard) => operation(clipboard),
-                None => {
-                    if attempt < MAX_RETRIES - 1 {
-                        continue;
-                    } else {
-                        return Err(arboard::Error::Unknown {
-                            description: "No clipboard instance".to_string(),
-                        });
-                    }
-                }
-            }
-        };
-
-        match result {
-            Ok(value) => return Ok(value),
+/// Runs `operation` on the system clipboard, retrying failures with
+/// exponential backoff and a fresh handle each time.
+///
+/// `ContentNotAvailable` is returned straight away: it only means the clipboard
+/// holds nothing of the requested type, which retrying won't change.
+pub async fn with_clipboard<T>(
+    manager: &ClipboardManager,
+    mut operation: impl FnMut(&mut arboard::Clipboard) -> Result<T, arboard::Error>,
+) -> Result<T, arboard::Error> {
+    let mut delay = FIRST_RETRY_DELAY;
+    for attempt in 1..=MAX_ATTEMPTS {
+        match run_once(manager, &mut operation) {
             Err(arboard::Error::ContentNotAvailable) => {
-                return Err(arboard::Error::ContentNotAvailable);
+                return Err(arboard::Error::ContentNotAvailable)
             }
-            Err(err) => {
-                if attempt < MAX_RETRIES - 1 {
-                    // Invalidate the clipboard instance on error to force re-creation on next attempt
-                    if let Ok(mut guard) = mexboard.clipboard.lock() {
-                        *guard = None;
-                    }
-                    continue;
-                } else {
-                    return Err(err);
-                }
+            Err(error) if attempt < MAX_ATTEMPTS => {
+                log::debug!("Clipboard attempt {attempt} failed, retrying: {error}");
+                *manager.clipboard_slot() = None;
+                sleep(delay).await;
+                delay *= 2;
             }
+            result => return result,
         }
     }
+    unreachable!("the last attempt always returns")
+}
 
-    Err(arboard::Error::Unknown {
-        description: "Unexpected error: max retries exceeded".to_string(),
-    })
+/// One attempt. Synchronous on purpose: the handle lock must not be held
+/// across an `.await`.
+fn run_once<T>(
+    manager: &ClipboardManager,
+    operation: &mut impl FnMut(&mut arboard::Clipboard) -> Result<T, arboard::Error>,
+) -> Result<T, arboard::Error> {
+    let mut clipboard_slot = manager.clipboard_slot();
+    if clipboard_slot.is_none() {
+        *clipboard_slot = Some(arboard::Clipboard::new()?);
+    }
+    let clipboard = clipboard_slot
+        .as_mut()
+        .expect("the handle was just created");
+    operation(clipboard)
 }

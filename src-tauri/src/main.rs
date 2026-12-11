@@ -66,8 +66,8 @@ fn main() {
         )
         .plugin(tauri_plugin_drag::init())
         .plugin(tauri_plugin_opener::init())
-        .manage(ClipboardManager::new())
-        .manage(clipboard::monitoring::MonitorState::new())
+        .manage(ClipboardManager::default())
+        .manage(clipboard::monitoring::MonitorState::default())
         .manage(shortcuts::ToggleShortcut::default())
         .manage(WebSocketState::new())
         .setup(move |app| {

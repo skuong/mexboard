@@ -1,8 +1,8 @@
-use crate::clipboard::mexboard::with_clipboard::with_clipboard;
-use crate::clipboard::mexboard::MexBoard;
+use super::with_clipboard::with_clipboard;
+use super::ClipboardManager;
 
-pub async fn write_text(mexboard: &MexBoard, text: String) -> Result<(), String> {
-    let result = with_clipboard(mexboard, |clipboard| clipboard.set_text(text.clone())).await;
-
-    result.map_err(|err| format!("Failed to write clipboard: {}", err))
+pub async fn write_text(manager: &ClipboardManager, text: String) -> Result<(), String> {
+    with_clipboard(manager, |clipboard| clipboard.set_text(text.as_str()))
+        .await
+        .map_err(|error| format!("Failed to write clipboard text: {error}"))
 }

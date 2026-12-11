@@ -1,11 +1,14 @@
 use crate::clipboard::monitoring::MonitorState;
-use crate::clipboard::ClipboardManager;
+use crate::clipboard::{ClipboardImage, ClipboardManager};
 use crate::utils::simulate_ctrl_v::simulate_ctrl_v;
+use std::sync::atomic::Ordering;
 use tauri::{AppHandle, Manager, State};
 
 #[tauri::command]
 #[specta::specta]
-pub async fn read_clipboard(manager: State<'_, ClipboardManager>) -> Result<String, String> {
+pub async fn read_clipboard(
+    manager: State<'_, ClipboardManager>,
+) -> Result<Option<String>, String> {
     manager.read_text().await
 }
 
@@ -13,7 +16,7 @@ pub async fn read_clipboard(manager: State<'_, ClipboardManager>) -> Result<Stri
 #[specta::specta]
 pub async fn read_clipboard_image(
     manager: State<'_, ClipboardManager>,
-) -> Result<Option<(Vec<u8>, u32, u32)>, String> {
+) -> Result<Option<ClipboardImage>, String> {
     manager.read_image().await
 }
 
@@ -51,7 +54,5 @@ pub async fn reinitialize_clipboard(manager: State<'_, ClipboardManager>) -> Res
 #[tauri::command]
 #[specta::specta]
 pub fn set_monitoring(enabled: bool, state: State<'_, MonitorState>) {
-    state
-        .is_monitoring
-        .store(enabled, std::sync::atomic::Ordering::Relaxed);
+    state.is_monitoring.store(enabled, Ordering::Relaxed);
 }

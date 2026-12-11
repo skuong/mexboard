@@ -1,10 +1,9 @@
 mod commands;
-mod manager;
 mod mexboard;
 pub mod monitoring;
 
 use drizzle::sqlite::SQLiteFromRow;
-pub use manager::ClipboardManager;
+pub use mexboard::{ClipboardImage, ClipboardManager};
 use serde::{Deserialize, Serialize};
 
 pub(crate) use commands::paste_clipboard_to_other_app;
