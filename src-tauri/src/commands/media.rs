@@ -1,64 +1,148 @@
-/// Downloads a media URL to a temporary file and returns the file path
-/// along with a small PNG icon for the drag preview.
+use serde::Serialize;
+use sha2::{Digest, Sha256};
+use std::path::{Path, PathBuf};
+use std::time::Duration;
+
+const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(15);
+const ICON_SIZE: u32 = 64;
+/// Used when the URL doesn't end in a usable file extension.
+const DEFAULT_EXTENSION: &str = "gif";
+
+/// A downloaded media file and the small icon shown while dragging it.
+#[derive(Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct DraggableMedia {
+    pub file_path: String,
+    pub icon_path: String,
+}
+
+/// Downloads a media URL to a temporary file (once per URL) and makes a small
+/// PNG icon for the drag preview.
 #[tauri::command]
 #[specta::specta]
-pub async fn download_media_to_temp(url: String) -> Result<(String, String), String> {
-    let extension = url::Url::parse(&url)
-        .ok()
-        .and_then(|u| u.path().rsplit('.').next().map(|ext| ext.to_lowercase()))
-        .unwrap_or_else(|| "gif".to_string());
-
+pub async fn download_media_to_temp(url: String) -> Result<DraggableMedia, String> {
+    let parsed_url = url::Url::parse(&url).map_err(|error| format!("Invalid URL: {error}"))?;
     let temp_dir = std::env::temp_dir().join("mexboard-drag");
-    std::fs::create_dir_all(&temp_dir).map_err(|e| e.to_string())?;
+    tokio::fs::create_dir_all(&temp_dir)
+        .await
+        .map_err(|error| error.to_string())?;
 
-    use sha2::{Digest, Sha256};
-    let hash = format!("{:x}", Sha256::digest(url.as_bytes()));
-    let file_path = temp_dir.join(format!("{}.{}", &hash[..16], extension));
-    let icon_path = temp_dir.join(format!("{}_icon.png", &hash[..16]));
+    let name = hex_prefix(&Sha256::digest(url.as_bytes()));
+    let file_path = temp_dir.join(format!("{name}.{}", file_extension(&parsed_url)));
+    let icon_path = temp_dir.join(format!("{name}_icon.png"));
 
-    if !file_path.exists() {
-        let client = reqwest::Client::builder()
-            .timeout(std::time::Duration::from_secs(15))
-            .build()
-            .map_err(|e| e.to_string())?;
-
-        let response = client.get(&url).send().await.map_err(|e| e.to_string())?;
-        let bytes = response.bytes().await.map_err(|e| e.to_string())?;
-
-        std::fs::write(&file_path, &bytes).map_err(|e| e.to_string())?;
+    if !tokio::fs::try_exists(&file_path).await.unwrap_or(false) {
+        download(parsed_url, &file_path).await?;
+    }
+    if !tokio::fs::try_exists(&icon_path).await.unwrap_or(false) {
+        let (media_path, thumbnail_path) = (file_path.clone(), icon_path.clone());
+        // Decoding and resizing are CPU work: keep them off the async runtime.
+        tokio::task::spawn_blocking(move || write_icon(&media_path, &thumbnail_path))
+            .await
+            .map_err(|error| error.to_string())??;
     }
 
-    if !icon_path.exists() {
-        let icon_created: Result<(), String> = (|| {
-            let file = std::fs::File::open(&file_path).map_err(|e| e.to_string())?;
-            let reader = std::io::BufReader::new(file);
-            let decoder = image::codecs::gif::GifDecoder::new(reader).map_err(|e| e.to_string())?;
-            use image::AnimationDecoder;
-            let first_frame = decoder
-                .into_frames()
-                .next()
-                .ok_or("No frames in GIF")?
-                .map_err(|e| e.to_string())?;
-            let img = image::DynamicImage::from(first_frame.into_buffer());
-            let thumb = img.thumbnail(64, 64);
-            thumb.save(&icon_path).map_err(|e| e.to_string())?;
-            Ok(())
-        })();
+    Ok(DraggableMedia {
+        file_path: path_to_string(file_path)?,
+        icon_path: path_to_string(icon_path)?,
+    })
+}
 
-        if icon_created.is_err() {
-            let fallback = image::RgbaImage::new(1, 1);
-            fallback.save(&icon_path).map_err(|e| e.to_string())?;
+async fn download(url: url::Url, destination: &Path) -> Result<(), String> {
+    let client = reqwest::Client::builder()
+        .timeout(DOWNLOAD_TIMEOUT)
+        .build()
+        .map_err(|error| error.to_string())?;
+    let bytes = client
+        .get(url)
+        .send()
+        .await
+        .and_then(reqwest::Response::error_for_status)
+        .map_err(|error| format!("Download failed: {error}"))?
+        .bytes()
+        .await
+        .map_err(|error| format!("Download failed: {error}"))?;
+    tokio::fs::write(destination, &bytes)
+        .await
+        .map_err(|error| error.to_string())
+}
+
+/// Writes a thumbnail of the media's first frame, or a blank 1x1 icon if it
+/// can't be decoded, so dragging still works.
+fn write_icon(media: &Path, icon: &Path) -> Result<(), String> {
+    let thumbnail = image::ImageReader::open(media)
+        .and_then(|reader| reader.with_guessed_format())
+        .map_err(|error| error.to_string())
+        .and_then(|reader| reader.decode().map_err(|error| error.to_string()))
+        .map(|image| image.thumbnail(ICON_SIZE, ICON_SIZE));
+    let saved = match thumbnail {
+        Ok(thumbnail) => thumbnail.save(icon),
+        Err(error) => {
+            log::debug!("Using a blank drag icon for {}: {error}", media.display());
+            image::RgbaImage::new(1, 1).save(icon)
         }
+    };
+    saved.map_err(|error| error.to_string())
+}
+
+/// The extension of the URL's last path segment, lowercased, if it looks like
+/// one (short and alphanumeric); otherwise the default.
+fn file_extension(url: &url::Url) -> String {
+    url.path_segments()
+        .and_then(|mut segments| segments.next_back())
+        .and_then(|file_name| Path::new(file_name).extension())
+        .and_then(|extension| extension.to_str())
+        .filter(|extension| {
+            extension.len() <= 5
+                && extension
+                    .chars()
+                    .all(|character| character.is_ascii_alphanumeric())
+        })
+        .map_or_else(|| DEFAULT_EXTENSION.to_string(), str::to_ascii_lowercase)
+}
+
+/// The first 16 hex digits of a digest: plenty to keep file names unique.
+fn hex_prefix(digest: &[u8]) -> String {
+    digest
+        .iter()
+        .take(8)
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
+}
+
+fn path_to_string(path: PathBuf) -> Result<String, String> {
+    path.into_os_string().into_string().map_err(|path| {
+        format!(
+            "Temporary path isn't valid UTF-8: {}",
+            path.to_string_lossy()
+        )
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::file_extension;
+
+    fn extension_of(url: &str) -> String {
+        file_extension(&url::Url::parse(url).unwrap())
     }
 
-    let file_str = file_path
-        .to_str()
-        .map(|s| s.to_string())
-        .ok_or_else(|| "Invalid file path".to_string())?;
-    let icon_str = icon_path
-        .to_str()
-        .map(|s| s.to_string())
-        .ok_or_else(|| "Invalid icon path".to_string())?;
+    #[test]
+    fn uses_the_last_segments_extension() {
+        assert_eq!(
+            extension_of("https://example.com/media/cat.GIF?size=2"),
+            "gif"
+        );
+        assert_eq!(extension_of("https://example.com/a.b/clip.mp4"), "mp4");
+    }
 
-    Ok((file_str, icon_str))
+    #[test]
+    fn falls_back_when_there_is_no_usable_extension() {
+        assert_eq!(extension_of("https://example.com/media/abc"), "gif");
+        assert_eq!(extension_of("https://example.com/"), "gif");
+        assert_eq!(
+            extension_of("https://example.com/file.not-an-extension"),
+            "gif"
+        );
+    }
 }
