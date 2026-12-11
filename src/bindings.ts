@@ -38,6 +38,8 @@ export const commands = {
 	setMonitoring: (enabled: boolean) => __TAURI_INVOKE<void>("set_monitoring", { enabled }),
 	isWaylandSession: () => __TAURI_INVOKE<boolean>("is_wayland_session"),
 	isCosmicDataControlEnabled: () => __TAURI_INVOKE<boolean>("is_cosmic_data_control_enabled"),
+	/**  Restarts Mexboard, e.g. so an installed update takes effect. */
+	restartApp: () => __TAURI_INVOKE<void>("restart_app"),
 	/**
 	 *  Downloads a media URL to a temporary file (once per URL) and makes a small
 	 *  PNG icon for the drag preview.
@@ -56,9 +58,7 @@ export const commands = {
 	disconnectWebsocket: () => typedError<null, string>(__TAURI_INVOKE("disconnect_websocket")),
 	sendTextViaWebsocket: (message: string) => typedError<null, string>(__TAURI_INVOKE("send_text_via_websocket", { message })),
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
-	/**
-	 *  Moves a clipboard item to the top of the history.
-	 */
+	/**  Moves a clipboard item to the top of the history. */
 	bumpClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("bump_clipboard_item", { id })),
 	clearClipboard: () => typedError<null, string>(__TAURI_INVOKE("clear_clipboard")),
 	deleteClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("delete_clipboard_item", { id })),

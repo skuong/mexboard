@@ -37,6 +37,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         set_monitoring,
         is_wayland_session,
         is_cosmic_data_control_enabled,
+        restart_app,
         download_media_to_temp,
         set_toggle_shortcut,
         get_session_token,
