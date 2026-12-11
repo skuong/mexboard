@@ -7,6 +7,7 @@ import { useClearClipboardHistory } from '@/features/clipboard/hooks/use-clear-c
 import { useHasClipboardHistory } from '@/features/clipboard/hooks/use-has-clipboard-history';
 import { useClipboardMonitoringStore } from '@/features/clipboard/stores/clipboard-monitoring-store';
 import { ClipboardPerPageLimitSetting } from '@/features/preferences/components/clipboard-per-page-limit-setting';
+import { AppUpdateCard } from '@/features/updates/components/app-update-card';
 
 export function GeneralSettings() {
 	const isMonitoring = useClipboardMonitoringStore((state) => state.isMonitoring);
@@ -33,6 +34,12 @@ export function GeneralSettings() {
 			<div className="h-px bg-border/60 my-1" />
 
 			<ClipboardPerPageLimitSetting />
+
+			<div className="h-px bg-border/60 my-1" />
+
+			<div className="py-2">
+				<AppUpdateCard />
+			</div>
 
 			{hasHistory && (
 				<>

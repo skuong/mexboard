@@ -11,3 +11,10 @@ pub fn is_cosmic_data_control_enabled() -> bool {
         .map(|v| v == "1")
         .unwrap_or(false)
 }
+
+/// Restarts Mexboard, e.g. so an installed update takes effect.
+#[tauri::command]
+#[specta::specta]
+pub fn restart_app(app: tauri::AppHandle) {
+    app.restart();
+}
