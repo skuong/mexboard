@@ -5,6 +5,7 @@ import { invoke as __TAURI_INVOKE } from "@tauri-apps/api/core";
 /** Commands */
 export const commands = {
 	pasteClipboardToOtherApp: (id: number) => typedError<null, string>(__TAURI_INVOKE("paste_clipboard_to_other_app", { id })),
+	/**  Puts a history item back on the system clipboard. */
 	writeClipboardItemToSystemClipboard: (id: number) => typedError<null, string>(__TAURI_INVOKE("write_clipboard_item_to_system_clipboard", { id })),
 	openDrawWindow: (fileName: string | null) => typedError<null, string>(__TAURI_INVOKE("open_draw_window", { fileName })),
 	listDrawings: () => typedError<DrawingFile[], string>(__TAURI_INVOKE("list_drawings")),
@@ -21,8 +22,12 @@ export const commands = {
 	 */
 	renameDrawing: (fileName: string, newName: string) => typedError<string, string>(__TAURI_INVOKE("rename_drawing", { fileName, newName })),
 	deleteDrawing: (fileName: string) => typedError<null, string>(__TAURI_INVOKE("delete_drawing", { fileName })),
-	readClipboard: () => typedError<string, string>(__TAURI_INVOKE("read_clipboard")),
-	readClipboardImage: () => typedError<[number[], number, number] | null, string>(__TAURI_INVOKE("read_clipboard_image")),
+	readClipboard: () => typedError<string | null, string>(__TAURI_INVOKE("read_clipboard")),
+	readClipboardImage: () => typedError<{
+	rgba: number[],
+	width: number,
+	height: number,
+} | null, string>(__TAURI_INVOKE("read_clipboard_image")),
 	writeClipboard: (text: string) => typedError<null, string>(__TAURI_INVOKE("write_clipboard", { text })),
 	pasteEmojiToOtherApp: (emoji: string) => typedError<null, string>(__TAURI_INVOKE("paste_emoji_to_other_app", { emoji })),
 	reinitializeClipboard: () => typedError<null, string>(__TAURI_INVOKE("reinitialize_clipboard")),
@@ -72,6 +77,13 @@ export type Clipboard = {
 	is_secret: boolean,
 	created_at: string,
 	updated_at: string,
+};
+
+/**  An image on the system clipboard, as raw RGBA8 pixels. */
+export type ClipboardImage = {
+	rgba: number[],
+	width: number,
+	height: number,
 };
 
 export type ClipboardsResponse = {
