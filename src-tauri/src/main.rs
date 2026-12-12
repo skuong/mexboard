@@ -8,6 +8,7 @@ mod crypto;
 mod database;
 mod deep_link;
 mod icons;
+mod klipy;
 mod media;
 mod schema;
 mod settings;
