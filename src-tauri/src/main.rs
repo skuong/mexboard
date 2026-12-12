@@ -11,6 +11,7 @@ mod media;
 mod schema;
 mod settings;
 mod shortcuts;
+mod system_theme;
 mod tray;
 mod utils;
 mod websocket;
@@ -83,6 +84,8 @@ fn main() {
             clipboard::monitoring::start(app.handle());
 
             shortcuts::register(app.handle());
+
+            system_theme::watch(app.handle());
 
             deep_link::register_all(app.handle());
             deep_link::handle_links(app.handle());

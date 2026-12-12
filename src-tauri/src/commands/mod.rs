@@ -14,6 +14,7 @@ pub use system::*;
 use crate::clipboard::paste_clipboard_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
+use crate::system_theme::*;
 use crate::websocket::*;
 use crate::window::*;
 use tauri_specta::{collect_commands, Builder};
@@ -38,6 +39,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         is_wayland_session,
         is_cosmic_data_control_enabled,
         restart_app,
+        get_system_theme,
         download_media_to_temp,
         set_toggle_shortcut,
         get_session_token,
