@@ -1,0 +1,19 @@
+import { commands } from '@/bindings';
+import { fetchClipboardPage } from '@/features/clipboard/utils/fetch-clipboard-page';
+import { normalizeSearchQuery } from '@/features/clipboard/utils/normalize-search-query';
+
+/**
+ * Pastes the newest item that matches `query` into the app the user came
+ * from. Searches again instead of reading the list, so it also works when
+ * Enter is pressed before the list has caught up with the typing.
+ */
+export async function pasteTopSearchMatch(query: string): Promise<void> {
+	const searchQuery = normalizeSearchQuery(query);
+	if (!searchQuery) return;
+
+	const { items } = await fetchClipboardPage({ limit: 1, offset: 0, searchQuery });
+	const topMatch = items[0];
+	if (!topMatch) return;
+
+	await commands.pasteClipboardToOtherApp(topMatch.id);
+}

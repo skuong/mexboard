@@ -1,11 +1,9 @@
 import { useEffect } from 'react';
 import { useInView } from 'react-intersection-observer';
-import { useClipboards } from '@/features/clipboard/hooks/use-clipboards';
-import { useClipboardPerPageLimitStore } from '@/features/clipboard/stores/use-clipboard-per-page-limit-store';
+import { useClipboardListQuery } from '@/features/clipboard/hooks/use-clipboard-list-query';
 
 export function InfiniteScrollSentinelListItem() {
-	const perPageLimit = useClipboardPerPageLimitStore((state) => state.perPageLimit);
-	const { hasNextPage, fetchNextPage, isFetchingNextPage } = useClipboards(perPageLimit);
+	const { hasNextPage, fetchNextPage, isFetchingNextPage } = useClipboardListQuery();
 	const { ref, inView } = useInView();
 
 	useEffect(() => {
