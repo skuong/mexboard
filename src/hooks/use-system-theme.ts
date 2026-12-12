@@ -1,5 +1,5 @@
 import { listen } from '@tauri-apps/api/event';
-import { getCurrentWindow, type Theme } from '@tauri-apps/api/window';
+import { getAllWindows, getCurrentWindow, type Theme } from '@tauri-apps/api/window';
 import { useTheme } from 'next-themes';
 import { useEffect } from 'react';
 import { commands } from '@/bindings';
@@ -11,6 +11,14 @@ const SYSTEM_THEME_CHANGED_EVENT = 'system-theme-changed';
 const toTheme = (value: string | null): Theme | null =>
 	value === 'dark' || value === 'light' ? value : null;
 
+const isAnyWindowVisible = async () => {
+	const windows = await getAllWindows();
+	const visible = await Promise.all(
+		windows.map((appWindow) => appWindow.isVisible().catch(() => false)),
+	);
+	return visible.some(Boolean);
+};
+
 /**
  * Keeps the app theme in sync with the OS theme.
  *
@@ -20,6 +28,10 @@ const toTheme = (value: string | null): Theme | null =>
  * only reports the theme from when the window was created, so the Rust side
  * reads the desktop portal directly and sends an event when it changes. The
  * media query is only used as a fallback when neither can tell the theme.
+ *
+ * Theme changes are only followed while at least one window is visible. While
+ * every window is hidden they are ignored, and the theme is read again when a
+ * window gains focus.
  */
 export function useSystemTheme() {
 	const { setTheme } = useTheme();
@@ -47,6 +59,17 @@ export function useSystemTheme() {
 				.catch(() => applyTheme(null));
 		};
 
+		// For change events: skip them while every window is hidden.
+		const whileAnyWindowVisible = (onChange: () => void) => {
+			isAnyWindowVisible()
+				.then((visible) => {
+					if (visible) onChange();
+				})
+				.catch(() => {});
+		};
+
+		const onPreferColorSchemeChange = () => whileAnyWindowVisible(syncWithWindowTheme);
+
 		const keepUnlistener = (unlisten: () => void) => {
 			if (disposed) unlisten();
 			else unlisteners.push(unlisten);
@@ -55,7 +78,7 @@ export function useSystemTheme() {
 		syncWithWindowTheme();
 
 		appWindow
-			.onThemeChanged(({ payload: theme }) => applyTheme(theme))
+			.onThemeChanged(({ payload: theme }) => whileAnyWindowVisible(() => applyTheme(theme)))
 			.then(keepUnlistener)
 			.catch(() => {});
 
@@ -67,6 +90,7 @@ export function useSystemTheme() {
 			.catch(() => {});
 
 		// The window spends most of its time hidden; check again whenever it is shown.
+		// A focused window is visible, so this needs no visibility check.
 		appWindow
 			.onFocusChanged(({ payload: focused }) => {
 				if (focused) syncWithWindowTheme();
@@ -74,11 +98,11 @@ export function useSystemTheme() {
 			.then(keepUnlistener)
 			.catch(() => {});
 
-		colorSchemeMediaQuery.addEventListener('change', syncWithWindowTheme);
+		colorSchemeMediaQuery.addEventListener('change', onPreferColorSchemeChange);
 
 		return () => {
 			disposed = true;
-			colorSchemeMediaQuery.removeEventListener('change', syncWithWindowTheme);
+			colorSchemeMediaQuery.removeEventListener('change', onPreferColorSchemeChange);
 			for (const unlisten of unlisteners) unlisten();
 		};
 	}, [setTheme]);
