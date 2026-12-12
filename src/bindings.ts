@@ -41,6 +41,12 @@ export const commands = {
 	/**  Restarts Mexboard, e.g. so an installed update takes effect. */
 	restartApp: () => __TAURI_INVOKE<void>("restart_app"),
 	/**
+	 *  The OS theme, `"dark"` or `"light"`, read fresh from the desktop. Returns
+	 *  `null` where the window theme API already works (macOS, Windows) or when
+	 *  the desktop has no preference, so the app falls back to that instead.
+	 */
+	getSystemTheme: () => __TAURI_INVOKE<string | null>("get_system_theme"),
+	/**
 	 *  Downloads a media URL to a temporary file (once per URL) and makes a small
 	 *  PNG icon for the drag preview.
 	 */
