@@ -1,3 +1,23 @@
+# [1.34.0](https://github.com/skuong/mexboard/compare/v1.33.0...v1.34.0) (2026-12-12)
+
+
+### Bug Fixes
+
+* Follow live OS theme changes on Linux ([9173ef6](https://github.com/skuong/mexboard/commit/9173ef69b01ab4016bce4cfef9492f7563b2dfef))
+* Follow the OS theme using Tauri's window theme API ([b1e20b8](https://github.com/skuong/mexboard/commit/b1e20b8374eb8dc57e433aee2c447b9805a3ffcd))
+* Only follow OS theme changes while a window is visible ([2cc3d31](https://github.com/skuong/mexboard/commit/2cc3d31488ec308f2b111f6577389d25c27c4996))
+* Open sign-in links in the app on desktops xdg-open doesn't know ([d280125](https://github.com/skuong/mexboard/commit/d28012503d934c6def94fa0782304f6665bab773))
+* Pass deep links to the app from the packaged desktop entry ([6b61f78](https://github.com/skuong/mexboard/commit/6b61f78048f136b5c4490b351bff58cbbc8ec8e0))
+* Publish the updater manifest and signatures with each release ([cc2c2e7](https://github.com/skuong/mexboard/commit/cc2c2e726dd63162c00abb686ede361cc8ce10ae))
+* Sync the theme in every window, including the draw window ([c69d6ab](https://github.com/skuong/mexboard/commit/c69d6aba071c0114c59638c1c154d941375f99a7))
+
+
+### Features
+
+* add an Icons tab with Lucide icons and theSVG brand logos ([#48](https://github.com/skuong/mexboard/issues/48)) ([a87e1cb](https://github.com/skuong/mexboard/commit/a87e1cb4fe7fc5a720eb49b27d6f18c475f4b3aa))
+* paste clipboard history in order with Ctrl+Alt+V ([4e4abd3](https://github.com/skuong/mexboard/commit/4e4abd3f46512f7c13e5ac3491a30e8739237103))
+* **preferences:** save shortcuts and add paste history in order ([35f8ba7](https://github.com/skuong/mexboard/commit/35f8ba7e029415493936a0916be9b912db5b0d14))
+
 # [1.34.0-beta.1](https://github.com/skuong/mexboard/compare/v1.33.1-beta.4...v1.34.0-beta.1) (2026-12-12)
 
 
