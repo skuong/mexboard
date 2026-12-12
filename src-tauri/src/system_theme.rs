@@ -5,10 +5,15 @@
 //! returning that cached value, and it sends `ThemeChanged` with an id that
 //! matches no window, so the webview never hears about a change. So on Linux
 //! we read and watch the portal ourselves and tell every window.
+//!
+//! Changes are only passed on while at least one window is visible. While
+//! every window is hidden they are ignored, and the webview reads the theme
+//! again when a window is shown and gains focus.
 
 use tauri::AppHandle;
 
-/// Sent to every window with `"dark"` or `"light"` when the OS setting changes.
+/// Sent to every window with `"dark"` or `"light"` when the OS setting changes
+/// while at least one window is visible.
 pub const SYSTEM_THEME_CHANGED_EVENT: &str = "system-theme-changed";
 
 /// The OS theme, `"dark"` or `"light"`, read fresh from the desktop. Returns
@@ -40,7 +45,7 @@ mod portal {
     use super::SYSTEM_THEME_CHANGED_EVENT;
     use dbus::{arg::Variant, blocking::Connection, message::MatchRule};
     use std::time::Duration;
-    use tauri::{AppHandle, Emitter};
+    use tauri::{AppHandle, Emitter, Manager};
 
     const DESTINATION: &str = "org.freedesktop.portal.Desktop";
     const PATH: &str = "/org/freedesktop/portal/desktop";
@@ -67,6 +72,12 @@ mod portal {
         color_scheme_to_theme(value.0 .0)
     }
 
+    fn is_any_window_visible(app: &AppHandle) -> bool {
+        app.webview_windows()
+            .values()
+            .any(|window| window.is_visible().unwrap_or(false))
+    }
+
     pub fn watch(app: AppHandle) {
         let spawned = std::thread::Builder::new()
             .name("system-theme-watch".into())
@@ -87,7 +98,9 @@ mod portal {
                         args.read::<&str>(),
                         args.read::<Variant<u32>>(),
                     ) {
-                        if let Some(theme) = color_scheme_to_theme(value.0) {
+                        let theme = color_scheme_to_theme(value.0);
+                        // Hidden windows catch up when they are shown and focused.
+                        if let Some(theme) = theme.filter(|_| is_any_window_visible(&app)) {
                             if let Err(e) = app.emit(SYSTEM_THEME_CHANGED_EVENT, theme) {
                                 log::warn!("Unable to send the OS theme change: {e}");
                             }
