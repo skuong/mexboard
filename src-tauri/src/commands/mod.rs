@@ -1,6 +1,7 @@
 mod clipboard;
 mod keyring;
 mod media;
+mod paste_permission;
 mod shortcuts;
 mod system;
 
@@ -8,6 +9,7 @@ pub use clipboard::*;
 pub use keyring::init as init_keyring;
 pub use keyring::*;
 pub use media::*;
+pub use paste_permission::*;
 pub use shortcuts::*;
 pub use system::*;
 
@@ -49,7 +51,9 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         get_trending_gifs,
         search_gifs,
         paste_gif_to_other_app,
-        set_toggle_shortcut,
+        set_global_shortcut,
+        get_paste_permission,
+        open_paste_permission_settings,
         get_session_token,
         save_session_token,
         delete_session_token,

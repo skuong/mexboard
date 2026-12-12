@@ -14,6 +14,7 @@ pub fn handle_cli_args<R: tauri::Runtime>(
         return;
     }
     log::info!("CLI args: {args:?}");
+    let is_first_launch = args.is_none();
 
     let arguments = match args {
         Some(args) => manager.cli().matches_from(args),
@@ -28,14 +29,25 @@ pub fn handle_cli_args<R: tauri::Runtime>(
         }
     };
 
-    if matches
+    match matches
         .subcommand
-        .is_some_and(|subcommand| subcommand.name == "show")
+        .as_ref()
+        .map(|subcommand| subcommand.name.as_str())
     {
-        if let Some(window) = manager.get_webview_window("main") {
-            window.show().ok();
-            window.set_focus().ok();
+        Some("show") => {
+            if let Some(window) = manager.get_webview_window("main") {
+                window.show().ok();
+                window.set_focus().ok();
+            }
         }
+        // `mexboard paste-next` is meant for a desktop keyboard shortcut. If
+        // it started Mexboard, the history isn't loaded yet and nothing should
+        // be pasted.
+        Some("paste-next") if is_first_launch => {
+            log::info!("Mexboard started by paste-next; pasting starts with the next press");
+        }
+        Some("paste-next") => crate::paste_sequence::press(manager.app_handle()),
+        _ => {}
     }
 }
 

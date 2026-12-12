@@ -1719,6 +1719,7 @@ dependencies = [
  "wayland-protocols-misc",
  "wayland-protocols-wlr",
  "windows 0.61.3",
+ "x11rb",
  "xkbcommon",
  "xkeysym",
 ]
@@ -3396,6 +3397,8 @@ dependencies = [
  "tokio-tungstenite",
  "url",
  "windows-native-keyring-store",
+ "windows-sys 0.60.2",
+ "x11rb",
  "zbus-secret-service-keyring-store",
 ]
 

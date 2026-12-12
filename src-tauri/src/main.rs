@@ -10,6 +10,7 @@ mod deep_link;
 mod icons;
 mod klipy;
 mod media;
+mod paste_sequence;
 mod schema;
 mod settings;
 mod shortcuts;
@@ -62,8 +63,8 @@ fn main() {
         .plugin(tauri_plugin_os::init())
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
-                .with_handler(|_app, shortcut, _event| {
-                    log::info!("Received shortcut: {shortcut:?}");
+                .with_handler(|app, shortcut, event| {
+                    shortcuts::handle(app, shortcut, event);
                 })
                 .build(),
         )
@@ -71,7 +72,8 @@ fn main() {
         .plugin(tauri_plugin_opener::init())
         .manage(ClipboardManager::default())
         .manage(clipboard::monitoring::MonitorState::default())
-        .manage(shortcuts::ToggleShortcut::default())
+        .manage(shortcuts::RegisteredShortcuts::default())
+        .manage(paste_sequence::PasteSequence::default())
         .manage(WebSocketState::default())
         .setup(move |app| {
             cli::handle_cli_args(app, None);

@@ -1,5 +1,7 @@
 use crate::clipboard::{record_copied_image, record_copied_text, ClipboardManager, Recorded};
+use crate::crypto;
 use crate::database::Database;
+use crate::paste_sequence::{Observed, PasteSequence};
 use crate::websocket::{send_text_via_websocket, WebSocketState};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
@@ -47,6 +49,7 @@ async fn poll_once(app: &AppHandle) {
     let database = app.state::<Database>();
 
     match clipboard.read_text().await {
+        Ok(Some(text)) if is_own_write(app, text.as_bytes()) => {}
         Ok(Some(text)) => match record_copied_text(text.clone(), &database) {
             // Only share new text: re-copies are already on the other side.
             Ok(Recorded::Added) => {
@@ -60,6 +63,7 @@ async fn poll_once(app: &AppHandle) {
             Err(error) => log::error!("Failed to save copied text: {error}"),
         },
         Ok(None) => match clipboard.read_image().await {
+            Ok(Some(image)) if is_own_write(app, &image.rgba) => {}
             Ok(Some(image)) => {
                 if let Err(error) = record_copied_image(image, &database) {
                     log::error!("Failed to save copied image: {error}");
@@ -70,4 +74,12 @@ async fn poll_once(app: &AppHandle) {
         },
         Err(error) => log::warn!("{error}"),
     }
+}
+
+/// Whether "paste history in order" put this content on the clipboard. Its
+/// items stay where they are in the history, so the next press still pastes
+/// the next older one. Anything else ends the run.
+fn is_own_write(app: &AppHandle, content: &[u8]) -> bool {
+    let hash = crypto::hash_bytes::hash(content);
+    app.state::<PasteSequence>().observe(*hash.as_bytes()) == Observed::OwnWrite
 }
