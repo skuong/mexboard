@@ -7,6 +7,7 @@ mod commands;
 mod crypto;
 mod database;
 mod deep_link;
+mod icons;
 mod media;
 mod schema;
 mod settings;
