@@ -39,11 +39,25 @@ jobs:
           VITE_CLIPBOARD_PER_PAGE_LIMIT_OPTIONS: ${{ vars.VITE_CLIPBOARD_PER_PAGE_LIMIT_OPTIONS }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        run: pnpm tauri build --bundles dmg
+        run: pnpm tauri build --bundles app dmg
+
+      # The updater installs the signed .app.tar.gz, not the dmg. Tauri names it
+      # without version or arch, so give it the dmg's name to keep release
+      # assets unique and let the manifest script read the arch from it.
+      - name: Name updater bundle
+        run: |
+          dmg=$(ls src-tauri/target/release/bundle/dmg/*.dmg | head -n 1)
+          base=$(basename "$dmg" .dmg)
+          cd src-tauri/target/release/bundle/macos
+          mv Mexboard.app.tar.gz "$base.app.tar.gz"
+          mv Mexboard.app.tar.gz.sig "$base.app.tar.gz.sig"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v6
         with:
           name: mexboard-macos
-          path: src-tauri/target/release/bundle/dmg/*.dmg
+          path: |
+            src-tauri/target/release/bundle/dmg/*.dmg
+            src-tauri/target/release/bundle/macos/*.app.tar.gz
+            src-tauri/target/release/bundle/macos/*.app.tar.gz.sig
           if-no-files-found: error

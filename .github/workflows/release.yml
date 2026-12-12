@@ -190,6 +190,12 @@ jobs:
           path: release-assets
           merge-multiple: true
 
+      - name: Generate updater manifest
+        run: >-
+          node scripts/generate-updater-manifest.js release-assets
+          "${{ needs.plan-release.outputs.tag }}"
+          "${{ needs.plan-release.outputs.version }}"
+
       - name: Publish release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
