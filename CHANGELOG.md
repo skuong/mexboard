@@ -1,3 +1,10 @@
+## [1.34.1](https://github.com/skuong/mexboard/compare/v1.34.0...v1.34.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* Use only Wayland for pasting in Wayland sessions to prevent double paste ([50015f1](https://github.com/skuong/mexboard/commit/50015f10fd4d7eeacdca42d5dbfc540e507e5812))
+
 # [1.34.0](https://github.com/skuong/mexboard/compare/v1.33.0...v1.34.0) (2026-12-12)
 
 
