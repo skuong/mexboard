@@ -75,6 +75,14 @@ The workflow builds and releases:
 
 All artifacts are automatically attached to the GitHub release.
 
+### In-App Updates
+
+The app checks `https://github.com/skuong/mexboard/releases/latest/download/latest.json`, which GitHub serves from the newest **stable** release (prereleases are skipped, so beta builds only see stable updates).
+
+- `tauri build` signs each update bundle with `TAURI_SIGNING_PRIVATE_KEY` and writes a `.sig` next to it. The build workflows upload the bundles together with their `.sig` files. On macOS the update bundle is `*.app.tar.gz`, not the dmg.
+- The publish job runs `scripts/generate-updater-manifest.js`, which writes `latest.json` with each platform's download URL and signature. The release fails if the AppImage, NSIS installer or macOS bundle is missing or unsigned.
+- The app checks each download against the `pubkey` in `src-tauri/tauri.conf.json`, so the signing key secret must stay paired with that public key.
+
 ## Workflow Details
 
 ### GitHub Actions Workflow
