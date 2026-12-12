@@ -15,7 +15,7 @@ export function IconProviderPicker() {
 				const selectedProvider = selectedProviders[selectedProviders.length - 1];
 				if (selectedProvider) setProvider(selectedProvider as IconProviderId);
 			}}
-			className="mx-4 mb-2 w-[calc(100%-2rem)]"
+			className="mx-4 mb-4 w-[calc(100%-2rem)]"
 			aria-label="Icon provider"
 		>
 			{ICON_PROVIDERS.map(({ id, label, description }) => (
