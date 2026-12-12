@@ -1,3 +1,10 @@
+## [1.33.1-beta.3](https://github.com/skuong/mexboard/compare/v1.33.1-beta.2...v1.33.1-beta.3) (2026-12-12)
+
+
+### Bug Fixes
+
+* Publish the updater manifest and signatures with each release ([c2404f6](https://github.com/skuong/mexboard/commit/c2404f6da4a366c3218e5c160f73701974696c8f))
+
 ## [1.33.1-beta.2](https://github.com/skuong/mexboard/compare/v1.33.1-beta.1...v1.33.1-beta.2) (2026-12-12)
 
 
