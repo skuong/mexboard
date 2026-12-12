@@ -1,3 +1,16 @@
+# [1.36.0-beta.1](https://github.com/skuong/mexboard/compare/v1.35.0...v1.36.0-beta.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **search:** leave Enter and Escape to the input method while composing ([535b36d](https://github.com/skuong/mexboard/commit/535b36d87a532ce77b437e8dd2233450dfb889da))
+
+
+### Features
+
+* **search:** filter the clipboard list as you type ([49f6ad7](https://github.com/skuong/mexboard/commit/49f6ad7fa484b8635782bbd56a3ac53362d2b879))
+* **search:** search the whole clipboard history in SQLite ([fbc9d80](https://github.com/skuong/mexboard/commit/fbc9d8031859dd8472a31c896f280a5816abae7d))
+
 # [1.35.0-beta.2](https://github.com/skuong/mexboard/compare/v1.35.0-beta.1...v1.35.0-beta.2) (2026-12-12)
 
 
