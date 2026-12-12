@@ -1,6 +1,9 @@
 pub mod get_all_clipboard_items;
 pub use get_all_clipboard_items::*;
 
+pub mod search_clipboard_items;
+pub use search_clipboard_items::*;
+
 pub mod clear_clipboard;
 pub use clear_clipboard::*;
 

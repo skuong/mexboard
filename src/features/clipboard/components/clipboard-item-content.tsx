@@ -1,4 +1,5 @@
 import { platform } from '@tauri-apps/plugin-os';
+import { SearchHighlightedText } from '@/features/clipboard/components/search-highlighted-text';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 
 export function ClipboardItemContent() {
@@ -14,7 +15,7 @@ export function ClipboardItemContent() {
 				<pre
 					className={`whitespace-pre-wrap line-clamp-5 wrap-break-word text-card-foreground text-sm leading-relaxed font-[inherit]`}
 				>
-					{item.content}
+					<SearchHighlightedText text={item.content} />
 				</pre>
 			)}
 

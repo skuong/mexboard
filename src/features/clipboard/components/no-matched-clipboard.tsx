@@ -1,6 +1,4 @@
-import { ArrowUpRightIcon, CopyMinus } from 'lucide-react';
-
-import { Button } from '@/components/ui/button';
+import { SearchX } from 'lucide-react';
 import {
 	Empty,
 	EmptyDescription,
@@ -8,31 +6,25 @@ import {
 	EmptyMedia,
 	EmptyTitle,
 } from '@/components/ui/empty';
+import { useClipboardListQuery } from '@/features/clipboard/hooks/use-clipboard-list-query';
 
 export function NoMatchedClipboard() {
+	const { searchQuery } = useClipboardListQuery();
+
 	return (
 		<Empty>
 			<EmptyHeader>
 				<EmptyMedia variant="icon">
-					<CopyMinus />
+					<SearchX />
 				</EmptyMedia>
 
-				<EmptyTitle>No Matched Clipboard</EmptyTitle>
+				<EmptyTitle>No Matches</EmptyTitle>
 
-				<EmptyDescription>Try other search terms</EmptyDescription>
+				<EmptyDescription>
+					Nothing in your history contains every word of “{searchQuery}”. Press Escape to see
+					everything.
+				</EmptyDescription>
 			</EmptyHeader>
-
-			<Button
-				variant="link"
-				className="text-muted-foreground"
-				size="sm"
-				nativeButton={false}
-				render={
-					<a href="https://mexboard.com">
-						Learn About Mexboard <ArrowUpRightIcon />
-					</a>
-				}
-			/>
 		</Empty>
 	);
 }

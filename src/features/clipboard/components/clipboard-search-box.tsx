@@ -1,28 +1,49 @@
 import { useHotkey } from '@tanstack/react-hotkeys';
-import { useDebouncedCallback } from '@tanstack/react-pacer';
-import { type ComponentProps, useRef } from 'react';
+import { useDebouncer } from '@tanstack/react-pacer';
+import { type ComponentProps, type KeyboardEvent, useCallback, useRef } from 'react';
 import { ClipboardFilterMenu } from '@/components/clipboard-filter-menu';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
+import { useClearSearchWhenWindowHides } from '@/features/clipboard/hooks/use-clear-search-when-window-hides';
 import { useClipboardSearchQueryStore } from '@/features/clipboard/stores/clipboard-search-query-store';
+import { pasteTopSearchMatch } from '@/features/clipboard/utils/paste-top-search-match';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { cn } from '@/utils/cn';
 
+const SEARCH_DELAY_MS = 150;
+
 export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 	const searchInputRef = useRef<HTMLInputElement>(null);
-	const focusSearch = () => {
-		searchInputRef.current?.focus();
+	const { hotkeys } = useHotkeysConfig();
+	useHotkey(hotkeys.search, () => searchInputRef.current?.focus(), { ignoreInputs: true });
+
+	const { typedQuery, setTypedQuery, setSearchQuery, clearSearch } = useClipboardSearchQueryStore();
+	const searchQueryDebouncer = useDebouncer(setSearchQuery, { wait: SEARCH_DELAY_MS });
+
+	const changeQuery = (query: string) => {
+		setTypedQuery(query);
+		searchQueryDebouncer.maybeExecute(query);
 	};
 
-	const { hotkeys } = useHotkeysConfig();
-	useHotkey(hotkeys.search, focusSearch, {
-		ignoreInputs: true,
-	});
+	// Drop a search still waiting on the delay, so it can't bring old text back.
+	const clearSearchNow = useCallback(() => {
+		searchQueryDebouncer.cancel();
+		clearSearch();
+	}, [searchQueryDebouncer, clearSearch]);
+	useClearSearchWhenWindowHides(clearSearchNow);
 
-	const setSearchQuery = useClipboardSearchQueryStore((state) => state.setSearchQuery);
-
-	const debouncedSetSearchQuery = useDebouncedCallback(setSearchQuery, {
-		wait: 100,
-	});
+	const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+		// While an input method is composing (e.g. a Khmer or Japanese keyboard),
+		// Enter and Escape belong to the input method, not to the search.
+		if (event.nativeEvent.isComposing) return;
+		if (event.key === 'Enter') {
+			event.preventDefault();
+			pasteTopSearchMatch(typedQuery);
+		}
+		if (event.key === 'Escape' && typedQuery) {
+			event.preventDefault();
+			clearSearchNow();
+		}
+	};
 
 	return (
 		<div className={cn('relative size-full', className)}>
@@ -32,7 +53,9 @@ export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 					type="search"
 					placeholder="Search clipboard…"
 					aria-label="Search clipboard history"
-					onChange={(event) => debouncedSetSearchQuery(event.target.value)}
+					value={typedQuery}
+					onChange={(event) => changeQuery(event.target.value)}
+					onKeyDown={handleKeyDown}
 				/>
 
 				<InputGroupAddon align="inline-end">

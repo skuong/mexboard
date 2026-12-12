@@ -63,6 +63,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         send_text_via_websocket,
         // Start: Database
         get_all_clipboard_items,
+        search_clipboard_items,
         bump_clipboard_item,
         clear_clipboard,
         delete_clipboard_item,
