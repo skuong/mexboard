@@ -1,3 +1,11 @@
+## [1.33.1-beta.4](https://github.com/skuong/mexboard/compare/v1.33.1-beta.3...v1.33.1-beta.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* Open sign-in links in the app on desktops xdg-open doesn't know ([360baf5](https://github.com/skuong/mexboard/commit/360baf57ce59ed2c6977ffd4a37193799dcaa972))
+* Pass deep links to the app from the packaged desktop entry ([2db550a](https://github.com/skuong/mexboard/commit/2db550a24595f96073769895b657f9f39a5df6c6))
+
 ## [1.33.1-beta.3](https://github.com/skuong/mexboard/compare/v1.33.1-beta.2...v1.33.1-beta.3) (2026-12-12)
 
 
