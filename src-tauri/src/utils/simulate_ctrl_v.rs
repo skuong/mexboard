@@ -8,14 +8,19 @@ const PASTE_MODIFIER: Key = Key::Meta;
 const PASTE_MODIFIER: Key = Key::Control;
 
 /// Gives the app underneath time to take focus after Mexboard hides.
-const FOCUS_DELAY: Duration = Duration::from_millis(150);
+pub const FOCUS_DELAY: Duration = Duration::from_millis(150);
 const KEY_DELAY: Duration = Duration::from_millis(20);
 
-/// Presses Ctrl+V (Cmd+V on macOS) in the focused app.
+/// Presses Ctrl+V (Cmd+V on macOS) in the focused app, after Mexboard hid.
 pub async fn simulate_ctrl_v() -> Result<(), String> {
+    simulate_ctrl_v_after(FOCUS_DELAY).await
+}
+
+/// Presses Ctrl+V (Cmd+V on macOS) in the focused app after `delay`.
+pub async fn simulate_ctrl_v_after(delay: Duration) -> Result<(), String> {
     let mut keyboard = Enigo::new(&Settings::default()).map_err(|error| error.to_string())?;
 
-    sleep(FOCUS_DELAY).await;
+    sleep(delay).await;
     keyboard
         .key(PASTE_MODIFIER, Direction::Press)
         .map_err(|error| error.to_string())?;
