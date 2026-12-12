@@ -32,6 +32,9 @@ export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 	useClearSearchWhenWindowHides(clearSearchNow);
 
 	const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+		// While an input method is composing (e.g. a Khmer or Japanese keyboard),
+		// Enter and Escape belong to the input method, not to the search.
+		if (event.nativeEvent.isComposing) return;
 		if (event.key === 'Enter') {
 			event.preventDefault();
 			pasteTopSearchMatch(typedQuery);
