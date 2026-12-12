@@ -5,6 +5,7 @@ mod record_copied_image;
 mod record_copied_text;
 mod recorded;
 mod with_clipboard;
+mod write_file;
 mod write_image;
 mod write_text;
 
@@ -42,6 +43,10 @@ impl ClipboardManager {
 
     pub async fn write_image(&self, image: ClipboardImage) -> Result<(), String> {
         write_image::write_image(self, image).await
+    }
+
+    pub async fn write_file(&self, path: std::path::PathBuf) -> Result<(), String> {
+        write_file::write_file(self, path).await
     }
 
     /// Drops the clipboard handle and opens a fresh one.
