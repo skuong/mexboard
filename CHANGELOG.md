@@ -1,3 +1,10 @@
+# [1.37.0](https://github.com/skuong/mexboard/compare/v1.36.0...v1.37.0) (2026-12-12)
+
+
+### Features
+
+* **icons:** open a detail sheet instead of pasting on click ([4522585](https://github.com/skuong/mexboard/commit/45225850184ad0610fb1f9191b63ebbc9f0160ac))
+
 # [1.36.0-beta.2](https://github.com/skuong/mexboard/compare/v1.36.0-beta.1...v1.36.0-beta.2) (2026-12-12)
 
 
