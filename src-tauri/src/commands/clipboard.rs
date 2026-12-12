@@ -1,5 +1,6 @@
 use crate::clipboard::monitoring::MonitorState;
 use crate::clipboard::{ClipboardImage, ClipboardManager};
+use crate::paste_sequence::PasteSequence;
 use crate::utils::simulate_ctrl_v::simulate_ctrl_v;
 use std::sync::atomic::Ordering;
 use tauri::{AppHandle, Manager, State};
@@ -48,6 +49,8 @@ pub async fn paste_text_to_other_app(
     manager: State<'_, ClipboardManager>,
     app_handle: AppHandle,
 ) -> Result<(), String> {
+    // Pasting from the window ends any "paste in order" run.
+    app_handle.state::<PasteSequence>().reset();
     // If the clipboard wasn't updated, pasting would insert whatever was there before.
     manager.write_text(text).await?;
 
