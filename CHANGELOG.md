@@ -1,3 +1,11 @@
+## [1.33.1-beta.1](https://github.com/skuong/mexboard/compare/v1.33.0...v1.33.1-beta.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* Follow the OS theme using Tauri's window theme API ([24c2980](https://github.com/skuong/mexboard/commit/24c2980439cac49d12d297e38ab3abeb63d30ee5))
+* Sync the theme in every window, including the draw window ([b67060b](https://github.com/skuong/mexboard/commit/b67060b6ee20ea7f986471c11a376998ac8397f5))
+
 # [1.33.0](https://github.com/skuong/mexboard/compare/v1.32.0...v1.33.0) (2026-12-11)
 
 
