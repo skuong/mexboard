@@ -1,7 +1,7 @@
 use tauri_plugin_cli::CliExt;
 use url::Url;
 
-const DEEP_LINK_SCHEME: &str = "mexboard";
+pub const DEEP_LINK_SCHEME: &str = "mexboard";
 
 pub fn handle_cli_args<R: tauri::Runtime>(
     manager: &impl tauri::Manager<R>,
