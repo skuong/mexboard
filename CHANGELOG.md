@@ -1,3 +1,16 @@
+# [1.34.0-beta.2](https://github.com/skuong/mexboard/compare/v1.34.0-beta.1...v1.34.0-beta.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* Use only Wayland for pasting in Wayland sessions to prevent double paste ([d32286d](https://github.com/skuong/mexboard/commit/d32286dfb00e63b9c405977ea3e2b0d988d815b8))
+
+
+### Features
+
+* paste clipboard history in order with Ctrl+Alt+V ([75f693a](https://github.com/skuong/mexboard/commit/75f693ab744c1c89c8e876728943de8f50ab606c))
+* **preferences:** save shortcuts and add paste history in order ([9281892](https://github.com/skuong/mexboard/commit/92818927b67fbc3da1afa6405b65d52630ac5200))
+
 # [1.34.0-beta.1](https://github.com/skuong/mexboard/compare/v1.33.1-beta.4...v1.34.0-beta.1) (2026-12-12)
 
 
