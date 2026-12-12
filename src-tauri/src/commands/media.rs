@@ -1,9 +1,13 @@
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::sync::Once;
+use std::time::{Duration, SystemTime};
 
 const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(15);
+/// Downloads older than this are deleted, so the folder doesn't keep every
+/// GIF ever pasted or dragged.
+const MAX_DOWNLOAD_AGE: Duration = Duration::from_secs(24 * 60 * 60);
 const ICON_SIZE: u32 = 64;
 /// Used when the URL doesn't end in a usable file extension.
 const DEFAULT_EXTENSION: &str = "gif";
@@ -26,6 +30,7 @@ pub async fn download_media_to_temp(url: String) -> Result<DraggableMedia, Strin
     tokio::fs::create_dir_all(&temp_dir)
         .await
         .map_err(|error| error.to_string())?;
+    remove_old_downloads_once(&temp_dir);
 
     let name = hex_prefix(&Sha256::digest(url.as_bytes()));
     let file_path = temp_dir.join(format!("{name}.{}", file_extension(&parsed_url)));
@@ -65,6 +70,37 @@ async fn download(url: url::Url, destination: &Path) -> Result<(), String> {
     tokio::fs::write(destination, &bytes)
         .await
         .map_err(|error| error.to_string())
+}
+
+/// Deletes old downloads in the background, once per run of the app.
+fn remove_old_downloads_once(temp_dir: &Path) {
+    static CLEANUP: Once = Once::new();
+    CLEANUP.call_once(|| {
+        let temp_dir = temp_dir.to_path_buf();
+        tokio::task::spawn_blocking(move || remove_files_older_than(&temp_dir, MAX_DOWNLOAD_AGE));
+    });
+}
+
+fn remove_files_older_than(dir: &Path, max_age: Duration) {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    let now = SystemTime::now();
+    for entry in entries.flatten() {
+        let is_old_file = entry.metadata().is_ok_and(|metadata| {
+            metadata.is_file()
+                && metadata
+                    .modified()
+                    .ok()
+                    .and_then(|modified| now.duration_since(modified).ok())
+                    .is_some_and(|age| age > max_age)
+        });
+        if is_old_file {
+            if let Err(error) = std::fs::remove_file(entry.path()) {
+                log::debug!("Couldn't delete {}: {error}", entry.path().display());
+            }
+        }
+    }
 }
 
 /// Writes a thumbnail of the media's first frame, or a blank 1x1 icon if it
@@ -121,7 +157,25 @@ fn path_to_string(path: PathBuf) -> Result<String, String> {
 
 #[cfg(test)]
 mod tests {
-    use super::file_extension;
+    use super::{file_extension, remove_files_older_than};
+    use std::time::Duration;
+
+    #[test]
+    fn removes_only_files_older_than_the_limit() {
+        let dir = std::env::temp_dir().join(format!("mexboard-media-test-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("fresh.gif");
+        std::fs::write(&file, b"gif").unwrap();
+
+        remove_files_older_than(&dir, Duration::from_secs(60));
+        assert!(file.exists(), "a fresh file is kept");
+
+        std::thread::sleep(Duration::from_millis(20));
+        remove_files_older_than(&dir, Duration::from_millis(1));
+        assert!(!file.exists(), "an old file is removed");
+
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 
     fn extension_of(url: &str) -> String {
         file_extension(&url::Url::parse(url).unwrap())
