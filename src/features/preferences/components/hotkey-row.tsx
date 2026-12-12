@@ -23,7 +23,8 @@ export function HotkeyRow({
 	onSetHotkey: (action: HotkeyAction, hotkey: Hotkey) => void;
 	onResetHotkey: (action: HotkeyAction) => void;
 }) {
-	const { label, defaultKey } = HOTKEY_META[action];
+	const meta: { label: string; defaultKey: Hotkey; description?: string } = HOTKEY_META[action];
+	const { label, defaultKey, description } = meta;
 	const isCustom = hotkey !== defaultKey;
 
 	const recorder = useHotkeyRecorder({
@@ -51,7 +52,10 @@ export function HotkeyRow({
 
 	return (
 		<div className="flex items-center justify-between px-3 py-1.5 group">
-			<span className="text-[12px] text-muted-foreground">{label}</span>
+			<div className="flex flex-col gap-0.5 pr-2">
+				<span className="text-[12px] text-muted-foreground">{label}</span>
+				{description && <span className="text-[11px] text-muted-foreground/70">{description}</span>}
+			</div>
 
 			<div className="flex items-center gap-1">
 				{isCustom && !isRecording && (

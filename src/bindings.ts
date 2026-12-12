@@ -76,7 +76,11 @@ export const commands = {
 	 *  pastes it into the app underneath.
 	 */
 	pasteGifToOtherApp: (url: string) => typedError<null, string>(__TAURI_INVOKE("paste_gif_to_other_app", { url })),
-	setToggleShortcut: (accelerator: string) => typedError<null, string>(__TAURI_INVOKE("set_toggle_shortcut", { accelerator })),
+	/**  Registers `accelerator` as the system-wide shortcut for `action`. */
+	setGlobalShortcut: (action: GlobalShortcutAction, accelerator: string) => typedError<null, string>(__TAURI_INVOKE("set_global_shortcut", { action, accelerator })),
+	getPastePermission: () => __TAURI_INVOKE<PastePermission>("get_paste_permission"),
+	/**  Asks for the permission and opens the settings page where it's granted. */
+	openPastePermissionSettings: () => typedError<null, string>(__TAURI_INVOKE("open_paste_permission_settings")),
 	getSessionToken: () => __TAURI_INVOKE<string | null>("get_session_token"),
 	saveSessionToken: (token: string) => typedError<null, string>(__TAURI_INVOKE("save_session_token", { token })),
 	deleteSessionToken: () => typedError<null, string>(__TAURI_INVOKE("delete_session_token")),
@@ -171,11 +175,25 @@ export type GifPage = {
 	gifs: Gif[],
 };
 
+/**  What a system-wide shortcut does. */
+export type GlobalShortcutAction = 
+/**  Shows Mexboard, or hides it when it's showing. */
+"toggleWindowVisibility" | 
+/**  Pastes the next older history item, starting from the newest. */
+"pasteHistoryInOrder";
+
 /**
  *  What can go wrong when talking to KLIPY. Sent to the frontend tagged by
  *  `kind`, so the GIF tab can show a message that fits.
  */
 export type KlipyError = { kind: "missingApiKey" } | { kind: "invalidApiKey" } | { kind: "rateLimited" } | { kind: "network"; message: string } | { kind: "badResponse"; message: string };
+
+/**  Whether Mexboard may press keys in other apps, which pasting needs. */
+export type PastePermission = 
+/**  This system asks for no permission. */
+"notNeeded" | "granted" | 
+/**  macOS: Mexboard isn't allowed under Privacy & Security > Accessibility. */
+"missing";
 
 /**  One brand in theSVG's catalog, as shown in the Icons tab. */
 export type ThesvgIcon = {
