@@ -8,7 +8,6 @@ import { ClipboardTab } from '@/features/clipboard/components/clipboard-tab';
 import { useContextMenu } from '@/features/context-menu/hooks/use-context-menu';
 import { AddOnTabsContent } from '@/features/tab/components/add-on-tabs-content';
 import { useTabs } from '@/features/tab/hooks/use-tabs';
-import { useSystemTheme } from '@/hooks/use-system-theme';
 import { DrawingTabsContent } from '@/features/tab/components/drawing-tabs-content';
 import { EmojiTabsContent } from '@/features/tab/components/emoji-tabs-content';
 
@@ -17,7 +16,6 @@ export const Route = createFileRoute('/_app')({
 });
 
 function RouteComponent() {
-	useSystemTheme();
 	const { tabs, activeTab, setActiveTab } = useTabs();
 
 	useEffect(() => {
