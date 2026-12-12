@@ -67,6 +67,15 @@ export const commands = {
 	 *  PNG icon for the drag preview.
 	 */
 	downloadMediaToTemp: (url: string) => typedError<DraggableMedia, string>(__TAURI_INVOKE("download_media_to_temp", { url })),
+	/**  One page (counting from 1) of KLIPY's trending GIFs. */
+	getTrendingGifs: (page: number) => typedError<GifPage, KlipyError>(__TAURI_INVOKE("get_trending_gifs", { page })),
+	/**  One page (counting from 1) of KLIPY's GIFs matching `query`. */
+	searchGifs: (query: string, page: number) => typedError<GifPage, KlipyError>(__TAURI_INVOKE("search_gifs", { query, page })),
+	/**
+	 *  Downloads a GIF, puts the file on the clipboard, hides Mexboard and
+	 *  pastes it into the app underneath.
+	 */
+	pasteGifToOtherApp: (url: string) => typedError<null, string>(__TAURI_INVOKE("paste_gif_to_other_app", { url })),
 	setToggleShortcut: (accelerator: string) => typedError<null, string>(__TAURI_INVOKE("set_toggle_shortcut", { accelerator })),
 	getSessionToken: () => __TAURI_INVOKE<string | null>("get_session_token"),
 	saveSessionToken: (token: string) => typedError<null, string>(__TAURI_INVOKE("save_session_token", { token })),
@@ -131,6 +140,42 @@ export type DrawingFile = {
 	fileName: string,
 	modifiedAt: string,
 };
+
+/**
+ *  One GIF, reduced to what the GIF tab needs.
+ * 
+ *  The grid shows `still_url` (a small JPEG, a few KB) and plays
+ *  `preview_url` (a small MP4) only for the GIF the user points at. Animated
+ *  GIF or WebP files are never shown in the grid, because the webview keeps
+ *  every decoded frame of them in memory.
+ */
+export type Gif = {
+	slug: string,
+	title: string,
+	/**  Size of the still, used to lay out the grid before anything loads. */
+	width: number,
+	height: number,
+	stillUrl: string,
+	/**  `None` when KLIPY has no MP4 for this GIF; the still is shown instead. */
+	previewUrl: string | null,
+	/**  The full GIF file that gets pasted or dragged into other apps. */
+	fileUrl: string,
+	/**  A tiny blurred image (data URL) to show while the still loads. */
+	blurPreview: string | null,
+};
+
+/**  One page of trending or search results. */
+export type GifPage = {
+	page: number,
+	hasNext: boolean,
+	gifs: Gif[],
+};
+
+/**
+ *  What can go wrong when talking to KLIPY. Sent to the frontend tagged by
+ *  `kind`, so the GIF tab can show a message that fits.
+ */
+export type KlipyError = { kind: "missingApiKey" } | { kind: "invalidApiKey" } | { kind: "rateLimited" } | { kind: "network"; message: string } | { kind: "badResponse"; message: string };
 
 /**  One brand in theSVG's catalog, as shown in the Icons tab. */
 export type ThesvgIcon = {

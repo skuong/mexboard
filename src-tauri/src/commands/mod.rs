@@ -15,6 +15,7 @@ use crate::clipboard::paste_clipboard_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
 use crate::icons::thesvg::*;
+use crate::klipy::*;
 use crate::system_theme::*;
 use crate::websocket::*;
 use crate::window::*;
@@ -45,6 +46,9 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         get_thesvg_icons,
         get_thesvg_icon_svg,
         download_media_to_temp,
+        get_trending_gifs,
+        search_gifs,
+        paste_gif_to_other_app,
         set_toggle_shortcut,
         get_session_token,
         save_session_token,
