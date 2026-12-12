@@ -36,6 +36,9 @@
     "cli": {
       "description": "Mexboard CLI",
       "subcommands": {
+        "paste-next": {
+          "description": "Paste the next older clipboard item into the focused app. Bind it to a keyboard shortcut in your desktop settings (needed on Wayland)."
+        },
         "show": {
           "args": [
             {

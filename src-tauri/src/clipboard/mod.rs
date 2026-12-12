@@ -1,4 +1,5 @@
 mod commands;
+pub(crate) mod history_item;
 mod mexboard;
 pub mod monitoring;
 

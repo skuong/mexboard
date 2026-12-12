@@ -7,5 +7,6 @@ mod get_preview_by_id;
 mod insert_image;
 mod insert_text;
 mod move_to_top;
+mod newest_ids;
 mod sort_order;
 mod toggle_favorite;
