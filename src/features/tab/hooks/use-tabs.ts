@@ -7,8 +7,8 @@ import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 
 export type Tab = {
 	label: string;
-	value: 'clipboard' | 'draw' | 'emoji';
-	icon: 'copy' | 'draw' | 'emoji';
+	value: 'clipboard' | 'draw' | 'emoji' | 'icons';
+	icon: 'copy' | 'draw' | 'emoji' | 'icons';
 };
 
 export function useTabs() {

@@ -1,7 +1,8 @@
-import { Cloud, Keyboard, Settings2 } from 'lucide-react';
+import { Cloud, Keyboard, Scale, Settings2 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { GeneralSettings } from '@/features/preferences/components/general-settings';
 import { HotkeysSettings } from '@/features/preferences/components/hotkeys-settings';
+import { IconCredits } from '@/features/preferences/components/icon-credits';
 import { SyncCloudConnect } from '@/features/sync/components/sync-cloud-connect';
 
 export function SettingsSheetBody() {
@@ -19,6 +20,10 @@ export function SettingsSheetBody() {
 				<TabsTrigger value="keymap" className="cursor-pointer">
 					<Keyboard />
 				</TabsTrigger>
+
+				<TabsTrigger value="credits" className="cursor-pointer" aria-label="Icon credits">
+					<Scale />
+				</TabsTrigger>
 			</TabsList>
 
 			<TabsContent value="general">
@@ -31,6 +36,10 @@ export function SettingsSheetBody() {
 
 			<TabsContent value="keymap">
 				<HotkeysSettings />
+			</TabsContent>
+
+			<TabsContent value="credits">
+				<IconCredits />
 			</TabsContent>
 		</Tabs>
 	);

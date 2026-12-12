@@ -14,6 +14,7 @@ pub use system::*;
 use crate::clipboard::paste_clipboard_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
+use crate::icons::thesvg::*;
 use crate::system_theme::*;
 use crate::websocket::*;
 use crate::window::*;
@@ -34,12 +35,15 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         read_clipboard_image,
         write_clipboard,
         paste_emoji_to_other_app,
+        paste_text_to_other_app,
         reinitialize_clipboard,
         set_monitoring,
         is_wayland_session,
         is_cosmic_data_control_enabled,
         restart_app,
         get_system_theme,
+        get_thesvg_icons,
+        get_thesvg_icon_svg,
         download_media_to_temp,
         set_toggle_shortcut,
         get_session_token,
