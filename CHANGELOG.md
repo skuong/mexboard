@@ -1,3 +1,29 @@
+# [1.35.0-beta.1](https://github.com/skuong/mexboard/compare/v1.34.1...v1.35.0-beta.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* Delete media downloads older than a day ([a060909](https://github.com/skuong/mexboard/commit/a060909cddf500fd5b9024da8ae756497f410300))
+* Follow live OS theme changes on Linux ([3850e31](https://github.com/skuong/mexboard/commit/3850e315f37a2402c65300db1c4ad7544e0b83e5))
+* Follow the OS theme using Tauri's window theme API ([24c2980](https://github.com/skuong/mexboard/commit/24c2980439cac49d12d297e38ab3abeb63d30ee5))
+* Only follow OS theme changes while a window is visible ([ca20747](https://github.com/skuong/mexboard/commit/ca2074709cb4f3f58f73cb60e7463ec4f650052e))
+* Open sign-in links in the app on desktops xdg-open doesn't know ([360baf5](https://github.com/skuong/mexboard/commit/360baf57ce59ed2c6977ffd4a37193799dcaa972))
+* Pass deep links to the app from the packaged desktop entry ([2db550a](https://github.com/skuong/mexboard/commit/2db550a24595f96073769895b657f9f39a5df6c6))
+* Publish the updater manifest and signatures with each release ([c2404f6](https://github.com/skuong/mexboard/commit/c2404f6da4a366c3218e5c160f73701974696c8f))
+* Sync the theme in every window, including the draw window ([b67060b](https://github.com/skuong/mexboard/commit/b67060b6ee20ea7f986471c11a376998ac8397f5))
+* Use only Wayland for pasting in Wayland sessions to prevent double paste ([d32286d](https://github.com/skuong/mexboard/commit/d32286dfb00e63b9c405977ea3e2b0d988d815b8))
+
+
+### Features
+
+* Add a GIF tab with a low-memory KLIPY grid ([2324b10](https://github.com/skuong/mexboard/commit/2324b102ae5c441f9a7836e2adcfdccd2044dcf1))
+* add an Icons tab with Lucide icons and theSVG brand logos ([#48](https://github.com/skuong/mexboard/issues/48)) ([bac455b](https://github.com/skuong/mexboard/commit/bac455b48bce7c42169065beed5e8655db7270a0))
+* Fetch and paste KLIPY GIFs from the Rust side ([b69d57f](https://github.com/skuong/mexboard/commit/b69d57fd7fe09a936a58762bc6bbc264557b77b1))
+* Offer the GIF tab in the + menu ([17d0dd5](https://github.com/skuong/mexboard/commit/17d0dd55594fde955154d49bdb97b56b1c2e8f6e))
+* paste clipboard history in order with Ctrl+Alt+V ([75f693a](https://github.com/skuong/mexboard/commit/75f693ab744c1c89c8e876728943de8f50ab606c))
+* **preferences:** save shortcuts and add paste history in order ([9281892](https://github.com/skuong/mexboard/commit/92818927b67fbc3da1afa6405b65d52630ac5200))
+* Put files on the clipboard ([90e34ac](https://github.com/skuong/mexboard/commit/90e34accbc8b7de7801c9ec8e791cc1df14bcfbc))
+
 # [1.34.0-beta.2](https://github.com/skuong/mexboard/compare/v1.34.0-beta.1...v1.34.0-beta.2) (2026-12-12)
 
 
