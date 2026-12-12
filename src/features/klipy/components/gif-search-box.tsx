@@ -15,6 +15,8 @@ export function GifSearchBox({ className, isActive = true }: GifSearchBoxProps) 
 	const ref = useRef<HTMLInputElement>(null);
 
 	const setSearchQuery = useGifSearchQueryStore((state) => state.setSearchQuery);
+	// The tab unmounts when you switch away; show the last search when it comes back.
+	const initialSearchQuery = useGifSearchQueryStore.getState().searchQuery;
 
 	const { hotkeys } = useHotkeysConfig();
 
@@ -40,6 +42,7 @@ export function GifSearchBox({ className, isActive = true }: GifSearchBoxProps) 
 				type="search"
 				placeholder="Search KLIPY…"
 				aria-label="Search KLIPY"
+				defaultValue={initialSearchQuery}
 				onChange={(event) => debouncedSetSearchQuery(event.target.value)}
 				className="pl-8 h-10 border-none ring-2 ring-muted"
 			/>

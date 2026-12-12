@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { load } from '@tauri-apps/plugin-store';
-import { LineSquiggle, Shapes, Smile, SquarePercent } from 'lucide-react';
+import { ImagePlay, LineSquiggle, Shapes, Smile, SquarePercent } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TabsContent } from '@/components/ui/tabs';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
@@ -9,6 +9,7 @@ import type { Tab } from '@/features/tab/hooks/use-tabs';
 const DRAWING_TAB: Tab = { icon: 'draw', label: 'Drawing', value: 'draw' };
 const EMOJI_TAB: Tab = { icon: 'emoji', label: 'Emoji', value: 'emoji' };
 const ICONS_TAB: Tab = { icon: 'icons', label: 'Icons', value: 'icons' };
+const GIF_TAB: Tab = { icon: 'gif', label: 'GIF', value: 'gif' };
 
 export function AddOnTabsContent() {
 	const queryClient = useQueryClient();
@@ -98,6 +99,23 @@ export function AddOnTabsContent() {
 							<div className="text-sm text-muted-foreground">
 								SVG icons and brand logos for design and code
 							</div>
+						</div>
+					</Button>
+				</li>
+
+				<li className="w-full">
+					<Button
+						variant="ghost"
+						onClick={async () => {
+							await addTab(GIF_TAB);
+						}}
+						className="cursor-pointer px-4 py-8 flex gap-2 w-full justify-start ring ring-accent"
+					>
+						<ImagePlay className="size-6" />
+
+						<div className="flex flex-col items-start">
+							<div>GIF</div>
+							<div className="text-sm text-muted-foreground">GIFs from KLIPY</div>
 						</div>
 					</Button>
 				</li>
