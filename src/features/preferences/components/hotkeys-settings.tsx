@@ -3,9 +3,17 @@ import { Button } from '@/components/ui/button';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { HOTKEY_ACTIONS, type HotkeyAction } from '@/features/hotkey/hotkey-actions';
 import { HotkeyRow } from '@/features/preferences/components/hotkey-row';
+import { PasteSetupNotes } from '@/features/preferences/components/paste-setup-notes';
 
 export function HotkeysSettings() {
-	const { hotkeys, setHotkey: onSetHotkey, resetHotkey: onResetHotkey } = useHotkeysConfig();
+	const {
+		hotkeys,
+		setHotkey: onSetHotkey,
+		resetHotkey: onResetHotkey,
+		resetAll,
+		error,
+		clearError,
+	} = useHotkeysConfig();
 
 	const [recordingAction, setRecordingAction] = useState<HotkeyAction | null>(null);
 
@@ -14,7 +22,10 @@ export function HotkeysSettings() {
 			<div className="flex items-center justify-between mb-2">
 				<span className="text-sm font-medium text-foreground">Keyboard shortcuts</span>
 
-				<Button className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+				<Button
+					onClick={resetAll}
+					className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+				>
 					Reset all
 				</Button>
 			</div>
@@ -26,13 +37,24 @@ export function HotkeysSettings() {
 						action={action}
 						hotkey={hotkeys[action]}
 						isRecording={recordingAction === action}
-						onStartRecording={() => setRecordingAction(action)}
+						onStartRecording={() => {
+							clearError();
+							setRecordingAction(action);
+						}}
 						onStopRecording={() => setRecordingAction(null)}
 						onSetHotkey={onSetHotkey}
 						onResetHotkey={onResetHotkey}
 					/>
 				))}
 			</div>
+
+			{error && (
+				<p role="alert" className="mt-2 text-xs text-destructive">
+					{error.message}
+				</p>
+			)}
+
+			<PasteSetupNotes />
 		</div>
 	);
 }
