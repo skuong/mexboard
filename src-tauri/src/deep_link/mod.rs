@@ -1,3 +1,6 @@
+#[cfg(target_os = "linux")]
+mod linux;
+
 use tauri::AppHandle;
 use tauri_plugin_deep_link::DeepLinkExt;
 use tauri_plugin_notification::NotificationExt;
@@ -26,7 +29,11 @@ pub fn handle_links(app: &AppHandle) {
 }
 
 pub fn register_all(app: &AppHandle) {
-    #[cfg(any(target_os = "linux", all(debug_assertions, windows)))]
+    #[cfg(target_os = "linux")]
+    if let Err(error) = linux::register(app, crate::cli::DEEP_LINK_SCHEME) {
+        log::warn!("Failed to register deep link scheme: {error}");
+    }
+    #[cfg(all(debug_assertions, windows))]
     if let Err(error) = app.deep_link().register_all() {
         log::warn!("Failed to register deep link schemes: {error}");
     }
