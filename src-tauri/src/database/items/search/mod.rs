@@ -1,0 +1,56 @@
+#[cfg(test)]
+mod tests;
+mod words;
+
+use super::super::{Database, Result};
+use crate::clipboard::PartialSelectClipboards;
+use drizzle::core::expr::{alias, and, coalesce, count, gt, instr, lower};
+use drizzle::sqlite::prelude::*;
+use words::search_words;
+
+impl Database {
+    /// One page of the items whose text contains every word of `query`,
+    /// newest first, plus how many items match in total.
+    ///
+    /// Matching ignores case for English letters only, because SQLite's
+    /// `LOWER` leaves other letters as they are. Images have no text, so they
+    /// never match. A blank query matches nothing.
+    pub fn search(
+        &self,
+        query: &str,
+        limit: u8,
+        offset: u32,
+    ) -> Result<(Vec<PartialSelectClipboards>, u32)> {
+        let words = search_words(query);
+        let Some((first_word, other_words)) = words.split_first() else {
+            return Ok((Vec::new(), 0));
+        };
+
+        let drizzle = self.lock()?;
+        let clipboards = &drizzle.schema.clipboards;
+        let lowercase_text = || lower(coalesce(clipboards.content, ""));
+        let contains = |word: &str| gt(instr(lowercase_text(), word.to_string()), 0);
+        let matches_every_word = other_words
+            .iter()
+            .fold(contains(first_word), |all, word| and(all, contains(word)));
+
+        let items: Vec<PartialSelectClipboards> = drizzle
+            .db
+            .select(PartialSelectClipboards::Select)
+            .from(*clipboards)
+            .r#where(matches_every_word.clone())
+            .order_by(desc(clipboards.sort_order))
+            .limit(usize::from(limit))
+            .offset(offset as usize)
+            .all()?;
+
+        let (total,): (u32,) = drizzle
+            .db
+            .select((alias(count(clipboards.id), "total"),))
+            .from(*clipboards)
+            .r#where(matches_every_word)
+            .get()?;
+
+        Ok((items, total))
+    }
+}

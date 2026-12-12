@@ -93,6 +93,8 @@ export const commands = {
 	disconnectWebsocket: () => typedError<null, string>(__TAURI_INVOKE("disconnect_websocket")),
 	sendTextViaWebsocket: (message: string) => typedError<null, string>(__TAURI_INVOKE("send_text_via_websocket", { message })),
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
+	/**  One page of the history items whose text contains every word of `query`. */
+	searchClipboardItems: (query: string, limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("search_clipboard_items", { query, limit, offset })),
 	/**  Moves a clipboard item to the top of the history. */
 	bumpClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("bump_clipboard_item", { id })),
 	clearClipboard: () => typedError<null, string>(__TAURI_INVOKE("clear_clipboard")),
