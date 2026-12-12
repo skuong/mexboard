@@ -10,10 +10,11 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+	LUCIDE_SIZE_OPTIONS,
+	LUCIDE_STROKE_WIDTH_OPTIONS,
+} from '@/features/icons/lucide/lucide-icon-style';
 import { useIconPreferencesStore } from '@/features/icons/stores/icon-preferences-store';
-
-const SIZE_OPTIONS = [16, 20, 24, 32, 48];
-const STROKE_WIDTH_OPTIONS = [1, 1.5, 2, 2.5, 3];
 
 /** Chooses the size and stroke width used when Lucide icons are pasted or copied. */
 export function LucideStylePicker() {
@@ -24,9 +25,14 @@ export function LucideStylePicker() {
 		<DropdownMenu>
 			<DropdownMenuTrigger
 				render={
-					<Button variant="ghost" size="sm" className="cursor-pointer text-muted-foreground">
-						<SlidersHorizontal className="size-4" />
-						{lucideStyle.size}px · stroke {lucideStyle.strokeWidth}
+					<Button
+						variant="outline"
+						size="xs"
+						title="Size and stroke width for pasting and copying"
+						className="cursor-pointer font-normal text-muted-foreground"
+					>
+						<SlidersHorizontal className="size-3.5" />
+						{lucideStyle.size}px · {lucideStyle.strokeWidth}
 					</Button>
 				}
 			/>
@@ -37,7 +43,7 @@ export function LucideStylePicker() {
 						value={String(lucideStyle.size)}
 						onValueChange={(size) => setLucideStyle({ ...lucideStyle, size: Number(size) })}
 					>
-						{SIZE_OPTIONS.map((size) => (
+						{LUCIDE_SIZE_OPTIONS.map((size) => (
 							<DropdownMenuRadioItem key={size} value={String(size)}>
 								{size}px
 							</DropdownMenuRadioItem>
@@ -53,7 +59,7 @@ export function LucideStylePicker() {
 							setLucideStyle({ ...lucideStyle, strokeWidth: Number(strokeWidth) })
 						}
 					>
-						{STROKE_WIDTH_OPTIONS.map((strokeWidth) => (
+						{LUCIDE_STROKE_WIDTH_OPTIONS.map((strokeWidth) => (
 							<DropdownMenuRadioItem key={strokeWidth} value={String(strokeWidth)}>
 								{strokeWidth}
 							</DropdownMenuRadioItem>

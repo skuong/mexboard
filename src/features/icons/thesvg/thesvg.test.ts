@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	describeVariant,
 	getThesvgIconUrl,
 	getVariantFileName,
 	getVariantLabel,
@@ -57,5 +58,11 @@ describe('theSVG icon addresses', () => {
 	it('labels variants in plain words', () => {
 		expect(getVariantLabel('default')).toBe('Default');
 		expect(getVariantLabel('wordmarkLight')).toBe('Wordmark light');
+	});
+
+	it('names versions by the background they suit in the sheet', () => {
+		expect(describeVariant('dark')).toBe('For dark');
+		expect(describeVariant('mono')).toBe('Mono');
+		expect(describeVariant('wordmarkLight')).toBe('Wordmark for light');
 	});
 });
