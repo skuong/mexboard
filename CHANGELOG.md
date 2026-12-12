@@ -1,3 +1,10 @@
+# [1.34.0-beta.1](https://github.com/skuong/mexboard/compare/v1.33.1-beta.4...v1.34.0-beta.1) (2026-12-12)
+
+
+### Features
+
+* add an Icons tab with Lucide icons and theSVG brand logos ([#48](https://github.com/skuong/mexboard/issues/48)) ([bac455b](https://github.com/skuong/mexboard/commit/bac455b48bce7c42169065beed5e8655db7270a0))
+
 ## [1.33.1-beta.4](https://github.com/skuong/mexboard/compare/v1.33.1-beta.3...v1.33.1-beta.4) (2026-12-12)
 
 
