@@ -56,6 +56,13 @@ Details for **PowerToys**:
 - If running: `Start another` (Mexboard will handle single instance so don't need to worry whether multiple app will be opened)
 - Visibility: `Normal`
 
+### Paste history in order
+Press `Ctrl + Alt + V` (`Control + Option + V` on macOS) to paste your newest clipboard item into the app you're in. Each further press pastes the next older item. It starts again from the newest when you copy something new, open Mexboard, or wait 10 seconds. Secret items are skipped. You can change the shortcut in Preferences > Keyboard.
+
+- **macOS:** Mexboard needs Accessibility permission (System Settings > Privacy & Security > Accessibility) to paste. Preferences shows a button to open that page when it's missing.
+- **Linux on Wayland (COSMIC, GNOME, KDE...):** apps can't register shortcuts that work everywhere, so add a custom shortcut in your desktop's keyboard settings with the command `mexboard paste-next`, the same way as `mexboard show` above.
+- **Windows and Linux on X11:** if you keep holding the shortcut's keys, Mexboard pastes when you let go of them.
+
 ## 🤝 Contributing
 ### Clone the repo
 ```bash
