@@ -1,3 +1,11 @@
+## [1.33.1-beta.2](https://github.com/skuong/mexboard/compare/v1.33.1-beta.1...v1.33.1-beta.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* Follow live OS theme changes on Linux ([3850e31](https://github.com/skuong/mexboard/commit/3850e315f37a2402c65300db1c4ad7544e0b83e5))
+* Only follow OS theme changes while a window is visible ([ca20747](https://github.com/skuong/mexboard/commit/ca2074709cb4f3f58f73cb60e7463ec4f650052e))
+
 ## [1.33.1-beta.1](https://github.com/skuong/mexboard/compare/v1.33.0...v1.33.1-beta.1) (2026-12-12)
 
 
