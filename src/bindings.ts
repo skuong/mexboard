@@ -34,6 +34,11 @@ export const commands = {
 } | null, string>(__TAURI_INVOKE("read_clipboard_image")),
 	writeClipboard: (text: string) => typedError<null, string>(__TAURI_INVOKE("write_clipboard", { text })),
 	pasteEmojiToOtherApp: (emoji: string) => typedError<null, string>(__TAURI_INVOKE("paste_emoji_to_other_app", { emoji })),
+	/**
+	 *  Puts the text on the clipboard, hides Mexboard and pastes the text into
+	 *  the app that was in front before Mexboard opened.
+	 */
+	pasteTextToOtherApp: (text: string) => typedError<null, string>(__TAURI_INVOKE("paste_text_to_other_app", { text })),
 	reinitializeClipboard: () => typedError<null, string>(__TAURI_INVOKE("reinitialize_clipboard")),
 	setMonitoring: (enabled: boolean) => __TAURI_INVOKE<void>("set_monitoring", { enabled }),
 	isWaylandSession: () => __TAURI_INVOKE<boolean>("is_wayland_session"),
@@ -46,6 +51,17 @@ export const commands = {
 	 *  the desktop has no preference, so the app falls back to that instead.
 	 */
 	getSystemTheme: () => __TAURI_INVOKE<string | null>("get_system_theme"),
+	/**
+	 *  Returns theSVG's catalog of brand icons. Uses the cached copy when it is
+	 *  less than a day old, and falls back to an older cached copy when the
+	 *  download fails, so the tab keeps working offline.
+	 */
+	getThesvgIcons: () => typedError<ThesvgIcon[], string>(__TAURI_INVOKE("get_thesvg_icons")),
+	/**
+	 *  Returns the SVG markup of one variant of a theSVG logo, downloading it the
+	 *  first time and reading it from the cache after that.
+	 */
+	getThesvgIconSvg: (slug: string, variant: string) => typedError<string, string>(__TAURI_INVOKE("get_thesvg_icon_svg", { slug, variant })),
 	/**
 	 *  Downloads a media URL to a temporary file (once per URL) and makes a small
 	 *  PNG icon for the drag preview.
@@ -114,6 +130,23 @@ export type DraggableMedia = {
 export type DrawingFile = {
 	fileName: string,
 	modifiedAt: string,
+};
+
+/**  One brand in theSVG's catalog, as shown in the Icons tab. */
+export type ThesvgIcon = {
+	slug: string,
+	title: string,
+	aliases: string[],
+	categories: string[],
+	/**
+	 *  The license theSVG records for the logo, such as "CC0-1.0" or
+	 *  "brand-use". Empty when the catalog gives no license for it.
+	 */
+	license: string | null,
+	/**  A link to the brand's own usage guidelines, when theSVG has one. */
+	guidelinesUrl: string | null,
+	/**  Variant names such as "default", "mono" or "wordmarkLight". */
+	variants: string[],
 };
 
 /* Tauri Specta runtime */

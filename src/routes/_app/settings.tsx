@@ -21,7 +21,7 @@ function SettingsModal() {
 				<SheetHeader className="pb-2">
 					<SheetTitle>Settings</SheetTitle>
 					<SheetDescription className="sr-only">
-						Configure clipboard monitoring, sync, and keyboard shortcuts.
+						Configure clipboard monitoring, sync, and keyboard shortcuts, and read icon credits.
 					</SheetDescription>
 				</SheetHeader>
 
