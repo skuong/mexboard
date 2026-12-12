@@ -16,9 +16,34 @@ pub async fn simulate_ctrl_v() -> Result<(), String> {
     simulate_ctrl_v_after(FOCUS_DELAY).await
 }
 
+/// Connects to the system's input.
+///
+/// On Linux, enigo sends every key through each backend that connected. In a
+/// Wayland session with XWayland both Wayland and X11 connect, so Ctrl+V lands
+/// twice (fixed for Wayland in October, back once X11 pasting was added). So
+/// in a Wayland session only Wayland is used, and X11 only when the compositor
+/// has no virtual keyboard.
+fn new_keyboard() -> Result<Enigo, String> {
+    #[cfg(target_os = "linux")]
+    if std::env::var_os("WAYLAND_DISPLAY").is_some() {
+        // An empty display name is malformed, so the X11 connection fails at
+        // once without touching the network, and only Wayland is left.
+        let wayland_only = Settings {
+            x11_display: Some(String::new()),
+            ..Settings::default()
+        };
+        match Enigo::new(&wayland_only) {
+            Ok(keyboard) => return Ok(keyboard),
+            Err(error) => log::warn!("Wayland input unavailable, falling back to X11: {error}"),
+        }
+    }
+
+    Enigo::new(&Settings::default()).map_err(|error| error.to_string())
+}
+
 /// Presses Ctrl+V (Cmd+V on macOS) in the focused app after `delay`.
 pub async fn simulate_ctrl_v_after(delay: Duration) -> Result<(), String> {
-    let mut keyboard = Enigo::new(&Settings::default()).map_err(|error| error.to_string())?;
+    let mut keyboard = new_keyboard()?;
 
     sleep(delay).await;
     keyboard
