@@ -3353,7 +3353,7 @@ dependencies = [
 
 [[package]]
 name = "mexboard"
-version = "1.33.1-beta.3"
+version = "1.33.1-beta.4"
 dependencies = [
  "apple-native-keyring-store",
  "arboard",
