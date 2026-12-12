@@ -1,19 +1,16 @@
-import { ListFilter } from 'lucide-react';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { ThesvgIcon } from '@/bindings';
-import { Button } from '@/components/ui/button';
-import {
-	DropdownMenu,
-	DropdownMenuCheckboxItem,
-	DropdownMenuContent,
-	DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { IconGrid } from '@/features/icons/components/icon-grid';
+import { IconPaneError, IconPaneMessage } from '@/features/icons/components/icon-pane-message';
+import { IconPaneSections } from '@/features/icons/components/icon-pane-sections';
 import { RecentIconsRow } from '@/features/icons/components/recent-icons-row';
-import { ThesvgIconCell } from '@/features/icons/components/thesvg-icon-cell';
+import { THESVG_CARD_HEIGHT, ThesvgIconCell } from '@/features/icons/components/thesvg-icon-cell';
+import { ThesvgLicenseFilter } from '@/features/icons/components/thesvg-license-filter';
+import { ThesvgLogoSheet } from '@/features/icons/components/thesvg-logo-sheet';
 import { useIconPreferencesStore } from '@/features/icons/stores/icon-preferences-store';
 import { useIconSearchQueryStore } from '@/features/icons/stores/icon-search-query-store';
 import { useRecentIconsStore } from '@/features/icons/stores/recent-icons-store';
+import { useSelectedIconStore } from '@/features/icons/stores/selected-icon-store';
 import { getThesvgLicenseKind } from '@/features/icons/thesvg/thesvg-license';
 import { useThesvgIcons } from '@/features/icons/thesvg/use-thesvg-icons';
 import { searchIcons } from '@/features/icons/utils/search-icons';
@@ -21,15 +18,20 @@ import { searchIcons } from '@/features/icons/utils/search-icons';
 const getSlug = (icon: ThesvgIcon) => icon.slug;
 const getTitle = (icon: ThesvgIcon) => icon.title;
 const getOtherSearchTerms = (icon: ThesvgIcon) => [icon.slug, ...icon.aliases, ...icon.categories];
-const renderIcon = (icon: ThesvgIcon) => <ThesvgIconCell icon={icon} />;
+const gridProps = {
+	getKey: getSlug,
+	renderIcon: (icon: ThesvgIcon) => <ThesvgIconCell icon={icon} />,
+	minCellWidth: 80,
+	gap: 10,
+};
 
 /** theSVG's brand logos, downloaded on first use. */
 export default function ThesvgIconPane() {
 	const { data: catalog, isPending, isError, error, refetch, isFetching } = useThesvgIcons();
 	const searchQuery = useIconSearchQueryStore((state) => state.searchQuery);
 	const showRestrictedLogos = useIconPreferencesStore((state) => state.showRestrictedLogos);
-	const setShowRestrictedLogos = useIconPreferencesStore((state) => state.setShowRestrictedLogos);
 	const recentIconNames = useRecentIconsStore((state) => state.recentIconNames.thesvg);
+	const setShownIconNames = useSelectedIconStore((state) => state.setShownIconNames);
 
 	const shownIcons = useMemo(
 		() =>
@@ -38,92 +40,54 @@ export default function ThesvgIconPane() {
 			),
 		[catalog, showRestrictedLogos],
 	);
-
 	const matchingIcons = useMemo(
 		() => searchIcons(shownIcons, searchQuery, getTitle, getOtherSearchTerms),
 		[shownIcons, searchQuery],
 	);
-
 	const recentIcons = useMemo(() => {
 		const iconsBySlug = new Map(shownIcons.map((icon) => [icon.slug, icon]));
-		return recentIconNames
-			.map((slug) => iconsBySlug.get(slug))
-			.filter((icon): icon is ThesvgIcon => icon !== undefined);
+		return recentIconNames.flatMap((slug) => iconsBySlug.get(slug) ?? []);
 	}, [shownIcons, recentIconNames]);
 
-	if (isPending) {
-		return <PaneMessage>Downloading theSVG's logo list…</PaneMessage>;
-	}
+	useEffect(() => {
+		setShownIconNames('thesvg', matchingIcons.map(getSlug));
+	}, [matchingIcons, setShownIconNames]);
 
+	if (isPending) return <IconPaneMessage>Downloading theSVG's logo list…</IconPaneMessage>;
 	if (isError) {
 		return (
-			<PaneMessage>
-				<span>Couldn't load theSVG's logos. {error.message}</span>
-				<Button
-					variant="outline"
-					size="sm"
-					className="cursor-pointer"
-					disabled={isFetching}
-					onClick={() => refetch()}
-				>
-					Try again
-				</Button>
-			</PaneMessage>
+			<IconPaneError
+				message={`Couldn't load theSVG's logos. ${error.message}`}
+				isRetrying={isFetching}
+				onRetry={() => refetch()}
+			/>
 		);
 	}
 
 	const hiddenLogoCount = catalog.length - shownIcons.length;
+	const isSearching = searchQuery.trim() !== '';
 
 	return (
 		<>
-			<div className="flex items-center justify-between gap-2 px-4 pb-1">
-				<span className="text-[11px] text-muted-foreground">
-					{matchingIcons.length.toLocaleString()} logos
-					{hiddenLogoCount > 0 && ` · ${hiddenLogoCount.toLocaleString()} hidden by license`}
-				</span>
-
-				<DropdownMenu>
-					<DropdownMenuTrigger
-						render={
-							<Button variant="ghost" size="sm" className="cursor-pointer text-muted-foreground">
-								<ListFilter className="size-4" />
-								Licenses
-							</Button>
-						}
+			<IconPaneSections
+				menu={<ThesvgLicenseFilter />}
+				recentRow={
+					isSearching || recentIcons.length === 0 ? null : (
+						<RecentIconsRow icons={recentIcons} rowHeight={THESVG_CARD_HEIGHT} {...gridProps} />
+					)
+				}
+				gridTitle={isSearching ? 'Results' : 'All logos'}
+				gridDetail={`${matchingIcons.length.toLocaleString()}${hiddenLogoCount > 0 ? ` · ${hiddenLogoCount.toLocaleString()} hidden by license` : ''}`}
+				grid={
+					<IconGrid
+						icons={matchingIcons}
+						emptyMessage="No theSVG logo matches your search"
+						getRowHeight={() => THESVG_CARD_HEIGHT}
+						{...gridProps}
 					/>
-					<DropdownMenuContent align="end" className="max-w-64">
-						<DropdownMenuCheckboxItem
-							checked={showRestrictedLogos}
-							onCheckedChange={setShowRestrictedLogos}
-						>
-							Show logos with brand-only or unclear licenses
-						</DropdownMenuCheckboxItem>
-					</DropdownMenuContent>
-				</DropdownMenu>
-			</div>
-
-			<p className="px-4 pb-2 text-[11px] text-muted-foreground">
-				Logos are trademarks of their owners. Right-click a logo to see its license.
-			</p>
-
-			{!searchQuery.trim() && (
-				<RecentIconsRow icons={recentIcons} getKey={getSlug} renderIcon={renderIcon} />
-			)}
-
-			<IconGrid
-				icons={matchingIcons}
-				getKey={getSlug}
-				renderIcon={renderIcon}
-				emptyMessage="No theSVG logo matches your search"
+				}
 			/>
+			<ThesvgLogoSheet />
 		</>
-	);
-}
-
-function PaneMessage({ children }: { children: React.ReactNode }) {
-	return (
-		<div className="flex h-32 flex-col items-center justify-center gap-2 px-4 text-center text-sm text-muted-foreground">
-			{children}
-		</div>
 	);
 }

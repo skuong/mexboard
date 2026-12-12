@@ -18,3 +18,9 @@ export function getVariantLabel(variant: string): string {
 	const words = variant.replace(/[A-Z]/g, (letter) => ` ${letter.toLocaleLowerCase()}`);
 	return words.charAt(0).toLocaleUpperCase() + words.slice(1);
 }
+
+/** How the sheet names a version: "dark" → "For dark", "wordmarkLight" → "Wordmark for light". */
+export function describeVariant(variant: string): string {
+	if (variant === 'dark' || variant === 'light') return `For ${variant}`;
+	return getVariantLabel(variant).replace(/ (dark|light)$/, ' for $1');
+}
