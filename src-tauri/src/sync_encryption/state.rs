@@ -24,6 +24,14 @@ pub struct PendingKeyRequest {
     pub expires_at: f64,
 }
 
+/// What can be shown about the waiting request: everything but its secret.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PendingKeyRequestSummary {
+    pub id: String,
+    pub pairing_code: String,
+    pub expires_at: f64,
+}
+
 /// This device's encryption state, shared as Tauri state.
 #[derive(Default)]
 pub struct SyncEncryptionState {
@@ -63,15 +71,12 @@ impl SyncEncryptionState {
         *self.pending_request.lock().unwrap() = request;
     }
 
-    /// The waiting request's id, code and expiry, without the secret.
-    pub fn pending_request_summary(&self) -> Option<(String, String, f64)> {
+    pub fn pending_request_summary(&self) -> Option<PendingKeyRequestSummary> {
         let pending = self.pending_request.lock().unwrap();
-        pending.as_ref().map(|request| {
-            (
-                request.id.clone(),
-                request.pairing_code.clone(),
-                request.expires_at,
-            )
+        pending.as_ref().map(|request| PendingKeyRequestSummary {
+            id: request.id.clone(),
+            pairing_code: request.pairing_code.clone(),
+            expires_at: request.expires_at,
         })
     }
 

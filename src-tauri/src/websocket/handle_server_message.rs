@@ -30,11 +30,10 @@ pub fn handle_server_message(app: &AppHandle, frame: &str) {
             // Only a device that holds the key can approve; that also keeps a
             // device from being asked to approve its own request.
             let holds_key = app.state::<SyncEncryptionState>().usable_key().is_some();
-            if let Some(prompt) = holds_key
-                .then(|| KeyRequestPrompt::from_request(&request))
-                .flatten()
-            {
-                let _ = app.emit("sync-encryption::key-request", prompt);
+            if holds_key {
+                if let Some(prompt) = KeyRequestPrompt::from_request(&request) {
+                    let _ = app.emit("sync-encryption::key-request", prompt);
+                }
             }
         }
         ServerMessage::KeyRequestClosed { id } => {

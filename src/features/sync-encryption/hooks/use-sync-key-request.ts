@@ -37,8 +37,7 @@ export function useSyncKeyRequest(): SyncKeyRequest {
 		void (async () => {
 			const waiting = await commands.currentSyncKeyRequest();
 			if (cancelled) return;
-			if (waiting)
-				setRequest({ pairingCode: waiting.pairingCode, expiresAt: waiting.expiresAt ?? 0 });
+			if (waiting) setRequest(waiting);
 			else await ask();
 		})();
 		return () => {
@@ -46,15 +45,15 @@ export function useSyncKeyRequest(): SyncKeyRequest {
 		};
 	}, [server, ask]);
 
-	useSyncKeyRequestChecks(
+	useSyncKeyRequestChecks({
 		server,
 		request,
-		(reason) => {
+		onEnded: (reason) => {
 			setRequest(null);
 			setProblem(reason);
 		},
-		setProblem,
-	);
+		onError: setProblem,
+	});
 
 	return { request, problem, askAgain: () => void ask() };
 }
