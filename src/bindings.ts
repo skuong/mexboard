@@ -108,9 +108,10 @@ export const commands = {
 	getSyncEncryptionStatus: () => __TAURI_INVOKE<SyncEncryptionStatus>("get_sync_encryption_status"),
 	/**
 	 *  Asks the user's other devices for the sync key, with a fresh one-time key
-	 *  pair. Replaces any request this device was already waiting on.
+	 *  pair. Replaces any request this device was already waiting on, here and
+	 *  on the server, which closes the old one when the same sign-in asks again.
 	 */
-	askForSyncKey: (server: SyncServer, deviceName: string) => typedError<WaitingForApproval, string>(__TAURI_INVOKE("ask_for_sync_key", { server, deviceName })),
+	askForSyncKey: (server: SyncServer) => typedError<WaitingForApproval, string>(__TAURI_INVOKE("ask_for_sync_key", { server })),
 	/**
 	 *  The request this device is still waiting on, if it hasn't expired, so
 	 *  reopening the settings shows it again instead of asking a second time.
