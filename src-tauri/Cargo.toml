@@ -1,6 +1,6 @@
 [package]
 name = "mexboard"
-version = "1.37.0"
+version = "1.38.0-beta.1"
 description = "Clipboard manager with symbols/emojis selection and customizable features"
 authors = ["Sokhuong"]
 edition = "2021"
@@ -15,6 +15,7 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2.11.2", features = ["tray-icon", "dbus"] }
 
 serde = { version = "1", features = ["derive"] }
+os_info = { version = "3", default-features = false }
 serde_json = "1"
 
 arboard = { version = "3.6.1", features = ["wayland-data-control"] }
@@ -51,6 +52,10 @@ tauri-plugin-store = "2"
 tauri-plugin-log = "2"
 log = "0.4.30"
 thiserror = "2"
+x-wing = { version = "0.1.1", features = ["getrandom", "hazmat", "zeroize"] }
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+zeroize = { version = "1", features = ["derive"] }
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri-plugin-cli = "2"

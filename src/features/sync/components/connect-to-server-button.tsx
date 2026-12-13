@@ -1,62 +1,23 @@
-import { useEffect, useState } from 'react';
-import { commands } from '@/bindings';
+import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { authClient } from '@/features/auth/lib/better-auth-client';
+import { useSyncConnectionStore } from '@/features/sync/stores/sync-connection-store';
 
 export function ConnectToServerButton() {
 	const { data: session } = authClient.useSession();
-
-	const [isConnecting, setIsConnecting] = useState(false);
-	const [isConnected, setIsConnected] = useState(false);
+	const { isConnected, isConnecting, connect, disconnect, refresh } = useSyncConnectionStore();
 
 	useEffect(() => {
-		let cancelled = false;
-		async function checkConnection() {
-			const result = await commands.isWebsocketConnected();
-			if (!cancelled) {
-				setIsConnected(result.status === 'ok' && result.data);
-			}
-		}
-
-		checkConnection();
-
-		return () => {
-			cancelled = true;
-		};
-	}, []);
-
-	const handleConnectWebsocket = async () => {
-		setIsConnecting(true);
-
-		const result = await commands.connectWebsocket(
-			`${import.meta.env.VITE_WEBSOCKET_BASE_URL}/ws/${session?.session.userId}`,
-			session?.session.token ?? '',
-		);
-		if (result.status === 'ok') {
-			setIsConnected(true);
-		} else {
-			setIsConnected(false);
-		}
-		setIsConnecting(false);
-	};
-
-	const handleDisconnectWebsocket = async () => {
-		const result = await commands.disconnectWebsocket();
-		if (result.status === 'ok') {
-			setIsConnected(false);
-		}
-	};
+		void refresh();
+	}, [refresh]);
 
 	if (!session) return null;
 
+	if (isConnected) return <Button onClick={() => void disconnect()}>Disconnect</Button>;
+
 	return (
-		<div className="flex flex-col gap-2">
-			{!isConnected && (
-				<Button disabled={isConnecting} onClick={handleConnectWebsocket}>
-					Connect
-				</Button>
-			)}
-			{isConnected && <Button onClick={handleDisconnectWebsocket}>Disconnect</Button>}
-		</div>
+		<Button disabled={isConnecting} onClick={() => void connect(session.session.token)}>
+			Connect
+		</Button>
 	);
 }
