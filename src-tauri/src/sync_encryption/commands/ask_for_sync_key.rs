@@ -1,7 +1,5 @@
-use std::time::{SystemTime, UNIX_EPOCH};
-
 use serde::Serialize;
-use tauri::{command, AppHandle, Manager, State};
+use tauri::{command, AppHandle, Manager};
 
 use crate::sync_encryption::key_transfer::KeyRequestSecret;
 use crate::sync_encryption::pairing_code::pairing_code;
@@ -40,24 +38,4 @@ pub async fn ask_for_sync_key(
         pairing_code: code,
         expires_at: request.expires_at,
     })
-}
-
-/// The request this device is still waiting on, if it hasn't expired, so
-/// reopening the settings shows it again instead of asking a second time.
-#[command]
-#[specta::specta]
-pub fn current_sync_key_request(
-    state: State<'_, SyncEncryptionState>,
-) -> Option<WaitingForApproval> {
-    let (_, pairing_code, expires_at) = state.pending_request_summary()?;
-    (expires_at > now_in_milliseconds()).then_some(WaitingForApproval {
-        pairing_code,
-        expires_at,
-    })
-}
-
-fn now_in_milliseconds() -> f64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(0.0, |elapsed| elapsed.as_millis() as f64)
 }

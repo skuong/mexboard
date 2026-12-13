@@ -27,7 +27,7 @@ pub async fn check_sync_key_request(
     server: SyncServer,
 ) -> Result<KeyRequestOutcome, String> {
     let state = app.state::<SyncEncryptionState>();
-    let Some((request_id, _, _)) = state.pending_request_summary() else {
+    let Some(request_id) = state.pending_request_summary().map(|request| request.id) else {
         return Ok(KeyRequestOutcome::Ended);
     };
     let Some(answer) = server.take_key_request_answer(&request_id).await? else {
@@ -41,8 +41,9 @@ pub async fn check_sync_key_request(
     let Some(pending) = state.take_pending_request(&request_id) else {
         return Ok(KeyRequestOutcome::Ended);
     };
-    let Some(sealed_key) = answer.sealed_key.filter(|_| answer.status == "approved") else {
-        return Ok(KeyRequestOutcome::Denied);
+    let sealed_key = match (answer.status.as_str(), answer.sealed_key) {
+        ("approved", Some(sealed_key)) => sealed_key,
+        _ => return Ok(KeyRequestOutcome::Denied),
     };
 
     let key = pending

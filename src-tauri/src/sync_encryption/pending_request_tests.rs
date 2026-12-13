@@ -19,7 +19,7 @@ fn an_answer_for_another_request_leaves_the_waiting_one() {
     let state = waiting_on("new");
     assert!(state.take_pending_request("old").is_none());
     assert_eq!(
-        state.pending_request_summary().map(|(id, _, _)| id),
+        state.pending_request_summary().map(|request| request.id),
         Some("new".into())
     );
 }

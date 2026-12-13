@@ -11,12 +11,20 @@ const CHECK_EVERY_MS = 3000;
  * and is passed to `onEnded`; a failed check is passed to `onError` and the
  * checks go on, since the network may come back.
  */
-export function useSyncKeyRequestChecks(
-	server: SyncServer | null,
-	request: WaitingForApproval | null,
-	onEnded: (reason: string) => void,
-	onError: (message: string) => void,
-) {
+type SyncKeyRequestChecks = {
+	server: SyncServer | null;
+	/** The request being waited on; checks stop while this is null. */
+	request: WaitingForApproval | null;
+	onEnded: (reason: string) => void;
+	onError: (message: string) => void;
+};
+
+export function useSyncKeyRequestChecks({
+	server,
+	request,
+	onEnded,
+	onError,
+}: SyncKeyRequestChecks) {
 	const handlers = useRef({ onEnded, onError });
 	handlers.current = { onEnded, onError };
 
