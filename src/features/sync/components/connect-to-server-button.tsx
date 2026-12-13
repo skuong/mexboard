@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
 import { authClient } from '@/features/auth/lib/better-auth-client';
+import { getSyncServer } from '@/features/sync-encryption/lib/sync-server';
 
 export function ConnectToServerButton() {
 	const { data: session } = authClient.useSession();
@@ -30,10 +31,7 @@ export function ConnectToServerButton() {
 
 		const sessionToken = session?.session.token ?? '';
 		// Turns encryption on for a first-time user before anything is synced.
-		const encryption = await commands.prepareSyncEncryption({
-			apiBaseUrl: import.meta.env.VITE_BETTER_AUTH_BASE_URL,
-			sessionToken,
-		});
+		const encryption = await commands.prepareSyncEncryption(getSyncServer(sessionToken));
 		if (encryption.status === 'error') {
 			console.error('Could not prepare end-to-end encryption:', encryption.error);
 		}

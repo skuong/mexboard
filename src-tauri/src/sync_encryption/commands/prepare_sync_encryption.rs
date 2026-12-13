@@ -1,4 +1,4 @@
-use tauri::{command, AppHandle, Manager};
+use tauri::{command, AppHandle, Emitter, Manager};
 
 use crate::sync_encryption::key_storage::{delete_sync_key, load_sync_key, save_sync_key};
 use crate::sync_encryption::server_api::SyncServer;
@@ -32,6 +32,8 @@ pub async fn prepare_sync_encryption(
         let key_id = server.turn_on_encryption_if_off(&new_key.key_id()).await?;
         if key_id == new_key.key_id() {
             state.set_local_key(Some(new_key));
+            // Lets the window explain, once, that clips are now encrypted.
+            let _ = app.emit("sync-encryption::turned-on-here", ());
         } else {
             delete_sync_key().map_err(|error| error.to_string())?;
         }
