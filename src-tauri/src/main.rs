@@ -76,6 +76,7 @@ fn main() {
         .manage(shortcuts::RegisteredShortcuts::default())
         .manage(paste_sequence::PasteSequence::default())
         .manage(WebSocketState::default())
+        .manage(sync_encryption::SyncEncryptionState::default())
         .setup(move |app| {
             cli::handle_cli_args(app, None);
             commands::init_keyring()?;

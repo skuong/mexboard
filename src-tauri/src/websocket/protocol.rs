@@ -1,0 +1,51 @@
+//! The JSON sync protocol (see the server's sync-protocol.ts).
+
+use serde::Deserialize;
+use serde_json::json;
+
+use crate::sync_encryption::server_api::KeyRequest;
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SyncedClip {
+    /// The clip's text, or a sealed clip when `encrypted` is true.
+    pub content: String,
+    #[serde(default)]
+    pub encrypted: bool,
+    pub created_at: i64,
+}
+
+#[derive(Deserialize)]
+#[serde(tag = "type", rename_all = "kebab-case")]
+pub enum ServerMessage {
+    Clip {
+        clip: SyncedClip,
+    },
+    /// Clips that arrived while this device was away, oldest first.
+    Backlog {
+        clips: Vec<SyncedClip>,
+    },
+    /// The account's sync key id, or null when encryption is off.
+    Encryption {
+        #[serde(rename = "keyId")]
+        key_id: Option<String>,
+    },
+    ClipRejected {
+        reason: String,
+    },
+    KeyRequest {
+        request: KeyRequest,
+    },
+    KeyRequestClosed {
+        id: String,
+    },
+}
+
+pub fn clip_frame(content: &str, encrypted: bool) -> String {
+    json!({ "type": "clip", "content": content, "encrypted": encrypted }).to_string()
+}
+
+/// Asks for the clips sent since this time, in milliseconds since the epoch.
+pub fn hello_frame(since: i64) -> String {
+    json!({ "type": "hello", "since": since }).to_string()
+}

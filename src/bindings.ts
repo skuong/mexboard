@@ -86,12 +86,54 @@ export const commands = {
 	deleteSessionToken: () => typedError<null, string>(__TAURI_INVOKE("delete_session_token")),
 	isWebsocketConnected: () => typedError<boolean, string>(__TAURI_INVOKE("is_websocket_connected")),
 	/**
-	 *  Connects to the sync server, replacing any existing connection. Text
-	 *  received from it is saved to the history.
+	 *  Connects to the sync server (`server_url` is its ws:// or wss:// base),
+	 *  replacing any existing connection. Uses the JSON protocol and says this
+	 *  app can open end-to-end encrypted clips.
 	 */
-	connectWebsocket: (urlString: string, bearerToken: string) => typedError<null, string>(__TAURI_INVOKE("connect_websocket", { urlString, bearerToken })),
+	connectWebsocket: (serverUrl: string, bearerToken: string) => typedError<null, string>(__TAURI_INVOKE("connect_websocket", { serverUrl, bearerToken })),
 	disconnectWebsocket: () => typedError<null, string>(__TAURI_INVOKE("disconnect_websocket")),
+	/**
+	 *  Shares text with the user's other devices, sealed when encryption is on.
+	 *  Nothing is sent while this device waits for approval: the server would
+	 *  refuse plain text, and the device has no key to seal with.
+	 */
 	sendTextViaWebsocket: (message: string) => typedError<null, string>(__TAURI_INVOKE("send_text_via_websocket", { message })),
+	/**
+	 *  Run after signing in, before connecting to sync. Encryption is on by
+	 *  default: on first use, with no key in the keyring, this device makes a
+	 *  random key and turns encryption on. If another device already did, the
+	 *  new key is dropped and this device needs approval instead.
+	 */
+	prepareSyncEncryption: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("prepare_sync_encryption", { server })),
+	getSyncEncryptionStatus: () => __TAURI_INVOKE<SyncEncryptionStatus>("get_sync_encryption_status"),
+	/**
+	 *  Asks the user's other devices for the sync key, with a fresh one-time key
+	 *  pair. Replaces any request this device was already waiting on.
+	 */
+	askForSyncKey: (server: SyncServer, deviceName: string) => typedError<WaitingForApproval, string>(__TAURI_INVOKE("ask_for_sync_key", { server, deviceName })),
+	/**
+	 *  Checks whether the request was answered. On approval the key is opened,
+	 *  checked against the account's key id and saved in the keyring.
+	 */
+	checkSyncKeyRequest: (server: SyncServer) => typedError<KeyRequestOutcome, string>(__TAURI_INVOKE("check_sync_key_request", { server })),
+	listSyncKeyRequests: (server: SyncServer) => typedError<KeyRequestPrompt[], string>(__TAURI_INVOKE("list_sync_key_requests", { server })),
+	/**
+	 *  Seals this device's key to the requesting device's public key. The request
+	 *  is fetched again, and its code must still be the one the user compared, so
+	 *  the server can't swap the public key between showing and approving.
+	 */
+	approveSyncKeyRequest: (server: SyncServer, requestId: string, pairingCodeShown: string) => typedError<null, string>(__TAURI_INVOKE("approve_sync_key_request", { server, requestId, pairingCodeShown })),
+	denySyncKeyRequest: (server: SyncServer, requestId: string) => typedError<null, string>(__TAURI_INVOKE("deny_sync_key_request", { server, requestId })),
+	/**
+	 *  Starts over with a new key, for when no device with the old one is left,
+	 *  or one was lost. Every other device then needs approval again.
+	 */
+	resetSyncKey: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("reset_sync_key", { server })),
+	/**
+	 *  Turns encryption off for the account. The key stays in the keyring, so the
+	 *  next start doesn't turn it back on.
+	 */
+	turnOffSyncEncryption: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("turn_off_sync_encryption", { server })),
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
 	/**  One page of the history items whose text contains every word of `query`. */
 	searchClipboardItems: (query: string, limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("search_clipboard_items", { query, limit, offset })),
@@ -184,6 +226,18 @@ export type GlobalShortcutAction =
 /**  Pastes the next older history item, starting from the newest. */
 "pasteHistoryInOrder";
 
+export type KeyRequestOutcome = "waiting" | "approved" | "denied" | 
+/**  Expired, or answered by a request this device no longer waits on. */
+"ended";
+
+/**  A new device asking for the key, as this device shows it for approval. */
+export type KeyRequestPrompt = {
+	id: string,
+	deviceName: string,
+	pairingCode: string,
+	expiresAt: number | null,
+};
+
 /**
  *  What can go wrong when talking to KLIPY. Sent to the frontend tagged by
  *  `kind`, so the GIF tab can show a message that fits.
@@ -196,6 +250,24 @@ export type PastePermission =
 "notNeeded" | "granted" | 
 /**  macOS: Mexboard isn't allowed under Privacy & Security > Accessibility. */
 "missing";
+
+/**  What the app shows about encryption. */
+export type SyncEncryptionStatus = 
+/**  Not known yet: the app hasn't reached the server. */
+{ state: "unknown" } | { state: "off" } | 
+/**
+ *  Clips are sealed with this key. `securityCode` is its id, shown in
+ *  groups so the user can compare it across devices.
+ */
+{ state: "on"; securityCode: string } | 
+/**  The account is encrypted but this device has no key yet. */
+{ state: "needs-approval" };
+
+/**  Where the sync server is and how to sign in to it, passed in by the app. */
+export type SyncServer = {
+	apiBaseUrl: string,
+	sessionToken: string,
+};
 
 /**  One brand in theSVG's catalog, as shown in the Icons tab. */
 export type ThesvgIcon = {
@@ -212,6 +284,12 @@ export type ThesvgIcon = {
 	guidelinesUrl: string | null,
 	/**  Variant names such as "default", "mono" or "wordmarkLight". */
 	variants: string[],
+};
+
+/**  What this device shows while it waits for another device to approve it. */
+export type WaitingForApproval = {
+	pairingCode: string,
+	expiresAt: number | null,
 };
 
 /* Tauri Specta runtime */

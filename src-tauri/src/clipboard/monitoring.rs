@@ -2,6 +2,7 @@ use crate::clipboard::{record_copied_image, record_copied_text, ClipboardManager
 use crate::crypto;
 use crate::database::Database;
 use crate::paste_sequence::{Observed, PasteSequence};
+use crate::sync_encryption::SyncEncryptionState;
 use crate::websocket::{send_text_via_websocket, WebSocketState};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
@@ -53,8 +54,12 @@ async fn poll_once(app: &AppHandle) {
         Ok(Some(text)) => match record_copied_text(text.clone(), &database) {
             // Only share new text: re-copies are already on the other side.
             Ok(Recorded::Added) => {
-                if let Err(error) =
-                    send_text_via_websocket(app.state::<WebSocketState>(), text).await
+                if let Err(error) = send_text_via_websocket(
+                    app.state::<WebSocketState>(),
+                    app.state::<SyncEncryptionState>(),
+                    text,
+                )
+                .await
                 {
                     log::debug!("Did not share copied text: {error}");
                 }
