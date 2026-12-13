@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { commands, type WaitingForApproval } from '@/bindings';
+import { useSyncKeyRequestChecks } from '@/features/sync-encryption/hooks/use-sync-key-request-checks';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 import { getDeviceName } from '@/features/sync-encryption/lib/get-device-name';
 import { toErrorMessage } from '@/features/sync-encryption/lib/to-error-message';
-
-const CHECK_EVERY_MS = 3000;
 
 export type SyncKeyRequest = {
 	request: WaitingForApproval | null;
@@ -14,9 +13,10 @@ export type SyncKeyRequest = {
 };
 
 /**
- * Asks the user's other devices for the sync key and checks every few
- * seconds whether one of them approved. On approval the Rust side saves the
- * key and reports the new status, which closes the waiting screen.
+ * Asks the user's other devices for the sync key, once. If this device is
+ * already waiting on a request that hasn't expired, that one is shown again
+ * instead of sending a new one, so reopening the screen doesn't prompt the
+ * other devices a second time. A new request is only sent when the user asks.
  */
 export function useSyncKeyRequest(): SyncKeyRequest {
 	const server = useSyncServer();
@@ -32,20 +32,29 @@ export function useSyncKeyRequest(): SyncKeyRequest {
 	}, [server]);
 
 	useEffect(() => {
-		void ask();
-	}, [ask]);
+		if (!server) return;
+		let cancelled = false;
+		void (async () => {
+			const waiting = await commands.currentSyncKeyRequest();
+			if (cancelled) return;
+			if (waiting)
+				setRequest({ pairingCode: waiting.pairingCode, expiresAt: waiting.expiresAt ?? 0 });
+			else await ask();
+		})();
+		return () => {
+			cancelled = true;
+		};
+	}, [server, ask]);
 
-	useEffect(() => {
-		if (!server || !request) return;
-		const timer = setInterval(async () => {
-			const result = await commands.checkSyncKeyRequest(server);
-			if (result.status === 'error') return setProblem(toErrorMessage(result.error));
-			if (result.data === 'waiting' || result.data === 'approved') return;
+	useSyncKeyRequestChecks(
+		server,
+		request,
+		(reason) => {
 			setRequest(null);
-			setProblem(result.data === 'denied' ? 'The request was denied.' : 'The request expired.');
-		}, CHECK_EVERY_MS);
-		return () => clearInterval(timer);
-	}, [server, request]);
+			setProblem(reason);
+		},
+		setProblem,
+	);
 
 	return { request, problem, askAgain: () => void ask() };
 }

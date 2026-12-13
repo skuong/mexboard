@@ -112,8 +112,17 @@ export const commands = {
 	 */
 	askForSyncKey: (server: SyncServer, deviceName: string) => typedError<WaitingForApproval, string>(__TAURI_INVOKE("ask_for_sync_key", { server, deviceName })),
 	/**
+	 *  The request this device is still waiting on, if it hasn't expired, so
+	 *  reopening the settings shows it again instead of asking a second time.
+	 */
+	currentSyncKeyRequest: () => __TAURI_INVOKE<{
+	pairingCode: string,
+	expiresAt: number | null,
+} | null>("current_sync_key_request"),
+	/**
 	 *  Checks whether the request was answered. On approval the key is opened,
-	 *  checked against the account's key id and saved in the keyring.
+	 *  checked against the account's key id and saved in the keyring. The request
+	 *  stays in place while the check runs, so two checks at once can't lose it.
 	 */
 	checkSyncKeyRequest: (server: SyncServer) => typedError<KeyRequestOutcome, string>(__TAURI_INVOKE("check_sync_key_request", { server })),
 	listSyncKeyRequests: (server: SyncServer) => typedError<KeyRequestPrompt[], string>(__TAURI_INVOKE("list_sync_key_requests", { server })),

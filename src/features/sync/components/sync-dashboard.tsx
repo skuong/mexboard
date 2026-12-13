@@ -4,6 +4,7 @@ import { authClient } from '@/features/auth/lib/better-auth-client';
 import { RectangularProfileCard } from '@/features/profile/components/rectangular-profile-card';
 import { ManageSubscriptionButton } from '@/features/subscription/components/manage-subscription-button';
 import { PricingAndPlans } from '@/features/subscription/components/pricing-and-plans';
+import { AutoConnectSetting } from '@/features/sync/components/auto-connect-setting';
 import { ConnectToServerButton } from '@/features/sync/components/connect-to-server-button';
 import { EncryptionSettingsSection } from '@/features/sync-encryption/components/encryption-settings-section';
 
@@ -48,6 +49,10 @@ export function SyncDashboard() {
 
 					<div>
 						<ConnectToServerButton />
+					</div>
+
+					<div className="w-full max-w-md">
+						<AutoConnectSetting />
 					</div>
 
 					<div className="w-full max-w-md">

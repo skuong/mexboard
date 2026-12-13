@@ -29,7 +29,14 @@ impl KeyRequestPrompt {
 
 #[command]
 #[specta::specta]
-pub async fn list_sync_key_requests(server: SyncServer) -> Result<Vec<KeyRequestPrompt>, String> {
+pub async fn list_sync_key_requests(
+    state: State<'_, SyncEncryptionState>,
+    server: SyncServer,
+) -> Result<Vec<KeyRequestPrompt>, String> {
+    // Only a device that holds the key can approve, so others show nothing.
+    if state.usable_key().is_none() {
+        return Ok(Vec::new());
+    }
     let requests = server.list_key_requests().await?;
     Ok(requests
         .iter()

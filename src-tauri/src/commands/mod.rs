@@ -65,6 +65,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         prepare_sync_encryption,
         get_sync_encryption_status,
         ask_for_sync_key,
+        current_sync_key_request,
         check_sync_key_request,
         list_sync_key_requests,
         approve_sync_key_request,
