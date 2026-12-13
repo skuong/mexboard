@@ -41,7 +41,9 @@ if (!tryGit('merge', '--no-ff', '--no-commit', 'origin/main')) {
 
 	if (otherConflicts.length > 0) {
 		git('merge', '--abort');
-		console.error(`Merge main into beta by hand; these files conflict:\n${otherConflicts.join('\n')}`);
+		console.error(
+			`Merge main into beta by hand; these files conflict:\n${otherConflicts.join('\n')}`,
+		);
 		process.exit(1);
 	}
 
