@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { commands, type WaitingForApproval } from '@/bindings';
 import { useSyncKeyRequestChecks } from '@/features/sync-encryption/hooks/use-sync-key-request-checks';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
-import { getDeviceName } from '@/features/sync-encryption/lib/get-device-name';
 import { toErrorMessage } from '@/features/sync-encryption/lib/to-error-message';
 
 export type SyncKeyRequest = {
@@ -26,7 +25,7 @@ export function useSyncKeyRequest(): SyncKeyRequest {
 	const ask = useCallback(async () => {
 		if (!server) return;
 		setProblem(null);
-		const result = await commands.askForSyncKey(server, await getDeviceName());
+		const result = await commands.askForSyncKey(server);
 		if (result.status === 'ok') setRequest(result.data);
 		else setProblem(toErrorMessage(result.error));
 	}, [server]);

@@ -5,6 +5,7 @@
 
 pub mod base64url;
 pub mod commands;
+pub mod device_name;
 pub mod error;
 pub mod key_storage;
 pub mod key_transfer;
