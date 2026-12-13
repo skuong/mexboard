@@ -14,6 +14,7 @@ mod paste_sequence;
 mod schema;
 mod settings;
 mod shortcuts;
+mod sync_encryption;
 mod system_theme;
 mod tray;
 mod utils;
