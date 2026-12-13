@@ -1,3 +1,11 @@
+# [1.38.0](https://github.com/skuong/mexboard/compare/v1.37.0...v1.38.0) (2026-12-13)
+
+
+### Features
+
+* **sync:** add end-to-end encryption primitives ([dbbbd89](https://github.com/skuong/mexboard/commit/dbbbd89fb4ed56ff8d2319e8bf1c2dcef9824adc))
+* **sync:** seal synced clips and turn encryption on by default ([2ac775e](https://github.com/skuong/mexboard/commit/2ac775e32f499abe32a023766ed2e6611bdf1e2d))
+
 # [1.38.0-beta.1](https://github.com/skuong/mexboard/compare/v1.37.0...v1.38.0-beta.1) (2026-12-13)
 
 
