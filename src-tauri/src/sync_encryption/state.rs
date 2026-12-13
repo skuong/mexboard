@@ -19,6 +19,9 @@ pub enum AccountEncryption {
 pub struct PendingKeyRequest {
     pub id: String,
     pub secret: KeyRequestSecret,
+    pub pairing_code: String,
+    /// Milliseconds since the Unix epoch, as the server sent it.
+    pub expires_at: f64,
 }
 
 /// This device's encryption state, shared as Tauri state.
@@ -60,7 +63,26 @@ impl SyncEncryptionState {
         *self.pending_request.lock().unwrap() = request;
     }
 
-    pub fn take_pending_request(&self) -> Option<PendingKeyRequest> {
-        self.pending_request.lock().unwrap().take()
+    /// The waiting request's id, code and expiry, without the secret.
+    pub fn pending_request_summary(&self) -> Option<(String, String, f64)> {
+        let pending = self.pending_request.lock().unwrap();
+        pending.as_ref().map(|request| {
+            (
+                request.id.clone(),
+                request.pairing_code.clone(),
+                request.expires_at,
+            )
+        })
+    }
+
+    /// Takes the waiting request, but only if it is still the one with this
+    /// id: an answer to a request this device replaced is ignored.
+    pub fn take_pending_request(&self, id: &str) -> Option<PendingKeyRequest> {
+        let mut pending = self.pending_request.lock().unwrap();
+        if pending.as_ref().is_some_and(|request| request.id == id) {
+            pending.take()
+        } else {
+            None
+        }
     }
 }

@@ -19,6 +19,8 @@ pub mod sync_key;
 #[cfg(test)]
 mod behaviour_tests;
 #[cfg(test)]
+mod pending_request_tests;
+#[cfg(test)]
 mod test_vectors;
 
 pub use error::SyncEncryptionError;
