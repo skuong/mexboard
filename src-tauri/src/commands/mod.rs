@@ -18,6 +18,7 @@ use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
 use crate::icons::thesvg::*;
 use crate::klipy::*;
+use crate::sync_encryption::commands::*;
 use crate::system_theme::*;
 use crate::websocket::*;
 use crate::window::*;
@@ -61,6 +62,15 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         connect_websocket,
         disconnect_websocket,
         send_text_via_websocket,
+        prepare_sync_encryption,
+        get_sync_encryption_status,
+        ask_for_sync_key,
+        check_sync_key_request,
+        list_sync_key_requests,
+        approve_sync_key_request,
+        deny_sync_key_request,
+        reset_sync_key,
+        turn_off_sync_encryption,
         // Start: Database
         get_all_clipboard_items,
         search_clipboard_items,

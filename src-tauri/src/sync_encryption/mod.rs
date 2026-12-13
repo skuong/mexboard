@@ -4,11 +4,16 @@
 //! against test-vectors.json.
 
 pub mod base64url;
+pub mod commands;
 pub mod error;
 pub mod key_storage;
 pub mod key_transfer;
 pub mod pairing_code;
 pub mod sealed_clip;
+pub mod server_api;
+pub mod server_key_requests;
+pub mod state;
+pub mod status;
 pub mod sync_key;
 
 #[cfg(test)]
@@ -17,4 +22,5 @@ mod behaviour_tests;
 mod test_vectors;
 
 pub use error::SyncEncryptionError;
+pub use state::SyncEncryptionState;
 pub use sync_key::SyncKey;

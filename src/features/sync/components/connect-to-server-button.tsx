@@ -28,9 +28,18 @@ export function ConnectToServerButton() {
 	const handleConnectWebsocket = async () => {
 		setIsConnecting(true);
 
+		const sessionToken = session?.session.token ?? '';
+		// Turns encryption on for a first-time user before anything is synced.
+		const encryption = await commands.prepareSyncEncryption({
+			apiBaseUrl: import.meta.env.VITE_BETTER_AUTH_BASE_URL,
+			sessionToken,
+		});
+		if (encryption.status === 'error') {
+			console.error('Could not prepare end-to-end encryption:', encryption.error);
+		}
 		const result = await commands.connectWebsocket(
-			`${import.meta.env.VITE_WEBSOCKET_BASE_URL}/ws/${session?.session.userId}`,
-			session?.session.token ?? '',
+			import.meta.env.VITE_WEBSOCKET_BASE_URL,
+			sessionToken,
 		);
 		if (result.status === 'ok') {
 			setIsConnected(true);
