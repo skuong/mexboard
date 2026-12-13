@@ -25,9 +25,12 @@ fn refuses_a_clip_sealed_with_another_key() {
 #[test]
 fn refuses_a_clip_that_was_changed() {
     let key = SyncKey::generate();
-    let mut sealed = seal_clip(&key, "secret").unwrap();
-    let last = sealed.pop().unwrap();
-    sealed.push(if last == 'A' { 'B' } else { 'A' });
+    let sealed = seal_clip(&key, "secret").unwrap();
+    // Change a character inside the tag, not the last one: the last character
+    // carries spare bits, so changing it can make the text not decode at all.
+    let position = sealed.len() - 5;
+    let changed = if &sealed[position..=position] == "A" { "B" } else { "A" };
+    let sealed = format!("{}{}{}", &sealed[..position], changed, &sealed[position + 1..]);
     assert_eq!(
         open_clip(&key, &sealed),
         Err(SyncEncryptionError::CannotOpen)

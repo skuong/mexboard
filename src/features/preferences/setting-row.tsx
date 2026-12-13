@@ -5,7 +5,7 @@ export function SettingRow({
 }: {
 	label: string;
 	description?: string;
-	children: React.ReactNode;
+	children?: React.ReactNode;
 }) {
 	return (
 		<div className="flex items-center justify-between py-2">

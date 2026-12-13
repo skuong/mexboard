@@ -5,6 +5,7 @@ import { RectangularProfileCard } from '@/features/profile/components/rectangula
 import { ManageSubscriptionButton } from '@/features/subscription/components/manage-subscription-button';
 import { PricingAndPlans } from '@/features/subscription/components/pricing-and-plans';
 import { ConnectToServerButton } from '@/features/sync/components/connect-to-server-button';
+import { EncryptionSettingsSection } from '@/features/sync-encryption/components/encryption-settings-section';
 
 export function SyncDashboard() {
 	const { data: session } = authClient.useSession();
@@ -47,6 +48,10 @@ export function SyncDashboard() {
 
 					<div>
 						<ConnectToServerButton />
+					</div>
+
+					<div className="w-full max-w-md">
+						<EncryptionSettingsSection />
 					</div>
 
 					<div className="mt-4">
