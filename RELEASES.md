@@ -178,6 +178,10 @@ The project follows [Semantic Versioning](https://semver.org/):
 
 Starting version: `0.1.0` (initial development)
 
+### Beta Versions
+
+Betas are numbered after the newest stable release: after `1.37.0`, a `feat:` on beta makes `1.38.0-beta.1` and a `fix:` makes `1.37.1-beta.1`. semantic-release can only see releases that the beta branch contains, so after each stable release the **Merge main into beta** job (`scripts/merge-main-into-beta.js`) merges main back into beta. Version files and `CHANGELOG.md` keep beta's copy; any other conflict stops the job, and main has to be merged into beta by hand before the next beta.
+
 ## Additional Resources
 
 - [Conventional Commits](https://www.conventionalcommits.org/)
