@@ -161,6 +161,12 @@ export const commands = {
 	 *  start doesn't turn encryption back on.
 	 */
 	turnOffSyncEncryption: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("turn_off_sync_encryption", { server })),
+	/**
+	 *  Adds this computer to the account's device list, or updates its entry,
+	 *  with its name and the sync key it holds. Run after connecting and whenever
+	 *  the encryption status changes.
+	 */
+	registerThisDevice: (server: SyncServer) => typedError<null, string>(__TAURI_INVOKE("register_this_device", { server })),
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
 	/**  One page of the history items whose text contains every word of `query`. */
 	searchClipboardItems: (query: string, limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("search_clipboard_items", { query, limit, offset })),

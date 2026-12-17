@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { initializeBetterAuth } from '@/features/auth/lib/initialize-better-auth';
 import { ClipboardTab } from '@/features/clipboard/components/clipboard-tab';
 import { useContextMenu } from '@/features/context-menu/hooks/use-context-menu';
+import { useThisDeviceRegistration } from '@/features/devices/hooks/use-this-device-registration';
 import { useAutoConnectSync } from '@/features/sync/hooks/use-auto-connect-sync';
 import { SyncEncryptionDialogs } from '@/features/sync-encryption/components/sync-encryption-dialogs';
 import { AddOnTabsContent } from '@/features/tab/components/add-on-tabs-content';
@@ -28,6 +29,7 @@ function RouteComponent() {
 
 	useContextMenu();
 	useAutoConnectSync();
+	useThisDeviceRegistration();
 	return (
 		<div className="h-full relative">
 			<Tabs
