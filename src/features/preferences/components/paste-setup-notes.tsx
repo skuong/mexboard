@@ -28,7 +28,7 @@ export function PasteSetupNotes() {
 
 	if (permission === 'missing') {
 		return (
-			<div className="mt-3 rounded-xl border border-border p-3 flex flex-col gap-2">
+			<div className="flex flex-col gap-2 rounded-4xl border bg-card p-3">
 				<p className="text-xs text-muted-foreground">
 					To paste into other apps, allow Mexboard under Privacy &amp; Security &gt; Accessibility.
 				</p>
@@ -41,7 +41,7 @@ export function PasteSetupNotes() {
 
 	if (isWayland) {
 		return (
-			<p className="mt-3 text-xs text-muted-foreground">
+			<p className="px-1 text-xs text-muted-foreground">
 				Wayland doesn&apos;t let apps set shortcuts that work everywhere. Add custom shortcuts in
 				your desktop&apos;s keyboard settings that run <code>mexboard show</code> and{' '}
 				<code>mexboard paste-next</code>.

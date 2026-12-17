@@ -2,11 +2,10 @@ import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
-import { SettingRow } from '@/features/preferences/setting-row';
+import { SettingsGroup } from '@/features/preferences/components/settings-group';
+import { SettingsRow } from '@/features/preferences/components/settings-row';
 import { ConfirmDialog } from '@/features/sync-encryption/components/confirm-dialog';
-import { EncryptionSectionTitle } from '@/features/sync-encryption/components/encryption-section-title';
 import { PairingCode } from '@/features/sync-encryption/components/pairing-code';
-import { SettingSeparator } from '@/features/sync-encryption/components/setting-separator';
 import {
 	formatMinutesAndSeconds,
 	useSecondsLeft,
@@ -26,41 +25,43 @@ export function WaitingForApprovalSection() {
 	};
 
 	return (
-		<div className="flex flex-col">
-			<EncryptionSectionTitle />
-			<p className="pt-1 pb-3 text-[11px] leading-4 text-muted-foreground">
-				Your clips are encrypted. Open Mexboard on your phone or another computer and approve this
-				one when it shows this code.
-			</p>
-			{request && <PairingCode code={request.pairingCode} />}
-			{request && !problem && (
-				<p className="flex items-center justify-center gap-1.5 py-3 text-xs text-muted-foreground">
-					<Loader2 className="size-3 animate-spin" />
-					Waiting for approval, {formatMinutesAndSeconds(secondsLeft)} left
-				</p>
-			)}
-			{problem && (
-				<div className="flex items-center justify-center gap-2 py-3 text-xs text-muted-foreground">
-					{problem}
-					<Button size="xs" variant="outline" className="cursor-pointer" onClick={askAgain}>
-						Ask again
-					</Button>
+		<>
+			<SettingsGroup>
+				<div className="flex flex-col gap-3 p-3">
+					<p className="text-sm text-muted-foreground">
+						Your clips are encrypted. Open Mexboard on your phone or another computer and approve
+						this one when it shows this code.
+					</p>
+					{request && <PairingCode code={request.pairingCode} />}
+					{request && !problem && (
+						<p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+							<Loader2 className="size-3 animate-spin" />
+							Waiting for approval, {formatMinutesAndSeconds(secondsLeft)} left
+						</p>
+					)}
+					{problem && (
+						<div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
+							{problem}
+							<Button size="xs" variant="outline" className="cursor-pointer" onClick={askAgain}>
+								Ask again
+							</Button>
+						</div>
+					)}
 				</div>
-			)}
-			<SettingSeparator />
-			<SettingRow
-				label="No other devices?"
-				description="Reset the key. Clips sent before can't be opened."
-			>
-				<Button
-					size="sm"
-					variant="destructive"
-					className="cursor-pointer"
-					onClick={() => setIsResetDialogOpen(true)}
+				<SettingsRow
+					label="No other devices?"
+					description="Reset the key. Clips sent before can't be opened."
 				>
-					Reset
-				</Button>
-			</SettingRow>
+					<Button
+						size="sm"
+						variant="destructive"
+						className="cursor-pointer"
+						onClick={() => setIsResetDialogOpen(true)}
+					>
+						Reset
+					</Button>
+				</SettingsRow>
+			</SettingsGroup>
 			<ConfirmDialog
 				isOpen={isResetDialogOpen}
 				onClose={() => setIsResetDialogOpen(false)}
@@ -69,6 +70,6 @@ export function WaitingForApprovalSection() {
 				confirmLabel="Reset key"
 				onConfirm={resetKey}
 			/>
-		</div>
+		</>
 	);
 }

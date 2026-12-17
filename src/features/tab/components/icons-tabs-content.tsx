@@ -4,7 +4,6 @@ import { IconProviderPicker } from '@/features/icons/components/icon-provider-pi
 import { IconSearchBox } from '@/features/icons/components/icon-search-box';
 import { useIconPreferencesStore } from '@/features/icons/stores/icon-preferences-store';
 import { useRecentIconsStore } from '@/features/icons/stores/recent-icons-store';
-import { SettingsSheet } from '@/features/preferences/components/settings-sheet';
 
 // Each provider's icons load only when that provider is shown.
 const LucideIconPane = lazy(() => import('@/features/icons/components/lucide-icon-pane'));
@@ -15,7 +14,6 @@ export function IconsTabsContent() {
 		<TabsContent value="icons" className="flex min-h-0 flex-col overflow-hidden data-hidden:hidden">
 			<header className="flex items-center gap-2 px-4 pt-3 pb-3">
 				<IconSearchBox className="flex-1 min-w-0" />
-				<SettingsSheet />
 			</header>
 
 			<IconProviderPicker />

@@ -10,10 +10,12 @@ export function SecurityCode({
 	description?: string;
 }) {
 	return (
-		<div className="py-2">
-			<div className="text-[13px] font-medium">Security code</div>
-			<div className="mb-1.5 text-[11px] text-muted-foreground">{description}</div>
-			<div className="rounded-4xl bg-muted px-2.5 py-2 text-center font-mono text-[13px] tracking-wide">
+		<div className="flex flex-col gap-2 px-3 py-2.5">
+			<div className="flex flex-col gap-0.5">
+				<span className="text-sm">Security code</span>
+				<span className="text-xs text-muted-foreground">{description}</span>
+			</div>
+			<div className="rounded-3xl bg-muted px-2.5 py-2 text-center font-mono text-sm tracking-wide">
 				{code}
 			</div>
 		</div>

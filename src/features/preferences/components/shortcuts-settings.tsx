@@ -4,33 +4,26 @@ import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { HOTKEY_ACTIONS, type HotkeyAction } from '@/features/hotkey/hotkey-actions';
 import { HotkeyRow } from '@/features/preferences/components/hotkey-row';
 import { PasteSetupNotes } from '@/features/preferences/components/paste-setup-notes';
+import { SettingsGroup } from '@/features/preferences/components/settings-group';
 
-export function HotkeysSettings() {
-	const {
-		hotkeys,
-		setHotkey: onSetHotkey,
-		resetHotkey: onResetHotkey,
-		resetAll,
-		error,
-		clearError,
-	} = useHotkeysConfig();
-
+export function ShortcutsSettings() {
+	const { hotkeys, setHotkey, resetHotkey, resetAll, error, clearError } = useHotkeysConfig();
 	const [recordingAction, setRecordingAction] = useState<HotkeyAction | null>(null);
 
 	return (
-		<div className="py-2">
-			<div className="flex items-center justify-between mb-2">
-				<span className="text-sm font-medium text-foreground">Keyboard shortcuts</span>
-
-				<Button
-					onClick={resetAll}
-					className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-				>
-					Reset all
-				</Button>
-			</div>
-
-			<div className="rounded-xl border border-border overflow-hidden divide-y divide-border/60">
+		<>
+			<SettingsGroup
+				title="Keyboard shortcuts"
+				footer={
+					error ? (
+						<span role="alert" className="text-destructive">
+							{error.message}
+						</span>
+					) : (
+						'Click a shortcut, then press the new keys.'
+					)
+				}
+			>
 				{HOTKEY_ACTIONS.map((action) => (
 					<HotkeyRow
 						key={action}
@@ -42,19 +35,17 @@ export function HotkeysSettings() {
 							setRecordingAction(action);
 						}}
 						onStopRecording={() => setRecordingAction(null)}
-						onSetHotkey={onSetHotkey}
-						onResetHotkey={onResetHotkey}
+						onSetHotkey={setHotkey}
+						onResetHotkey={resetHotkey}
 					/>
 				))}
-			</div>
+			</SettingsGroup>
 
-			{error && (
-				<p role="alert" className="mt-2 text-xs text-destructive">
-					{error.message}
-				</p>
-			)}
+			<Button variant="outline" size="sm" onClick={resetAll} className="self-start cursor-pointer">
+				Reset all shortcuts
+			</Button>
 
 			<PasteSetupNotes />
-		</div>
+		</>
 	);
 }

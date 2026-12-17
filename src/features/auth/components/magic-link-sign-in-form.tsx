@@ -1,97 +1,53 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { GalleryVerticalEnd, Loader2 } from 'lucide-react';
-import { useState } from 'react';
+import { Loader2 } from 'lucide-react';
 import { Controller, useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Field, FieldError } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-
-import { authClient } from '@/features/auth/lib/better-auth-client';
+import { sendMagicLink } from '@/features/auth/lib/send-magic-link';
 import {
 	type MagicLinkSignInSchema,
 	magicLinkSignInSchema,
 } from '@/features/auth/schema/magic-link-sign-in-schema';
-import { cn } from '@/lib/utils';
 
-export function MagicLinkSignInForm({ className, ...props }: React.ComponentProps<'div'>) {
+/** Asks for an email and sends a sign-in link to it. */
+export function MagicLinkSignInForm({ onLinkSent }: { onLinkSent: (email: string) => void }) {
 	const form = useForm<MagicLinkSignInSchema>({
 		resolver: zodResolver(magicLinkSignInSchema),
-		defaultValues: {
-			email: '',
-		},
+		defaultValues: { email: '' },
 	});
 
-	const [isSubmitting, setIsSubmitting] = useState(false);
-
-	const onSubmit = async (values: MagicLinkSignInSchema) => {
+	const onSubmit = async ({ email }: MagicLinkSignInSchema) => {
 		try {
-			setIsSubmitting(true);
-
-			const { data, error } = await authClient.signIn.magicLink(
-				{
-					email: values.email,
-					callbackURL: `${import.meta.env.VITE_TAURI_APP_SCHEME}://api/auth/`,
-				},
-				{
-					headers: {
-						platform: 'desktop',
-					},
-				},
-			);
-
-			if (error) {
-				throw error;
-			}
-
-			console.log('magic link status:', data.status);
-
-			form.reset();
-		} finally {
-			setIsSubmitting(false);
+			await sendMagicLink(email);
+			onLinkSent(email);
+		} catch (error) {
+			form.setError('email', { message: error instanceof Error ? error.message : String(error) });
 		}
 	};
 
 	return (
-		<div className={cn('flex flex-col gap-6', className)} {...props}>
-			<form onSubmit={form.handleSubmit(onSubmit)}>
-				<FieldGroup>
-					<div className="flex flex-col items-center gap-2 text-center">
-						<a href="https://mexboard.com" className="flex flex-col items-center gap-2 font-medium">
-							<div className="flex size-8 items-center justify-center rounded-md">
-								<GalleryVerticalEnd className="size-6" />
-							</div>
-							<span className="sr-only">Mexboard Connect</span>
-						</a>
-
-						<h1 className="text-xl font-bold">Sign in to Mexboard</h1>
-					</div>
-
-					<Controller
-						name="email"
-						control={form.control}
-						render={({ field, fieldState }) => (
-							<Field data-invalid={fieldState.invalid}>
-								<FieldLabel htmlFor="email">Email</FieldLabel>
-								<Input {...field} id="email" type="email" placeholder="m@example.com" />
-								{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-							</Field>
-						)}
-					/>
-
-					<Field>
-						<Button type="submit" className="flex gap-2 cursor-pointer" disabled={isSubmitting}>
-							{isSubmitting && <Loader2 className="size-4 animate-spin" />}
-							<div>Send a login link</div>
-						</Button>
+		<form onSubmit={form.handleSubmit(onSubmit)} className="flex w-full flex-col gap-3">
+			<Controller
+				name="email"
+				control={form.control}
+				render={({ field, fieldState }) => (
+					<Field data-invalid={fieldState.invalid}>
+						<Input
+							{...field}
+							type="email"
+							placeholder="Email"
+							aria-label="Email"
+							autoComplete="email"
+						/>
+						{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 					</Field>
-				</FieldGroup>
-			</form>
-
-			<FieldDescription className="px-6 text-center">
-				By creating an account, you agree to our{' '}
-				<a href="https://mexboard.com/terms-of-service">Terms of Service</a> and{' '}
-				<a href="https://mexboard.com/privacy-policy">Privacy Policy</a>.
-			</FieldDescription>
-		</div>
+				)}
+			/>
+			<Button type="submit" className="cursor-pointer" disabled={form.formState.isSubmitting}>
+				{form.formState.isSubmitting && <Loader2 className="animate-spin" />}
+				Send sign-in link
+			</Button>
+		</form>
 	);
 }

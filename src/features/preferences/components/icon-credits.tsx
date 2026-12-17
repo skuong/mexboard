@@ -10,7 +10,7 @@ const LUCIDE_WEBSITE_URL = 'https://lucide.dev';
  */
 export function IconCredits() {
 	return (
-		<div className="flex flex-col gap-4 text-[13px]">
+		<div className="flex flex-col gap-4 text-sm">
 			<section className="space-y-1.5">
 				<h3 className="font-medium">Lucide</h3>
 				<p className="text-xs text-muted-foreground">
@@ -18,7 +18,7 @@ export function IconCredits() {
 					<ExternalLink url={LUCIDE_WEBSITE_URL}>Lucide</ExternalLink>, under the ISC license. Icons
 					that came from the Feather project are under the MIT license.
 				</p>
-				<pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded-lg bg-muted/60 p-2 text-[10px] leading-relaxed text-muted-foreground">
+				<pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded-3xl bg-muted/60 p-2 text-xs leading-relaxed text-muted-foreground">
 					{lucideLicenseText.trim()}
 				</pre>
 			</section>

@@ -8,7 +8,6 @@ import { GifSearchBox } from '@/features/klipy/components/gif-search-box';
 import { useGifFeed } from '@/features/klipy/hooks/use-gif-feed';
 import { useGifShortcuts } from '@/features/klipy/hooks/use-gif-shortcuts';
 import { useGifSearchQueryStore } from '@/features/klipy/stores/gif-search-query-store';
-import { SettingsSheet } from '@/features/preferences/components/settings-sheet';
 
 /** Trending and searchable GIFs from KLIPY. Picking one pastes it into the app underneath. */
 export function GifTab() {
@@ -35,7 +34,6 @@ export function GifTab() {
 		<>
 			<header className="flex items-center gap-2 px-4 pb-2 pt-1">
 				<GifSearchBox className="min-w-0 flex-1" />
-				<SettingsSheet />
 			</header>
 
 			{pasteError && (

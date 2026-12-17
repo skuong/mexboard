@@ -1,11 +1,10 @@
 import { useEffect, useMemo } from 'react';
-import { SettingsSheet } from '@/features/preferences/components/settings-sheet';
+import { TabsContent } from '@/components/ui/tabs';
 import { EmojiItem } from '@/features/emoji/components/emoji-item';
 import { EmojiSearchBox } from '@/features/emoji/components/emoji-search-box';
 import { EMOJI_CATEGORIES, type Emoji } from '@/features/emoji/data/emoji-data';
 import { useEmojiSearchQueryStore } from '@/features/emoji/stores/emoji-search-query-store';
 import { useEmojiStore } from '@/features/emoji/stores/emoji-store';
-import { TabsContent } from '@/components/ui/tabs';
 
 export function EmojiTabsContent() {
 	const searchQuery = useEmojiSearchQueryStore((state) => state.searchQuery);
@@ -48,7 +47,6 @@ export function EmojiTabsContent() {
 		<TabsContent value="emoji" className="flex min-h-0 flex-col overflow-hidden data-hidden:hidden">
 			<header className="flex items-center gap-2 px-4 pb-2 pt-1">
 				<EmojiSearchBox className="flex-1 min-w-0" />
-				<SettingsSheet />
 			</header>
 
 			<div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
