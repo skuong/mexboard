@@ -1,3 +1,10 @@
+## [1.38.1-beta.1](https://github.com/skuong/mexboard/compare/v1.38.0...v1.38.1-beta.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **sync-encryption:** trust the server less with encryption off and with approved keys ([ee80f10](https://github.com/skuong/mexboard/commit/ee80f1086611a9816f10751da609d73c85ce56e5))
+
 # [1.38.0](https://github.com/skuong/mexboard/compare/v1.37.0...v1.38.0) (2026-12-13)
 
 
