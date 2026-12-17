@@ -4,14 +4,14 @@ import { Button } from '@/components/ui/button';
 import { SettingsGroup } from '@/features/preferences/components/settings-group';
 import { SettingsRow } from '@/features/preferences/components/settings-row';
 import { ConfirmDialog } from '@/features/sync-encryption/components/confirm-dialog';
-import { SecurityCode } from '@/features/sync-encryption/components/security-code';
+import { EncryptionKeyRow } from '@/features/sync-encryption/components/encryption-key-row';
 import { StatusBadge } from '@/features/sync-encryption/components/status-badge';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 import { runEncryptionCommand } from '@/features/sync-encryption/lib/run-encryption-command';
 
 type PendingChange = 'reset-key' | 'turn-off' | null;
 
-export function EncryptionOnSection({ securityCode }: { securityCode: string }) {
+export function EncryptionOnSection({ keyCode }: { keyCode: string }) {
 	const server = useSyncServer();
 	const [pendingChange, setPendingChange] = useState<PendingChange>(null);
 	const closeDialog = () => setPendingChange(null);
@@ -31,7 +31,7 @@ export function EncryptionOnSection({ securityCode }: { securityCode: string }) 
 				>
 					<StatusBadge tone="good">On</StatusBadge>
 				</SettingsRow>
-				<SecurityCode code={securityCode} />
+				<EncryptionKeyRow code={keyCode} />
 				<SettingsRow
 					label="Add a device"
 					description="Sign in on it, then approve it here with its 6-digit code"

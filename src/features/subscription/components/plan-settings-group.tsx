@@ -13,12 +13,17 @@ const FOCUS_PLANS = [
 /** Sync is free. Focus is how people pay to support Mexboard. */
 export function PlanSettingsGroup() {
 	const { data: customerState } = useCustomerState();
-	const { isOpening, openCheckout, openPortal } = useSubscriptionLinks();
+	const { isOpening, problem, openCheckout, openPortal } = useSubscriptionLinks();
+	const problemNote = problem && (
+		<span role="alert" className="text-destructive">
+			{problem}
+		</span>
+	);
 	if (!customerState) return null;
 
 	if (describePlan(customerState) === 'focus') {
 		return (
-			<SettingsGroup title="Plan" footer="Thank you for supporting Mexboard.">
+			<SettingsGroup title="Plan" footer={problemNote || 'Thank you for supporting Mexboard.'}>
 				<SettingsButtonRow
 					icon={Heart}
 					label="Manage Focus plan"
@@ -33,7 +38,7 @@ export function PlanSettingsGroup() {
 	return (
 		<SettingsGroup
 			title="Support Mexboard"
-			footer="Sync stays free. Focus helps keep Mexboard going."
+			footer={problemNote || 'Sync stays free. Focus helps keep Mexboard going.'}
 		>
 			<SettingsRow icon={Heart} label="Focus plan" description="Opens checkout in your browser" />
 			{FOCUS_PLANS.map((plan) => (

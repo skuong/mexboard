@@ -6,6 +6,6 @@ export const ENCRYPTION_STATE_LABEL: Record<SyncEncryptionStatus['state'], strin
 	off: 'Off',
 	'turned-off-elsewhere': 'Paused',
 	'needs-approval': 'Needs approval',
-	'check-security-code': 'Check code',
+	'check-security-code': 'Check key',
 	unknown: 'Not connected',
 };

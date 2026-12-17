@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AboutSettings } from '@/features/preferences/components/about-settings';
 import { GeneralSettings } from '@/features/preferences/components/general-settings';
 import { ShortcutsSettings } from '@/features/preferences/components/shortcuts-settings';
+import { useCloseSettingsOnEscape } from '@/features/preferences/hooks/use-close-settings-on-escape';
 import {
 	type SettingsSection,
 	useSettingsViewStore,
@@ -21,10 +22,11 @@ const SECTIONS: { value: SettingsSection; label: string }[] = [
 
 const SECTION_CONTENT_CLASS_NAME = 'flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-3 pb-4';
 
-/** Settings fills the window and covers the tabs until the user goes back. */
+/** Settings fills the window and covers the tabs until the user goes back or presses Escape. */
 export function SettingsPage() {
 	const section = useSettingsViewStore((state) => state.section);
 	const openSection = useSettingsViewStore((state) => state.openSection);
+	useCloseSettingsOnEscape();
 
 	return (
 		<div className="fixed inset-0 z-40 flex flex-col bg-background text-foreground">
