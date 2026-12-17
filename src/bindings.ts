@@ -94,15 +94,17 @@ export const commands = {
 	disconnectWebsocket: () => typedError<null, string>(__TAURI_INVOKE("disconnect_websocket")),
 	/**
 	 *  Shares text with the user's other devices, sealed when encryption is on.
-	 *  Nothing is sent while this device waits for approval: the server would
-	 *  refuse plain text, and the device has no key to seal with.
+	 *  Nothing is sent while this device waits for approval, as it has no key to
+	 *  seal with, and plain text goes out only if the user turned encryption off
+	 *  on this device: the server saying it is off isn't enough.
 	 */
 	sendTextViaWebsocket: (message: string) => typedError<null, string>(__TAURI_INVOKE("send_text_via_websocket", { message })),
 	/**
 	 *  Run after signing in, before connecting to sync. Encryption is on by
 	 *  default: on first use, with no key in the keyring, this device makes a
 	 *  random key and turns encryption on. If another device already did, the
-	 *  new key is dropped and this device needs approval instead.
+	 *  new key is dropped and this device needs approval instead. A device that
+	 *  had a key, or that the user turned encryption off on, never makes one.
 	 */
 	prepareSyncEncryption: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("prepare_sync_encryption", { server })),
 	getSyncEncryptionStatus: () => __TAURI_INVOKE<SyncEncryptionStatus>("get_sync_encryption_status"),
@@ -121,11 +123,24 @@ export const commands = {
 	expiresAt: number | null,
 } | null>("current_sync_key_request"),
 	/**
-	 *  Checks whether the request was answered. On approval the key is opened,
-	 *  checked against the account's key id and saved in the keyring. The request
-	 *  stays in place while the check runs, so two checks at once can't lose it.
+	 *  Checks whether the request was answered. On approval the key is opened and
+	 *  checked against the account's key id, then held until the user confirms
+	 *  its security code matches another device's: the server passed the key on,
+	 *  so only that check shows it came from one of the user's devices. The
+	 *  request stays in place while the check runs, so two checks at once can't
+	 *  lose it.
 	 */
 	checkSyncKeyRequest: (server: SyncServer) => typedError<KeyRequestOutcome, string>(__TAURI_INVOKE("check_sync_key_request", { server })),
+	/**
+	 *  The user saw that this device's security code matches one on a device
+	 *  that already had the key. The key is saved and clips start syncing.
+	 */
+	confirmApprovedSyncKey: () => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("confirm_approved_sync_key")),
+	/**
+	 *  The codes didn't match: the key may not have come from the user's own
+	 *  device. It is dropped, and this device can ask for the key again.
+	 */
+	rejectApprovedSyncKey: () => __TAURI_INVOKE<SyncEncryptionStatus>("reject_approved_sync_key"),
 	listSyncKeyRequests: (server: SyncServer) => typedError<KeyRequestPrompt[], string>(__TAURI_INVOKE("list_sync_key_requests", { server })),
 	/**
 	 *  Seals this device's key to the requesting device's public key. The request
@@ -140,8 +155,10 @@ export const commands = {
 	 */
 	resetSyncKey: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("reset_sync_key", { server })),
 	/**
-	 *  Turns encryption off for the account. The key stays in the keyring, so the
-	 *  next start doesn't turn it back on.
+	 *  Turns encryption off for the account, or, when another device already did,
+	 *  agrees to it on this one. Only after this does this device send plain text.
+	 *  The key stays in the keyring, and the choice is kept there too, so the next
+	 *  start doesn't turn encryption back on.
 	 */
 	turnOffSyncEncryption: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("turn_off_sync_encryption", { server })),
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
@@ -264,14 +281,26 @@ export type PastePermission =
 /**  What the app shows about encryption. */
 export type SyncEncryptionStatus = 
 /**  Not known yet: the app hasn't reached the server. */
-{ state: "unknown" } | { state: "off" } | 
+{ state: "unknown" } | 
+/**  The user turned encryption off on this device. */
+{ state: "off" } | 
+/**
+ *  The server says encryption is off, but not because of a choice made
+ *  on this device. Nothing is sent until the user turns it off here too.
+ */
+{ state: "turned-off-elsewhere" } | 
 /**
  *  Clips are sealed with this key. `securityCode` is its id, shown in
  *  groups so the user can compare it across devices.
  */
 { state: "on"; securityCode: string } | 
 /**  The account is encrypted but this device has no key yet. */
-{ state: "needs-approval" };
+{ state: "needs-approval" } | 
+/**
+ *  Another device approved this one. Its key is used once the user checks
+ *  that `securityCode` matches a device that already had the key.
+ */
+{ state: "check-security-code"; securityCode: string };
 
 /**  Where the sync server is and how to sign in to it, passed in by the app. */
 export type SyncServer = {

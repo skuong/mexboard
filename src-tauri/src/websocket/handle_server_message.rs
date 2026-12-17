@@ -4,9 +4,10 @@ use super::protocol::{ServerMessage, SyncedClip};
 use super::WebSocketState;
 use crate::clipboard::record_copied_text;
 use crate::database::Database;
+use crate::sync_encryption::account_key_id::record_account_key_id;
 use crate::sync_encryption::commands::{publish_status, KeyRequestPrompt};
 use crate::sync_encryption::sealed_clip::open_clip;
-use crate::sync_encryption::state::{AccountEncryption, SyncEncryptionState};
+use crate::sync_encryption::state::SyncEncryptionState;
 
 pub fn handle_server_message(app: &AppHandle, frame: &str) {
     let Ok(message) = serde_json::from_str::<ServerMessage>(frame) else {
@@ -17,10 +18,10 @@ pub fn handle_server_message(app: &AppHandle, frame: &str) {
         ServerMessage::Clip { clip } => save_clip(app, clip),
         ServerMessage::Backlog { clips } => clips.into_iter().for_each(|clip| save_clip(app, clip)),
         ServerMessage::Encryption { key_id } => {
-            let account = key_id.map_or(AccountEncryption::Off, |key_id| AccountEncryption::On {
-                key_id,
-            });
-            app.state::<SyncEncryptionState>().set_account(account);
+            let state = app.state::<SyncEncryptionState>();
+            if let Err(error) = record_account_key_id(&state, key_id) {
+                log::error!("Failed to record the account's encryption setting: {error}");
+            }
             publish_status(app);
         }
         ServerMessage::ClipRejected { reason } => {
@@ -43,8 +44,9 @@ pub fn handle_server_message(app: &AppHandle, frame: &str) {
 }
 
 /// Saves a clip from another device to the history. A sealed clip is opened
-/// first; one that doesn't open, or plain text while encryption is on, is
-/// dropped, so the server can't slip text onto this device.
+/// first. One that doesn't open is dropped, and so is plain text unless the
+/// user turned encryption off here, so the server can't slip text onto this
+/// device.
 fn save_clip(app: &AppHandle, clip: SyncedClip) {
     app.state::<WebSocketState>()
         .note_clip_received_at(clip.created_at);
@@ -55,8 +57,8 @@ fn save_clip(app: &AppHandle, clip: SyncedClip) {
             Err(error) => return log::warn!("Dropped a synced clip: {error}"),
         },
         (true, None) => return log::debug!("Dropped a sealed clip: this device has no key yet"),
-        (false, _) if encryption.account() != AccountEncryption::Off => {
-            return log::warn!("Dropped a plain-text clip while encryption is on");
+        (false, _) if !encryption.allows_plain_text() => {
+            return log::warn!("Dropped a plain-text clip: encryption wasn't turned off here");
         }
         (false, _) => clip.content,
     };
