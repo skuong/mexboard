@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
-import { EncryptionSectionTitle } from '@/features/sync-encryption/components/encryption-section-title';
+import { SettingsGroup } from '@/features/preferences/components/settings-group';
 import { SecurityCode } from '@/features/sync-encryption/components/security-code';
 import { toErrorMessage } from '@/features/sync-encryption/lib/to-error-message';
 
@@ -19,14 +19,11 @@ export function CheckSecurityCodeSection({ securityCode }: { securityCode: strin
 	};
 
 	return (
-		<div className="flex flex-col">
-			<EncryptionSectionTitle />
-			<p className="pt-1 pb-1 text-[11px] leading-4 text-muted-foreground">
-				This computer was approved. Before clips sync, open encryption settings on the device that
-				approved it and check that it shows this same code.
-			</p>
-			<SecurityCode code={securityCode} description="Compare it with your other device." />
-			<div className="flex gap-2 pt-2">
+		<>
+			<SettingsGroup footer="This computer was approved. Before clips sync, open encryption settings on the device that approved it and check that it shows this same code.">
+				<SecurityCode code={securityCode} description="Compare it with your other device." />
+			</SettingsGroup>
+			<div className="flex gap-2">
 				<Button className="cursor-pointer" onClick={() => void confirm()}>
 					Codes match
 				</Button>
@@ -38,7 +35,7 @@ export function CheckSecurityCodeSection({ securityCode }: { securityCode: strin
 					They're different
 				</Button>
 			</div>
-			{problem && <p className="pt-2 text-xs text-destructive">{problem}</p>}
-		</div>
+			{problem && <p className="px-1 text-xs text-destructive">{problem}</p>}
+		</>
 	);
 }

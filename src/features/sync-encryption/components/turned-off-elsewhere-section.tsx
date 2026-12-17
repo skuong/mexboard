@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
-import { SettingRow } from '@/features/preferences/setting-row';
+import { SettingsGroup } from '@/features/preferences/components/settings-group';
+import { SettingsRow } from '@/features/preferences/components/settings-row';
 import { ConfirmDialog } from '@/features/sync-encryption/components/confirm-dialog';
-import { EncryptionSectionTitle } from '@/features/sync-encryption/components/encryption-section-title';
 import { StatusBadge } from '@/features/sync-encryption/components/status-badge';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 import { runEncryptionCommand } from '@/features/sync-encryption/lib/run-encryption-command';
@@ -27,12 +27,16 @@ export function TurnedOffElsewhereSection() {
 	};
 
 	return (
-		<div className="flex flex-col">
-			<EncryptionSectionTitle />
-			<SettingRow label="Status" description="Turned off on another device. Sync is paused here.">
-				<StatusBadge tone="waiting">Paused</StatusBadge>
-			</SettingRow>
-			<div className="flex gap-2 pt-2">
+		<>
+			<SettingsGroup>
+				<SettingsRow
+					label="Status"
+					description="Turned off on another device. Sync is paused here."
+				>
+					<StatusBadge tone="waiting">Paused</StatusBadge>
+				</SettingsRow>
+			</SettingsGroup>
+			<div className="flex gap-2">
 				<Button className="cursor-pointer" onClick={() => setPendingChange('turn-on')}>
 					Turn on again
 				</Button>
@@ -61,6 +65,6 @@ export function TurnedOffElsewhereSection() {
 				confirmLabel="Turn off"
 				onConfirm={turnOff}
 			/>
-		</div>
+		</>
 	);
 }

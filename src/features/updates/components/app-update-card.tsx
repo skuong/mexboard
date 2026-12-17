@@ -20,10 +20,10 @@ export function AppUpdateCard() {
 	}, [checkForUpdate]);
 
 	return (
-		<div className="flex flex-col gap-3 rounded-xl p-3 ring-1 ring-foreground/10">
+		<div className="flex flex-col gap-3 p-3">
 			<div className="flex flex-col gap-0.5">
-				<span className="text-[13px] font-medium text-foreground">Updates</span>
-				<span className="text-[11px] text-muted-foreground">
+				<span className="text-sm font-medium">Updates</span>
+				<span className="text-xs text-muted-foreground">
 					{installedVersion ? `Mexboard ${installedVersion}` : 'Mexboard'}
 				</span>
 			</div>

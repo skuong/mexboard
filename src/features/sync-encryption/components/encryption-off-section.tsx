@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
-import { SettingRow } from '@/features/preferences/setting-row';
-import { EncryptionSectionTitle } from '@/features/sync-encryption/components/encryption-section-title';
+import { SettingsGroup } from '@/features/preferences/components/settings-group';
+import { SettingsRow } from '@/features/preferences/components/settings-row';
 import { StatusBadge } from '@/features/sync-encryption/components/status-badge';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 import { toErrorMessage } from '@/features/sync-encryption/lib/to-error-message';
@@ -22,17 +22,20 @@ export function EncryptionOffSection() {
 	};
 
 	return (
-		<div className="flex flex-col">
-			<EncryptionSectionTitle />
-			<SettingRow label="Status" description="The Mexboard server can read clips you send">
-				<StatusBadge tone="off">Off</StatusBadge>
-			</SettingRow>
-			<div className="pt-2">
-				<Button className="cursor-pointer" disabled={isWorking} onClick={() => void turnOn()}>
-					Turn on
-				</Button>
-			</div>
-			{problem && <p className="pt-2 text-xs text-destructive">{problem}</p>}
-		</div>
+		<>
+			<SettingsGroup>
+				<SettingsRow label="Status" description="The Mexboard server can read clips you send">
+					<StatusBadge tone="off">Off</StatusBadge>
+				</SettingsRow>
+			</SettingsGroup>
+			<Button
+				className="self-start cursor-pointer"
+				disabled={isWorking}
+				onClick={() => void turnOn()}
+			>
+				Turn on
+			</Button>
+			{problem && <p className="px-1 text-xs text-destructive">{problem}</p>}
+		</>
 	);
 }
