@@ -16,6 +16,7 @@ pub use system::*;
 use crate::clipboard::paste_clipboard_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
+use crate::devices::*;
 use crate::icons::thesvg::*;
 use crate::klipy::*;
 use crate::sync_encryption::commands::*;
@@ -72,6 +73,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         deny_sync_key_request,
         reset_sync_key,
         turn_off_sync_encryption,
+        register_this_device,
         // Start: Database
         get_all_clipboard_items,
         search_clipboard_items,

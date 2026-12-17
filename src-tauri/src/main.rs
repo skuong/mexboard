@@ -7,6 +7,7 @@ mod commands;
 mod crypto;
 mod database;
 mod deep_link;
+mod devices;
 mod icons;
 mod klipy;
 mod media;
