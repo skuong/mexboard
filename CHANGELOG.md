@@ -1,3 +1,16 @@
+# [1.39.0-beta.1](https://github.com/skuong/mexboard/compare/v1.38.1-beta.1...v1.39.0-beta.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **desktop:** label the key's code "Encryption key" ([e302e5e](https://github.com/skuong/mexboard/commit/e302e5e01b68c5915c6bdb8e967d97269f7b13a9))
+* **desktop:** settings review fixes ([32363fc](https://github.com/skuong/mexboard/commit/32363fc8e281f2d58f02f6968801da02bd245170))
+
+
+### Features
+
+* **desktop:** redesign settings and the bottom tab strip ([2ca1ed6](https://github.com/skuong/mexboard/commit/2ca1ed6163b720f377d842b16f00650c01ddd522))
+
 ## [1.38.1-beta.1](https://github.com/skuong/mexboard/compare/v1.38.0...v1.38.1-beta.1) (2026-12-17)
 
 
