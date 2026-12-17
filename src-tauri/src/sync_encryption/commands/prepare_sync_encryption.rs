@@ -1,8 +1,11 @@
 use tauri::{command, AppHandle, Emitter, Manager};
 
-use crate::sync_encryption::key_storage::{delete_sync_key, load_sync_key, save_sync_key};
+use crate::sync_encryption::account_key_id::record_account_key_id;
+use crate::sync_encryption::key_storage::{
+    delete_sync_key, load_sync_key, load_turned_off_here, save_sync_key,
+};
 use crate::sync_encryption::server_api::SyncServer;
-use crate::sync_encryption::state::{AccountEncryption, SyncEncryptionState};
+use crate::sync_encryption::state::SyncEncryptionState;
 use crate::sync_encryption::status::SyncEncryptionStatus;
 use crate::sync_encryption::SyncKey;
 
@@ -11,7 +14,8 @@ use super::publish_status;
 /// Run after signing in, before connecting to sync. Encryption is on by
 /// default: on first use, with no key in the keyring, this device makes a
 /// random key and turns encryption on. If another device already did, the
-/// new key is dropped and this device needs approval instead.
+/// new key is dropped and this device needs approval instead. A device that
+/// had a key, or that the user turned encryption off on, never makes one.
 #[command]
 #[specta::specta]
 pub async fn prepare_sync_encryption(
@@ -23,9 +27,10 @@ pub async fn prepare_sync_encryption(
     let had_stored_key = stored_key.is_some();
     // Loaded before asking the server, so syncing works even if that fails.
     state.set_local_key(stored_key);
+    state.set_turned_off_here(load_turned_off_here().map_err(|error| error.to_string())?);
     let mut account_key_id = server.account_key_id().await?;
 
-    if !had_stored_key && account_key_id.is_none() {
+    if !had_stored_key && !state.turned_off_here() && account_key_id.is_none() {
         let new_key = SyncKey::generate();
         // Saved first, so a key the server accepted is never lost.
         save_sync_key(&new_key).map_err(|error| error.to_string())?;
@@ -40,9 +45,6 @@ pub async fn prepare_sync_encryption(
         account_key_id = Some(key_id);
     }
 
-    state.set_account(match account_key_id {
-        Some(key_id) => AccountEncryption::On { key_id },
-        None => AccountEncryption::Off,
-    });
+    record_account_key_id(&state, account_key_id).map_err(|error| error.to_string())?;
     Ok(publish_status(&app))
 }

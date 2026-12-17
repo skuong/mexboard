@@ -3,6 +3,7 @@
 //! able to read them. The phone app implements the same format; both test
 //! against test-vectors.json.
 
+pub mod account_key_id;
 pub mod base64url;
 pub mod commands;
 pub mod device_name;
@@ -10,6 +11,7 @@ pub mod error;
 pub mod key_storage;
 pub mod key_transfer;
 pub mod pairing_code;
+pub mod pending_key_request;
 pub mod sealed_clip;
 pub mod server_api;
 pub mod server_key_requests;
@@ -23,6 +25,8 @@ mod behaviour_tests;
 mod pending_request_tests;
 #[cfg(test)]
 mod test_vectors;
+#[cfg(test)]
+mod trust_tests;
 
 pub use error::SyncEncryptionError;
 pub use state::SyncEncryptionState;

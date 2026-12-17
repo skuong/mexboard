@@ -1,9 +1,9 @@
 use serde::Serialize;
 use tauri::{command, AppHandle, Manager};
 
-use crate::sync_encryption::key_storage::save_sync_key;
+use crate::sync_encryption::account_key_id::record_account_key_id;
 use crate::sync_encryption::server_api::SyncServer;
-use crate::sync_encryption::state::{AccountEncryption, SyncEncryptionState};
+use crate::sync_encryption::state::SyncEncryptionState;
 
 use super::publish_status;
 
@@ -17,9 +17,12 @@ pub enum KeyRequestOutcome {
     Ended,
 }
 
-/// Checks whether the request was answered. On approval the key is opened,
-/// checked against the account's key id and saved in the keyring. The request
-/// stays in place while the check runs, so two checks at once can't lose it.
+/// Checks whether the request was answered. On approval the key is opened and
+/// checked against the account's key id, then held until the user confirms
+/// its security code matches another device's: the server passed the key on,
+/// so only that check shows it came from one of the user's devices. The
+/// request stays in place while the check runs, so two checks at once can't
+/// lose it.
 #[command]
 #[specta::specta]
 pub async fn check_sync_key_request(
@@ -54,11 +57,8 @@ pub async fn check_sync_key_request(
     if account_key_id.as_deref() != Some(key.key_id().as_str()) {
         return Err("The key sent doesn't match this account's key".into());
     }
-    save_sync_key(&key).map_err(|error| error.to_string())?;
-    state.set_account(AccountEncryption::On {
-        key_id: key.key_id(),
-    });
-    state.set_local_key(Some(key));
+    record_account_key_id(&state, account_key_id).map_err(|error| error.to_string())?;
+    state.set_unconfirmed_key(Some(key));
     publish_status(&app);
     Ok(KeyRequestOutcome::Approved)
 }

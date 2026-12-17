@@ -2,7 +2,8 @@ use reqwest::Method;
 use serde_json::json;
 use tauri::{command, AppHandle, Manager, State};
 
-use crate::sync_encryption::key_storage::save_sync_key;
+use crate::sync_encryption::account_key_id::record_account_key_id;
+use crate::sync_encryption::key_storage::{save_sync_key, save_turned_off_here};
 use crate::sync_encryption::server_api::SyncServer;
 use crate::sync_encryption::state::{AccountEncryption, SyncEncryptionState};
 use crate::sync_encryption::status::SyncEncryptionStatus;
@@ -34,15 +35,16 @@ pub async fn reset_sync_key(
         return Err(format!("Could not reset the key ({status})"));
     }
     let state = app.state::<SyncEncryptionState>();
-    state.set_account(AccountEncryption::On {
-        key_id: key.key_id(),
-    });
+    record_account_key_id(&state, Some(key.key_id())).map_err(|error| error.to_string())?;
+    state.set_unconfirmed_key(None);
     state.set_local_key(Some(key));
     Ok(publish_status(&app))
 }
 
-/// Turns encryption off for the account. The key stays in the keyring, so the
-/// next start doesn't turn it back on.
+/// Turns encryption off for the account, or, when another device already did,
+/// agrees to it on this one. Only after this does this device send plain text.
+/// The key stays in the keyring, and the choice is kept there too, so the next
+/// start doesn't turn encryption back on.
 #[command]
 #[specta::specta]
 pub async fn turn_off_sync_encryption(
@@ -55,7 +57,9 @@ pub async fn turn_off_sync_encryption(
     if !status.is_success() {
         return Err(format!("Could not turn off encryption ({status})"));
     }
-    app.state::<SyncEncryptionState>()
-        .set_account(AccountEncryption::Off);
+    save_turned_off_here(true).map_err(|error| error.to_string())?;
+    let state = app.state::<SyncEncryptionState>();
+    state.set_turned_off_here(true);
+    state.set_account(AccountEncryption::Off);
     Ok(publish_status(&app))
 }
