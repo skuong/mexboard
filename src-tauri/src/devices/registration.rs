@@ -1,39 +1,47 @@
-use serde::Serialize;
+use serde_json::{json, Value};
 
 use crate::sync_encryption::state::{AccountEncryption, SyncEncryptionState};
 
-/// The body of `PUT /api/devices/{id}`. A computer gets no push messages.
-#[derive(Debug, Serialize, PartialEq)]
-#[serde(rename_all = "camelCase")]
-pub struct DeviceRegistration {
-    pub name: String,
-    pub platform: &'static str,
-    pub push_token: Option<String>,
-    pub show_clip_in_notifications: bool,
-    /// The id of the sync key this computer holds, or null for none. Left out
-    /// while the account's encryption isn't known yet, so the server keeps
-    /// what this computer reported last.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub sync_key_id: Option<Option<String>>,
+/// Which sync key this computer holds, as reported to the server.
+#[derive(Debug, PartialEq)]
+enum HeldSyncKey {
+    /// The account's encryption isn't known yet, so the key may not be loaded.
+    /// Nothing is reported, and the server keeps what it had.
+    NotKnownYet,
+    NoKey,
+    Key {
+        key_id: String,
+    },
 }
 
-impl DeviceRegistration {
-    pub fn new(name: String, encryption: &SyncEncryptionState) -> Self {
-        Self {
-            name,
-            platform: THIS_PLATFORM,
-            push_token: None,
-            show_clip_in_notifications: false,
-            sync_key_id: held_sync_key_id(encryption),
+impl HeldSyncKey {
+    fn of(encryption: &SyncEncryptionState) -> Self {
+        if encryption.account() == AccountEncryption::Unknown {
+            return Self::NotKnownYet;
+        }
+        match encryption.local_key() {
+            Some(key) => Self::Key {
+                key_id: key.key_id(),
+            },
+            None => Self::NoKey,
         }
     }
 }
 
-fn held_sync_key_id(encryption: &SyncEncryptionState) -> Option<Option<String>> {
-    if encryption.account() == AccountEncryption::Unknown {
-        return None;
+/// The body of `PUT /api/devices/{id}`. A computer gets no push messages.
+pub fn registration_body(name: &str, encryption: &SyncEncryptionState) -> Value {
+    let mut body = json!({
+        "name": name,
+        "platform": THIS_PLATFORM,
+        "pushToken": null,
+        "showClipInNotifications": false,
+    });
+    match HeldSyncKey::of(encryption) {
+        HeldSyncKey::NotKnownYet => {}
+        HeldSyncKey::NoKey => body["syncKeyId"] = Value::Null,
+        HeldSyncKey::Key { key_id } => body["syncKeyId"] = json!(key_id),
     }
-    Some(encryption.local_key().map(|key| key.key_id()))
+    body
 }
 
 #[cfg(target_os = "linux")]
@@ -45,18 +53,14 @@ const THIS_PLATFORM: &str = "macos";
 
 #[cfg(test)]
 mod tests {
-    use super::DeviceRegistration;
+    use super::registration_body;
     use crate::sync_encryption::state::{AccountEncryption, SyncEncryptionState};
     use crate::sync_encryption::SyncKey;
     use serde_json::json;
 
-    fn body_of(encryption: &SyncEncryptionState) -> serde_json::Value {
-        serde_json::to_value(DeviceRegistration::new("Pop!_OS 26.04".into(), encryption)).unwrap()
-    }
-
     #[test]
     fn leaves_out_the_key_while_encryption_is_unknown() {
-        let body = body_of(&SyncEncryptionState::default());
+        let body = registration_body("Pop!_OS 26.04", &SyncEncryptionState::default());
         assert!(body.get("syncKeyId").is_none());
         assert_eq!(body["pushToken"], json!(null));
     }
@@ -65,7 +69,8 @@ mod tests {
     fn reports_no_key_when_this_computer_holds_none() {
         let encryption = SyncEncryptionState::default();
         encryption.set_account(AccountEncryption::Off);
-        assert_eq!(body_of(&encryption)["syncKeyId"], json!(null));
+        let body = registration_body("Pop!_OS 26.04", &encryption);
+        assert_eq!(body.get("syncKeyId"), Some(&json!(null)));
     }
 
     #[test]
@@ -76,6 +81,7 @@ mod tests {
             key_id: "another".into(),
         });
         encryption.set_local_key(Some(key.clone()));
-        assert_eq!(body_of(&encryption)["syncKeyId"], json!(key.key_id()));
+        let body = registration_body("Pop!_OS 26.04", &encryption);
+        assert_eq!(body["syncKeyId"], json!(key.key_id()));
     }
 }
