@@ -1,7 +1,7 @@
 use reqwest::Method;
 use tauri::{command, AppHandle, Manager};
 
-use super::registration::DeviceRegistration;
+use super::registration::registration_body;
 use crate::sync_encryption::device_name::this_device_name;
 use crate::sync_encryption::server_api::SyncServer;
 use crate::sync_encryption::SyncEncryptionState;
@@ -14,15 +14,10 @@ use crate::websocket::sync_device_id;
 #[specta::specta]
 pub async fn register_this_device(app: AppHandle, server: SyncServer) -> Result<(), String> {
     let device_id = sync_device_id(&app)?;
-    let registration =
-        DeviceRegistration::new(this_device_name(), &app.state::<SyncEncryptionState>());
-    let body = serde_json::to_value(registration).map_err(|error| error.to_string())?;
+    let body = registration_body(&this_device_name(), &app.state::<SyncEncryptionState>());
+    let path = format!("/api/devices/{device_id}");
     let (status, _) = server
-        .call::<serde_json::Value>(
-            Method::PUT,
-            &format!("/api/devices/{device_id}"),
-            Some(body),
-        )
+        .call::<serde_json::Value>(Method::PUT, &path, Some(body))
         .await?;
     if !status.is_success() {
         return Err(format!(
