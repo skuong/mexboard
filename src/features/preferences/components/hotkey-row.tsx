@@ -76,7 +76,7 @@ export function HotkeyRow({
 						'cursor-pointer select-none font-mono tabular-nums min-w-8 justify-center',
 						isRecording && 'animate-pulse',
 					)}
-					render={<Button onClick={handleClick} />}
+					render={<Button onClick={handleClick} data-recording-hotkey={isRecording || undefined} />}
 				>
 					{displayText}
 				</Badge>

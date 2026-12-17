@@ -2,15 +2,15 @@ import { useState } from 'react';
 import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
 import { SettingsGroup } from '@/features/preferences/components/settings-group';
-import { SecurityCode } from '@/features/sync-encryption/components/security-code';
+import { EncryptionKeyRow } from '@/features/sync-encryption/components/encryption-key-row';
 import { toErrorMessage } from '@/features/sync-encryption/lib/to-error-message';
 
 /**
  * Another device approved this computer. The key came through the server, so
- * it is only used once the user sees the same code on a device that already
+ * it is only used once the user sees the same encryption key on a device that already
  * had the key: a server that made up its own key would show a different one.
  */
-export function CheckSecurityCodeSection({ securityCode }: { securityCode: string }) {
+export function CheckEncryptionKeySection({ keyCode }: { keyCode: string }) {
 	const [problem, setProblem] = useState<string | null>(null);
 
 	const confirm = async () => {
@@ -20,12 +20,12 @@ export function CheckSecurityCodeSection({ securityCode }: { securityCode: strin
 
 	return (
 		<>
-			<SettingsGroup footer="This computer was approved. Before clips sync, open encryption settings on the device that approved it and check that it shows this same code.">
-				<SecurityCode code={securityCode} description="Compare it with your other device." />
+			<SettingsGroup footer="This computer was approved. Before clips sync, open encryption settings on the device that approved it and check that it shows this same encryption key.">
+				<EncryptionKeyRow code={keyCode} description="Compare it with your other device." />
 			</SettingsGroup>
 			<div className="flex gap-2">
 				<Button className="cursor-pointer" onClick={() => void confirm()}>
-					Codes match
+					Keys match
 				</Button>
 				<Button
 					variant="outline"

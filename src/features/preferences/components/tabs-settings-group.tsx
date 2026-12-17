@@ -22,7 +22,7 @@ export function TabsSettingsGroup() {
 		>
 			<SettingsGroup
 				title="Tabs"
-				footer={`Drag to change the order. Press ${formatForDisplay(hotkeys.cycleTabs)} to move between tabs.`}
+				footer={`Drag a shown tab to change the order. Press ${formatForDisplay(hotkeys.cycleTabs)} to move between tabs.`}
 			>
 				{tabs.map((tab, index) => (
 					<SortableTabRow key={tab.value} tab={tab} index={index} />
