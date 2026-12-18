@@ -30,6 +30,18 @@ pub async fn write_clipboard(
     manager.write_text(text).await
 }
 
+/// Puts files on the clipboard as a file manager's "Copy" would, so they can
+/// be pasted into a folder or a chat.
+#[tauri::command]
+#[specta::specta]
+pub async fn write_files_to_clipboard(
+    paths: Vec<String>,
+    manager: State<'_, ClipboardManager>,
+) -> Result<(), String> {
+    let paths: Vec<std::path::PathBuf> = paths.into_iter().map(Into::into).collect();
+    manager.write_files(&paths).await
+}
+
 #[tauri::command]
 #[specta::specta]
 pub async fn paste_emoji_to_other_app(

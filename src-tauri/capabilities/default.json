@@ -43,6 +43,7 @@
         }
       ]
     },
+    "opener:allow-reveal-item-in-dir",
     "drag:default",
     "global-shortcut:allow-is-registered",
     "global-shortcut:allow-register",

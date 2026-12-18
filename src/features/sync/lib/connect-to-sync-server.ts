@@ -15,6 +15,11 @@ export async function connectToSyncServer(sessionToken: string): Promise<boolean
 		import.meta.env.VITE_WEBSOCKET_BASE_URL,
 		sessionToken,
 	);
-	if (result.status === 'error') console.error('Could not connect to sync:', result.error);
-	return result.status === 'ok';
+	if (result.status === 'error') {
+		console.error('Could not connect to sync:', result.error);
+		return false;
+	}
+	const files = await commands.startFileTransfers(getSyncServer(sessionToken));
+	if (files.status === 'error') console.error('Could not start file transfers:', files.error);
+	return true;
 }

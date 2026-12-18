@@ -1,21 +1,9 @@
-import { Laptop, type LucideIcon, Monitor, Smartphone } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import type {
-	DevicePlatform,
-	SyncKeyState,
-	UserDevice,
-} from '@/features/devices/lib/fetch-user-devices';
+import type { SyncKeyState, UserDevice } from '@/features/devices/lib/fetch-user-devices';
 import { formatLastSeen } from '@/features/devices/lib/format-last-seen';
+import { PLATFORM_ICON } from '@/features/devices/lib/platform-icon';
 import { SettingsRow } from '@/features/preferences/components/settings-row';
 import { useSyncEncryptionStore } from '@/features/sync-encryption/stores/sync-encryption-store';
-
-const PLATFORM_ICON: Record<DevicePlatform, LucideIcon> = {
-	ios: Smartphone,
-	android: Smartphone,
-	macos: Laptop,
-	windows: Monitor,
-	linux: Monitor,
-};
 
 const KEY_STATE_LABEL: Record<SyncKeyState, string | null> = {
 	current: 'Has the key',
