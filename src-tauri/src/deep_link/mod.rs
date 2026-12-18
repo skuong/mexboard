@@ -9,13 +9,15 @@ use url::Url;
 pub fn handle_links(app: &AppHandle) {
     if let Ok(Some(urls)) = app.deep_link().get_current() {
         log::info!("Deep links at start-up: {:?}", redacted(&urls));
+        open_library_links(app, &urls);
     }
 
     let app_handle = app.clone();
     app.deep_link().on_open_url(move |event| {
         let urls = event.urls();
         log::info!("Deep links opened: {:?}", redacted(&urls));
-        if !urls.is_empty() {
+        open_library_links(&app_handle, &urls);
+        if urls.iter().any(is_sign_in_link) {
             // The URL carries the sign-in token, so it must not be shown: the OS
             // keeps notifications in its history.
             let _ = app_handle
@@ -26,6 +28,17 @@ pub fn handle_links(app: &AppHandle) {
                 .show();
         }
     });
+}
+
+fn open_library_links(app: &AppHandle, urls: &[Url]) {
+    for link in urls
+        .iter()
+        .filter(|url| crate::window::is_library_link(url))
+    {
+        let (app, link) = (app.clone(), link.clone());
+        // Opening the drawing window must not block the thread that delivers links.
+        tauri::async_runtime::spawn(async move { crate::window::open_library_link(&app, &link) });
+    }
 }
 
 pub fn register_all(app: &AppHandle) {
@@ -39,6 +52,12 @@ pub fn register_all(app: &AppHandle) {
     }
     #[cfg(not(any(target_os = "linux", all(debug_assertions, windows))))]
     let _ = app;
+}
+
+/// Whether the link is a magic link sign-in, such as
+/// `mexboard://api/auth/magic-link/verify?token=…`.
+fn is_sign_in_link(url: &Url) -> bool {
+    url.host_str() == Some("api") && url.path().starts_with("/auth/")
 }
 
 /// A URL without its query and fragment, which may hold secrets such as the
@@ -56,8 +75,16 @@ fn redacted(urls: &[Url]) -> Vec<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::redact;
+    use super::{is_sign_in_link, redact};
     use url::Url;
+
+    #[test]
+    fn tells_sign_in_links_from_other_links() {
+        let sign_in = Url::parse("mexboard://api/auth/magic-link/verify?token=secret").unwrap();
+        let library = Url::parse("mexboard://draw/library#addLibrary=https%3A%2F%2Fx").unwrap();
+        assert!(is_sign_in_link(&sign_in));
+        assert!(!is_sign_in_link(&library));
+    }
 
     #[test]
     fn drops_the_query_and_fragment() {

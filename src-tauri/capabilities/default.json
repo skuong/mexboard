@@ -37,6 +37,9 @@
         },
         {
           "url": "https://api.mexboard.com/*"
+        },
+        {
+          "url": "https://libraries.excalidraw.com/libraries/*"
         }
       ]
     },
