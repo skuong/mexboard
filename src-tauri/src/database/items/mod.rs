@@ -1,9 +1,12 @@
 mod clear;
+mod clear_history;
 mod delete;
 mod find_id_by_hash;
 mod get_all;
 mod get_clipboard_by_id;
+mod get_favorites;
 mod get_preview_by_id;
+mod get_summary_by_id;
 mod insert_files;
 mod insert_image;
 mod insert_text;

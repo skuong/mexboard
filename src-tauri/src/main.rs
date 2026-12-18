@@ -4,6 +4,7 @@
 mod cli;
 mod clipboard;
 mod commands;
+mod control_server;
 mod crypto;
 mod database;
 mod deep_link;
@@ -15,6 +16,7 @@ mod media;
 mod paste_sequence;
 mod schema;
 mod settings;
+mod settings_registry;
 mod shortcuts;
 mod sync_encryption;
 mod system_theme;
@@ -91,6 +93,8 @@ fn main() {
             window::setup(app);
 
             clipboard::monitoring::start(app.handle());
+
+            control_server::start(app.handle());
 
             shortcuts::register(app.handle());
 

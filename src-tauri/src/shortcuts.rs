@@ -16,17 +16,17 @@ pub enum GlobalShortcutAction {
 }
 
 impl GlobalShortcutAction {
-    const ALL: [Self; 2] = [Self::ToggleWindowVisibility, Self::PasteHistoryInOrder];
+    pub const ALL: [Self; 2] = [Self::ToggleWindowVisibility, Self::PasteHistoryInOrder];
 
     /// The settings field that holds the shortcut, shared with the frontend.
-    fn settings_field(self) -> &'static str {
+    pub fn settings_field(self) -> &'static str {
         match self {
             Self::ToggleWindowVisibility => "toggleWindowVisibility",
             Self::PasteHistoryInOrder => "pasteHistoryInOrder",
         }
     }
 
-    fn default_accelerator(self) -> &'static str {
+    pub fn default_accelerator(self) -> &'static str {
         match self {
             Self::ToggleWindowVisibility => DEFAULT_TOGGLE_ACCELERATOR,
             Self::PasteHistoryInOrder => DEFAULT_PASTE_IN_ORDER_ACCELERATOR,
@@ -101,6 +101,13 @@ pub fn apply(
     Ok(())
 }
 
+/// Whether the system accepted the shortcut for `action`.
+pub fn is_registered(app: &AppHandle, action: GlobalShortcutAction) -> bool {
+    let state = app.state::<RegisteredShortcuts>();
+    let registered = state.0.lock().unwrap_or_else(PoisonError::into_inner);
+    registered.contains_key(&action)
+}
+
 /// Runs the action of a shortcut the user pressed.
 pub fn handle<R: Runtime>(app: &AppHandle<R>, shortcut: &Shortcut, event: ShortcutEvent) {
     if event.state != ShortcutState::Pressed {
@@ -134,7 +141,7 @@ fn to_tauri_accelerator(accelerator: &str) -> String {
         .join("+")
 }
 
-fn load_accelerator(app: &AppHandle, action: GlobalShortcutAction) -> String {
+pub fn load_accelerator(app: &AppHandle, action: GlobalShortcutAction) -> String {
     app.store(crate::settings::file_name())
         .ok()
         .and_then(|store| store.get(action.settings_field()))
@@ -144,17 +151,19 @@ fn load_accelerator(app: &AppHandle, action: GlobalShortcutAction) -> String {
 
 /// Why registering a shortcut usually fails, and what to do about it.
 #[cfg(target_os = "linux")]
-const CONFLICT_HINT: &str = "Another app or your desktop environment likely owns this combo. \
+pub const CONFLICT_HINT: &str = "Another app or your desktop environment likely owns this combo. \
     Pick a different one in Preferences or free it in system settings. On Wayland, bind \
     `mexboard show` or `mexboard paste-next` in your desktop's keyboard settings instead.";
 #[cfg(target_os = "windows")]
-const CONFLICT_HINT: &str = "Another app has already registered this combo. Pick a different one \
+pub const CONFLICT_HINT: &str =
+    "Another app has already registered this combo. Pick a different one \
     in Preferences, or use PowerToys Keyboard Manager to remap a combo to `mexboard.exe show`.";
 #[cfg(target_os = "macos")]
-const CONFLICT_HINT: &str = "Another app may own this combo. Check System Settings > Keyboard > \
+pub const CONFLICT_HINT: &str =
+    "Another app may own this combo. Check System Settings > Keyboard > \
     Keyboard Shortcuts, or pick a different one in Preferences.";
 #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
-const CONFLICT_HINT: &str = "";
+pub const CONFLICT_HINT: &str = "";
 
 #[cfg(test)]
 mod tests {
