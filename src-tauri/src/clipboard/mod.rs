@@ -1,4 +1,5 @@
 mod commands;
+pub(crate) mod copied_files;
 pub(crate) mod history_item;
 mod mexboard;
 pub mod monitoring;
@@ -9,7 +10,7 @@ use serde::{Deserialize, Serialize};
 
 pub(crate) use commands::paste_clipboard_to_other_app;
 pub(crate) use commands::write_clipboard_item_to_system_clipboard;
-pub(crate) use mexboard::{record_copied_image, record_copied_text, Recorded};
+pub(crate) use mexboard::{record_copied_files, record_copied_image, record_copied_text, Recorded};
 
 use crate::schema::SelectClipboards;
 

@@ -3,6 +3,7 @@ import { ClipboardList } from '@/features/clipboard/components/clipboard-list';
 import { ClipboardTabHeader } from '@/features/clipboard/components/clipboard-tab-header';
 import { useClipboardHistory } from '@/features/clipboard/hooks/use-clipboard-history';
 import { useClipboardPerPageLimitStore } from '@/features/clipboard/stores/use-clipboard-per-page-limit-store';
+import { FileTransfersSection } from '@/features/file-transfers/components/file-transfers-section';
 
 export function ClipboardTab() {
 	const perPageLimit = useClipboardPerPageLimitStore((state) => state.perPageLimit);
@@ -13,6 +14,7 @@ export function ClipboardTab() {
 			<ClipboardTabHeader />
 
 			<div className="flex-1 overflow-y-auto">
+				<FileTransfersSection />
 				{!isLoaded ? <ClipboardItemSkeletonList /> : <ClipboardList />}
 			</div>
 		</>

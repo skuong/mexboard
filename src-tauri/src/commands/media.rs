@@ -26,7 +26,7 @@ pub struct DraggableMedia {
 #[specta::specta]
 pub async fn download_media_to_temp(url: String) -> Result<DraggableMedia, String> {
     let parsed_url = url::Url::parse(&url).map_err(|error| format!("Invalid URL: {error}"))?;
-    let temp_dir = std::env::temp_dir().join("mexboard-drag");
+    let temp_dir = media_download_folder();
     tokio::fs::create_dir_all(&temp_dir)
         .await
         .map_err(|error| error.to_string())?;
@@ -73,6 +73,11 @@ async fn download(url: url::Url, destination: &Path) -> Result<(), String> {
 }
 
 /// Deletes old downloads in the background, once per run of the app.
+/// Where dragged and pasted GIFs and media are downloaded to.
+pub fn media_download_folder() -> PathBuf {
+    std::env::temp_dir().join("mexboard-drag")
+}
+
 fn remove_old_downloads_once(temp_dir: &Path) {
     static CLEANUP: Once = Once::new();
     CLEANUP.call_once(|| {

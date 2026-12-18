@@ -1,6 +1,8 @@
 mod clipboard_image;
+mod read_file_list;
 mod read_image;
 mod read_text;
+mod record_copied_files;
 mod record_copied_image;
 mod record_copied_text;
 mod recorded;
@@ -10,6 +12,7 @@ mod write_image;
 mod write_text;
 
 pub use clipboard_image::ClipboardImage;
+pub(crate) use record_copied_files::record_copied_files;
 pub(crate) use record_copied_image::record_copied_image;
 pub(crate) use record_copied_text::record_copied_text;
 pub(crate) use recorded::Recorded;
@@ -32,6 +35,11 @@ impl ClipboardManager {
         read_text::read_text(self).await
     }
 
+    /// The files on the clipboard, or `None` when it holds no files.
+    pub async fn read_file_list(&self) -> Result<Option<Vec<std::path::PathBuf>>, String> {
+        read_file_list::read_file_list(self).await
+    }
+
     /// The image on the clipboard, or `None` when it holds no image.
     pub async fn read_image(&self) -> Result<Option<ClipboardImage>, String> {
         read_image::read_image(self).await
@@ -46,7 +54,11 @@ impl ClipboardManager {
     }
 
     pub async fn write_file(&self, path: std::path::PathBuf) -> Result<(), String> {
-        write_file::write_file(self, path).await
+        write_file::write_files(self, std::slice::from_ref(&path)).await
+    }
+
+    pub async fn write_files(&self, paths: &[std::path::PathBuf]) -> Result<(), String> {
+        write_file::write_files(self, paths).await
     }
 
     /// Drops the clipboard handle and opens a fresh one.

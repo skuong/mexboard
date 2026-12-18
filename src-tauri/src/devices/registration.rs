@@ -35,6 +35,7 @@ pub fn registration_body(name: &str, encryption: &SyncEncryptionState) -> Value 
         "platform": THIS_PLATFORM,
         "pushToken": null,
         "showClipInNotifications": false,
+        "canReceiveFiles": true,
     });
     match HeldSyncKey::of(encryption) {
         HeldSyncKey::NotKnownYet => {}
@@ -63,6 +64,7 @@ mod tests {
         let body = registration_body("Pop!_OS 26.04", &SyncEncryptionState::default());
         assert!(body.get("syncKeyId").is_none());
         assert_eq!(body["pushToken"], json!(null));
+        assert_eq!(body["canReceiveFiles"], json!(true));
     }
 
     #[test]

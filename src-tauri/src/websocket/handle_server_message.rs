@@ -4,12 +4,16 @@ use super::protocol::{ServerMessage, SyncedClip};
 use super::WebSocketState;
 use crate::clipboard::record_copied_text;
 use crate::database::Database;
+use crate::file_transfers::{handle_file_message, FileMessage};
 use crate::sync_encryption::account_key_id::record_account_key_id;
 use crate::sync_encryption::commands::{publish_status, KeyRequestPrompt};
 use crate::sync_encryption::sealed_clip::open_clip;
 use crate::sync_encryption::state::SyncEncryptionState;
 
 pub fn handle_server_message(app: &AppHandle, frame: &str) {
+    if let Ok(message) = serde_json::from_str::<FileMessage>(frame) {
+        return handle_file_message(app, message);
+    }
     let Ok(message) = serde_json::from_str::<ServerMessage>(frame) else {
         log::debug!("Ignored a message from the sync server it didn't recognize");
         return;
