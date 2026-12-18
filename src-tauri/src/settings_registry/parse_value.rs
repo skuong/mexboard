@@ -1,0 +1,147 @@
+//! Reads a value given for a setting as that setting's type. Text is
+//! accepted for every type, since that's what a shell passes.
+
+use mexboard_protocol::methods::settings::SettingType;
+use mexboard_protocol::{ErrorCode, ResponseError};
+use serde_json::{json, Value};
+
+use super::definitions::{per_page_options, SettingKey};
+use super::tabs::{ALWAYS_SHOWN_TAB, TAB_NAMES};
+
+pub fn parse(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
+    match key.value_type() {
+        SettingType::Boolean => parse_boolean(raw)
+            .map(Value::Bool)
+            .ok_or_else(|| invalid(key, "isn't true or false").with_hint("Use true or false.")),
+        SettingType::Number => parse_per_page(key, raw),
+        SettingType::Shortcut => parse_shortcut(key, raw),
+        SettingType::Tabs => parse_tabs(key, raw),
+    }
+}
+
+fn parse_boolean(raw: &Value) -> Option<bool> {
+    match raw {
+        Value::Bool(value) => Some(*value),
+        Value::String(text) => match text.trim().to_lowercase().as_str() {
+            "true" | "on" | "yes" | "1" => Some(true),
+            "false" | "off" | "no" | "0" => Some(false),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+fn parse_per_page(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
+    let options = per_page_options();
+    let number = match raw {
+        Value::Number(number) => number.as_u64(),
+        Value::String(text) => text.trim().parse().ok(),
+        _ => None,
+    };
+    let choices = options
+        .iter()
+        .map(u64::to_string)
+        .collect::<Vec<_>>()
+        .join(", ");
+    match number {
+        Some(number) if options.contains(&number) => Ok(json!(number)),
+        _ => {
+            Err(invalid(key, "isn't one of the choices")
+                .with_hint(format!("Use one of {choices}.")))
+        }
+    }
+}
+
+/// Checked again when the shortcut is registered, which also catches combos
+/// another app owns.
+fn parse_shortcut(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
+    match raw.as_str().map(str::trim) {
+        Some(text) if !text.is_empty() => Ok(json!(text)),
+        _ => Err(invalid(key, "isn't a shortcut")
+            .with_hint("Use keys joined by +, such as Control+Alt+V or Meta+V.")),
+    }
+}
+
+fn parse_tabs(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
+    let names: Vec<String> = match raw {
+        Value::String(text) => text
+            .split(',')
+            .map(|name| name.trim().to_string())
+            .collect(),
+        Value::Array(items) => items
+            .iter()
+            .filter_map(Value::as_str)
+            .map(String::from)
+            .collect(),
+        _ => Vec::new(),
+    };
+    let hint = format!(
+        "Use tab names joined by commas, from {}.",
+        TAB_NAMES.join(", ")
+    );
+    if let Some(unknown) = names
+        .iter()
+        .find(|name| !TAB_NAMES.contains(&name.as_str()))
+    {
+        return Err(invalid(
+            key,
+            &format!("has a tab named {unknown:?}, which doesn't exist"),
+        )
+        .with_hint(hint));
+    }
+    let has_duplicates = names
+        .iter()
+        .enumerate()
+        .any(|(index, name)| names[..index].contains(name));
+    if has_duplicates {
+        return Err(invalid(key, "names a tab twice").with_hint(hint));
+    }
+    if !names.iter().any(|name| name == ALWAYS_SHOWN_TAB) {
+        return Err(
+            invalid(key, "leaves out the clipboard tab, which is always shown")
+                .with_hint("Add clipboard, such as clipboard,draw."),
+        );
+    }
+    Ok(json!(names))
+}
+
+fn invalid(key: SettingKey, problem: &str) -> ResponseError {
+    ResponseError::new(
+        ErrorCode::InvalidSettingValue,
+        format!("The value for {} {problem}.", key.name()),
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reads_booleans_from_text() {
+        assert_eq!(
+            parse(SettingKey::AutoDownloadSmallFiles, &json!("off")).unwrap(),
+            json!(false)
+        );
+        assert!(parse(SettingKey::AutoDownloadSmallFiles, &json!("maybe")).is_err());
+    }
+
+    #[test]
+    fn accepts_only_the_per_page_choices() {
+        assert_eq!(
+            parse(SettingKey::ClipsPerPage, &json!("50")).unwrap(),
+            json!(50)
+        );
+        assert!(parse(SettingKey::ClipsPerPage, &json!(17)).is_err());
+    }
+
+    #[test]
+    fn keeps_the_clipboard_tab_and_known_tabs_only() {
+        assert_eq!(
+            parse(SettingKey::ShownTabs, &json!("clipboard, draw")).unwrap(),
+            json!(["clipboard", "draw"])
+        );
+        assert!(parse(SettingKey::ShownTabs, &json!("draw")).is_err());
+        assert!(parse(SettingKey::ShownTabs, &json!("clipboard,chess")).is_err());
+        assert!(parse(SettingKey::ShownTabs, &json!("clipboard,draw,draw")).is_err());
+    }
+}

@@ -37,6 +37,11 @@ impl WebSocketState {
         *self.writer.lock().await = None;
     }
 
+    /// Whether sync is connected right now.
+    pub async fn is_connected(&self) -> bool {
+        self.writer.lock().await.is_some()
+    }
+
     fn note_clip_received_at(&self, created_at: i64) {
         self.newest_clip_at.fetch_max(created_at, Ordering::Relaxed);
     }

@@ -3,7 +3,7 @@ use crate::clipboard::{
     record_copied_files, record_copied_image, record_copied_text, ClipboardManager, Recorded,
 };
 use crate::crypto;
-use crate::database::Database;
+use crate::database::{self, Database};
 use crate::paste_sequence::{Observed, PasteSequence};
 use crate::sync_encryption::SyncEncryptionState;
 use crate::websocket::{send_text_via_websocket, WebSocketState};
@@ -61,22 +61,11 @@ async fn poll_once(app: &AppHandle) {
 
     match clipboard.read_text().await {
         Ok(Some(text)) if is_own_write(app, text.as_bytes()) => {}
-        Ok(Some(text)) => match record_copied_text(text.clone(), &database) {
-            // Only share new text: re-copies are already on the other side.
-            Ok(Recorded::Added) => {
-                if let Err(error) = send_text_via_websocket(
-                    app.state::<WebSocketState>(),
-                    app.state::<SyncEncryptionState>(),
-                    text,
-                )
-                .await
-                {
-                    log::debug!("Did not share copied text: {error}");
-                }
+        Ok(Some(text)) => {
+            if let Err(error) = record_and_share_text(app, text).await {
+                log::error!("Failed to save copied text: {error}");
             }
-            Ok(Recorded::MovedToTop) => {}
-            Err(error) => log::error!("Failed to save copied text: {error}"),
-        },
+        }
         Ok(None) => match clipboard.read_image().await {
             Ok(Some(image)) if is_own_write(app, &image.rgba) => {}
             Ok(Some(image)) => {
@@ -89,6 +78,24 @@ async fn poll_once(app: &AppHandle) {
         },
         Err(error) => log::warn!("{error}"),
     }
+}
+
+/// Saves copied text in the history and, when it's new, sends it to the
+/// user's other devices. Re-copies aren't sent: the other side has them.
+pub async fn record_and_share_text(app: &AppHandle, text: String) -> database::Result<Recorded> {
+    let recorded = record_copied_text(text.clone(), &app.state::<Database>())?;
+    if recorded == Recorded::Added {
+        let sent = send_text_via_websocket(
+            app.state::<WebSocketState>(),
+            app.state::<SyncEncryptionState>(),
+            text,
+        )
+        .await;
+        if let Err(error) = sent {
+            log::debug!("Did not share copied text: {error}");
+        }
+    }
+    Ok(recorded)
 }
 
 /// Copied files stay on this computer: only their paths are kept, and they
