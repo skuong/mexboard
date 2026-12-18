@@ -3,9 +3,8 @@ const LIBRARY_SITE_HOST = 'libraries.excalidraw.com';
 const LIBRARY_FILES_PATH = '/libraries/';
 
 /**
- * Where the libraries site sends "Add to Excalidraw". The app's own address
- * can't be opened from a browser, so the site hands the library back through
- * Mexboard's deep link instead.
+ * Where the libraries site sends "Add to Excalidraw". It's never opened: the
+ * libraries window catches it and hands it to this window.
  */
 export const LIBRARY_RETURN_URL = `${import.meta.env.VITE_TAURI_APP_SCHEME}://draw/library`;
 
@@ -17,16 +16,16 @@ export type LibraryRequest = {
 };
 
 /**
- * Reads an "Add to Excalidraw" deep link, such as
+ * Reads an "Add to Excalidraw" link, such as
  * `mexboard://draw/library#addLibrary=<file url>&token=<id>`.
  * Returns null for any other link, or for a file that isn't in the libraries
  * site's library folder.
  */
-export function parseLibraryRequest(deepLink: string): LibraryRequest | null {
+export function parseLibraryRequest(link: string): LibraryRequest | null {
 	const prefix = `${LIBRARY_RETURN_URL}#`;
-	if (!deepLink.startsWith(prefix)) return null;
+	if (!link.startsWith(prefix)) return null;
 
-	const params = new URLSearchParams(deepLink.slice(prefix.length));
+	const params = new URLSearchParams(link.slice(prefix.length));
 	const fileUrl = toLibrarySiteUrl(params.get('addLibrary'));
 	if (!fileUrl) return null;
 
