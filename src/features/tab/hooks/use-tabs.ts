@@ -1,79 +1,36 @@
 import { useHotkey } from '@tanstack/react-hotkeys';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
-import { load } from '@tauri-apps/plugin-store';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
+import { ALWAYS_ON_TAB, type TabValue } from '@/features/tab/lib/tab-catalog';
+import { useTabSettingsStore } from '@/features/tab/stores/tab-settings-store';
 
-export type Tab = {
-	label: string;
-	value: 'clipboard' | 'draw' | 'emoji' | 'icons' | 'gif';
-	icon: 'copy' | 'draw' | 'emoji' | 'icons' | 'gif';
-};
-
+/** The tabs in the tab bar and which one is open. The cycle-tabs shortcut moves through them. */
 export function useTabs() {
-	const queryClient = useQueryClient();
-	const [tabOrder, setTabOrder] = useState(['clipboard']);
-	const [activeTab, setActiveTab] = useState<(typeof tabOrder)[number]>('clipboard');
-
+	const tabSettings = useTabSettingsStore((state) => state.tabs);
+	const loadTabSettings = useTabSettingsStore((state) => state.load);
+	const [openTab, setOpenTab] = useState<TabValue>(ALWAYS_ON_TAB);
 	const { hotkeys } = useHotkeysConfig();
 
-	const { data: tabs } = useQuery({
-		queryKey: [QUERY_KEY.TABS],
-		queryFn: async () => {
-			const settingsStore = await load(import.meta.env.VITE_SETTINGS_FILE_NAME);
-			const tabs = await settingsStore.get<Tab[]>('tabs');
-			return tabs ?? [];
-		},
-	});
-
 	useEffect(() => {
-		const setInitialTab = async () => {
-			const settingsStore = await load(import.meta.env.VITE_SETTINGS_FILE_NAME);
+		void loadTabSettings();
+	}, [loadTabSettings]);
 
-			await settingsStore.set('tabs', [
-				{ icon: 'copy', label: 'Clipboard', value: 'clipboard' },
-			] satisfies Tab[]);
-			await settingsStore.save();
+	const shownTabs = useMemo(
+		() => tabSettings.filter((tab) => tab.isShown).map((tab) => tab.value),
+		[tabSettings],
+	);
 
-			await queryClient.invalidateQueries({
-				queryKey: [QUERY_KEY.TABS],
-			});
-		};
-		if (tabs?.length === 0) setInitialTab();
-
-		const newTabOrder = tabs?.map((tab) => tab.value);
-		if (newTabOrder) setTabOrder(newTabOrder);
-	}, [tabs]);
+	// A tab hidden in Settings can't stay open.
+	const activeTab = shownTabs.includes(openTab) ? openTab : ALWAYS_ON_TAB;
 
 	useHotkey(
 		hotkeys.cycleTabs,
 		() => {
-			setActiveTab((previousTab) => {
-				const previousTabIndex = tabOrder.indexOf(previousTab);
-				return tabOrder[(previousTabIndex + 1) % tabOrder.length];
-			});
+			const activeIndex = shownTabs.indexOf(activeTab);
+			setOpenTab(shownTabs[(activeIndex + 1) % shownTabs.length] ?? ALWAYS_ON_TAB);
 		},
 		{ ignoreInputs: true },
 	);
 
-	if (tabs?.length) {
-		return {
-			activeTab,
-			setActiveTab,
-			tabs,
-		};
-	} else {
-		return {
-			activeTab,
-			setActiveTab,
-			tabs: [
-				{
-					label: 'Clipboard',
-					value: 'clipboard',
-					icon: 'copy',
-				},
-			] satisfies Tab[],
-		};
-	}
+	return { shownTabs, activeTab, setActiveTab: setOpenTab };
 }

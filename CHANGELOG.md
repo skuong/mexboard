@@ -1,3 +1,31 @@
+# [1.39.0-beta.2](https://github.com/skuong/mexboard/compare/v1.39.0-beta.1...v1.39.0-beta.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **draw:** make the Excalidraw library browser work ([c50eefa](https://github.com/skuong/mexboard/commit/c50eefa8ef7c2e359afea031b5105bb204fa572b))
+* **draw:** show the libraries site in a Mexboard window ([4dfea6a](https://github.com/skuong/mexboard/commit/4dfea6a7f893b9a4b093bbc6a93941bb3aee224e))
+
+# [1.39.0-beta.1](https://github.com/skuong/mexboard/compare/v1.38.1-beta.1...v1.39.0-beta.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **desktop:** label the key's code "Encryption key" ([e302e5e](https://github.com/skuong/mexboard/commit/e302e5e01b68c5915c6bdb8e967d97269f7b13a9))
+* **desktop:** settings review fixes ([32363fc](https://github.com/skuong/mexboard/commit/32363fc8e281f2d58f02f6968801da02bd245170))
+
+
+### Features
+
+* **desktop:** redesign settings and the bottom tab strip ([2ca1ed6](https://github.com/skuong/mexboard/commit/2ca1ed6163b720f377d842b16f00650c01ddd522))
+
+## [1.38.1-beta.1](https://github.com/skuong/mexboard/compare/v1.38.0...v1.38.1-beta.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **sync-encryption:** trust the server less with encryption off and with approved keys ([ee80f10](https://github.com/skuong/mexboard/commit/ee80f1086611a9816f10751da609d73c85ce56e5))
+
 # [1.38.0](https://github.com/skuong/mexboard/compare/v1.37.0...v1.38.0) (2026-12-13)
 
 

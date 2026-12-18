@@ -1,32 +1,6 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import {
-	Sheet,
-	SheetContent,
-	SheetDescription,
-	SheetHeader,
-	SheetTitle,
-} from '@/components/ui/sheet';
-import { SettingsSheetBody } from '@/features/preferences/components/settings-sheet-body';
+import { createFileRoute } from '@tanstack/react-router';
+import { SettingsPage } from '@/features/preferences/components/settings-page';
 
 export const Route = createFileRoute('/_app/settings')({
-	component: SettingsModal,
+	component: SettingsPage,
 });
-
-function SettingsModal() {
-	const navigate = useNavigate();
-
-	return (
-		<Sheet open onOpenChange={(open) => !open && navigate({ to: '/' })}>
-			<SheetContent side="right" className="data-[side=right]:w-11/12 overflow-y-auto">
-				<SheetHeader className="pb-2">
-					<SheetTitle>Settings</SheetTitle>
-					<SheetDescription className="sr-only">
-						Configure clipboard monitoring, sync, and keyboard shortcuts, and read icon credits.
-					</SheetDescription>
-				</SheetHeader>
-
-				<SettingsSheetBody />
-			</SheetContent>
-		</Sheet>
-	);
-}

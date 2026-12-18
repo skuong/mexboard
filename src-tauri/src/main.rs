@@ -7,6 +7,8 @@ mod commands;
 mod crypto;
 mod database;
 mod deep_link;
+mod devices;
+mod file_transfers;
 mod icons;
 mod klipy;
 mod media;
@@ -77,6 +79,7 @@ fn main() {
         .manage(paste_sequence::PasteSequence::default())
         .manage(WebSocketState::default())
         .manage(sync_encryption::SyncEncryptionState::default())
+        .manage(file_transfers::FileTransfersState::default())
         .setup(move |app| {
             cli::handle_cli_args(app, None);
             commands::init_keyring()?;

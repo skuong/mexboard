@@ -1,0 +1,44 @@
+import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
+import type { BinaryFiles } from '@excalidraw/excalidraw/types';
+import type { DeckPosition } from '../../model/deck-position';
+
+export const DRAW_WINDOW_LABEL = 'draw';
+export const AUDIENCE_WINDOW_LABEL = 'present-audience';
+export const PRESENTER_WINDOW_LABEL = 'present-presenter';
+
+export const PresentationEvent = {
+	/** A presentation window asks the drawing window for the scene. */
+	sceneRequest: 'presentation::scene-request',
+	/** The drawing window's answer, sent to the window that asked. */
+	scene: 'presentation::scene',
+	/** A window moved the presentation; the others follow. */
+	state: 'presentation::state',
+	/** A window that just opened asks the others where the presentation is. */
+	stateRequest: 'presentation::state-request',
+	laser: 'presentation::laser',
+	end: 'presentation::end',
+} as const;
+
+/** The drawing as it was when Present was pressed. */
+export type PresentationSnapshot = {
+	elements: readonly ExcalidrawElement[];
+	files: BinaryFiles;
+	theme: 'light' | 'dark';
+	viewBackgroundColor: string;
+	/** The slide to start on; null starts on the first. */
+	startFrameId: string | null;
+};
+
+export type SceneRequest = { from: string };
+
+/** What every presentation window shows in step. */
+export type SharedPresentationState = {
+	position: DeckPosition;
+	blackout: boolean;
+	laserOn: boolean;
+};
+
+export type StateMessage = { from: string; state: SharedPresentationState };
+
+/** A laser pointer point in scene coordinates. */
+export type LaserMessage = { from: string; x: number; y: number };

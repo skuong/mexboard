@@ -1,6 +1,8 @@
 import { platform } from '@tauri-apps/plugin-os';
 import { SearchHighlightedText } from '@/features/clipboard/components/search-highlighted-text';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
+import { CopiedFilesContent } from '@/features/file-transfers/components/copied-files-content';
+import { isCopiedFiles } from '@/features/file-transfers/lib/copied-files';
 
 export function ClipboardItemContent() {
 	const item = useClipboardItem();
@@ -8,6 +10,8 @@ export function ClipboardItemContent() {
 		platform() === 'windows'
 			? `http://image.localhost/preview?id=${item.id}`
 			: `image://localhost/preview?id=${item.id}`;
+
+	if (isCopiedFiles(item)) return <CopiedFilesContent />;
 
 	return (
 		<>

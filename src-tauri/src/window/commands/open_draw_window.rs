@@ -18,11 +18,23 @@ pub async fn open_draw_window(app: AppHandle, file_name: Option<String>) -> Resu
             }
             None => "index.html#/draw".to_string(),
         };
-        tauri::WebviewWindowBuilder::new(&app, "draw", tauri::WebviewUrl::App(route.into()))
-            .inner_size(800.0, 600.0)
-            .decorations(false)
-            .build()
-            .map_err(|e| e.to_string())?;
+        let link_app = app.clone();
+        let window =
+            tauri::WebviewWindowBuilder::new(&app, "draw", tauri::WebviewUrl::App(route.into()))
+                .inner_size(800.0, 600.0)
+                .on_new_window(move |url, _features| {
+                    crate::window::open_draw_window_link(&link_app, &url)
+                })
+                .decorations(false)
+                .build()
+                .map_err(|e| e.to_string())?;
+        let close_app = app.clone();
+        window.on_window_event(move |event| {
+            if let tauri::WindowEvent::Destroyed = event {
+                crate::window::close_library_window(&close_app);
+                crate::window::close_presentation_windows(&close_app);
+            }
+        });
         Ok(())
     }
 }

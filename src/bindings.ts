@@ -33,6 +33,11 @@ export const commands = {
 	height: number,
 } | null, string>(__TAURI_INVOKE("read_clipboard_image")),
 	writeClipboard: (text: string) => typedError<null, string>(__TAURI_INVOKE("write_clipboard", { text })),
+	/**
+	 *  Puts files on the clipboard as a file manager's "Copy" would, so they can
+	 *  be pasted into a folder or a chat.
+	 */
+	writeFilesToClipboard: (paths: string[]) => typedError<null, string>(__TAURI_INVOKE("write_files_to_clipboard", { paths })),
 	pasteEmojiToOtherApp: (emoji: string) => typedError<null, string>(__TAURI_INVOKE("paste_emoji_to_other_app", { emoji })),
 	/**
 	 *  Puts the text on the clipboard, hides Mexboard and pastes the text into
@@ -94,15 +99,17 @@ export const commands = {
 	disconnectWebsocket: () => typedError<null, string>(__TAURI_INVOKE("disconnect_websocket")),
 	/**
 	 *  Shares text with the user's other devices, sealed when encryption is on.
-	 *  Nothing is sent while this device waits for approval: the server would
-	 *  refuse plain text, and the device has no key to seal with.
+	 *  Nothing is sent while this device waits for approval, as it has no key to
+	 *  seal with, and plain text goes out only if the user turned encryption off
+	 *  on this device: the server saying it is off isn't enough.
 	 */
 	sendTextViaWebsocket: (message: string) => typedError<null, string>(__TAURI_INVOKE("send_text_via_websocket", { message })),
 	/**
 	 *  Run after signing in, before connecting to sync. Encryption is on by
 	 *  default: on first use, with no key in the keyring, this device makes a
 	 *  random key and turns encryption on. If another device already did, the
-	 *  new key is dropped and this device needs approval instead.
+	 *  new key is dropped and this device needs approval instead. A device that
+	 *  had a key, or that the user turned encryption off on, never makes one.
 	 */
 	prepareSyncEncryption: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("prepare_sync_encryption", { server })),
 	getSyncEncryptionStatus: () => __TAURI_INVOKE<SyncEncryptionStatus>("get_sync_encryption_status"),
@@ -121,11 +128,24 @@ export const commands = {
 	expiresAt: number | null,
 } | null>("current_sync_key_request"),
 	/**
-	 *  Checks whether the request was answered. On approval the key is opened,
-	 *  checked against the account's key id and saved in the keyring. The request
-	 *  stays in place while the check runs, so two checks at once can't lose it.
+	 *  Checks whether the request was answered. On approval the key is opened and
+	 *  checked against the account's key id, then held until the user confirms
+	 *  its security code matches another device's: the server passed the key on,
+	 *  so only that check shows it came from one of the user's devices. The
+	 *  request stays in place while the check runs, so two checks at once can't
+	 *  lose it.
 	 */
 	checkSyncKeyRequest: (server: SyncServer) => typedError<KeyRequestOutcome, string>(__TAURI_INVOKE("check_sync_key_request", { server })),
+	/**
+	 *  The user saw that this device's security code matches one on a device
+	 *  that already had the key. The key is saved and clips start syncing.
+	 */
+	confirmApprovedSyncKey: () => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("confirm_approved_sync_key")),
+	/**
+	 *  The codes didn't match: the key may not have come from the user's own
+	 *  device. It is dropped, and this device can ask for the key again.
+	 */
+	rejectApprovedSyncKey: () => __TAURI_INVOKE<SyncEncryptionStatus>("reject_approved_sync_key"),
 	listSyncKeyRequests: (server: SyncServer) => typedError<KeyRequestPrompt[], string>(__TAURI_INVOKE("list_sync_key_requests", { server })),
 	/**
 	 *  Seals this device's key to the requesting device's public key. The request
@@ -140,10 +160,40 @@ export const commands = {
 	 */
 	resetSyncKey: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("reset_sync_key", { server })),
 	/**
-	 *  Turns encryption off for the account. The key stays in the keyring, so the
-	 *  next start doesn't turn it back on.
+	 *  Turns encryption off for the account, or, when another device already did,
+	 *  agrees to it on this one. Only after this does this device send plain text.
+	 *  The key stays in the keyring, and the choice is kept there too, so the next
+	 *  start doesn't turn encryption back on.
 	 */
 	turnOffSyncEncryption: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("turn_off_sync_encryption", { server })),
+	/**
+	 *  Adds this computer to the account's device list, or updates its entry,
+	 *  with its name and the sync key it holds. Run after connecting and whenever
+	 *  the encryption status changes.
+	 */
+	registerThisDevice: (server: SyncServer) => typedError<null, string>(__TAURI_INVOKE("register_this_device", { server })),
+	/**
+	 *  Run once sync connects: lets transfers reach the server, and fetches files
+	 *  sent while this computer was away.
+	 */
+	startFileTransfers: (server: SyncServer) => typedError<null, string>(__TAURI_INVOKE("start_file_transfers", { server })),
+	listFileTransfers: () => __TAURI_INVOKE<FileTransfers>("list_file_transfers"),
+	/**  Seals and uploads files for the chosen devices. Returns the transfer's id. */
+	sendFilesToDevices: (paths: string[], toDeviceIds: string[]) => typedError<string, string>(__TAURI_INVOKE("send_files_to_devices", { paths, toDeviceIds })),
+	downloadOfferedFiles: (id: string) => typedError<null, string>(__TAURI_INVOKE("download_offered_files", { id })),
+	/**
+	 *  "Not now": the sender is told, and the server deletes the files once no
+	 *  other device is waiting for them.
+	 */
+	declineOfferedFiles: (id: string) => typedError<null, string>(__TAURI_INVOKE("decline_offered_files", { id })),
+	/**
+	 *  Stops an upload or download. Files already sent but not yet received are
+	 *  taken back from the server.
+	 */
+	cancelFileTransfer: (id: string) => typedError<null, string>(__TAURI_INVOKE("cancel_file_transfer", { id })),
+	/**  Takes a finished transfer off the list. Saved files stay where they are. */
+	dismissFileTransfer: (id: string) => __TAURI_INVOKE<void>("dismiss_file_transfer", { id }),
+	receivedFilesFolder: () => typedError<string, string>(__TAURI_INVOKE("received_files_folder")),
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
 	/**  One page of the history items whose text contains every word of `query`. */
 	searchClipboardItems: (query: string, limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("search_clipboard_items", { query, limit, offset })),
@@ -188,6 +238,11 @@ export type ClipboardsResponse = {
 	total: number,
 };
 
+export type Delivery = {
+	deviceId: string,
+	outcome: FileOfferOutcome,
+};
+
 /**  A downloaded media file and the small icon shown while dragging it. */
 export type DraggableMedia = {
 	filePath: string,
@@ -197,6 +252,15 @@ export type DraggableMedia = {
 export type DrawingFile = {
 	fileName: string,
 	modifiedAt: string,
+};
+
+/**  How a device finished with an offer. */
+export type FileOfferOutcome = "received" | "declined";
+
+/**  Every transfer since Mexboard opened, newest first. */
+export type FileTransfers = {
+	outgoing: OutgoingTransfer[],
+	incoming: IncomingTransfer[],
 };
 
 /**
@@ -236,6 +300,29 @@ export type GlobalShortcutAction =
 /**  Pastes the next older history item, starting from the newest. */
 "pasteHistoryInOrder";
 
+export type IncomingStatus = 
+/**  Waiting for the user to download or decline it. */
+"offered" | "downloading" | "received" | "failed" | 
+/**  The sender took it back, or the server deleted it. */
+"withdrawn";
+
+/**  Files another device sent to this computer. */
+export type IncomingTransfer = {
+	id: string,
+	fromDeviceId: string,
+	files: TransferFile[],
+	totalBytes: number | null,
+	receivedBytes: number | null,
+	status: IncomingStatus,
+	/**  Where each received file was saved, in the order of `files`. */
+	savedPaths: string[],
+	error: string | null,
+	/**  Milliseconds since the epoch. */
+	sentAt: number | null,
+	/**  When the server deletes the files. */
+	expiresAt: number | null,
+};
+
 export type KeyRequestOutcome = "waiting" | "approved" | "denied" | 
 /**  Expired, or answered by a request this device no longer waits on. */
 "ended";
@@ -254,6 +341,23 @@ export type KeyRequestPrompt = {
  */
 export type KlipyError = { kind: "missingApiKey" } | { kind: "invalidApiKey" } | { kind: "rateLimited" } | { kind: "network"; message: string } | { kind: "badResponse"; message: string };
 
+export type OutgoingStatus = "uploading" | "sent" | "failed" | "cancelled";
+
+/**  Files this computer is sending. */
+export type OutgoingTransfer = {
+	id: string,
+	toDeviceIds: string[],
+	files: TransferFile[],
+	totalBytes: number | null,
+	sentBytes: number | null,
+	status: OutgoingStatus,
+	deliveries: Delivery[],
+	/**  Why it failed, in words the window can show. */
+	error: string | null,
+	/**  Milliseconds since the epoch. */
+	startedAt: number | null,
+};
+
 /**  Whether Mexboard may press keys in other apps, which pasting needs. */
 export type PastePermission = 
 /**  This system asks for no permission. */
@@ -264,14 +368,26 @@ export type PastePermission =
 /**  What the app shows about encryption. */
 export type SyncEncryptionStatus = 
 /**  Not known yet: the app hasn't reached the server. */
-{ state: "unknown" } | { state: "off" } | 
+{ state: "unknown" } | 
+/**  The user turned encryption off on this device. */
+{ state: "off" } | 
+/**
+ *  The server says encryption is off, but not because of a choice made
+ *  on this device. Nothing is sent until the user turns it off here too.
+ */
+{ state: "turned-off-elsewhere" } | 
 /**
  *  Clips are sealed with this key. `securityCode` is its id, shown in
  *  groups so the user can compare it across devices.
  */
 { state: "on"; securityCode: string } | 
 /**  The account is encrypted but this device has no key yet. */
-{ state: "needs-approval" };
+{ state: "needs-approval" } | 
+/**
+ *  Another device approved this one. Its key is used once the user checks
+ *  that `securityCode` matches a device that already had the key.
+ */
+{ state: "check-security-code"; securityCode: string };
 
 /**  Where the sync server is and how to sign in to it, passed in by the app. */
 export type SyncServer = {
@@ -294,6 +410,13 @@ export type ThesvgIcon = {
 	guidelinesUrl: string | null,
 	/**  Variant names such as "default", "mono" or "wordmarkLight". */
 	variants: string[],
+};
+
+/**  One file of a transfer. Sizes are in bytes. */
+export type TransferFile = {
+	name: string,
+	size: number | null,
+	mimeType: string,
 };
 
 /**  What this device shows while it waits for another device to approve it. */

@@ -1,18 +1,17 @@
 import { useState } from 'react';
 import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
-import { SettingRow } from '@/features/preferences/setting-row';
+import { SettingsGroup } from '@/features/preferences/components/settings-group';
+import { SettingsRow } from '@/features/preferences/components/settings-row';
 import { ConfirmDialog } from '@/features/sync-encryption/components/confirm-dialog';
-import { EncryptionSectionTitle } from '@/features/sync-encryption/components/encryption-section-title';
-import { SecurityCode } from '@/features/sync-encryption/components/security-code';
-import { SettingSeparator } from '@/features/sync-encryption/components/setting-separator';
+import { EncryptionKeyRow } from '@/features/sync-encryption/components/encryption-key-row';
 import { StatusBadge } from '@/features/sync-encryption/components/status-badge';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 import { runEncryptionCommand } from '@/features/sync-encryption/lib/run-encryption-command';
 
 type PendingChange = 'reset-key' | 'turn-off' | null;
 
-export function EncryptionOnSection({ securityCode }: { securityCode: string }) {
+export function EncryptionOnSection({ keyCode }: { keyCode: string }) {
 	const server = useSyncServer();
 	const [pendingChange, setPendingChange] = useState<PendingChange>(null);
 	const closeDialog = () => setPendingChange(null);
@@ -24,23 +23,21 @@ export function EncryptionOnSection({ securityCode }: { securityCode: string }) 
 	};
 
 	return (
-		<div className="flex flex-col">
-			<EncryptionSectionTitle />
-			<SettingRow
-				label="Status"
-				description="Clips are locked on this computer before they're sent"
-			>
-				<StatusBadge tone="good">On</StatusBadge>
-			</SettingRow>
-			<SettingSeparator />
-			<SecurityCode code={securityCode} />
-			<SettingSeparator />
-			<SettingRow
-				label="Add a device"
-				description="Sign in on it, then approve it here with its 6-digit code"
-			/>
-			<SettingSeparator />
-			<div className="flex gap-2 pt-2">
+		<>
+			<SettingsGroup>
+				<SettingsRow
+					label="Status"
+					description="Clips are locked on this computer before they're sent"
+				>
+					<StatusBadge tone="good">On</StatusBadge>
+				</SettingsRow>
+				<EncryptionKeyRow code={keyCode} />
+				<SettingsRow
+					label="Add a device"
+					description="Sign in on it, then approve it here with its 6-digit code"
+				/>
+			</SettingsGroup>
+			<div className="flex gap-2">
 				<Button
 					variant="outline"
 					className="cursor-pointer"
@@ -73,6 +70,6 @@ export function EncryptionOnSection({ securityCode }: { securityCode: string }) 
 				confirmLabel="Turn off"
 				onConfirm={turnOff}
 			/>
-		</div>
+		</>
 	);
 }

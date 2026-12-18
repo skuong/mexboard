@@ -1,6 +1,6 @@
 use std::sync::Mutex;
 
-use super::key_transfer::KeyRequestSecret;
+pub use super::pending_key_request::{PendingKeyRequest, PendingKeyRequestSummary};
 use super::SyncKey;
 
 /// Whether the account uses end-to-end encryption, as the server last said.
@@ -15,29 +15,16 @@ pub enum AccountEncryption {
     },
 }
 
-/// A key request this device made and is waiting on.
-pub struct PendingKeyRequest {
-    pub id: String,
-    pub secret: KeyRequestSecret,
-    pub pairing_code: String,
-    /// Milliseconds since the Unix epoch, as the server sent it.
-    pub expires_at: f64,
-}
-
-/// What can be shown about the waiting request: everything but its secret.
-#[derive(Clone, Debug, PartialEq)]
-pub struct PendingKeyRequestSummary {
-    pub id: String,
-    pub pairing_code: String,
-    pub expires_at: f64,
-}
-
 /// This device's encryption state, shared as Tauri state.
 #[derive(Default)]
 pub struct SyncEncryptionState {
     local_key: Mutex<Option<SyncKey>>,
     account: Mutex<AccountEncryption>,
     pending_request: Mutex<Option<PendingKeyRequest>>,
+    /// A key another device sent, kept until the user checks its code.
+    unconfirmed_key: Mutex<Option<SyncKey>>,
+    /// True once the user turned encryption off on this device.
+    turned_off_here: Mutex<bool>,
 }
 
 impl SyncEncryptionState {
@@ -61,10 +48,33 @@ impl SyncEncryptionState {
     /// account's current one. None while the account's encryption is off,
     /// unknown, or this device still waits for approval.
     pub fn usable_key(&self) -> Option<SyncKey> {
-        let AccountEncryption::On { key_id } = self.account() else {
-            return None;
-        };
-        self.local_key().filter(|key| key.key_id() == key_id)
+        self.local_key().filter(|key| self.is_account_key(key))
+    }
+
+    /// The key another device approved this one with, while it is the
+    /// account's current key and the user hasn't checked its security code.
+    pub fn unconfirmed_key(&self) -> Option<SyncKey> {
+        let key = self.unconfirmed_key.lock().unwrap().clone();
+        key.filter(|key| self.is_account_key(key))
+    }
+
+    pub fn set_unconfirmed_key(&self, key: Option<SyncKey>) {
+        *self.unconfirmed_key.lock().unwrap() = key;
+    }
+
+    pub fn turned_off_here(&self) -> bool {
+        *self.turned_off_here.lock().unwrap()
+    }
+
+    pub fn set_turned_off_here(&self, turned_off_here: bool) {
+        *self.turned_off_here.lock().unwrap() = turned_off_here;
+    }
+
+    /// Plain text is sent and accepted only when encryption is off because
+    /// the user turned it off here. The server saying it is off isn't enough:
+    /// a dishonest server could say so to read clips.
+    pub fn allows_plain_text(&self) -> bool {
+        self.account() == AccountEncryption::Off && self.turned_off_here()
     }
 
     pub fn set_pending_request(&self, request: Option<PendingKeyRequest>) {
@@ -73,11 +83,7 @@ impl SyncEncryptionState {
 
     pub fn pending_request_summary(&self) -> Option<PendingKeyRequestSummary> {
         let pending = self.pending_request.lock().unwrap();
-        pending.as_ref().map(|request| PendingKeyRequestSummary {
-            id: request.id.clone(),
-            pairing_code: request.pairing_code.clone(),
-            expires_at: request.expires_at,
-        })
+        pending.as_ref().map(PendingKeyRequest::summary)
     }
 
     /// Takes the waiting request, but only if it is still the one with this
@@ -89,5 +95,9 @@ impl SyncEncryptionState {
         } else {
             None
         }
+    }
+
+    fn is_account_key(&self, key: &SyncKey) -> bool {
+        matches!(self.account(), AccountEncryption::On { key_id } if key.key_id() == key_id)
     }
 }

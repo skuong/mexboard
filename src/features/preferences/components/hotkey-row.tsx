@@ -51,10 +51,10 @@ export function HotkeyRow({
 		: formatForDisplay(hotkey);
 
 	return (
-		<div className="flex items-center justify-between px-3 py-1.5 group">
-			<div className="flex flex-col gap-0.5 pr-2">
-				<span className="text-[12px] text-muted-foreground">{label}</span>
-				{description && <span className="text-[11px] text-muted-foreground/70">{description}</span>}
+		<div className="flex min-h-12 items-center justify-between gap-3 px-3 py-2.5 group">
+			<div className="flex min-w-0 flex-col gap-0.5">
+				<span className="text-sm">{label}</span>
+				{description && <span className="text-xs text-muted-foreground">{description}</span>}
 			</div>
 
 			<div className="flex items-center gap-1">
@@ -76,7 +76,7 @@ export function HotkeyRow({
 						'cursor-pointer select-none font-mono tabular-nums min-w-8 justify-center',
 						isRecording && 'animate-pulse',
 					)}
-					render={<Button onClick={handleClick} />}
+					render={<Button onClick={handleClick} data-recording-hotkey={isRecording || undefined} />}
 				>
 					{displayText}
 				</Badge>

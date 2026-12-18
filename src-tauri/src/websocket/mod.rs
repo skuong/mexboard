@@ -2,6 +2,7 @@ pub mod commands;
 pub use commands::*;
 
 mod device_id;
+pub(crate) use device_id::sync_device_id;
 mod handle_server_message;
 mod protocol;
 
