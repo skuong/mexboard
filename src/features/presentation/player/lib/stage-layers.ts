@@ -1,8 +1,8 @@
 import type { BuildStep } from '../../model/build-step';
 import type { DeckSlide } from '../../model/deck';
-import { type StepState, visibilityAtClick } from '../../model/step-visibility';
+import { type StepState, VISIBILITY_OPACITY, visibilityAtClick } from '../../model/step-visibility';
 import { playEntrance, stopAnimations } from '../effects/entrance-effects';
-import { playExit, VISIBILITY_OPACITY } from '../effects/exit-effects';
+import { playExit } from '../effects/exit-effects';
 
 /** Finds the layers a step draws on one slide. */
 function stepLayers(world: HTMLElement, frameId: string, stepId: string) {

@@ -3,13 +3,13 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import type { PointerEvent } from 'react';
 import { type LaserMessage, PresentationEvent } from '../../present/lib/presentation-events';
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
-import type { Camera } from './use-camera';
+import type { StageCamera } from '../lib/stage-camera';
 
 /**
  * While the laser is on, turns mouse moves over the stage into laser points
  * for this window and the others.
  */
-export function useLaserPointer(camera: Camera, enabled: boolean) {
+export function useLaserPointer(camera: StageCamera, enabled: boolean) {
 	const laserOn = usePresentationSessionStore((state) => state.shared.laserOn);
 	const setLaser = usePresentationSessionStore((state) => state.setLaser);
 	const active = enabled && laserOn;

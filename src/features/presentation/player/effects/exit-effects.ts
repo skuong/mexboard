@@ -1,13 +1,6 @@
-import type { StepVisibility } from '../../model/step-visibility';
+import { type StepVisibility, VISIBILITY_OPACITY } from '../../model/step-visibility';
 
 const EXIT_MS = 400;
-
-/** Opacity of a layer for each way a step can look. */
-export const VISIBILITY_OPACITY: Record<StepVisibility, number> = {
-	hidden: 0,
-	visible: 1,
-	dimmed: 0.25,
-};
 
 /** Fades a shown layer out or down to dim, ending in the new state. */
 export function playExit(layer: HTMLElement, to: Exclude<StepVisibility, 'visible'>) {

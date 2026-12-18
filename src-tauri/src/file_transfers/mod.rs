@@ -20,7 +20,7 @@ mod protocol;
 mod publish;
 mod receive_files;
 mod received_folder;
-mod safe_file_name;
+pub(crate) mod safe_file_name;
 mod send_files;
 mod state;
 mod transfer_id;

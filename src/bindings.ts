@@ -26,6 +26,11 @@ export const commands = {
 	 */
 	renameDrawing: (fileName: string, newName: string) => typedError<string, string>(__TAURI_INVOKE("rename_drawing", { fileName, newName })),
 	deleteDrawing: (fileName: string) => typedError<null, string>(__TAURI_INVOKE("delete_drawing", { fileName })),
+	/**
+	 *  Writes the export under a safe name no other file in Downloads has, and
+	 *  returns the path it was saved to. `contents` is the file, base64-encoded.
+	 */
+	savePresentationExport: (fileName: string, contents: string) => typedError<string, string>(__TAURI_INVOKE("save_presentation_export", { fileName, contents })),
 	readClipboard: () => typedError<string | null, string>(__TAURI_INVOKE("read_clipboard")),
 	readClipboardImage: () => typedError<{
 	rgba: number[],
