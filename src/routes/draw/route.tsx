@@ -30,6 +30,7 @@ import { LIBRARY_RETURN_URL } from '@/features/drawing-library/lib/library-links
 import { PresentationSidebar } from '@/features/presentation/editor/components/presentation-sidebar';
 import { PresentationTopRight } from '@/features/presentation/editor/components/presentation-top-right';
 import { usePresentationEditor } from '@/features/presentation/editor/hooks/use-presentation-editor';
+import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
 
 export const Route = createFileRoute('/draw')({
 	component: RouteComponent,
@@ -67,6 +68,7 @@ function RouteComponent() {
 	const markClean = useCallback(
 		(fileName: string | null, elements = api?.getSceneElementsIncludingDeleted()) => {
 			currentFileRef.current = fileName;
+			usePresentationEditorStore.getState().setDrawingFileName(fileName);
 			savedHashRef.current = elements ? hashElementsVersion(elements) : null;
 		},
 		[api],
@@ -221,8 +223,9 @@ function RouteComponent() {
 		);
 		track(
 			getCurrentWindow().listen<{ from: string; to: string }>('drawing::renamed', (event) => {
-				if (currentFileRef.current === event.payload.from)
-					currentFileRef.current = event.payload.to;
+				if (currentFileRef.current !== event.payload.from) return;
+				currentFileRef.current = event.payload.to;
+				usePresentationEditorStore.getState().setDrawingFileName(event.payload.to);
 			}),
 		);
 		track(
@@ -230,6 +233,7 @@ function RouteComponent() {
 				if (currentFileRef.current !== event.payload) return;
 				// Keep the canvas, but treat it as a new, unsaved drawing.
 				currentFileRef.current = null;
+				usePresentationEditorStore.getState().setDrawingFileName(null);
 				setError('This drawing was deleted. Save it to keep a copy.');
 			}),
 		);

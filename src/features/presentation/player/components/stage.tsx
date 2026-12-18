@@ -4,12 +4,10 @@ import type { DeckPosition } from '../../model/deck-position';
 import { useCamera } from '../hooks/use-camera';
 import { useLaserPointer } from '../hooks/use-laser-pointer';
 import { useStagePlayback } from '../hooks/use-stage-playback';
+import { DARK_THEME_FILTER } from '../lib/dark-theme-filter';
 import type { PreparedShow } from '../lib/prepare-show';
 import { LaserDot } from './laser-dot';
 import { StageLayers } from './stage-layers';
-
-/** The colour filter Excalidraw uses for its dark theme, put on the whole slide at once. */
-const DARK_THEME_FILTER = 'invert(93%) hue-rotate(180deg)';
 
 type StageProps = {
 	show: PreparedShow;

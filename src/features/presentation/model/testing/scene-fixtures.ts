@@ -13,6 +13,7 @@ export function element(id: string, fields: FixtureFields = {}): ExcalidrawEleme
 		y: 0,
 		width: 100,
 		height: 100,
+		opacity: 100,
 		isDeleted: false,
 		frameId: null,
 		customData: undefined,
