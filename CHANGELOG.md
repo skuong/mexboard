@@ -1,3 +1,11 @@
+# [1.39.0-beta.2](https://github.com/skuong/mexboard/compare/v1.39.0-beta.1...v1.39.0-beta.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **draw:** make the Excalidraw library browser work ([c50eefa](https://github.com/skuong/mexboard/commit/c50eefa8ef7c2e359afea031b5105bb204fa572b))
+* **draw:** show the libraries site in a Mexboard window ([4dfea6a](https://github.com/skuong/mexboard/commit/4dfea6a7f893b9a4b093bbc6a93941bb3aee224e))
+
 # [1.39.0-beta.1](https://github.com/skuong/mexboard/compare/v1.38.1-beta.1...v1.39.0-beta.1) (2026-12-17)
 
 
