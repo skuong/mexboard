@@ -25,6 +25,8 @@ import {
 	DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { useDrawingLibrary } from '@/features/drawing-library/hooks/use-drawing-library';
+import { LIBRARY_RETURN_URL } from '@/features/drawing-library/lib/library-links';
 
 export const Route = createFileRoute('/draw')({
 	component: RouteComponent,
@@ -53,6 +55,7 @@ function RouteComponent() {
 	const [fileNameInput, setFileNameInput] = useState('');
 	const [overwriteName, setOverwriteName] = useState<string | null>(null);
 	const [error, setError] = useState<string | null>(null);
+	useDrawingLibrary(api);
 
 	const markClean = useCallback(
 		(fileName: string | null, elements = api?.getSceneElementsIncludingDeleted()) => {
@@ -252,7 +255,11 @@ function RouteComponent() {
 
 	return (
 		<div className="h-screen w-screen overflow-hidden">
-			<Excalidraw theme={resolvedTheme === 'dark' ? 'dark' : 'light'} excalidrawAPI={setApi} />
+			<Excalidraw
+				theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
+				excalidrawAPI={setApi}
+				libraryReturnUrl={LIBRARY_RETURN_URL}
+			/>
 			<Dialog
 				open={closePromptOpen}
 				onOpenChange={(open) => {
