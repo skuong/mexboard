@@ -15,6 +15,8 @@ export type UserDevice = {
 	lastSeenAt: number;
 	isConnected: boolean;
 	syncKeyState: SyncKeyState;
+	/** False for an app too old to receive files. */
+	canReceiveFiles: boolean;
 };
 
 export async function fetchUserDevices(server: SyncServer): Promise<UserDevice[]> {

@@ -1,4 +1,7 @@
-use crate::clipboard::{record_copied_image, record_copied_text, ClipboardManager, Recorded};
+use crate::clipboard::copied_files::{copied_files_hash, should_record};
+use crate::clipboard::{
+    record_copied_files, record_copied_image, record_copied_text, ClipboardManager, Recorded,
+};
 use crate::crypto;
 use crate::database::Database;
 use crate::paste_sequence::{Observed, PasteSequence};
@@ -49,6 +52,13 @@ async fn poll_once(app: &AppHandle) {
     let clipboard = app.state::<ClipboardManager>();
     let database = app.state::<Database>();
 
+    // Copied files come first: a file manager also offers their paths as text.
+    match clipboard.read_file_list().await {
+        Ok(Some(paths)) => return record_files(app, &database, &paths),
+        Ok(None) => {}
+        Err(error) => log::debug!("{error}"),
+    }
+
     match clipboard.read_text().await {
         Ok(Some(text)) if is_own_write(app, text.as_bytes()) => {}
         Ok(Some(text)) => match record_copied_text(text.clone(), &database) {
@@ -81,10 +91,25 @@ async fn poll_once(app: &AppHandle) {
     }
 }
 
+/// Copied files stay on this computer: only their paths are kept, and they
+/// aren't synced. "Send to" on the clip sends the files themselves.
+fn record_files(app: &AppHandle, database: &Database, paths: &[std::path::PathBuf]) {
+    let hash = *copied_files_hash(paths).as_bytes();
+    if !should_record(paths) || is_own_write_of(app, hash) {
+        return;
+    }
+    if let Err(error) = record_copied_files(paths, database) {
+        log::error!("Failed to save copied files: {error}");
+    }
+}
+
 /// Whether "paste history in order" put this content on the clipboard. Its
 /// items stay where they are in the history, so the next press still pastes
 /// the next older one. Anything else ends the run.
 fn is_own_write(app: &AppHandle, content: &[u8]) -> bool {
-    let hash = crypto::hash_bytes::hash(content);
-    app.state::<PasteSequence>().observe(*hash.as_bytes()) == Observed::OwnWrite
+    is_own_write_of(app, *crypto::hash_bytes::hash(content).as_bytes())
+}
+
+fn is_own_write_of(app: &AppHandle, hash: [u8; 32]) -> bool {
+    app.state::<PasteSequence>().observe(hash) == Observed::OwnWrite
 }

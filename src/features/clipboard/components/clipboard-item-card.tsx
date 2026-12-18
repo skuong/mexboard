@@ -12,6 +12,7 @@ import {
 import { ClipboardItemContent } from '@/features/clipboard/components/clipboard-item-content';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
+import { CopiedFilesMenuItems } from '@/features/file-transfers/components/copied-files-menu-items';
 
 export const ClipboardItemCard = memo(function ClipboardItem() {
 	const queryClient = useQueryClient();
@@ -60,6 +61,7 @@ export const ClipboardItemCard = memo(function ClipboardItem() {
 							Delete
 						</ContextMenuItem>
 					</ContextMenuGroup>
+					<CopiedFilesMenuItems />
 				</ContextMenuContent>
 			</ContextMenu>
 		</Card>

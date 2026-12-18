@@ -33,6 +33,11 @@ export const commands = {
 	height: number,
 } | null, string>(__TAURI_INVOKE("read_clipboard_image")),
 	writeClipboard: (text: string) => typedError<null, string>(__TAURI_INVOKE("write_clipboard", { text })),
+	/**
+	 *  Puts files on the clipboard as a file manager's "Copy" would, so they can
+	 *  be pasted into a folder or a chat.
+	 */
+	writeFilesToClipboard: (paths: string[]) => typedError<null, string>(__TAURI_INVOKE("write_files_to_clipboard", { paths })),
 	pasteEmojiToOtherApp: (emoji: string) => typedError<null, string>(__TAURI_INVOKE("paste_emoji_to_other_app", { emoji })),
 	/**
 	 *  Puts the text on the clipboard, hides Mexboard and pastes the text into
@@ -167,6 +172,28 @@ export const commands = {
 	 *  the encryption status changes.
 	 */
 	registerThisDevice: (server: SyncServer) => typedError<null, string>(__TAURI_INVOKE("register_this_device", { server })),
+	/**
+	 *  Run once sync connects: lets transfers reach the server, and fetches files
+	 *  sent while this computer was away.
+	 */
+	startFileTransfers: (server: SyncServer) => typedError<null, string>(__TAURI_INVOKE("start_file_transfers", { server })),
+	listFileTransfers: () => __TAURI_INVOKE<FileTransfers>("list_file_transfers"),
+	/**  Seals and uploads files for the chosen devices. Returns the transfer's id. */
+	sendFilesToDevices: (paths: string[], toDeviceIds: string[]) => typedError<string, string>(__TAURI_INVOKE("send_files_to_devices", { paths, toDeviceIds })),
+	downloadOfferedFiles: (id: string) => typedError<null, string>(__TAURI_INVOKE("download_offered_files", { id })),
+	/**
+	 *  "Not now": the sender is told, and the server deletes the files once no
+	 *  other device is waiting for them.
+	 */
+	declineOfferedFiles: (id: string) => typedError<null, string>(__TAURI_INVOKE("decline_offered_files", { id })),
+	/**
+	 *  Stops an upload or download. Files already sent but not yet received are
+	 *  taken back from the server.
+	 */
+	cancelFileTransfer: (id: string) => typedError<null, string>(__TAURI_INVOKE("cancel_file_transfer", { id })),
+	/**  Takes a finished transfer off the list. Saved files stay where they are. */
+	dismissFileTransfer: (id: string) => __TAURI_INVOKE<void>("dismiss_file_transfer", { id }),
+	receivedFilesFolder: () => typedError<string, string>(__TAURI_INVOKE("received_files_folder")),
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
 	/**  One page of the history items whose text contains every word of `query`. */
 	searchClipboardItems: (query: string, limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("search_clipboard_items", { query, limit, offset })),
@@ -211,6 +238,11 @@ export type ClipboardsResponse = {
 	total: number,
 };
 
+export type Delivery = {
+	deviceId: string,
+	outcome: FileOfferOutcome,
+};
+
 /**  A downloaded media file and the small icon shown while dragging it. */
 export type DraggableMedia = {
 	filePath: string,
@@ -220,6 +252,15 @@ export type DraggableMedia = {
 export type DrawingFile = {
 	fileName: string,
 	modifiedAt: string,
+};
+
+/**  How a device finished with an offer. */
+export type FileOfferOutcome = "received" | "declined";
+
+/**  Every transfer since Mexboard opened, newest first. */
+export type FileTransfers = {
+	outgoing: OutgoingTransfer[],
+	incoming: IncomingTransfer[],
 };
 
 /**
@@ -259,6 +300,29 @@ export type GlobalShortcutAction =
 /**  Pastes the next older history item, starting from the newest. */
 "pasteHistoryInOrder";
 
+export type IncomingStatus = 
+/**  Waiting for the user to download or decline it. */
+"offered" | "downloading" | "received" | "failed" | 
+/**  The sender took it back, or the server deleted it. */
+"withdrawn";
+
+/**  Files another device sent to this computer. */
+export type IncomingTransfer = {
+	id: string,
+	fromDeviceId: string,
+	files: TransferFile[],
+	totalBytes: number | null,
+	receivedBytes: number | null,
+	status: IncomingStatus,
+	/**  Where each received file was saved, in the order of `files`. */
+	savedPaths: string[],
+	error: string | null,
+	/**  Milliseconds since the epoch. */
+	sentAt: number | null,
+	/**  When the server deletes the files. */
+	expiresAt: number | null,
+};
+
 export type KeyRequestOutcome = "waiting" | "approved" | "denied" | 
 /**  Expired, or answered by a request this device no longer waits on. */
 "ended";
@@ -276,6 +340,23 @@ export type KeyRequestPrompt = {
  *  `kind`, so the GIF tab can show a message that fits.
  */
 export type KlipyError = { kind: "missingApiKey" } | { kind: "invalidApiKey" } | { kind: "rateLimited" } | { kind: "network"; message: string } | { kind: "badResponse"; message: string };
+
+export type OutgoingStatus = "uploading" | "sent" | "failed" | "cancelled";
+
+/**  Files this computer is sending. */
+export type OutgoingTransfer = {
+	id: string,
+	toDeviceIds: string[],
+	files: TransferFile[],
+	totalBytes: number | null,
+	sentBytes: number | null,
+	status: OutgoingStatus,
+	deliveries: Delivery[],
+	/**  Why it failed, in words the window can show. */
+	error: string | null,
+	/**  Milliseconds since the epoch. */
+	startedAt: number | null,
+};
 
 /**  Whether Mexboard may press keys in other apps, which pasting needs. */
 export type PastePermission = 
@@ -329,6 +410,13 @@ export type ThesvgIcon = {
 	guidelinesUrl: string | null,
 	/**  Variant names such as "default", "mono" or "wordmarkLight". */
 	variants: string[],
+};
+
+/**  One file of a transfer. Sizes are in bytes. */
+export type TransferFile = {
+	name: string,
+	size: number | null,
+	mimeType: string,
 };
 
 /**  What this device shows while it waits for another device to approve it. */

@@ -1,0 +1,31 @@
+//! Sending files to the user's chosen devices. Files are sealed in chunks on
+//! the sending device, each with its own key; the keys travel in a manifest
+//! sealed with the sync key. The server only stores sealed bytes, in R2.
+
+mod api;
+mod api_routes;
+mod auto_download_setting;
+mod chunk_cipher;
+pub mod commands;
+mod describe_error;
+mod download_file;
+mod files_to_send;
+mod handle_file_message;
+mod handle_offer;
+mod limits;
+mod manifest;
+mod mime_type;
+mod open_offer;
+mod protocol;
+mod publish;
+mod receive_files;
+mod received_folder;
+mod safe_file_name;
+mod send_files;
+mod state;
+mod transfer_id;
+mod upload_files;
+mod views;
+
+pub use handle_file_message::{handle_file_message, FileMessage};
+pub use state::FileTransfersState;

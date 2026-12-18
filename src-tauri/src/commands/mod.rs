@@ -17,6 +17,7 @@ use crate::clipboard::paste_clipboard_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
 use crate::devices::*;
+use crate::file_transfers::commands::*;
 use crate::icons::thesvg::*;
 use crate::klipy::*;
 use crate::sync_encryption::commands::*;
@@ -39,6 +40,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         read_clipboard,
         read_clipboard_image,
         write_clipboard,
+        write_files_to_clipboard,
         paste_emoji_to_other_app,
         paste_text_to_other_app,
         reinitialize_clipboard,
@@ -76,6 +78,14 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         reset_sync_key,
         turn_off_sync_encryption,
         register_this_device,
+        start_file_transfers,
+        list_file_transfers,
+        send_files_to_devices,
+        download_offered_files,
+        decline_offered_files,
+        cancel_file_transfer,
+        dismiss_file_transfer,
+        received_files_folder,
         // Start: Database
         get_all_clipboard_items,
         search_clipboard_items,
