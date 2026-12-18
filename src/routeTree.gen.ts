@@ -9,11 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PresentRouteRouteImport } from './routes/present/route'
 import { Route as DrawRouteRouteImport } from './routes/draw/route'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppSettingsRouteImport } from './routes/_app/settings'
 
+const PresentRouteRoute = PresentRouteRouteImport.update({
+  id: '/present',
+  path: '/present',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DrawRouteRoute = DrawRouteRouteImport.update({
   id: '/draw',
   path: '/draw',
@@ -37,10 +43,12 @@ const AppSettingsRoute = AppSettingsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/draw': typeof DrawRouteRoute
+  '/present': typeof PresentRouteRoute
   '/settings': typeof AppSettingsRoute
 }
 export interface FileRoutesByTo {
   '/draw': typeof DrawRouteRoute
+  '/present': typeof PresentRouteRoute
   '/settings': typeof AppSettingsRoute
   '/': typeof AppIndexRoute
 }
@@ -48,24 +56,33 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteRouteWithChildren
   '/draw': typeof DrawRouteRoute
+  '/present': typeof PresentRouteRoute
   '/_app/settings': typeof AppSettingsRoute
   '/_app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/draw' | '/settings'
+  fullPaths: '/' | '/draw' | '/present' | '/settings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/draw' | '/settings' | '/'
-  id: '__root__' | '/_app' | '/draw' | '/_app/settings' | '/_app/'
+  to: '/draw' | '/present' | '/settings' | '/'
+  id: '__root__' | '/_app' | '/draw' | '/present' | '/_app/settings' | '/_app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AppRouteRoute: typeof AppRouteRouteWithChildren
   DrawRouteRoute: typeof DrawRouteRoute
+  PresentRouteRoute: typeof PresentRouteRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/present': {
+      id: '/present'
+      path: '/present'
+      fullPath: '/present'
+      preLoaderRoute: typeof PresentRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/draw': {
       id: '/draw'
       path: '/draw'
@@ -114,6 +131,7 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   AppRouteRoute: AppRouteRouteWithChildren,
   DrawRouteRoute: DrawRouteRoute,
+  PresentRouteRoute: PresentRouteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
