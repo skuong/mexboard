@@ -32,6 +32,7 @@ pub async fn open_draw_window(app: AppHandle, file_name: Option<String>) -> Resu
         window.on_window_event(move |event| {
             if let tauri::WindowEvent::Destroyed = event {
                 crate::window::close_library_window(&close_app);
+                crate::window::close_presentation_windows(&close_app);
             }
         });
         Ok(())

@@ -27,6 +27,9 @@ import {
 import { Input } from '@/components/ui/input';
 import { useDrawingLibrary } from '@/features/drawing-library/hooks/use-drawing-library';
 import { LIBRARY_RETURN_URL } from '@/features/drawing-library/lib/library-links';
+import { PresentationSidebar } from '@/features/presentation/editor/components/presentation-sidebar';
+import { PresentationTopRight } from '@/features/presentation/editor/components/presentation-top-right';
+import { usePresentationEditor } from '@/features/presentation/editor/hooks/use-presentation-editor';
 
 export const Route = createFileRoute('/draw')({
 	component: RouteComponent,
@@ -44,6 +47,9 @@ function toDrawingFileName(requestedName: string) {
 	return `${stem}${extension}`;
 }
 
+// Defined once so Excalidraw doesn't redraw its toolbar on every render.
+const renderPresentationTopRight = () => <PresentationTopRight />;
+
 function RouteComponent() {
 	const { resolvedTheme } = useTheme();
 	const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
@@ -56,6 +62,7 @@ function RouteComponent() {
 	const [overwriteName, setOverwriteName] = useState<string | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	useDrawingLibrary(api);
+	usePresentationEditor(api);
 
 	const markClean = useCallback(
 		(fileName: string | null, elements = api?.getSceneElementsIncludingDeleted()) => {
@@ -85,7 +92,8 @@ function RouteComponent() {
 					api.addFiles(Object.values(data.files));
 					api.updateScene({
 						elements: data.elements,
-						appState: data.appState,
+						// Keep the app's theme; a saved file carries the theme it was drawn in.
+						appState: { ...data.appState, theme: api.getAppState().theme },
 						captureUpdate: CaptureUpdateAction.NEVER,
 					});
 				} else {
@@ -259,7 +267,10 @@ function RouteComponent() {
 				theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
 				excalidrawAPI={setApi}
 				libraryReturnUrl={LIBRARY_RETURN_URL}
-			/>
+				renderTopRightUI={renderPresentationTopRight}
+			>
+				<PresentationSidebar />
+			</Excalidraw>
 			<Dialog
 				open={closePromptOpen}
 				onOpenChange={(open) => {
