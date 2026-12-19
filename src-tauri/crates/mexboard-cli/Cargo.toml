@@ -1,0 +1,21 @@
+[package]
+name = "mexboard-cli"
+version = "0.1.0"
+description = "mxb: use Mexboard from a terminal, a script or an AI agent"
+authors = ["Sokhuong"]
+edition = "2021"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "mxb"
+path = "src/main.rs"
+
+[dependencies]
+mexboard-protocol = { path = "../mexboard-protocol" }
+clap = { version = "4", features = ["derive", "env", "wrap_help"] }
+clap_complete = "4"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
