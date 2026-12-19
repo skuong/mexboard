@@ -51,6 +51,9 @@ export const commands = {
 	pasteTextToOtherApp: (text: string) => typedError<null, string>(__TAURI_INVOKE("paste_text_to_other_app", { text })),
 	reinitializeClipboard: () => typedError<null, string>(__TAURI_INVOKE("reinitialize_clipboard")),
 	setMonitoring: (enabled: boolean) => __TAURI_INVOKE<void>("set_monitoring", { enabled }),
+	/**  The agent steps Settings lists, newest first. */
+	getAgentActivity: () => __TAURI_INVOKE<AgentStep[]>("get_agent_activity"),
+	clearAgentActivity: () => __TAURI_INVOKE<void>("clear_agent_activity"),
 	isWaylandSession: () => __TAURI_INVOKE<boolean>("is_wayland_session"),
 	isCosmicDataControlEnabled: () => __TAURI_INVOKE<boolean>("is_cosmic_data_control_enabled"),
 	/**  Restarts Mexboard, e.g. so an installed update takes effect. */
@@ -216,6 +219,16 @@ export const commands = {
 };
 
 /* Types */
+/**  One step an agent took. It names the step, never the clip or its text. */
+export type AgentStep = {
+	/**  Such as `Claude Code (mxb mcp 0.1.0)`. */
+	agent: string,
+	/**  The socket method, such as `clip.list`. */
+	method: string,
+	/**  When, in RFC 3339, such as `2026-12-19T02:07:00Z`. */
+	at: string,
+};
+
 export type Clipboard = {
 	id: number,
 	sort_order: string,

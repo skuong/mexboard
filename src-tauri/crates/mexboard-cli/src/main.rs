@@ -9,6 +9,7 @@ mod commands;
 mod confirm;
 mod connection;
 mod error;
+mod mcp;
 mod output;
 
 use std::process::ExitCode;

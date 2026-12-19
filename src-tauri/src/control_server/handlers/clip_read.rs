@@ -8,6 +8,7 @@ use tauri::{AppHandle, Manager};
 use super::clip_lookup::{find, summarize};
 use super::errors::{clipboard_failed, from_database};
 use crate::clipboard::history_item::HistoryContent;
+use crate::control_server::caller::Caller;
 use crate::database::Database;
 
 const DEFAULT_PAGE_SIZE: u8 = 20;
@@ -51,10 +52,23 @@ pub fn list(app: &AppHandle, params: ListClipsParams) -> Result<ClipPage, Respon
 }
 
 /// A secret clip's content is sent only when the client asks to reveal it,
-/// which `mxb` allows only for a person at a terminal.
-pub fn get(app: &AppHandle, params: GetClipParams) -> Result<ClipWithContent, ResponseError> {
+/// which `mxb` allows only for a person at a terminal, and never to an agent.
+pub fn get(
+    app: &AppHandle,
+    caller: &Caller,
+    params: GetClipParams,
+) -> Result<ClipWithContent, ResponseError> {
     let database = app.state::<Database>();
     let item = find(&database, params.clip)?;
+    if item.is_secret && caller.is_agent() {
+        return Err(ResponseError::new(
+            ErrorCode::SecretHidden,
+            format!(
+                "Clip {} is secret, and agents never see secret clips.",
+                item.id
+            ),
+        ));
+    }
     if item.is_secret && !params.reveal {
         return Err(ResponseError::new(
             ErrorCode::NeedsTerminal,

@@ -1,6 +1,7 @@
 // Prevents additional console window on Windows in release, DO NOT REMOVE!!
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod agent_access;
 mod cli;
 mod clipboard;
 mod commands;
@@ -78,6 +79,7 @@ fn main() {
         .plugin(tauri_plugin_opener::init())
         .manage(ClipboardManager::default())
         .manage(clipboard::monitoring::MonitorState::default())
+        .manage(agent_access::activity::AgentActivity::default())
         .manage(shortcuts::RegisteredShortcuts::default())
         .manage(paste_sequence::PasteSequence::default())
         .manage(WebSocketState::default())

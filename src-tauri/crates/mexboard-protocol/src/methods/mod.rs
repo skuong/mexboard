@@ -20,4 +20,5 @@ pub trait Method {
 
 /// Parameters or a result with nothing in them.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Empty {}

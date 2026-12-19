@@ -6,6 +6,7 @@ use super::Method;
 
 /// Names a clip: by its id, or by its place in the history (1 is the newest).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub enum ClipRef {
     Id(u32),
@@ -13,6 +14,7 @@ pub enum ClipRef {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub enum ClipKind {
     Text,
@@ -25,6 +27,7 @@ pub enum ClipKind {
 
 /// A clip without its full content.
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct ClipSummary {
     pub id: u32,
@@ -52,6 +55,7 @@ impl Method for ListClips {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase", default)]
 pub struct ListClipsParams {
     /// 1 to 100. The app uses 20 when it's missing.
@@ -63,6 +67,7 @@ pub struct ListClipsParams {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct ClipPage {
     pub items: Vec<ClipSummary>,
@@ -83,6 +88,7 @@ impl Method for GetClip {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct GetClipParams {
     pub clip: ClipRef,
@@ -92,6 +98,7 @@ pub struct GetClipParams {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct ClipWithContent {
     pub clip: ClipSummary,
@@ -99,6 +106,7 @@ pub struct ClipWithContent {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(tag = "type", rename_all = "camelCase")]
 pub enum ClipContent {
     Text { text: String },

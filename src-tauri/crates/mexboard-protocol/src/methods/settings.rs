@@ -6,6 +6,7 @@ use serde_json::Value;
 use super::{Empty, Method};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub enum SettingType {
     Boolean,
@@ -18,6 +19,7 @@ pub enum SettingType {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct SettingInfo {
     /// Such as `clipboard.perPage`.
@@ -30,6 +32,8 @@ pub struct SettingInfo {
     pub allowed_values: Option<Vec<Value>>,
     /// False for settings that go back to their default when the app restarts.
     pub kept_after_restart: bool,
+    /// Whether an agent may set or reset it through `mxb mcp`.
+    pub agents_may_change: bool,
 }
 
 pub struct ListSettings;
@@ -41,11 +45,13 @@ impl Method for ListSettings {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct SettingList {
     pub settings: Vec<SettingInfo>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct SettingKeyParams {
     pub key: String,
 }
@@ -67,6 +73,7 @@ impl Method for SetSetting {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct SetSettingParams {
     pub key: String,
     /// A JSON value of the setting's type, or text such as `true` or

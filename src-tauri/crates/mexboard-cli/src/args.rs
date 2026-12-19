@@ -1,7 +1,9 @@
 use clap::{Args, Parser, Subcommand};
 use clap_complete::Shell;
 
+use crate::commands::agent::AgentCommand;
 use crate::commands::clip::ClipCommand;
+use crate::commands::mcp_install::InstallArgs;
 use crate::commands::settings::SettingsCommand;
 
 /// Use Mexboard, the clipboard manager, from a terminal, a script or an AI agent.
@@ -61,6 +63,16 @@ pub enum Command {
     Show,
     /// Paste the next older clip into the focused app
     PasteNext,
+    /// Let AI agents use Mexboard: runs the MCP server on stdin and stdout
+    Mcp(McpArgs),
+    /// Help for AI agents
+    #[command(subcommand)]
+    Agent(AgentCommand),
+    /// Open the docs in your browser, such as `mxb docs cli`
+    Docs {
+        /// A docs page, such as cli, agents or errors
+        topic: Option<String>,
+    },
     /// Print the CLI, app and protocol versions
     Version,
     /// Print a shell completion script
@@ -78,4 +90,20 @@ pub struct LogsArgs {
     /// Keep printing new lines as they're written
     #[arg(short, long)]
     pub follow: bool,
+}
+
+#[derive(Debug, Args)]
+#[command(
+    after_help = "Agents start `mxb mcp` themselves. To add Mexboard to one:\n  \
+    mxb mcp install --client claude-code"
+)]
+pub struct McpArgs {
+    #[command(subcommand)]
+    pub command: Option<McpCommand>,
+}
+
+#[derive(Debug, Subcommand)]
+pub enum McpCommand {
+    /// Show how to add Mexboard to Claude Code, Cursor or Codex
+    Install(InstallArgs),
 }

@@ -1,8 +1,10 @@
 //! One module per command. Each one asks the app and prints the answer.
 
+pub mod agent;
 pub mod clip;
 mod doctor;
 mod logs;
+pub mod mcp_install;
 pub mod settings;
 mod status;
 mod version;
@@ -10,7 +12,7 @@ mod window;
 
 use clap::CommandFactory;
 
-use crate::args::{CliArgs, Command, GlobalOptions};
+use crate::args::{CliArgs, Command, GlobalOptions, McpArgs, McpCommand};
 use crate::connection::{AppConnection, WhenNotRunning};
 use crate::error::CliResult;
 use crate::output::Output;
@@ -46,6 +48,12 @@ pub fn run(command: Command, options: &GlobalOptions, output: &Output) -> CliRes
         Command::Logs(args) => logs::run(&args, &context),
         Command::Show => window::show(&context),
         Command::PasteNext => window::paste_next(&context),
+        Command::Mcp(McpArgs { command: None }) => crate::mcp::run(options),
+        Command::Mcp(McpArgs {
+            command: Some(McpCommand::Install(args)),
+        }) => mcp_install::run(&args, &context),
+        Command::Agent(command) => agent::run(command),
+        Command::Docs { topic } => agent::open_docs(topic.as_deref(), &context),
         Command::Version => version::run(&context),
         Command::Completions { shell } => {
             clap_complete::generate(

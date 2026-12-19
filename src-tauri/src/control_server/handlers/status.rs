@@ -34,6 +34,7 @@ pub async fn status(app: &AppHandle) -> Result<AppStatus, ResponseError> {
             .state::<MonitorState>()
             .is_monitoring
             .load(Ordering::Relaxed),
+        agents_allowed: crate::agent_access::is_allowed(app),
         paths: paths(app),
     })
 }

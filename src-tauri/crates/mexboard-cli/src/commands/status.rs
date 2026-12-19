@@ -40,6 +40,15 @@ fn print_status(status: &AppStatus, context: &Context) {
         ),
         ("Encryption", encryption_line(status)),
         ("History", history_line(status)),
+        (
+            "Agents",
+            if status.agents_allowed {
+                "allowed"
+            } else {
+                "off"
+            }
+            .to_string(),
+        ),
         ("Data folder", status.paths.data_folder.clone()),
         ("Log folder", status.paths.log_folder.clone()),
         ("Settings file", status.paths.settings_file.clone()),

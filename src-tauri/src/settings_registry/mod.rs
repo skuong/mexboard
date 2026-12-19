@@ -1,7 +1,7 @@
 //! Every setting that `mxb` and agents can read and change, each with its
 //! type and default, so a client never needs to know how the app stores it.
 
-mod definitions;
+pub(crate) mod definitions;
 mod parse_value;
 mod stored_value;
 mod tabs;
@@ -45,6 +45,7 @@ fn info(app: &AppHandle, key: SettingKey) -> SettingInfo {
         default_value: key.default_value(),
         allowed_values: key.allowed_values(),
         kept_after_restart: key.kept_after_restart(),
+        agents_may_change: key.agents_may_change(),
     }
 }
 

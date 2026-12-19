@@ -2,7 +2,8 @@ use mexboard_protocol::{ErrorCode, Request, Response, ResponseError, MAX_MESSAGE
 use tauri::AppHandle;
 use tokio::io::{AsyncBufReadExt, AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt, BufReader};
 
-use super::router;
+use super::caller::Caller;
+use super::{agent_policy, router};
 
 /// Answers one client's requests, one line each, until it hangs up.
 pub async fn serve<R, W>(app: &AppHandle, reader: R, mut writer: W)
@@ -12,6 +13,7 @@ where
 {
     let mut reader = BufReader::new(reader);
     let mut line = String::new();
+    let mut caller = Caller::default();
     loop {
         line.clear();
         let read = (&mut reader)
@@ -30,7 +32,7 @@ where
                 ResponseError::new(ErrorCode::InvalidRequest, "The request is too long."),
             )
         } else {
-            answer(app, &line).await
+            answer(app, &mut caller, &line).await
         };
         let Ok(mut text) = serde_json::to_string(&response) else {
             return log::error!("Couldn't write a control socket answer");
@@ -42,7 +44,7 @@ where
     }
 }
 
-async fn answer(app: &AppHandle, line: &str) -> Response {
+async fn answer(app: &AppHandle, caller: &mut Caller, line: &str) -> Response {
     let request: Request = match serde_json::from_str(line) {
         Ok(request) => request,
         Err(error) => {
@@ -50,7 +52,13 @@ async fn answer(app: &AppHandle, line: &str) -> Response {
             return Response::failure(None, ResponseError::new(ErrorCode::InvalidRequest, message));
         }
     };
-    match router::dispatch(app, &request.method, request.params).await {
+    if let Some(introduced) = Caller::introduced_by(&request.method, &request.params) {
+        *caller = introduced;
+    }
+    if let Err(error) = agent_policy::check(app, caller, &request.method, &request.params) {
+        return Response::failure(Some(request.id), error);
+    }
+    match router::dispatch(app, caller, &request.method, request.params).await {
         Ok(result) => Response::success(request.id, result),
         Err(error) => Response::failure(Some(request.id), error),
     }

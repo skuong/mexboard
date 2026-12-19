@@ -28,6 +28,12 @@ pub enum ErrorCode {
     NeedsConfirmation,
     /// Showing a secret clip needs an interactive terminal.
     NeedsTerminal,
+    /// An agent asked, but "Let agents use Mexboard" is off in Settings.
+    AgentsTurnedOff,
+    /// An agent asked for a secret clip, which agents never see.
+    SecretHidden,
+    /// Agents may not take this step, such as clearing the history.
+    NotAllowedForAgents,
     /// Something went wrong inside the app.
     Internal,
 }
@@ -52,6 +58,7 @@ impl ErrorCode {
             Self::AppNotRunning | Self::AppStartFailed | Self::Timeout => 4,
             Self::ProtocolMismatch => 4,
             Self::NeedsConfirmation | Self::NeedsTerminal => 5,
+            Self::AgentsTurnedOff | Self::SecretHidden | Self::NotAllowedForAgents => 5,
             Self::ShortcutUnavailable => 6,
             Self::InvalidSettingValue => 2,
             Self::ClipboardFailed | Self::Internal => 1,
