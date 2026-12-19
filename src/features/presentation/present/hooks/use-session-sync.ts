@@ -26,7 +26,7 @@ export function useSessionSync() {
 			}),
 			appWindow.listen<LaserMessage>(PresentationEvent.laser, ({ payload }) => {
 				if (fromElsewhere(payload.from))
-					store.setLaser({ x: payload.x, y: payload.y, at: Date.now() });
+					store.setLaser({ x: payload.x, y: payload.y, glides: payload.glides, at: Date.now() });
 			}),
 			appWindow.listen<{ from: string }>(PresentationEvent.stateRequest, ({ payload }) => {
 				if (fromElsewhere(payload.from)) presentationActions.shareState();

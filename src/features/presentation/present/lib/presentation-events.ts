@@ -44,5 +44,5 @@ export type SharedPresentationState = {
 
 export type StateMessage = { from: string; state: SharedPresentationState };
 
-/** A laser pointer point in scene coordinates. */
-export type LaserMessage = { from: string; x: number; y: number };
+/** A laser pointer point in scene coordinates; `glides` for points from the phone remote. */
+export type LaserMessage = { from: string; x: number; y: number; glides: boolean };

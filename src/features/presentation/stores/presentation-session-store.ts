@@ -7,8 +7,11 @@ import type {
 	SharedPresentationState,
 } from '../present/lib/presentation-events';
 
-/** The laser pointer's last point, in scene coordinates. */
-export type LaserPoint = { x: number; y: number; at: number };
+/**
+ * The laser pointer's last point, in scene coordinates. Points from the phone
+ * remote come a few times a second, so the dot glides between them.
+ */
+export type LaserPoint = { x: number; y: number; at: number; glides: boolean };
 
 type PresentationSessionState = {
 	show: PreparedShow | null;

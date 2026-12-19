@@ -43,10 +43,13 @@ export const presentationActions = {
 	toggleBlackout: () => changeShared((shared) => ({ ...shared, blackout: !shared.blackout })),
 	toggleLaser: () => changeShared((shared) => ({ ...shared, laserOn: !shared.laserOn })),
 	setLaserOn: (laserOn: boolean) => changeShared((shared) => ({ ...shared, laserOn })),
-	/** Moves the laser to a point in scene coordinates, here and in the other windows. */
-	pointLaser: (point: { x: number; y: number }) => {
-		usePresentationSessionStore.getState().setLaser({ ...point, at: Date.now() });
-		const message: LaserMessage = { from: getCurrentWindow().label, ...point };
+	/**
+	 * Moves the laser to a point in scene coordinates, here and in the other
+	 * windows. A point that glides moves the dot smoothly, for the phone remote.
+	 */
+	pointLaser: (point: { x: number; y: number }, glides = false) => {
+		usePresentationSessionStore.getState().setLaser({ ...point, glides, at: Date.now() });
+		const message: LaserMessage = { from: getCurrentWindow().label, ...point, glides };
 		void emit(PresentationEvent.laser, message);
 	},
 	toggleTimerPause: () =>
