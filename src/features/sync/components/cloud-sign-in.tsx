@@ -1,4 +1,3 @@
-import { openUrl } from '@tauri-apps/plugin-opener';
 import { Cloud, MailCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -31,25 +30,8 @@ export function CloudSignIn() {
 					<Cloud className="size-8 text-muted-foreground" />
 					<h2 className="text-base font-semibold">Sign in to sync your clips</h2>
 					<MagicLinkSignInForm onLinkSent={setSentToEmail} />
-					<p className="text-xs text-muted-foreground">
-						By signing in you agree to the{' '}
-						<LegalLink url="https://mexboard.com/terms-of-service">Terms</LegalLink> and{' '}
-						<LegalLink url="https://mexboard.com/privacy-policy">Privacy Policy</LegalLink>.
-					</p>
 				</>
 			)}
 		</div>
-	);
-}
-
-function LegalLink({ url, children }: { url: string; children: string }) {
-	return (
-		<button
-			type="button"
-			onClick={() => void openUrl(url)}
-			className="cursor-pointer underline underline-offset-2"
-		>
-			{children}
-		</button>
 	);
 }
