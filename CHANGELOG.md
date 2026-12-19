@@ -1,3 +1,10 @@
+# [1.40.0-beta.2](https://github.com/skuong/mexboard/compare/v1.40.0-beta.1...v1.40.0-beta.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **presentation:** glide the laser between the phone remote's points ([66f736f](https://github.com/skuong/mexboard/commit/66f736fbff7257f90ab53b9e291992ead3dff2a7))
+
 # [1.40.0-beta.1](https://github.com/skuong/mexboard/compare/v1.39.0...v1.40.0-beta.1) (2026-12-19)
 
 
