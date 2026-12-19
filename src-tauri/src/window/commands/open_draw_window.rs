@@ -1,5 +1,11 @@
 use tauri::{AppHandle, Emitter, Manager};
 
+/// Opens wide enough for Excalidraw's toolbar and the buttons on its right
+/// (Export, Present, the slides panel and Library) to fit side by side.
+const DEFAULT_SIZE: (f64, f64) = (1100.0, 720.0);
+/// Narrower than this, the Library button is pushed off the right edge.
+const MIN_SIZE: (f64, f64) = (1000.0, 600.0);
+
 #[tauri::command]
 #[specta::specta]
 pub async fn open_draw_window(app: AppHandle, file_name: Option<String>) -> Result<(), String> {
@@ -21,7 +27,8 @@ pub async fn open_draw_window(app: AppHandle, file_name: Option<String>) -> Resu
         let link_app = app.clone();
         let window =
             tauri::WebviewWindowBuilder::new(&app, "draw", tauri::WebviewUrl::App(route.into()))
-                .inner_size(800.0, 600.0)
+                .inner_size(DEFAULT_SIZE.0, DEFAULT_SIZE.1)
+                .min_inner_size(MIN_SIZE.0, MIN_SIZE.1)
                 .on_new_window(move |url, _features| {
                     crate::window::open_draw_window_link(&link_app, &url)
                 })
