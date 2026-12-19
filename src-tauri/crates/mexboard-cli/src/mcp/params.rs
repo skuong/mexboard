@@ -4,6 +4,7 @@ use schemars::JsonSchema;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct ListClipsInput {
     /// How many clips to return, 1 to 100. Default 20.
     pub limit: Option<u8>,
@@ -17,6 +18,7 @@ pub struct ListClipsInput {
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct ClipInput {
     /// A clip's id such as "42", or its place in the history such as "@1"
     /// for the newest clip.
@@ -24,6 +26,7 @@ pub struct ClipInput {
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct GetClipInput {
     /// A clip's id such as "42", or its place in the history such as "@1".
     pub clip: String,
@@ -33,12 +36,14 @@ pub struct GetClipInput {
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct AddClipInput {
     /// The text to copy. It goes to the system clipboard and the history.
     pub text: String,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct PinClipInput {
     /// A clip's id such as "42", or its place in the history such as "@1".
     pub clip: String,
@@ -47,12 +52,14 @@ pub struct PinClipInput {
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct SettingKeyInput {
     /// The setting's name, such as "clipboard.perPage". list_settings names them all.
     pub key: String,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct SetSettingInput {
     /// The setting's name, such as "clipboard.perPage".
     pub key: String,
