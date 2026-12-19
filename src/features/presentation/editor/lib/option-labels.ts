@@ -26,4 +26,6 @@ export const TRANSITION_LABELS: Record<SlideTransition, string> = {
 	cut: 'Cut',
 	fade: 'Fade',
 	fly: 'Fly across canvas',
+	zoom: 'Zoom out and in',
+	morph: 'Morph',
 };

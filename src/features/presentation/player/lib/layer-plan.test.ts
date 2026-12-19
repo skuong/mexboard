@@ -42,4 +42,20 @@ describe('planLayers', () => {
 		];
 		expect(planLayers(elements, buildDeck(elements))).toHaveLength(2);
 	});
+
+	it('draws each morphing shape on its own, with its label', () => {
+		const elements = [
+			frame('f1'),
+			element('a', { frameId: 'f1' }),
+			element('card', { frameId: 'f1' }),
+			element('label', { frameId: 'f1', type: 'text', containerId: 'card' }),
+			element('b', { frameId: 'f1' }),
+		];
+		const layers = planLayers(elements, buildDeck(elements), new Set(['card']));
+		expect(layers.map((layer) => [layer.morphId, layer.elementIds])).toEqual([
+			[null, ['a']],
+			['card', ['card', 'label']],
+			[null, ['b']],
+		]);
+	});
 });

@@ -14,7 +14,7 @@ import { createSlideCounter } from './slide-counter';
 const deck: WebPageDeck = JSON.parse(document.getElementById(DECK_ELEMENT_ID)?.textContent ?? '');
 const nodes = buildStage(deck.layers);
 const camera = createStageCamera(() => nodes);
-const playback = createStagePlayback(() => nodes.world, camera, deck.slides);
+const playback = createStagePlayback(() => nodes.world, camera, deck.slides, deck.morphs);
 const counter = document.getElementById('counter');
 const showSlideNumber = counter ? createSlideCounter(counter, deck.slides.length) : () => {};
 

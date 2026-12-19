@@ -34,7 +34,14 @@ export function Stage({
 	const screen = useRef<HTMLDivElement>(null);
 	const world = useRef<HTMLDivElement>(null);
 	const camera = useCamera({ viewport, screen, world });
-	useStagePlayback({ world, camera, slides: show.slides, position, animated });
+	useStagePlayback({
+		world,
+		camera,
+		slides: show.slides,
+		morphs: show.morphs,
+		position,
+		animated,
+	});
 	const pointer = useLaserPointer(camera, pointsLaser);
 	const frameId = show.slides[position.slideIndex]?.frameId;
 	const layers = useMemo(
