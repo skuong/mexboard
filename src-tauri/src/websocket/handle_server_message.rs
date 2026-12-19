@@ -5,6 +5,7 @@ use super::WebSocketState;
 use crate::clipboard::record_copied_text;
 use crate::database::Database;
 use crate::file_transfers::{handle_file_message, FileMessage};
+use crate::relay::receive_relay;
 use crate::sync_encryption::account_key_id::record_account_key_id;
 use crate::sync_encryption::commands::{publish_status, KeyRequestPrompt};
 use crate::sync_encryption::sealed_clip::open_clip;
@@ -44,6 +45,10 @@ pub fn handle_server_message(app: &AppHandle, frame: &str) {
         ServerMessage::KeyRequestClosed { id } => {
             let _ = app.emit("sync-encryption::key-request-closed", id);
         }
+        ServerMessage::Relay {
+            from_device_id,
+            payload,
+        } => receive_relay(app, from_device_id, &payload),
     }
 }
 

@@ -1,3 +1,4 @@
+import { drawingTitle } from '../../editor/lib/drawing-title';
 import type { DeckSlide } from '../../model/deck';
 import type { EditorScene } from '../../stores/presentation-editor-store';
 import type { ExportScene } from './export-scene';
@@ -7,7 +8,7 @@ type EditorState = EditorScene & { slides: DeckSlide[]; drawingFileName: string 
 /** The drawing as the editor has it now, with only the slides that play. */
 export function editorExportScene(editor: EditorState): ExportScene {
 	return {
-		title: editor.drawingFileName?.replace(/\.excalidraw$/i, '') ?? 'Presentation',
+		title: drawingTitle(editor.drawingFileName),
 		elements: editor.elements,
 		files: editor.files,
 		theme: editor.theme,
