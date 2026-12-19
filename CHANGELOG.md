@@ -1,3 +1,17 @@
+# [1.39.0-beta.3](https://github.com/skuong/mexboard/compare/v1.39.0-beta.2...v1.39.0-beta.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **drawing:** open the drawing window wide enough to show the Library button ([d24083e](https://github.com/skuong/mexboard/commit/d24083e4a89c6ea9876d2396839e4f6d0f8167a0))
+
+
+### Features
+
+* **auth:** ask people to agree to the terms and privacy policy before signing in ([45f6c42](https://github.com/skuong/mexboard/commit/45f6c426225484b202f05a7164fa2f5b923968ee))
+* **cli:** add mxb, a command line for people and agents ([da9875b](https://github.com/skuong/mexboard/commit/da9875ba42acc5fb30481aa0be74c596e74d1689))
+* **presentation:** export slides to PDF, images, a web page or PowerPoint ([7c13c23](https://github.com/skuong/mexboard/commit/7c13c23672bbdfb4150d0ae20d48eafc076a7871))
+
 # [1.39.0-beta.2](https://github.com/skuong/mexboard/compare/v1.39.0-beta.1...v1.39.0-beta.2) (2026-12-18)
 
 
