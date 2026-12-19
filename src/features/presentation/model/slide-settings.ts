@@ -3,7 +3,7 @@ import { z } from 'zod';
 /** Key under a frame's `customData` that holds its slide settings. */
 export const SLIDE_SETTINGS_KEY = 'mexboardSlide';
 
-export const SLIDE_TRANSITIONS = ['cut', 'fade', 'fly'] as const;
+export const SLIDE_TRANSITIONS = ['cut', 'fade', 'fly', 'zoom', 'morph'] as const;
 export type SlideTransition = (typeof SLIDE_TRANSITIONS)[number];
 
 export type SlideSettings = {

@@ -11,6 +11,7 @@ export const StageLayers = memo(function StageLayers({ layers }: { layers: Rende
 			key={layer.key}
 			data-frame-id={layer.frameId}
 			data-step-id={layer.stepId ?? undefined}
+			data-morph-id={layer.morphId ?? undefined}
 			className={layer.stepId ? 'absolute opacity-0' : 'absolute'}
 			style={{
 				left: layer.rect.x,

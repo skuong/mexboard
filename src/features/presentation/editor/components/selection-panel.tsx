@@ -6,6 +6,8 @@ import { removeBuildStep, setElementsBuildStep } from '../lib/build-step-edits';
 import { newBuildStep } from '../lib/new-build-step';
 import { selectionTarget } from '../lib/selection-target';
 import { BuildStepForm } from './build-step-form';
+import { Hint, Panel } from './editor-panel';
+import { MorphPairPanel } from './morph-pair-panel';
 
 /** Adds, changes or removes the animation of the selected shapes. */
 export function SelectionPanel() {
@@ -21,6 +23,9 @@ export function SelectionPanel() {
 
 	if (target.kind === 'none') {
 		return <Hint>Select shapes inside a slide to animate them.</Hint>;
+	}
+	if (target.kind === 'morphPair') {
+		return <MorphPairPanel earlier={target.earlier} later={target.later} />;
 	}
 	if (target.kind === 'outsideSlide') {
 		return (
@@ -61,22 +66,5 @@ export function SelectionPanel() {
 				Remove animation
 			</Button>
 		</Panel>
-	);
-}
-
-function Panel({ title, children }: { title: string; children: React.ReactNode }) {
-	return (
-		<section className="flex flex-col gap-3 rounded-xl border border-border p-3">
-			<h3 className="text-sm font-medium">{title}</h3>
-			{children}
-		</section>
-	);
-}
-
-function Hint({ children }: { children: React.ReactNode }) {
-	return (
-		<p className="rounded-xl border border-dashed border-border p-3 text-sm text-muted-foreground">
-			{children}
-		</p>
 	);
 }

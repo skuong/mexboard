@@ -1,5 +1,6 @@
 import { buildDeck, type DeckSlide } from '../../model/deck';
 import { type DeckPosition, slideStartPosition } from '../../model/deck-position';
+import { type MorphPlans, morphingElementIds, planMorphs } from '../../model/morph-pairs';
 import type { PresentationSnapshot } from '../../present/lib/presentation-events';
 import { planLayers } from './layer-plan';
 import { type RenderedLayer, renderLayers } from './render-layers';
@@ -10,6 +11,7 @@ export type PreparedShow = {
 	/** The slides that play, hidden ones left out. */
 	slides: DeckSlide[];
 	layers: RenderedLayer[];
+	morphs: MorphPlans;
 	theme: 'light' | 'dark';
 	background: string;
 	startPosition: DeckPosition;
@@ -19,10 +21,13 @@ export async function prepareShow(snapshot: PresentationSnapshot): Promise<Prepa
 	const allSlides = buildDeck(snapshot.elements);
 	const slides = allSlides.filter((slide) => !slide.settings.hidden);
 	await loadSceneFonts(snapshot.elements);
-	const layers = await renderLayers(planLayers(snapshot.elements, slides), snapshot);
+	const morphs = planMorphs(snapshot.elements, slides);
+	const plans = planLayers(snapshot.elements, slides, morphingElementIds(morphs));
+	const layers = await renderLayers(plans, snapshot);
 	return {
 		slides,
 		layers,
+		morphs,
 		theme: snapshot.theme,
 		background: snapshot.viewBackgroundColor,
 		startPosition: slideStartPosition(slides, startIndex(allSlides, slides, snapshot.startFrameId)),
