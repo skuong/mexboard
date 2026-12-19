@@ -109,6 +109,20 @@ impl SettingKey {
         self != Self::SavingNewCopies
     }
 
+    /// Every setting here is safe for an agent to change. A new key that isn't,
+    /// such as one that weakens privacy, answers false.
+    pub fn agents_may_change(self) -> bool {
+        match self {
+            Self::ClipsPerPage
+            | Self::SavingNewCopies
+            | Self::ShownTabs
+            | Self::ToggleWindowShortcut
+            | Self::PasteInOrderShortcut
+            | Self::ConnectSyncAutomatically
+            | Self::AutoDownloadSmallFiles => true,
+        }
+    }
+
     pub fn shortcut_action(self) -> Option<GlobalShortcutAction> {
         match self {
             Self::ToggleWindowShortcut => Some(GlobalShortcutAction::ToggleWindowVisibility),

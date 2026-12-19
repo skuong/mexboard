@@ -12,14 +12,31 @@ impl Method for Hello {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct HelloParams {
     pub protocol_version: u32,
     /// Such as `mxb 0.1.0`, for the app's log.
     pub client: String,
+    /// Agents get tighter rules, so the MCP server says it speaks for one.
+    #[serde(default)]
+    pub client_kind: ClientKind,
+}
+
+/// Who a connection acts for, as the client declares it in `app.hello`.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub enum ClientKind {
+    /// The `mxb` command line, run by a person or a script.
+    #[default]
+    CommandLine,
+    /// An AI agent, through `mxb mcp`. Off until the user allows agents.
+    Agent,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct HelloOutput {
     pub protocol_version: u32,
@@ -36,6 +53,7 @@ impl Method for Status {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct AppStatus {
     pub app_version: String,
@@ -51,10 +69,13 @@ pub struct AppStatus {
     pub clip_count: u32,
     /// Whether new copies are being saved to the history.
     pub monitoring: bool,
+    /// Whether "Let agents use Mexboard" is on, so `mxb mcp` may be used.
+    pub agents_allowed: bool,
     pub paths: AppPaths,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct EncryptionSummary {
     /// Such as `on`, `off`, `needs-approval` or `unknown`.
@@ -66,6 +87,7 @@ pub struct EncryptionSummary {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct AppPaths {
     pub data_folder: String,

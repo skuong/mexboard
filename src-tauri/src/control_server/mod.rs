@@ -4,6 +4,8 @@
 //! clients send JSON-RPC requests, one per line, and the app answers each.
 //! Only the user who runs Mexboard can connect.
 
+mod agent_policy;
+mod caller;
 mod connection;
 mod handlers;
 mod router;

@@ -12,10 +12,12 @@ use mexboard_protocol::{ErrorCode, Method, ResponseError};
 use serde_json::Value;
 use tauri::AppHandle;
 
+use super::caller::Caller;
 use super::handlers::{app_actions, clip_read, clip_write, doctor, settings, status};
 
 pub async fn dispatch(
     app: &AppHandle,
+    caller: &Caller,
     method: &str,
     params: Value,
 ) -> Result<Value, ResponseError> {
@@ -25,7 +27,7 @@ pub async fn dispatch(
         ShowWindow::NAME => reply::<ShowWindow>(app_actions::show_window(app)),
         PasteNext::NAME => reply::<PasteNext>(app_actions::paste_next(app)),
         ListClips::NAME => reply::<ListClips>(clip_read::list(app, parse::<ListClips>(params)?)?),
-        GetClip::NAME => reply::<GetClip>(clip_read::get(app, parse::<GetClip>(params)?)?),
+        GetClip::NAME => reply::<GetClip>(clip_read::get(app, caller, parse::<GetClip>(params)?)?),
         AddClip::NAME => reply::<AddClip>(clip_write::add(app, parse::<AddClip>(params)?).await?),
         CopyClip::NAME => {
             reply::<CopyClip>(clip_write::copy(app, parse::<CopyClip>(params)?).await?)

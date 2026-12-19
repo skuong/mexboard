@@ -17,7 +17,7 @@ pub fn clip_not_found(which: &str) -> ResponseError {
         ErrorCode::ClipNotFound,
         format!("There's no {which} in the history."),
     )
-    .with_hint("Run `mxb clip list` to see the clips and their ids.")
+    .with_hint("List the clips to see their ids, with `mxb clip list` or the list_clips tool.")
 }
 
 /// For the clipboard and paste helpers, which report errors as text.

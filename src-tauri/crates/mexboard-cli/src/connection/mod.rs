@@ -1,5 +1,6 @@
 //! Talking to the running app over its control socket.
 
+mod client;
 mod errors;
 mod start_app;
 mod transport;
@@ -8,6 +9,8 @@ use std::io::{BufRead, BufReader, Read, Write};
 use std::time::{Duration, Instant};
 
 use mexboard_protocol::methods::app::{Hello, HelloParams};
+
+pub use self::client::Client;
 use mexboard_protocol::{
     control_socket_address, ErrorCode, Method, Request, Response, MAX_MESSAGE_BYTES,
     PROTOCOL_VERSION,
@@ -34,8 +37,18 @@ pub struct AppConnection {
 }
 
 impl AppConnection {
-    /// Connects, starting the app first unless `--no-start` or `policy` says not to.
+    /// Connects for the command line, starting the app first unless
+    /// `--no-start` or `policy` says not to.
     pub fn open(options: &GlobalOptions, policy: WhenNotRunning) -> CliResult<Self> {
+        Self::open_as(options, policy, &Client::command_line())
+    }
+
+    /// Connects on behalf of `client`, which the app may hold to tighter rules.
+    pub fn open_as(
+        options: &GlobalOptions,
+        policy: WhenNotRunning,
+        client: &Client,
+    ) -> CliResult<Self> {
         let address = control_socket_address();
         let timeout = Duration::from_secs(options.timeout.max(1));
         let streams = match transport::connect(&address, timeout) {
@@ -53,7 +66,7 @@ impl AppConnection {
             verbose: options.verbose,
             app_version: String::new(),
         };
-        connection.say_hello()?;
+        connection.say_hello(client)?;
         Ok(connection)
     }
 
@@ -106,10 +119,11 @@ impl AppConnection {
         })
     }
 
-    fn say_hello(&mut self) -> CliResult<()> {
+    fn say_hello(&mut self, client: &Client) -> CliResult<()> {
         let hello = self.call::<Hello>(&HelloParams {
             protocol_version: PROTOCOL_VERSION,
-            client: format!("mxb {}", env!("CARGO_PKG_VERSION")),
+            client: client.name.clone(),
+            client_kind: client.kind,
         })?;
         if hello.protocol_version != PROTOCOL_VERSION {
             return Err(CliError::new(

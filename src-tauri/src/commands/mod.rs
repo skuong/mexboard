@@ -13,6 +13,7 @@ pub use paste_permission::*;
 pub use shortcuts::*;
 pub use system::*;
 
+use crate::agent_access::commands::*;
 use crate::clipboard::paste_clipboard_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
@@ -47,6 +48,8 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         paste_text_to_other_app,
         reinitialize_clipboard,
         set_monitoring,
+        get_agent_activity,
+        clear_agent_activity,
         is_wayland_session,
         is_cosmic_data_control_enabled,
         restart_app,

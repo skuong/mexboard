@@ -15,12 +15,14 @@ impl Method for AddClip {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct AddClipParams {
     pub text: String,
 }
 
 /// Parameters for methods that act on one clip.
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct ClipParams {
     pub clip: ClipRef,
 }
@@ -53,6 +55,7 @@ impl Method for SetFavorite {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct SetFavoriteParams {
     pub clip: ClipRef,
@@ -77,6 +80,7 @@ impl Method for ClearClips {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase", default)]
 pub struct ClearClipsParams {
     pub include_favorites: bool,
@@ -85,6 +89,7 @@ pub struct ClearClipsParams {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct ClearClipsOutput {
     /// Deleted, or that would be deleted on a dry run.

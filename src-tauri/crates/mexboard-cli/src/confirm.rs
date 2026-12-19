@@ -11,7 +11,7 @@ pub fn ask_before(options: &GlobalOptions, question: &str, yes_flag: &str) -> Cl
     if !can_ask(options) {
         return Err(CliError::new(
             ErrorCode::NeedsConfirmation,
-            "This can't be undone, so mxb needs a yes first.",
+            "mxb needs a yes before this step.",
         )
         .with_hint(format!("Run it again with {yes_flag} to go ahead.")));
     }

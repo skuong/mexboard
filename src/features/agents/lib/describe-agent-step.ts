@@ -1,0 +1,20 @@
+/** What each socket method did, in the words Settings shows. Never the clip's content. */
+const STEP_DESCRIPTIONS: Record<string, string> = {
+	'app.status': 'Checked the status',
+	'window.show': 'Showed the window',
+	'clip.list': 'Listed clips',
+	'clip.get': 'Read a clip',
+	'clip.add': 'Copied new text',
+	'clip.copy': 'Copied a clip back',
+	'clip.setFavorite': 'Changed a favorite',
+	'clip.delete': 'Deleted a clip',
+	'settings.list': 'Read the settings',
+	'settings.get': 'Read a setting',
+	'settings.set': 'Changed a setting',
+	'settings.reset': 'Reset a setting',
+	'doctor.run': 'Ran the checks',
+};
+
+export function describeAgentStep(method: string): string {
+	return STEP_DESCRIPTIONS[method] ?? method;
+}
