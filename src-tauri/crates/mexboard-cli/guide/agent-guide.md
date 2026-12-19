@@ -54,11 +54,12 @@ A clip is named by its id, such as `42`, or by its place in the history, such as
 2. Call `set_setting` with the new value as text, such as `50` or `false`.
 3. A shortcut that another app uses answers `SHORTCUT_UNAVAILABLE`. Suggest another one.
 
-### Paste doesn't work on Wayland
+### Shortcuts or pasting don't work
 
-1. Call `run_doctor` and look at `paste.permission` and `clipboard.read`.
-2. On GNOME and KDE, Mexboard may need permission to paste into other apps. The check's fix says where.
-3. On COSMIC, the clipboard data control setting must be on. The check's fix says how.
+1. Call `run_doctor` and look at the `shortcuts.*`, `paste.permission` and `clipboard.read` checks.
+2. On Linux with Wayland, apps can't own shortcuts that work everywhere. Ask the person to add custom shortcuts in their desktop's keyboard settings that run `mexboard show` and `mexboard paste-next`.
+3. On COSMIC, if `clipboard.read` fails, the person sets `COSMIC_DATA_CONTROL_ENABLED=1` and logs in again.
+4. On macOS, pasting into other apps needs Accessibility permission, under System Settings > Privacy & Security > Accessibility.
 
 ## Without MCP
 
