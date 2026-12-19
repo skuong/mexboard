@@ -70,3 +70,18 @@ pub fn open_text(
 fn associated_data(purpose: &str, key_id: &str) -> String {
     format!("mexboard/v1/{purpose}.{key_id}")
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The phone app's relay-envelope.test.ts expects the same text.
+    #[test]
+    fn matches_what_the_phone_app_seals() {
+        let key = SyncKey::from_bytes([7; 32]);
+        let sealed = seal_text_with_nonce(&key, "relay", "hello", [9; NONCE_LENGTH]);
+        assert_eq!(sealed, "v1.jGPD5KR2olOvicebL35Ejg.CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJzMMJvuS3ollSvhIvYexFttDCXM3S");
+        assert_eq!(open_text(&key, "relay", &sealed).unwrap(), "hello");
+        assert!(open_text(&key, "clip", &sealed).is_err());
+    }
+}
