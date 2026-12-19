@@ -20,6 +20,7 @@ use crate::devices::*;
 use crate::file_transfers::commands::*;
 use crate::icons::thesvg::*;
 use crate::klipy::*;
+use crate::relay::commands::*;
 use crate::sync_encryption::commands::*;
 use crate::system_theme::*;
 use crate::websocket::*;
@@ -66,6 +67,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         connect_websocket,
         disconnect_websocket,
         send_text_via_websocket,
+        send_relay_message,
         prepare_sync_encryption,
         get_sync_encryption_status,
         ask_for_sync_key,

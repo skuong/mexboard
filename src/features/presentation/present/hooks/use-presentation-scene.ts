@@ -25,7 +25,7 @@ export function usePresentationScene() {
 			prepareShow(event.payload)
 				.then((show) =>
 					show.slides.length > 0
-						? setShow(show)
+						? setShow(show, event.payload)
 						: setLoadError('This drawing has no slides to show.'),
 				)
 				.catch(() => setLoadError('The drawing could not be drawn for the presentation.'));

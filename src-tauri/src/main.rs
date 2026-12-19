@@ -13,6 +13,7 @@ mod icons;
 mod klipy;
 mod media;
 mod paste_sequence;
+mod relay;
 mod schema;
 mod settings;
 mod shortcuts;
@@ -80,6 +81,7 @@ fn main() {
         .manage(WebSocketState::default())
         .manage(sync_encryption::SyncEncryptionState::default())
         .manage(file_transfers::FileTransfersState::default())
+        .manage(relay::RelayReplayGuard::default())
         .setup(move |app| {
             cli::handle_cli_args(app, None);
             commands::init_keyring()?;

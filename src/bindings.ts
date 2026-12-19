@@ -110,6 +110,12 @@ export const commands = {
 	 */
 	sendTextViaWebsocket: (message: string) => typedError<null, string>(__TAURI_INVOKE("send_text_via_websocket", { message })),
 	/**
+	 *  Sends a message straight to the user's other connected devices, or to the
+	 *  chosen ones. `body` is JSON. It is always sealed, so nothing is sent while
+	 *  this device has no sync key.
+	 */
+	sendRelayMessage: (body: string, toDeviceIds: string[] | null) => typedError<null, string>(__TAURI_INVOKE("send_relay_message", { body, toDeviceIds })),
+	/**
 	 *  Run after signing in, before connecting to sync. Encryption is on by
 	 *  default: on first use, with no key in the keyring, this device makes a
 	 *  random key and turns encryption on. If another device already did, the

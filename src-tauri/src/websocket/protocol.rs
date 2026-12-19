@@ -39,6 +39,12 @@ pub enum ServerMessage {
     KeyRequestClosed {
         id: String,
     },
+    /// A sealed message another device sent while this one was connected.
+    Relay {
+        #[serde(rename = "fromDeviceId")]
+        from_device_id: String,
+        payload: String,
+    },
 }
 
 pub fn clip_frame(content: &str, encrypted: bool) -> String {
@@ -48,4 +54,13 @@ pub fn clip_frame(content: &str, encrypted: bool) -> String {
 /// Asks for the clips sent since this time, in milliseconds since the epoch.
 pub fn hello_frame(since: i64) -> String {
     json!({ "type": "hello", "since": since }).to_string()
+}
+
+/// A sealed relay message for the chosen devices, or all of them when `None`.
+pub fn relay_frame(payload: &str, to_device_ids: Option<&[String]>) -> String {
+    let mut frame = json!({ "type": "relay", "payload": payload });
+    if let Some(ids) = to_device_ids {
+        frame["toDeviceIds"] = json!(ids);
+    }
+    frame.to_string()
 }

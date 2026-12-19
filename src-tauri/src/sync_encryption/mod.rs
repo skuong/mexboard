@@ -13,6 +13,7 @@ pub mod key_transfer;
 pub mod pairing_code;
 pub mod pending_key_request;
 pub mod sealed_clip;
+pub mod sealed_text;
 pub mod server_api;
 pub mod server_key_requests;
 pub mod state;

@@ -18,16 +18,17 @@ export function renderPageSvg(
 	return exportToSvg({ ...pageExport(scene, page, background), skipInliningFonts: true });
 }
 
-/** Draws a page as a PNG picture. */
+/** Draws a page as a PNG picture, sharp enough to export unless a smaller size is asked for. */
 export function renderPagePng(
 	scene: ExportScene,
 	page: ExportPage,
 	background: ExportBackground,
+	longSide = PICTURE_LONG_SIDE,
 ): Promise<Blob> {
 	return exportToBlob({
 		...pageExport(scene, page, background),
 		mimeType: 'image/png',
-		maxWidthOrHeight: PICTURE_LONG_SIDE,
+		maxWidthOrHeight: longSide,
 	});
 }
 
