@@ -1,3 +1,24 @@
+# [1.40.0](https://github.com/skuong/mexboard/compare/v1.39.0...v1.40.0) (2026-12-19)
+
+
+### Bug Fixes
+
+* **cli:** camelCase MCP inputs and accurate agent guide steps ([0a8598b](https://github.com/skuong/mexboard/commit/0a8598bb7583bc81b9484c79875a7de44c2d0a8c))
+* **cli:** commit mxb's logs command, which .gitignore kept out ([fe91e5e](https://github.com/skuong/mexboard/commit/fe91e5edc281c78087fbf05d76b6982c177c7f3a))
+* **drawing:** open the drawing window wide enough to show the Library button ([d24083e](https://github.com/skuong/mexboard/commit/d24083e4a89c6ea9876d2396839e4f6d0f8167a0))
+* **drawing:** open the drawing window wide enough to show the Library button ([0e21c8d](https://github.com/skuong/mexboard/commit/0e21c8d306d888bf1ee53964fcd2f19d395d742d))
+* **presentation:** glide the laser between the phone remote's points ([66f736f](https://github.com/skuong/mexboard/commit/66f736fbff7257f90ab53b9e291992ead3dff2a7))
+
+
+### Features
+
+* **auth:** ask people to agree to the terms and privacy policy before signing in ([45f6c42](https://github.com/skuong/mexboard/commit/45f6c426225484b202f05a7164fa2f5b923968ee))
+* **cli:** add mxb, a command line for people and agents ([da9875b](https://github.com/skuong/mexboard/commit/da9875ba42acc5fb30481aa0be74c596e74d1689))
+* **cli:** let AI agents use Mexboard through mxb mcp ([55a598d](https://github.com/skuong/mexboard/commit/55a598d86fab619bfadae297ffc730ed7e5f2a48))
+* **presentation:** export slides to PDF, images, a web page or PowerPoint ([7c13c23](https://github.com/skuong/mexboard/commit/7c13c23672bbdfb4150d0ae20d48eafc076a7871))
+* **presentation:** export slides to PDF, images, a web page or PowerPoint ([90c39b5](https://github.com/skuong/mexboard/commit/90c39b569cf8913223a377abb46545fc7ae9fa81))
+* **presentation:** let the paired phone work as a presentation remote ([5f1dec2](https://github.com/skuong/mexboard/commit/5f1dec28c7bb63d7af902c464dfda545976638a2))
+
 # [1.40.0-beta.2](https://github.com/skuong/mexboard/compare/v1.40.0-beta.1...v1.40.0-beta.2) (2026-12-19)
 
 
