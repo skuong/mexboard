@@ -3,6 +3,11 @@ import { usePresentationSessionStore } from '../../stores/presentation-session-s
 
 /** How long the dot stays after the pointer stops moving. */
 const FADE_AFTER_MS = 1500;
+/**
+ * How long the dot takes to glide to a point from the phone remote: about the
+ * time between two of its points, so it moves steadily instead of jumping.
+ */
+const GLIDE_MS = 80;
 /** The dot's size on screen, whatever the slide's size in the scene. */
 const DOT_SIZE_PX = 18;
 
@@ -23,8 +28,11 @@ export function LaserDot() {
 	const size = `calc(${DOT_SIZE_PX}px / var(--stage-scale, 1))`;
 	return (
 		<div
-			className="pointer-events-none absolute rounded-full bg-red-500 transition-opacity duration-300"
+			className="pointer-events-none absolute rounded-full bg-red-500"
 			style={{
+				transition: laser.glides
+					? `opacity 300ms, left ${GLIDE_MS}ms linear, top ${GLIDE_MS}ms linear`
+					: 'opacity 300ms',
 				left: laser.x,
 				top: laser.y,
 				width: size,
