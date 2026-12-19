@@ -5,6 +5,7 @@ mod device_id;
 pub(crate) use device_id::sync_device_id;
 mod handle_server_message;
 mod protocol;
+pub(crate) use protocol::relay_frame;
 
 use futures_util::stream::SplitSink;
 use std::sync::atomic::{AtomicI64, Ordering};
@@ -35,6 +36,17 @@ impl WebSocketState {
             reader.abort();
         }
         *self.writer.lock().await = None;
+    }
+
+    /// Sends one frame to the sync server, or fails when not connected.
+    pub(crate) async fn send_frame(&self, frame: String) -> Result<(), String> {
+        use futures_util::SinkExt;
+        let mut writer = self.writer.lock().await;
+        let writer = writer.as_mut().ok_or("Not connected")?;
+        writer
+            .send(Message::text(frame))
+            .await
+            .map_err(|error| error.to_string())
     }
 
     /// Whether sync is connected right now.

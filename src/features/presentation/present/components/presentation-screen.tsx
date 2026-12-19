@@ -1,3 +1,4 @@
+import { usePhoneRemote } from '../../remote/hooks/use-phone-remote';
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
 import { usePresentationKeys } from '../hooks/use-presentation-keys';
 import { usePresentationScene } from '../hooks/use-presentation-scene';
@@ -12,6 +13,7 @@ export function PresentationScreen({ role }: { role: PresentationRole }) {
 	usePresentationScene();
 	useSessionSync();
 	usePresentationKeys();
+	usePhoneRemote(role === 'audience');
 	const show = usePresentationSessionStore((state) => state.show);
 
 	if (!show) return <PresentationStatus />;
