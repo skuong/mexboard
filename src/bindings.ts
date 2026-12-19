@@ -26,6 +26,11 @@ export const commands = {
 	 */
 	renameDrawing: (fileName: string, newName: string) => typedError<string, string>(__TAURI_INVOKE("rename_drawing", { fileName, newName })),
 	deleteDrawing: (fileName: string) => typedError<null, string>(__TAURI_INVOKE("delete_drawing", { fileName })),
+	/**
+	 *  Writes the export under a safe name no other file in Downloads has, and
+	 *  returns the path it was saved to. `contents` is the file, base64-encoded.
+	 */
+	savePresentationExport: (fileName: string, contents: string) => typedError<string, string>(__TAURI_INVOKE("save_presentation_export", { fileName, contents })),
 	readClipboard: () => typedError<string | null, string>(__TAURI_INVOKE("read_clipboard")),
 	readClipboardImage: () => typedError<{
 	rgba: number[],
@@ -46,6 +51,9 @@ export const commands = {
 	pasteTextToOtherApp: (text: string) => typedError<null, string>(__TAURI_INVOKE("paste_text_to_other_app", { text })),
 	reinitializeClipboard: () => typedError<null, string>(__TAURI_INVOKE("reinitialize_clipboard")),
 	setMonitoring: (enabled: boolean) => __TAURI_INVOKE<void>("set_monitoring", { enabled }),
+	/**  The agent steps Settings lists, newest first. */
+	getAgentActivity: () => __TAURI_INVOKE<AgentStep[]>("get_agent_activity"),
+	clearAgentActivity: () => __TAURI_INVOKE<void>("clear_agent_activity"),
 	isWaylandSession: () => __TAURI_INVOKE<boolean>("is_wayland_session"),
 	isCosmicDataControlEnabled: () => __TAURI_INVOKE<boolean>("is_cosmic_data_control_enabled"),
 	/**  Restarts Mexboard, e.g. so an installed update takes effect. */
@@ -104,6 +112,12 @@ export const commands = {
 	 *  on this device: the server saying it is off isn't enough.
 	 */
 	sendTextViaWebsocket: (message: string) => typedError<null, string>(__TAURI_INVOKE("send_text_via_websocket", { message })),
+	/**
+	 *  Sends a message straight to the user's other connected devices, or to the
+	 *  chosen ones. `body` is JSON. It is always sealed, so nothing is sent while
+	 *  this device has no sync key.
+	 */
+	sendRelayMessage: (body: string, toDeviceIds: string[] | null) => typedError<null, string>(__TAURI_INVOKE("send_relay_message", { body, toDeviceIds })),
 	/**
 	 *  Run after signing in, before connecting to sync. Encryption is on by
 	 *  default: on first use, with no key in the keyring, this device makes a
@@ -205,6 +219,16 @@ export const commands = {
 };
 
 /* Types */
+/**  One step an agent took. It names the step, never the clip or its text. */
+export type AgentStep = {
+	/**  Such as `Claude Code (mxb mcp 0.1.0)`. */
+	agent: string,
+	/**  The socket method, such as `clip.list`. */
+	method: string,
+	/**  When, in RFC 3339, such as `2026-12-19T02:07:00Z`. */
+	at: string,
+};
+
 export type Clipboard = {
 	id: number,
 	sort_order: string,

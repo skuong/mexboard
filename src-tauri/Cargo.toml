@@ -1,6 +1,6 @@
 [package]
 name = "mexboard"
-version = "1.39.0"
+version = "1.40.0-beta.2"
 description = "Clipboard manager with symbols/emojis selection and customizable features"
 authors = ["Sokhuong"]
 edition = "2021"
@@ -8,10 +8,14 @@ license = "MIT"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
+[workspace]
+members = ["crates/mexboard-protocol", "crates/mexboard-cli"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+mexboard-protocol = { path = "crates/mexboard-protocol" }
 tauri = { version = "2.11.2", features = ["tray-icon", "dbus"] }
 
 serde = { version = "1", features = ["derive"] }
@@ -56,6 +60,9 @@ x-wing = { version = "0.1.1", features = ["getrandom", "hazmat", "zeroize"] }
 chacha20poly1305 = "0.10"
 hkdf = "0.12"
 zeroize = { version = "1", features = ["derive"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri-plugin-cli = "2"

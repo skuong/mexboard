@@ -2,9 +2,7 @@ use crate::sync_encryption::sealed_clip::seal_clip;
 use crate::sync_encryption::state::{AccountEncryption, SyncEncryptionState};
 use crate::websocket::protocol::clip_frame;
 use crate::websocket::WebSocketState;
-use futures_util::SinkExt;
 use tauri::{command, State};
-use tokio_tungstenite::tungstenite::Message;
 
 /// Shares text with the user's other devices, sealed when encryption is on.
 /// Nothing is sent while this device waits for approval, as it has no key to
@@ -18,13 +16,7 @@ pub async fn send_text_via_websocket(
     message: String,
 ) -> Result<(), String> {
     let frame = outgoing_frame(&encryption, &message)?;
-
-    let mut writer = state.writer.lock().await;
-    let writer = writer.as_mut().ok_or("Not connected")?;
-    writer
-        .send(Message::text(frame))
-        .await
-        .map_err(|error| error.to_string())
+    state.send_frame(frame).await
 }
 
 /// The frame to send for a clip, or why nothing can be sent yet.

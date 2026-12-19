@@ -1,19 +1,40 @@
-# [1.39.0](https://github.com/skuong/mexboard/compare/v1.38.0...v1.39.0) (2026-12-18)
+# [1.40.0-beta.2](https://github.com/skuong/mexboard/compare/v1.40.0-beta.1...v1.40.0-beta.2) (2026-12-19)
 
 
 ### Bug Fixes
 
-* **desktop:** label the key's code "Encryption key" ([e302e5e](https://github.com/skuong/mexboard/commit/e302e5e01b68c5915c6bdb8e967d97269f7b13a9))
-* **desktop:** settings review fixes ([32363fc](https://github.com/skuong/mexboard/commit/32363fc8e281f2d58f02f6968801da02bd245170))
-* **draw:** make the Excalidraw library browser work ([c50eefa](https://github.com/skuong/mexboard/commit/c50eefa8ef7c2e359afea031b5105bb204fa572b))
-* **draw:** show the libraries site in a Mexboard window ([4dfea6a](https://github.com/skuong/mexboard/commit/4dfea6a7f893b9a4b093bbc6a93941bb3aee224e))
-* **sync-encryption:** trust the server less with encryption off and with approved keys ([ee80f10](https://github.com/skuong/mexboard/commit/ee80f1086611a9816f10751da609d73c85ce56e5))
+* **presentation:** glide the laser between the phone remote's points ([66f736f](https://github.com/skuong/mexboard/commit/66f736fbff7257f90ab53b9e291992ead3dff2a7))
+
+# [1.40.0-beta.1](https://github.com/skuong/mexboard/compare/v1.39.0...v1.40.0-beta.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **drawing:** open the drawing window wide enough to show the Library button ([d24083e](https://github.com/skuong/mexboard/commit/d24083e4a89c6ea9876d2396839e4f6d0f8167a0))
+* **drawing:** open the drawing window wide enough to show the Library button ([0e21c8d](https://github.com/skuong/mexboard/commit/0e21c8d306d888bf1ee53964fcd2f19d395d742d))
 
 
 ### Features
 
-* **desktop:** redesign settings and the bottom tab strip ([2ca1ed6](https://github.com/skuong/mexboard/commit/2ca1ed6163b720f377d842b16f00650c01ddd522))
-* **drawing:** present frames as slides with build animations ([0afb3e5](https://github.com/skuong/mexboard/commit/0afb3e5fff2134f841edcedde60213f304df7db8))
+* **auth:** ask people to agree to the terms and privacy policy before signing in ([45f6c42](https://github.com/skuong/mexboard/commit/45f6c426225484b202f05a7164fa2f5b923968ee))
+* **cli:** add mxb, a command line for people and agents ([da9875b](https://github.com/skuong/mexboard/commit/da9875ba42acc5fb30481aa0be74c596e74d1689))
+* **presentation:** export slides to PDF, images, a web page or PowerPoint ([7c13c23](https://github.com/skuong/mexboard/commit/7c13c23672bbdfb4150d0ae20d48eafc076a7871))
+* **presentation:** export slides to PDF, images, a web page or PowerPoint ([90c39b5](https://github.com/skuong/mexboard/commit/90c39b569cf8913223a377abb46545fc7ae9fa81))
+* **presentation:** let the paired phone work as a presentation remote ([5f1dec2](https://github.com/skuong/mexboard/commit/5f1dec28c7bb63d7af902c464dfda545976638a2))
+
+# [1.39.0-beta.3](https://github.com/skuong/mexboard/compare/v1.39.0-beta.2...v1.39.0-beta.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **drawing:** open the drawing window wide enough to show the Library button ([d24083e](https://github.com/skuong/mexboard/commit/d24083e4a89c6ea9876d2396839e4f6d0f8167a0))
+
+
+### Features
+
+* **auth:** ask people to agree to the terms and privacy policy before signing in ([45f6c42](https://github.com/skuong/mexboard/commit/45f6c426225484b202f05a7164fa2f5b923968ee))
+* **cli:** add mxb, a command line for people and agents ([da9875b](https://github.com/skuong/mexboard/commit/da9875ba42acc5fb30481aa0be74c596e74d1689))
+* **presentation:** export slides to PDF, images, a web page or PowerPoint ([7c13c23](https://github.com/skuong/mexboard/commit/7c13c23672bbdfb4150d0ae20d48eafc076a7871))
 
 # [1.39.0-beta.2](https://github.com/skuong/mexboard/compare/v1.39.0-beta.1...v1.39.0-beta.2) (2026-12-18)
 

@@ -1,6 +1,7 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { BinaryFiles } from '@excalidraw/excalidraw/types';
 import type { DeckPosition } from '../../model/deck-position';
+import type { PresentationTimer } from '../../model/presentation-timer';
 
 export const DRAW_WINDOW_LABEL = 'draw';
 export const AUDIENCE_WINDOW_LABEL = 'present-audience';
@@ -21,6 +22,8 @@ export const PresentationEvent = {
 
 /** The drawing as it was when Present was pressed. */
 export type PresentationSnapshot = {
+	/** The drawing's name, shown on the phone remote. */
+	title: string;
 	elements: readonly ExcalidrawElement[];
 	files: BinaryFiles;
 	theme: 'light' | 'dark';
@@ -36,9 +39,10 @@ export type SharedPresentationState = {
 	position: DeckPosition;
 	blackout: boolean;
 	laserOn: boolean;
+	timer: PresentationTimer;
 };
 
 export type StateMessage = { from: string; state: SharedPresentationState };
 
-/** A laser pointer point in scene coordinates. */
-export type LaserMessage = { from: string; x: number; y: number };
+/** A laser pointer point in scene coordinates; `glides` for points from the phone remote. */
+export type LaserMessage = { from: string; x: number; y: number; glides: boolean };

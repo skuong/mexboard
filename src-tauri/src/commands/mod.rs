@@ -13,6 +13,7 @@ pub use paste_permission::*;
 pub use shortcuts::*;
 pub use system::*;
 
+use crate::agent_access::commands::*;
 use crate::clipboard::paste_clipboard_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
@@ -20,6 +21,7 @@ use crate::devices::*;
 use crate::file_transfers::commands::*;
 use crate::icons::thesvg::*;
 use crate::klipy::*;
+use crate::relay::commands::*;
 use crate::sync_encryption::commands::*;
 use crate::system_theme::*;
 use crate::websocket::*;
@@ -37,6 +39,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         save_drawing,
         rename_drawing,
         delete_drawing,
+        save_presentation_export,
         read_clipboard,
         read_clipboard_image,
         write_clipboard,
@@ -45,6 +48,8 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         paste_text_to_other_app,
         reinitialize_clipboard,
         set_monitoring,
+        get_agent_activity,
+        clear_agent_activity,
         is_wayland_session,
         is_cosmic_data_control_enabled,
         restart_app,
@@ -65,6 +70,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         connect_websocket,
         disconnect_websocket,
         send_text_via_websocket,
+        send_relay_message,
         prepare_sync_encryption,
         get_sync_encryption_status,
         ask_for_sync_key,

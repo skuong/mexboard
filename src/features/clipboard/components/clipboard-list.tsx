@@ -12,11 +12,16 @@ export const ClipboardList = () => {
 	const { data, hasNextPage, refetch, isSearching } = useClipboardListQuery();
 
 	useEffect(() => {
-		const stopListening = getCurrentWebviewWindow().listen<string>('ws::new-clipboard', () => {
-			refetch();
-		});
+		// New clips from other devices, and history changes made with `mxb`.
+		const currentWindow = getCurrentWebviewWindow();
+		const stopListening = [
+			currentWindow.listen('ws::new-clipboard', () => refetch()),
+			currentWindow.listen('clipboard::history-changed', () => refetch()),
+		];
 		return () => {
-			stopListening.then((unlisten) => unlisten());
+			for (const listening of stopListening) {
+				void listening.then((unlisten) => unlisten());
+			}
 		};
 	}, [refetch]);
 

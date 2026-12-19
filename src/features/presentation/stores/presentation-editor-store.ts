@@ -31,6 +31,8 @@ type PresentationEditorState = EditorScene & {
 	sidebarOpen: boolean;
 	/** The slide last picked in the Slides tab. */
 	pickedSlideId: string | null;
+	/** The drawing's file name, or null while it is a new, unsaved drawing. */
+	drawingFileName: string | null;
 	setApi: (api: ExcalidrawImperativeAPI | null) => void;
 	setScene: (scene: EditorScene) => void;
 	setSelection: (ids: string[]) => void;
@@ -38,6 +40,7 @@ type PresentationEditorState = EditorScene & {
 	setActiveTab: (tab: PresentationTab) => void;
 	setSidebarOpen: (open: boolean) => void;
 	pickSlide: (frameId: string | null) => void;
+	setDrawingFileName: (fileName: string | null) => void;
 };
 
 export const usePresentationEditorStore = create<PresentationEditorState>()((set) => ({
@@ -52,6 +55,7 @@ export const usePresentationEditorStore = create<PresentationEditorState>()((set
 	activeTab: 'slides',
 	sidebarOpen: false,
 	pickedSlideId: null,
+	drawingFileName: null,
 	setApi: (api) => set({ api }),
 	setScene: (scene) => set({ ...scene, slides: buildDeck(scene.elements) }),
 	setSelection: (selectedElementIds) => set({ selectedElementIds }),
@@ -59,4 +63,5 @@ export const usePresentationEditorStore = create<PresentationEditorState>()((set
 	setActiveTab: (activeTab) => set({ activeTab }),
 	setSidebarOpen: (sidebarOpen) => set({ sidebarOpen }),
 	pickSlide: (pickedSlideId) => set({ pickedSlideId }),
+	setDrawingFileName: (drawingFileName) => set({ drawingFileName }),
 }));

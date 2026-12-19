@@ -1,9 +1,11 @@
 // Prevents additional console window on Windows in release, DO NOT REMOVE!!
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod agent_access;
 mod cli;
 mod clipboard;
 mod commands;
+mod control_server;
 mod crypto;
 mod database;
 mod deep_link;
@@ -13,8 +15,10 @@ mod icons;
 mod klipy;
 mod media;
 mod paste_sequence;
+mod relay;
 mod schema;
 mod settings;
+mod settings_registry;
 mod shortcuts;
 mod sync_encryption;
 mod system_theme;
@@ -75,11 +79,13 @@ fn main() {
         .plugin(tauri_plugin_opener::init())
         .manage(ClipboardManager::default())
         .manage(clipboard::monitoring::MonitorState::default())
+        .manage(agent_access::activity::AgentActivity::default())
         .manage(shortcuts::RegisteredShortcuts::default())
         .manage(paste_sequence::PasteSequence::default())
         .manage(WebSocketState::default())
         .manage(sync_encryption::SyncEncryptionState::default())
         .manage(file_transfers::FileTransfersState::default())
+        .manage(relay::RelayReplayGuard::default())
         .setup(move |app| {
             cli::handle_cli_args(app, None);
             commands::init_keyring()?;
@@ -91,6 +97,8 @@ fn main() {
             window::setup(app);
 
             clipboard::monitoring::start(app.handle());
+
+            control_server::start(app.handle());
 
             shortcuts::register(app.handle());
 

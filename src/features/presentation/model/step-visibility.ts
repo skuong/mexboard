@@ -4,6 +4,13 @@ import type { DeckPosition } from './deck-position';
 
 export type StepVisibility = 'hidden' | 'visible' | 'dimmed';
 
+/** Opacity of a step's shapes for each way it can look. */
+export const VISIBILITY_OPACITY: Record<StepVisibility, number> = {
+	hidden: 0,
+	visible: 1,
+	dimmed: 0.25,
+};
+
 /**
  * How one step looks. Steps are named by slide and id together, because a
  * shape copied to another slide keeps its step id.

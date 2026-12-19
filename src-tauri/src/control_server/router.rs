@@ -1,0 +1,81 @@
+//! Sends each method to its handler. The protocol types fix every method's
+//! parameters and result, so a handler can't answer in the wrong shape.
+
+use mexboard_protocol::methods::app::{Hello, PasteNext, ShowWindow, Status};
+use mexboard_protocol::methods::clip::{GetClip, ListClips};
+use mexboard_protocol::methods::clip_actions::{
+    AddClip, ClearClips, CopyClip, DeleteClip, PasteClip, SetFavorite,
+};
+use mexboard_protocol::methods::doctor::RunDoctor;
+use mexboard_protocol::methods::settings::{GetSetting, ListSettings, ResetSetting, SetSetting};
+use mexboard_protocol::{ErrorCode, Method, ResponseError};
+use serde_json::Value;
+use tauri::AppHandle;
+
+use super::caller::Caller;
+use super::handlers::{app_actions, clip_read, clip_write, doctor, settings, status};
+
+pub async fn dispatch(
+    app: &AppHandle,
+    caller: &Caller,
+    method: &str,
+    params: Value,
+) -> Result<Value, ResponseError> {
+    match method {
+        Hello::NAME => reply::<Hello>(app_actions::hello(parse::<Hello>(params)?)),
+        Status::NAME => reply::<Status>(status::status(app).await?),
+        ShowWindow::NAME => reply::<ShowWindow>(app_actions::show_window(app)),
+        PasteNext::NAME => reply::<PasteNext>(app_actions::paste_next(app)),
+        ListClips::NAME => reply::<ListClips>(clip_read::list(app, parse::<ListClips>(params)?)?),
+        GetClip::NAME => reply::<GetClip>(clip_read::get(app, caller, parse::<GetClip>(params)?)?),
+        AddClip::NAME => reply::<AddClip>(clip_write::add(app, parse::<AddClip>(params)?).await?),
+        CopyClip::NAME => {
+            reply::<CopyClip>(clip_write::copy(app, parse::<CopyClip>(params)?).await?)
+        }
+        PasteClip::NAME => {
+            reply::<PasteClip>(clip_write::paste(app, parse::<PasteClip>(params)?).await?)
+        }
+        SetFavorite::NAME => reply::<SetFavorite>(clip_write::set_favorite(
+            app,
+            parse::<SetFavorite>(params)?,
+        )?),
+        DeleteClip::NAME => {
+            reply::<DeleteClip>(clip_write::delete(app, parse::<DeleteClip>(params)?)?)
+        }
+        ClearClips::NAME => {
+            reply::<ClearClips>(clip_write::clear(app, parse::<ClearClips>(params)?)?)
+        }
+        ListSettings::NAME => reply::<ListSettings>(settings::list(app)),
+        GetSetting::NAME => reply::<GetSetting>(settings::get(app, parse::<GetSetting>(params)?)?),
+        SetSetting::NAME => reply::<SetSetting>(settings::set(app, parse::<SetSetting>(params)?)?),
+        ResetSetting::NAME => {
+            reply::<ResetSetting>(settings::reset(app, parse::<ResetSetting>(params)?)?)
+        }
+        RunDoctor::NAME => reply::<RunDoctor>(doctor::run(app).await),
+        unknown => Err(ResponseError::new(
+            ErrorCode::UnknownMethod,
+            format!("There's no method named {unknown}."),
+        )
+        .with_hint("Update Mexboard, or check the method name.")),
+    }
+}
+
+/// A missing `params` is read as `{}`, so methods with no parameters can leave it out.
+fn parse<M: Method>(params: Value) -> Result<M::Params, ResponseError> {
+    let params = if params.is_null() {
+        Value::Object(Default::default())
+    } else {
+        params
+    };
+    serde_json::from_value(params).map_err(|error| {
+        ResponseError::new(
+            ErrorCode::InvalidRequest,
+            format!("The parameters for {} don't fit: {error}", M::NAME),
+        )
+    })
+}
+
+fn reply<M: Method>(output: M::Output) -> Result<Value, ResponseError> {
+    serde_json::to_value(output)
+        .map_err(|error| ResponseError::new(ErrorCode::Internal, error.to_string()))
+}

@@ -1,6 +1,7 @@
 use crate::database::{Database, Result};
 
 /// What recording copied text or an image did to the history.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Recorded {
     /// The content was new and was added.
     Added,

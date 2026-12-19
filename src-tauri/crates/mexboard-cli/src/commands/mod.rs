@@ -1,0 +1,69 @@
+//! One module per command. Each one asks the app and prints the answer.
+
+pub mod agent;
+pub mod clip;
+mod doctor;
+mod logs;
+pub mod mcp_install;
+pub mod settings;
+mod status;
+mod version;
+mod window;
+
+use clap::CommandFactory;
+
+use crate::args::{CliArgs, Command, GlobalOptions, McpArgs, McpCommand};
+use crate::connection::{AppConnection, WhenNotRunning};
+use crate::error::CliResult;
+use crate::output::Output;
+
+/// What every command gets: the global options and where to print.
+pub struct Context<'a> {
+    pub options: &'a GlobalOptions,
+    pub output: &'a Output,
+}
+
+impl Context<'_> {
+    /// Connects to the app, starting it if it isn't running.
+    pub fn connect(&self) -> CliResult<AppConnection> {
+        AppConnection::open(self.options, WhenNotRunning::StartIt)
+    }
+
+    /// Connects only if the app is already running. For commands that report
+    /// on the app, which shouldn't change what they report on.
+    pub fn connect_if_running(&self) -> CliResult<AppConnection> {
+        AppConnection::open(self.options, WhenNotRunning::Fail)
+    }
+}
+
+/// Runs a command and gives the exit code for success. Most commands give 0;
+/// `doctor` gives 1 when a check fails.
+pub fn run(command: Command, options: &GlobalOptions, output: &Output) -> CliResult<u8> {
+    let context = Context { options, output };
+    match command {
+        Command::Status => status::run(&context),
+        Command::Clip(command) => clip::run(command, &context),
+        Command::Settings(command) => settings::run(command, &context),
+        Command::Doctor => return doctor::run(&context),
+        Command::Logs(args) => logs::run(&args, &context),
+        Command::Show => window::show(&context),
+        Command::PasteNext => window::paste_next(&context),
+        Command::Mcp(McpArgs { command: None }) => crate::mcp::run(options),
+        Command::Mcp(McpArgs {
+            command: Some(McpCommand::Install(args)),
+        }) => mcp_install::run(&args, &context),
+        Command::Agent(command) => agent::run(command),
+        Command::Docs { topic } => agent::open_docs(topic.as_deref(), &context),
+        Command::Version => version::run(&context),
+        Command::Completions { shell } => {
+            clap_complete::generate(
+                shell,
+                &mut CliArgs::command(),
+                "mxb",
+                &mut std::io::stdout(),
+            );
+            Ok(())
+        }
+    }
+    .map(|()| 0)
+}

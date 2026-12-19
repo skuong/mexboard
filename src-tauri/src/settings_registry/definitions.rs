@@ -1,0 +1,145 @@
+use mexboard_protocol::methods::settings::SettingType;
+use serde_json::{json, Value};
+
+use crate::shortcuts::GlobalShortcutAction;
+
+/// The choices for clips per page. Matches the frontend's
+/// `VITE_CLIPBOARD_PER_PAGE_LIMIT_OPTIONS` when that is set at build time.
+const PER_PAGE_OPTIONS: &str = match option_env!("VITE_CLIPBOARD_PER_PAGE_LIMIT_OPTIONS") {
+    Some(options) => options,
+    None => "15,20,50",
+};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SettingKey {
+    ClipsPerPage,
+    SavingNewCopies,
+    ShownTabs,
+    ToggleWindowShortcut,
+    PasteInOrderShortcut,
+    ConnectSyncAutomatically,
+    AutoDownloadSmallFiles,
+}
+
+impl SettingKey {
+    pub const ALL: [Self; 7] = [
+        Self::ClipsPerPage,
+        Self::SavingNewCopies,
+        Self::ShownTabs,
+        Self::ToggleWindowShortcut,
+        Self::PasteInOrderShortcut,
+        Self::ConnectSyncAutomatically,
+        Self::AutoDownloadSmallFiles,
+    ];
+
+    /// The name clients use, such as `clipboard.perPage`.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::ClipsPerPage => "clipboard.perPage",
+            Self::SavingNewCopies => "clipboard.monitoring",
+            Self::ShownTabs => "tabs.shown",
+            Self::ToggleWindowShortcut => "shortcuts.toggleWindow",
+            Self::PasteInOrderShortcut => "shortcuts.pasteInOrder",
+            Self::ConnectSyncAutomatically => "sync.connectAutomatically",
+            Self::AutoDownloadSmallFiles => "files.autoDownloadSmall",
+        }
+    }
+
+    pub fn from_name(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|key| key.name() == name)
+    }
+
+    pub fn description(self) -> &'static str {
+        match self {
+            Self::ClipsPerPage => "Clips loaded at a time in the history",
+            Self::SavingNewCopies => "Whether new copies are saved to the history",
+            Self::ShownTabs => "Tabs in the tab bar, in order. Clipboard is always shown",
+            Self::ToggleWindowShortcut => "Shortcut that shows or hides Mexboard",
+            Self::PasteInOrderShortcut => "Shortcut that pastes the next older clip",
+            Self::ConnectSyncAutomatically => "Connect to sync whenever you're signed in",
+            Self::AutoDownloadSmallFiles => {
+                "Download files under 25 MB from your devices on their own"
+            }
+        }
+    }
+
+    pub fn value_type(self) -> SettingType {
+        match self {
+            Self::ClipsPerPage => SettingType::Number,
+            Self::ShownTabs => SettingType::Tabs,
+            Self::ToggleWindowShortcut | Self::PasteInOrderShortcut => SettingType::Shortcut,
+            Self::SavingNewCopies
+            | Self::ConnectSyncAutomatically
+            | Self::AutoDownloadSmallFiles => SettingType::Boolean,
+        }
+    }
+
+    pub fn default_value(self) -> Value {
+        match self {
+            Self::ClipsPerPage => json!(per_page_options()[0]),
+            Self::ShownTabs => json!(["clipboard"]),
+            Self::ToggleWindowShortcut | Self::PasteInOrderShortcut => {
+                json!(self
+                    .shortcut_action()
+                    .map(GlobalShortcutAction::default_accelerator))
+            }
+            Self::SavingNewCopies
+            | Self::ConnectSyncAutomatically
+            | Self::AutoDownloadSmallFiles => {
+                json!(true)
+            }
+        }
+    }
+
+    pub fn allowed_values(self) -> Option<Vec<Value>> {
+        match self {
+            Self::ClipsPerPage => Some(per_page_options().into_iter().map(Value::from).collect()),
+            Self::ShownTabs => Some(
+                super::tabs::TAB_NAMES
+                    .iter()
+                    .map(|name| json!(name))
+                    .collect(),
+            ),
+            _ => None,
+        }
+    }
+
+    /// Pausing the history lasts until the app restarts, which always saves.
+    pub fn kept_after_restart(self) -> bool {
+        self != Self::SavingNewCopies
+    }
+
+    /// Every setting here is safe for an agent to change. A new key that isn't,
+    /// such as one that weakens privacy, answers false.
+    pub fn agents_may_change(self) -> bool {
+        match self {
+            Self::ClipsPerPage
+            | Self::SavingNewCopies
+            | Self::ShownTabs
+            | Self::ToggleWindowShortcut
+            | Self::PasteInOrderShortcut
+            | Self::ConnectSyncAutomatically
+            | Self::AutoDownloadSmallFiles => true,
+        }
+    }
+
+    pub fn shortcut_action(self) -> Option<GlobalShortcutAction> {
+        match self {
+            Self::ToggleWindowShortcut => Some(GlobalShortcutAction::ToggleWindowVisibility),
+            Self::PasteInOrderShortcut => Some(GlobalShortcutAction::PasteHistoryInOrder),
+            _ => None,
+        }
+    }
+}
+
+pub fn per_page_options() -> Vec<u64> {
+    let options: Vec<u64> = PER_PAGE_OPTIONS
+        .split(',')
+        .filter_map(|option| option.trim().parse().ok())
+        .collect();
+    if options.is_empty() {
+        vec![15, 20, 50]
+    } else {
+        options
+    }
+}
