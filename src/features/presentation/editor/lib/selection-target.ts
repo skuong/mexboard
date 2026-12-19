@@ -7,7 +7,12 @@ export type SelectionTarget =
 	| { kind: 'none' }
 	| { kind: 'outsideSlide' }
 	| { kind: 'elements'; slide: DeckSlide; elementIds: string[]; step: BuildStep | null }
-	| { kind: 'mixed'; slide: DeckSlide; elementIds: string[] };
+	| { kind: 'mixed'; slide: DeckSlide; elementIds: string[] }
+	/** One shape on each of two slides, which can be paired for Morph. */
+	| { kind: 'morphPair'; earlier: MorphEnd; later: MorphEnd };
+
+/** One shape of a hand-made Morph pair, with the slide it sits on. */
+export type MorphEnd = { element: ExcalidrawElement; slide: DeckSlide; slideIndex: number };
 
 export function selectionTarget(
 	selectedIds: readonly string[],
@@ -25,6 +30,10 @@ export function selectionTarget(
 
 	const frameIds = new Set(selected.map((element) => element.frameId));
 	const slide = slides.find((candidate) => frameIds.has(candidate.frameId));
+	if (selected.length === 2 && frameIds.size === 2) {
+		const pair = morphPairTarget(selected, slides);
+		if (pair) return pair;
+	}
 	if (frameIds.size !== 1 || !slide) return { kind: 'outsideSlide' };
 
 	const elementIds = selected.map((element) => element.id);
@@ -52,4 +61,17 @@ export function selectedSlideId(
 
 function isLabelOfSelectedShape(element: ExcalidrawElement, selectedIds: ReadonlySet<string>) {
 	return element.type === 'text' && !!element.containerId && selectedIds.has(element.containerId);
+}
+
+function morphPairTarget(
+	selected: readonly ExcalidrawElement[],
+	slides: readonly DeckSlide[],
+): SelectionTarget | null {
+	const ends = selected.flatMap((element) => {
+		const slideIndex = slides.findIndex((slide) => slide.frameId === element.frameId);
+		return slideIndex < 0 ? [] : [{ element, slide: slides[slideIndex], slideIndex }];
+	});
+	if (ends.length !== 2) return null;
+	const [earlier, later] = ends.sort((a, b) => a.slideIndex - b.slideIndex);
+	return { kind: 'morphPair', earlier, later };
 }

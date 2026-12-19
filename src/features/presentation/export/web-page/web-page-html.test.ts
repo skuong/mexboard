@@ -11,10 +11,12 @@ const deck: WebPageDeck = {
 		{
 			frameId: 'one',
 			stepId: null,
+			morphId: null,
 			rect: { x: 0, y: 0, width: 10, height: 10 },
 			markup: '<svg><text></script><b>bold</b></text></svg>',
 		},
 	],
+	morphs: {},
 	fontFaces: '@font-face { font-family: Virgil; }',
 };
 

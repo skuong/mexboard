@@ -1,8 +1,9 @@
-import { Plus } from 'lucide-react';
+import { Copy, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { useCurrentSlide } from '../hooks/use-current-slide';
 import { addSlide } from '../lib/add-slide';
+import { duplicateSlide } from '../lib/duplicate-slide';
 import { SlideRow } from './slide-row';
 
 /** Every frame as a slide, in the order they play. */
@@ -15,6 +16,11 @@ export function SlidesTab() {
 	const add = () => {
 		if (!api) return;
 		pickSlide(addSlide(api, slides));
+	};
+	const duplicate = () => {
+		if (!api || !currentSlide) return;
+		const copyId = duplicateSlide(api, slides, currentSlide.frameId);
+		if (copyId) pickSlide(copyId);
 	};
 
 	return (
@@ -35,10 +41,22 @@ export function SlidesTab() {
 					))}
 				</ol>
 			)}
-			<Button variant="outline" size="sm" onClick={add} disabled={!api}>
-				<Plus data-icon="inline-start" />
-				Add slide
-			</Button>
+			<div className="grid grid-cols-2 gap-2">
+				<Button variant="outline" size="sm" onClick={add} disabled={!api}>
+					<Plus data-icon="inline-start" />
+					Add slide
+				</Button>
+				<Button
+					variant="outline"
+					size="sm"
+					onClick={duplicate}
+					disabled={!api || !currentSlide}
+					title="Copies the current slide after itself, ready to Morph into"
+				>
+					<Copy data-icon="inline-start" />
+					Duplicate slide
+				</Button>
+			</div>
 		</div>
 	);
 }

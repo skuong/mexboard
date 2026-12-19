@@ -10,9 +10,10 @@ export function buildStage(layers: readonly WebPageLayer[]): StageNodes {
 	return { viewport, screen, world };
 }
 
-function layerElement({ frameId, stepId, rect, markup }: WebPageLayer): HTMLElement {
+function layerElement({ frameId, stepId, morphId, rect, markup }: WebPageLayer): HTMLElement {
 	const element = document.createElement('div');
 	element.dataset.frameId = frameId;
+	if (morphId) element.dataset.morphId = morphId;
 	if (stepId) {
 		element.dataset.stepId = stepId;
 		// Pictures that animate start hidden; playback shows them as the deck moves.
