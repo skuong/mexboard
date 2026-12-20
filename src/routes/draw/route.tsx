@@ -1,10 +1,8 @@
 import {
-	CaptureUpdateAction,
 	Excalidraw,
 	exportToBlob,
 	getNonDeletedElements,
 	hashElementsVersion,
-	restore,
 	serializeAsJSON,
 } from '@excalidraw/excalidraw';
 import '@excalidraw/excalidraw/index.css';
@@ -31,12 +29,19 @@ import { PresentationSidebar } from '@/features/presentation/editor/components/p
 import { PresentationTopRight } from '@/features/presentation/editor/components/presentation-top-right';
 import { usePresentationEditor } from '@/features/presentation/editor/hooks/use-presentation-editor';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
+import { applySceneDocument } from '@/features/shared-decks/lib/apply-scene-document';
+import { openSharedDeckInEditor } from '@/features/shared-decks/lib/open-shared-deck-in-editor';
+import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-deck-view-store';
+import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 
 export const Route = createFileRoute('/draw')({
 	component: RouteComponent,
 });
 
-type PendingTransition = { type: 'close' } | { type: 'open'; fileName: string | null };
+type PendingTransition =
+	| { type: 'close' }
+	| { type: 'open'; fileName: string | null }
+	| { type: 'open-shared-deck'; deckId: string };
 
 function toDrawingFileName(requestedName: string) {
 	const trimmed = requestedName.trim();
@@ -62,6 +67,8 @@ function RouteComponent() {
 	const [fileNameInput, setFileNameInput] = useState('');
 	const [overwriteName, setOverwriteName] = useState<string | null>(null);
 	const [error, setError] = useState<string | null>(null);
+	const server = useSyncServer();
+	const viewingSharedDeck = useSharedDeckViewStore((state) => state.openedDeck !== null);
 	useDrawingLibrary(api);
 	usePresentationEditor(api);
 
@@ -75,7 +82,8 @@ function RouteComponent() {
 	);
 
 	const isDirty = useCallback(() => {
-		if (!api) return false;
+		// A deck someone shared is read-only, so there is nothing to save.
+		if (!api || useSharedDeckViewStore.getState().openedDeck) return false;
 		const elements = api.getSceneElementsIncludingDeleted();
 		if (currentFileRef.current === null) return getNonDeletedElements(elements).length > 0;
 		return hashElementsVersion(elements) !== savedHashRef.current;
@@ -85,19 +93,12 @@ function RouteComponent() {
 		async (fileName: string | null) => {
 			if (!api) return;
 			setError(null);
+			useSharedDeckViewStore.getState().setOpenedDeck(null);
 			try {
 				if (fileName) {
 					const result = await commands.readDrawing(fileName);
 					if (result.status === 'error') throw new Error(result.error);
-					const data = restore(JSON.parse(result.data), null, null);
-					api.resetScene();
-					api.addFiles(Object.values(data.files));
-					api.updateScene({
-						elements: data.elements,
-						// Keep the app's theme; a saved file carries the theme it was drawn in.
-						appState: { ...data.appState, theme: api.getAppState().theme },
-						captureUpdate: CaptureUpdateAction.NEVER,
-					});
+					applySceneDocument(api, result.data);
 				} else {
 					api.resetScene();
 				}
@@ -108,6 +109,20 @@ function RouteComponent() {
 			}
 		},
 		[api, markClean],
+	);
+
+	const loadSharedDeck = useCallback(
+		async (deckId: string) => {
+			if (!api) return;
+			setError(null);
+			try {
+				await openSharedDeckInEditor(api, server, deckId);
+				markClean(null);
+			} catch (loadError) {
+				setError(loadError instanceof Error ? loadError.message : String(loadError));
+			}
+		},
+		[api, markClean, server],
 	);
 
 	const saveToFile = useCallback(
@@ -159,10 +174,12 @@ function RouteComponent() {
 		if (transition.type === 'close') {
 			// destroy() skips the close-requested handler, so it won't prompt again.
 			await getCurrentWindow().destroy();
+		} else if (transition.type === 'open-shared-deck') {
+			await loadSharedDeck(transition.deckId);
 		} else {
 			await loadDrawing(transition.fileName);
 		}
-	}, [loadDrawing]);
+	}, [loadDrawing, loadSharedDeck]);
 
 	const save = useCallback(async () => {
 		if (currentFileRef.current) {
@@ -176,16 +193,17 @@ function RouteComponent() {
 		setNamePromptOpen(true);
 	}, [completePendingTransition, saveToFile]);
 
-	const requestOpen = useCallback(
-		(fileName: string | null) => {
+	const requestTransition = useCallback(
+		(transition: PendingTransition) => {
 			if (isDirty()) {
-				pendingTransitionRef.current = { type: 'open', fileName };
+				pendingTransitionRef.current = transition;
 				setClosePromptOpen(true);
 			} else {
-				void loadDrawing(fileName);
+				pendingTransitionRef.current = transition;
+				void completePendingTransition();
 			}
 		},
-		[isDirty, loadDrawing],
+		[isDirty, completePendingTransition],
 	);
 
 	// Initial load once the Excalidraw API is ready.
@@ -193,11 +211,11 @@ function RouteComponent() {
 	useEffect(() => {
 		if (!api || initialLoadDoneRef.current) return;
 		initialLoadDoneRef.current = true;
-		const initialFile = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get(
-			'file_name',
-		);
-		void loadDrawing(initialFile);
-	}, [api, loadDrawing]);
+		const params = new URLSearchParams(window.location.hash.split('?')[1] ?? '');
+		const sharedDeckId = params.get('shared_deck');
+		if (sharedDeckId) void loadSharedDeck(sharedDeckId);
+		else void loadDrawing(params.get('file_name'));
+	}, [api, loadDrawing, loadSharedDeck]);
 
 	useEffect(() => {
 		let disposed = false;
@@ -218,7 +236,12 @@ function RouteComponent() {
 		);
 		track(
 			getCurrentWindow().listen<string | null>('drawing::open', (event) => {
-				requestOpen(event.payload);
+				requestTransition({ type: 'open', fileName: event.payload });
+			}),
+		);
+		track(
+			getCurrentWindow().listen<string>('drawing::open-shared-deck', (event) => {
+				requestTransition({ type: 'open-shared-deck', deckId: event.payload });
 			}),
 		);
 		track(
@@ -241,12 +264,13 @@ function RouteComponent() {
 			disposed = true;
 			for (const unlisten of unlisteners) unlisten();
 		};
-	}, [isDirty, requestOpen]);
+	}, [isDirty, requestTransition]);
 
 	useEffect(() => {
 		const handleSaveShortcut = (event: KeyboardEvent) => {
 			if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
 				event.preventDefault();
+				if (useSharedDeckViewStore.getState().openedDeck) return;
 				void save();
 			}
 		};
@@ -270,6 +294,7 @@ function RouteComponent() {
 			<Excalidraw
 				theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
 				excalidrawAPI={setApi}
+				viewModeEnabled={viewingSharedDeck}
 				libraryReturnUrl={LIBRARY_RETURN_URL}
 				renderTopRightUI={renderPresentationTopRight}
 			>

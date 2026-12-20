@@ -36,6 +36,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         paste_clipboard_to_other_app,
         write_clipboard_item_to_system_clipboard,
         open_draw_window,
+        open_shared_deck_window,
         list_drawings,
         read_drawing,
         drawing_exists,
