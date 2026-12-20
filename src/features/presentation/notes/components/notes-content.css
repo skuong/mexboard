@@ -1,0 +1,48 @@
+/* How speaker notes look, both while writing them and while presenting. */
+.notes-content {
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+.notes-content:focus {
+	outline: none;
+}
+
+/* Each press of Enter starts a new line, as it did when notes were plain text. */
+.notes-content p {
+	margin: 0;
+	min-height: 1lh;
+}
+
+.notes-content h3 {
+	margin: 0.6em 0 0.2em;
+	font-size: 1.2em;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.notes-content > h3:first-child {
+	margin-top: 0;
+}
+
+.notes-content ul,
+.notes-content ol {
+	margin: 0.25em 0;
+	padding-left: 1.4em;
+}
+
+.notes-content ul {
+	list-style: disc;
+}
+
+.notes-content ol {
+	list-style: decimal;
+}
+
+.notes-content p.is-editor-empty:first-child::before {
+	content: attr(data-placeholder);
+	float: left;
+	height: 0;
+	color: var(--muted-foreground);
+	pointer-events: none;
+}
