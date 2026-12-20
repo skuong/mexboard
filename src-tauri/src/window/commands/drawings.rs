@@ -2,6 +2,7 @@ use serde::Serialize;
 use std::path::PathBuf;
 use tauri::{AppHandle, Emitter, Manager};
 
+use crate::public_decks::local_publications;
 use crate::shared_decks::local_shares;
 
 #[derive(Serialize, specta::Type)]
@@ -209,6 +210,9 @@ pub fn rename_drawing(
     if let Err(error) = local_shares::rename_drawing(&app, &from, &to) {
         log::warn!("Could not move the share of {from}: {error}");
     }
+    if let Err(error) = local_publications::rename_drawing(&app, &from, &to) {
+        log::warn!("Could not move the public deck of {from}: {error}");
+    }
     let _ = app.emit_to(
         "draw",
         "drawing::renamed",
@@ -232,6 +236,9 @@ pub fn delete_drawing(app: AppHandle, file_name: String) -> Result<(), String> {
     }
     if let Err(error) = local_shares::forget_drawing(&app, &file_name) {
         log::warn!("Could not forget the share of {file_name}: {error}");
+    }
+    if let Err(error) = local_publications::forget_drawing(&app, &file_name) {
+        log::warn!("Could not forget the public deck of {file_name}: {error}");
     }
     let _ = app.emit_to("draw", "drawing::deleted", file_name);
     let _ = app.emit("drawings::changed", ());

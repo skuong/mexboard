@@ -15,6 +15,7 @@ mod icons;
 mod klipy;
 mod media;
 mod paste_sequence;
+mod public_decks;
 mod relay;
 mod schema;
 mod settings;
