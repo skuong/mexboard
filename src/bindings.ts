@@ -55,6 +55,12 @@ export const commands = {
 	/**  The agent steps Settings lists, newest first. */
 	getAgentActivity: () => __TAURI_INVOKE<AgentStep[]>("get_agent_activity"),
 	clearAgentActivity: () => __TAURI_INVOKE<void>("clear_agent_activity"),
+	/**  A window's answer to a job it was handed. */
+	finishDrawingJob: (jobId: number, outcome: DrawingJobOutcome_Deserialize) => __TAURI_INVOKE<void>("finish_drawing_job", { jobId, outcome }),
+	/**  The main window's job runner is listening, so jobs can go to it. */
+	reportDrawingJobsReady: () => __TAURI_INVOKE<void>("report_drawing_jobs_ready"),
+	/**  The drawing the Draw window shows, or None for a new, unsaved one. */
+	reportOpenDrawing: (fileName: string | null) => __TAURI_INVOKE<void>("report_open_drawing", { fileName }),
 	isWaylandSession: () => __TAURI_INVOKE<boolean>("is_wayland_session"),
 	isCosmicDataControlEnabled: () => __TAURI_INVOKE<boolean>("is_cosmic_data_control_enabled"),
 	/**  Restarts Mexboard, e.g. so an installed update takes effect. */
@@ -276,6 +282,57 @@ export type AgentStep = {
 	at: string,
 };
 
+export type AppliedOutline = {
+	drawing: string,
+	revision: string,
+	createdDrawing: boolean,
+	slides: AppliedSlide[],
+	saved: DrawingSave,
+};
+
+export type AppliedSlide = {
+	key: string,
+	/**  Its place in the deck, from 1. */
+	number: number,
+	change: SlideChange,
+};
+
+export type ApplyOutlineParams = ApplyOutlineParams_Serialize | ApplyOutlineParams_Deserialize;
+
+export type ApplyOutlineParams_Deserialize = {
+	/**
+	 *  The drawing's name, with or without `.excalidraw`. A new drawing is
+	 *  made when none has this name.
+	 */
+	drawing: string,
+	outline: DeckOutline_Deserialize,
+	/**
+	 *  The revision from your last read. The change is refused if the
+	 *  drawing has changed since.
+	 */
+	ifRevision?: string | null,
+};
+
+export type ApplyOutlineParams_Serialize = {
+	/**
+	 *  The drawing's name, with or without `.excalidraw`. A new drawing is
+	 *  made when none has this name.
+	 */
+	drawing: string,
+	outline: DeckOutline_Serialize,
+	/**
+	 *  The revision from your last read. The change is refused if the
+	 *  drawing has changed since.
+	 */
+	ifRevision?: string | null,
+};
+
+export type BulletBuild = 
+/**  Every bullet shows when the slide does. */
+"allAtOnce" | 
+/**  Each bullet appears on its own click. */
+"eachBullet";
+
 export type Clipboard = {
 	id: number,
 	sort_order: string,
@@ -309,6 +366,24 @@ export type ClipboardsResponse = {
 	total: number,
 };
 
+export type DeckOutline = DeckOutline_Serialize | DeckOutline_Deserialize;
+
+export type DeckOutline_Deserialize = {
+	/**
+	 *  New slides go at the end of the deck, in this order. Slides already in
+	 *  the drawing keep their place; move one with update_slide.
+	 */
+	slides: OutlineSlide_Deserialize[],
+};
+
+export type DeckOutline_Serialize = {
+	/**
+	 *  New slides go at the end of the deck, in this order. Slides already in
+	 *  the drawing keep their place; move one with update_slide.
+	 */
+	slides: OutlineSlide_Serialize[],
+};
+
 export type Delivery = {
 	deviceId: string,
 	outcome: FileOfferOutcome,
@@ -325,11 +400,62 @@ export type DrawingFile = {
 	modifiedAt: string,
 };
 
+export type DrawingJob = DrawingJob_Serialize | DrawingJob_Deserialize;
+
+export type DrawingJobAnswer = DrawingJobAnswer_Serialize | DrawingJobAnswer_Deserialize;
+
+export type DrawingJobAnswer_Deserialize = { kind: "described"; value: DrawingView_Deserialize } | { kind: "appliedOutline"; value: AppliedOutline } | { kind: "updatedSlide"; value: UpdatedSlide_Deserialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never };
+
+export type DrawingJobAnswer_Serialize = { kind: "described"; value: DrawingView_Serialize } | { kind: "appliedOutline"; value: AppliedOutline } | { kind: "updatedSlide"; value: UpdatedSlide_Serialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never };
+
+export type DrawingJobError = {
+	code: DrawingJobErrorCode,
+	message: string,
+	hint: string | null,
+};
+
+/**  The errors a window may report. Each maps to one protocol error code. */
+export type DrawingJobErrorCode = "drawingNotFound" | "slideNotFound" | "drawingChanged" | "diagramNotUnderstood" | "invalidRequest" | "internal";
+
+export type DrawingJobOutcome = DrawingJobOutcome_Serialize | DrawingJobOutcome_Deserialize;
+
+export type DrawingJobOutcome_Deserialize = ({ status: "done"; answer: DrawingJobAnswer_Deserialize }) & { error?: never } | ({ status: "failed"; error: DrawingJobError }) & { answer?: never };
+
+export type DrawingJobOutcome_Serialize = ({ status: "done"; answer: DrawingJobAnswer_Serialize }) & { error?: never } | ({ status: "failed"; error: DrawingJobError }) & { answer?: never };
+
+export type DrawingJobRequest = DrawingJobRequest_Serialize | DrawingJobRequest_Deserialize;
+
+export type DrawingJobRequest_Deserialize = {
+	jobId: number,
+	job: DrawingJob_Deserialize,
+};
+
+export type DrawingJobRequest_Serialize = {
+	jobId: number,
+	job: DrawingJob_Serialize,
+};
+
+export type DrawingJob_Deserialize = { kind: "describe"; params: GetDrawingParams } | { kind: "applyOutline"; params: ApplyOutlineParams_Deserialize } | { kind: "updateSlide"; params: UpdateSlideParams_Deserialize } | { kind: "render"; params: RenderDrawingParams_Deserialize } | 
+/**  Only sent to the Draw window, once it shows the drawing. */
+{ kind: "present"; params: PresentParams };
+
+export type DrawingJob_Serialize = { kind: "describe"; params: GetDrawingParams } | { kind: "applyOutline"; params: ApplyOutlineParams_Serialize } | { kind: "updateSlide"; params: UpdateSlideParams_Serialize } | { kind: "render"; params: RenderDrawingParams_Serialize } | 
+/**  Only sent to the Draw window, once it shows the drawing. */
+{ kind: "present"; params: PresentParams };
+
 /**  A drawing's public deck, and whether the drawing changed since it was published. */
 export type DrawingPublication = {
 	deckId: string,
 	hasUnpublishedChanges: boolean,
 };
+
+/**  Whether a change reached the file. */
+export type DrawingSave = "saved" | 
+/**
+ *  The drawing is open with the person's own unsaved changes, so the
+ *  change is on screen and waits for them to save.
+ */
+"unsavedInOpenWindow";
 
 /**  A drawing's share as its owner sees it in the Share dialog. */
 export type DrawingShare = {
@@ -339,6 +465,64 @@ export type DrawingShare = {
 	people: SharePerson[],
 };
 
+export type DrawingView = DrawingView_Serialize | DrawingView_Deserialize;
+
+export type DrawingView_Deserialize = {
+	drawing: string,
+	/**  Changes whenever the drawing does. Pass it as ifRevision to a change. */
+	revision: string,
+	/**  Whether it's open in the Draw window, where changes show at once. */
+	openInWindow: boolean,
+	/**  In deck order, hidden slides included. */
+	slides: SlideView_Deserialize[],
+	/**  Elements outside every frame, which no slide shows. */
+	elementsOutsideSlides: number,
+	/**  Every element, when asked for with includeElements. */
+	elements?: ElementView_Deserialize[] | null,
+};
+
+export type DrawingView_Serialize = {
+	drawing: string,
+	/**  Changes whenever the drawing does. Pass it as ifRevision to a change. */
+	revision: string,
+	/**  Whether it's open in the Draw window, where changes show at once. */
+	openInWindow: boolean,
+	/**  In deck order, hidden slides included. */
+	slides: SlideView_Serialize[],
+	/**  Elements outside every frame, which no slide shows. */
+	elementsOutsideSlides: number,
+	/**  Every element, when asked for with includeElements. */
+	elements?: ElementView_Serialize[] | null,
+};
+
+export type ElementView = ElementView_Serialize | ElementView_Deserialize;
+
+export type ElementView_Deserialize = {
+	id: string,
+	/**  The Excalidraw type, such as `rectangle`, `arrow` or `text`. */
+	kind: string,
+	text?: string | null,
+	/**  The slide it's on, by number. */
+	slide?: number | null,
+	x: number,
+	y: number,
+	width: number,
+	height: number,
+};
+
+export type ElementView_Serialize = {
+	id: string,
+	/**  The Excalidraw type, such as `rectangle`, `arrow` or `text`. */
+	kind: string,
+	text?: string | null,
+	/**  The slide it's on, by number. */
+	slide?: number | null,
+	x: number,
+	y: number,
+	width: number,
+	height: number,
+};
+
 /**  How a device finished with an offer. */
 export type FileOfferOutcome = "received" | "declined";
 
@@ -346,6 +530,13 @@ export type FileOfferOutcome = "received" | "declined";
 export type FileTransfers = {
 	outgoing: OutgoingTransfer[],
 	incoming: IncomingTransfer[],
+};
+
+export type GetDrawingParams = {
+	/**  The drawing's name, with or without `.excalidraw`. */
+	drawing: string,
+	/**  Also list every element with its place and size, for detailed edits. */
+	includeElements?: boolean,
 };
 
 /**
@@ -453,12 +644,81 @@ export type OutgoingTransfer = {
 	startedAt: number | null,
 };
 
+export type OutlineSlide = OutlineSlide_Serialize | OutlineSlide_Deserialize;
+
+export type OutlineSlide_Deserialize = {
+	/**
+	 *  Your own short name for the slide, such as "goals". Applying an outline
+	 *  again updates the slide with the same key instead of adding a copy.
+	 */
+	key: string,
+	/**
+	 *  How the slide is laid out. Left out, it follows the content: a diagram,
+	 *  bullets, or a title slide.
+	 */
+	layout?: SlideLayout | null,
+	title?: string | null,
+	/**  A line under the title, on title and section slides. */
+	subtitle?: string | null,
+	/**  One line each, shown under the title. Keep each under about 12 words. */
+	bullets?: string[],
+	/**
+	 *  A Mermaid diagram, such as "flowchart LR\n  A[Phone] --> B[Desktop]".
+	 *  Flowcharts, sequence and class diagrams become shapes you can edit.
+	 */
+	diagram?: string | null,
+	/**  Speaker notes, shown to the presenter and on the phone remote. */
+	notes?: string | null,
+	/**  How the slide comes in from the one before it. Default fade. */
+	transition?: SlideTransition | null,
+	/**  Hidden slides stay in the drawing but are skipped when presenting. */
+	hidden?: boolean | null,
+	/**  Whether the bullets appear one click at a time. Default all at once. */
+	build?: BulletBuild | null,
+};
+
+export type OutlineSlide_Serialize = {
+	/**
+	 *  Your own short name for the slide, such as "goals". Applying an outline
+	 *  again updates the slide with the same key instead of adding a copy.
+	 */
+	key: string,
+	/**
+	 *  How the slide is laid out. Left out, it follows the content: a diagram,
+	 *  bullets, or a title slide.
+	 */
+	layout?: SlideLayout | null,
+	title?: string | null,
+	/**  A line under the title, on title and section slides. */
+	subtitle?: string | null,
+	/**  One line each, shown under the title. Keep each under about 12 words. */
+	bullets?: string[],
+	/**
+	 *  A Mermaid diagram, such as "flowchart LR\n  A[Phone] --> B[Desktop]".
+	 *  Flowcharts, sequence and class diagrams become shapes you can edit.
+	 */
+	diagram?: string | null,
+	/**  Speaker notes, shown to the presenter and on the phone remote. */
+	notes?: string | null,
+	/**  How the slide comes in from the one before it. Default fade. */
+	transition?: SlideTransition | null,
+	/**  Hidden slides stay in the drawing but are skipped when presenting. */
+	hidden?: boolean | null,
+	/**  Whether the bullets appear one click at a time. Default all at once. */
+	build?: BulletBuild | null,
+};
+
 /**  Whether Mexboard may press keys in other apps, which pasting needs. */
 export type PastePermission = 
 /**  This system asks for no permission. */
 "notNeeded" | "granted" | 
 /**  macOS: Mexboard isn't allowed under Privacy & Security > Accessibility. */
 "missing";
+
+export type PresentParams = {
+	drawing: string,
+	slide: string | null,
+};
 
 /**  A deck someone shared with this account, for the Shared with me list. */
 export type ReceivedDeck = {
@@ -471,6 +731,37 @@ export type ReceivedDeck = {
 	isNewVersion: boolean,
 	canOpen: boolean,
 	updatedAt: number | null,
+};
+
+export type RenderDrawingParams = RenderDrawingParams_Serialize | RenderDrawingParams_Deserialize;
+
+export type RenderDrawingParams_Deserialize = {
+	drawing: string,
+	/**
+	 *  One slide: its number such as "2", its key, or its name. Left out,
+	 *  the whole drawing.
+	 */
+	slide?: string | null,
+	/**  The longest side in pixels, 200 to 2400. Default 1200. */
+	maxSize?: number | null,
+};
+
+export type RenderDrawingParams_Serialize = {
+	drawing: string,
+	/**
+	 *  One slide: its number such as "2", its key, or its name. Left out,
+	 *  the whole drawing.
+	 */
+	slide?: string | null,
+	/**  The longest side in pixels, 200 to 2400. Default 1200. */
+	maxSize?: number | null,
+};
+
+export type RenderedDrawing = {
+	/**  A PNG image, base64-encoded. */
+	pngBase64: string,
+	width: number,
+	height: number,
 };
 
 export type SharePerson = {
@@ -496,6 +787,105 @@ export type ShareRole = "owner" |
 "copy" | 
 /**  Open and present. */
 "view";
+
+export type SlideChange = "created" | "updated" | "unchanged";
+
+/**  Only the fields given change. */
+export type SlideChanges = SlideChanges_Serialize | SlideChanges_Deserialize;
+
+/**  Only the fields given change. */
+export type SlideChanges_Deserialize = {
+	/**  The slide's name in the slides panel. */
+	name?: string | null,
+	notes?: string | null,
+	transition?: SlideTransition | null,
+	/**  0 to 5000 milliseconds. */
+	transitionMs?: number | null,
+	hidden?: boolean | null,
+	/**  Move the slide to this place in the deck, from 1. */
+	position?: number | null,
+};
+
+/**  Only the fields given change. */
+export type SlideChanges_Serialize = {
+	/**  The slide's name in the slides panel. */
+	name?: string | null,
+	notes?: string | null,
+	transition?: SlideTransition | null,
+	/**  0 to 5000 milliseconds. */
+	transitionMs?: number | null,
+	hidden?: boolean | null,
+	/**  Move the slide to this place in the deck, from 1. */
+	position?: number | null,
+};
+
+export type SlideLayout = 
+/**  A large title in the middle, with an optional subtitle. */
+"title" | 
+/**  A title that starts a part of the talk, with an optional subtitle. */
+"section" | 
+/**  A title at the top and bullets under it. */
+"bullets" | 
+/**  A title at the top and the diagram filling the rest. */
+"diagram";
+
+export type SlideTransition = "cut" | "fade" | "fly" | "zoom" | 
+/**  Moves shapes that appear on both slides to their new place. */
+"morph";
+
+export type SlideView = SlideView_Serialize | SlideView_Deserialize;
+
+export type SlideView_Deserialize = {
+	/**  Its place in the deck, from 1. */
+	number: number,
+	name: string,
+	/**  The outline key, for slides an outline made. */
+	key?: string | null,
+	layout?: SlideLayout | null,
+	title?: string | null,
+	subtitle?: string | null,
+	bullets?: string[],
+	/**  The Mermaid source of the outline's diagram. */
+	diagram?: string | null,
+	/**
+	 *  Text on the slide that an outline didn't make, such as a label a
+	 *  person drew.
+	 */
+	otherText?: string[],
+	notes: string,
+	transition: SlideTransition,
+	transitionMs: number,
+	hidden: boolean,
+	/**  Clicks it takes to show everything that animates in. */
+	clicks: number,
+	elementCount: number,
+};
+
+export type SlideView_Serialize = {
+	/**  Its place in the deck, from 1. */
+	number: number,
+	name: string,
+	/**  The outline key, for slides an outline made. */
+	key?: string | null,
+	layout?: SlideLayout | null,
+	title?: string | null,
+	subtitle?: string | null,
+	bullets?: string[],
+	/**  The Mermaid source of the outline's diagram. */
+	diagram?: string | null,
+	/**
+	 *  Text on the slide that an outline didn't make, such as a label a
+	 *  person drew.
+	 */
+	otherText?: string[],
+	notes: string,
+	transition: SlideTransition,
+	transitionMs: number,
+	hidden: boolean,
+	/**  Clicks it takes to show everything that animates in. */
+	clicks: number,
+	elementCount: number,
+};
 
 /**  What the app shows about encryption. */
 export type SyncEncryptionStatus = 
@@ -549,6 +939,40 @@ export type TransferFile = {
 	name: string,
 	size: number | null,
 	mimeType: string,
+};
+
+export type UpdateSlideParams = UpdateSlideParams_Serialize | UpdateSlideParams_Deserialize;
+
+export type UpdateSlideParams_Deserialize = {
+	drawing: string,
+	/**  The slide's number in deck order such as "2", its key, or its name. */
+	slide: string,
+	changes: SlideChanges_Deserialize,
+	ifRevision?: string | null,
+};
+
+export type UpdateSlideParams_Serialize = {
+	drawing: string,
+	/**  The slide's number in deck order such as "2", its key, or its name. */
+	slide: string,
+	changes: SlideChanges_Serialize,
+	ifRevision?: string | null,
+};
+
+export type UpdatedSlide = UpdatedSlide_Serialize | UpdatedSlide_Deserialize;
+
+export type UpdatedSlide_Deserialize = {
+	drawing: string,
+	revision: string,
+	slide: SlideView_Deserialize,
+	saved: DrawingSave,
+};
+
+export type UpdatedSlide_Serialize = {
+	drawing: string,
+	revision: string,
+	slide: SlideView_Serialize,
+	saved: DrawingSave,
 };
 
 /**  What this device shows while it waits for another device to approve it. */
