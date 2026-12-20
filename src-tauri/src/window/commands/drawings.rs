@@ -2,6 +2,8 @@ use serde::Serialize;
 use std::path::PathBuf;
 use tauri::{AppHandle, Emitter, Manager};
 
+use crate::shared_decks::local_shares;
+
 #[derive(Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct DrawingFile {
@@ -9,7 +11,7 @@ pub struct DrawingFile {
     pub modified_at: String,
 }
 
-fn drawings_dir(app: &AppHandle) -> Result<PathBuf, String> {
+pub(crate) fn drawings_dir(app: &AppHandle) -> Result<PathBuf, String> {
     let dir = app
         .path()
         .app_data_dir()
@@ -36,7 +38,7 @@ pub(crate) fn thumbnail_path(app: &AppHandle, file_name: &str) -> Result<PathBuf
 
 /// Writes to a temp file and renames it into place, so a crash mid-write
 /// can't leave a corrupt file behind.
-fn write_atomically(path: &std::path::Path, bytes: &[u8]) -> Result<(), String> {
+pub(crate) fn write_atomically(path: &std::path::Path, bytes: &[u8]) -> Result<(), String> {
     let mut temp_name = path.as_os_str().to_owned();
     temp_name.push(".tmp");
     let temp_path = PathBuf::from(temp_name);
@@ -64,7 +66,7 @@ fn has_drawing_extension(path: &std::path::Path) -> bool {
         .is_some_and(|ext| ext.eq_ignore_ascii_case(EXTENSION))
 }
 
-fn safe_file_name(file_name: &str) -> Result<String, String> {
+pub(crate) fn safe_file_name(file_name: &str) -> Result<String, String> {
     let invalid = || "Enter a valid drawing name".to_string();
     let name = file_name.trim();
     if name
@@ -204,6 +206,9 @@ pub fn rename_drawing(
             log::warn!("Could not rename preview for {from}: {error}");
         }
     }
+    if let Err(error) = local_shares::rename_drawing(&app, &from, &to) {
+        log::warn!("Could not move the share of {from}: {error}");
+    }
     let _ = app.emit_to(
         "draw",
         "drawing::renamed",
@@ -224,6 +229,9 @@ pub fn delete_drawing(app: AppHandle, file_name: String) -> Result<(), String> {
     remove_if_exists(&path)?;
     if let Err(error) = remove_if_exists(&thumbnail_path(&app, &file_name)?) {
         log::warn!("Could not delete preview for {file_name}: {error}");
+    }
+    if let Err(error) = local_shares::forget_drawing(&app, &file_name) {
+        log::warn!("Could not forget the share of {file_name}: {error}");
     }
     let _ = app.emit_to("draw", "drawing::deleted", file_name);
     let _ = app.emit("drawings::changed", ());
