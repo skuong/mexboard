@@ -1,12 +1,13 @@
 import { Sidebar } from '@excalidraw/excalidraw';
 import { Play, Presentation } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ShareButton } from '@/features/shared-decks/components/share-button';
 import { ExportButton } from '../../export/components/export-button';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { PRESENTATION_SIDEBAR_NAME } from '../lib/sidebar-name';
 import { startPresentation } from '../lib/start-presentation';
 
-/** The Export and Present buttons, and the button that opens the presentation panel. */
+/** The Share, Export and Present buttons, and the button that opens the presentation panel. */
 export function PresentationTopRight() {
 	const api = usePresentationEditorStore((state) => state.api);
 	const hasSlides = usePresentationEditorStore((state) =>
@@ -15,6 +16,7 @@ export function PresentationTopRight() {
 
 	return (
 		<div className="flex items-center gap-2">
+			<ShareButton />
 			<ExportButton disabled={!hasSlides} />
 			<Button
 				size="sm"
