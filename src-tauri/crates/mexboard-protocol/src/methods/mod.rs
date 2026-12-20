@@ -4,7 +4,12 @@
 pub mod app;
 pub mod clip;
 pub mod clip_actions;
+pub mod deck_outline;
 pub mod doctor;
+pub mod drawing;
+pub mod drawing_changes;
+pub mod drawing_render;
+pub mod drawing_view;
 pub mod settings;
 
 use serde::de::DeserializeOwned;
@@ -21,4 +26,5 @@ pub trait Method {
 /// Parameters or a result with nothing in them.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
 pub struct Empty {}
