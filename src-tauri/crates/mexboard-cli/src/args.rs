@@ -3,14 +3,17 @@ use clap_complete::Shell;
 
 use crate::commands::agent::AgentCommand;
 use crate::commands::clip::ClipCommand;
+use crate::commands::drawing::{DrawingCommand, PresentArgs};
 use crate::commands::mcp_install::InstallArgs;
 use crate::commands::settings::SettingsCommand;
+use crate::commands::slides::SlidesCommand;
 
 /// Use Mexboard, the clipboard manager, from a terminal, a script or an AI agent.
 #[derive(Debug, Parser)]
 #[command(name = "mxb", version, propagate_version = true)]
 #[command(after_help = "Examples:\n  mxb status\n  mxb clip list --limit 5\n  \
-    wl-paste | mxb clip add -\n  mxb settings set sync.connectAutomatically false\n\n\
+    wl-paste | mxb clip add -\n  mxb settings set sync.connectAutomatically false\n  \
+    mxb slides apply Roadmap outline.json\n\n\
     Docs: https://mexboard.com/docs/cli")]
 pub struct CliArgs {
     #[command(flatten)]
@@ -45,6 +48,17 @@ pub struct GlobalOptions {
     pub timeout: u64,
 }
 
+impl GlobalOptions {
+    /// The same options with at least this timeout, for slow work such as
+    /// laying out slides.
+    pub fn with_timeout_at_least(&self, seconds: u64) -> Self {
+        Self {
+            timeout: self.timeout.max(seconds),
+            ..self.clone()
+        }
+    }
+}
+
 #[derive(Debug, Subcommand)]
 pub enum Command {
     /// What the app is doing: version, sync, encryption, history
@@ -55,6 +69,14 @@ pub enum Command {
     /// Read and change settings
     #[command(subcommand)]
     Settings(SettingsCommand),
+    /// List, read, open and picture your drawings
+    #[command(subcommand)]
+    Drawing(DrawingCommand),
+    /// Make slides from an outline, and change one slide
+    #[command(subcommand)]
+    Slides(SlidesCommand),
+    /// Present a drawing full screen, such as `mxb present Roadmap --slide 2`
+    Present(PresentArgs),
     /// Run every check and say how to fix what fails
     Doctor,
     /// Show the app's log

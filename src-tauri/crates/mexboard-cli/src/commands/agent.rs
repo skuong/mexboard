@@ -1,10 +1,10 @@
-//! `mxb agent guide` and `mxb docs`: what agents and people read to learn Mexboard.
+//! `mxb agent guide`, `mxb agent outline` and `mxb docs`: what agents and people read to learn Mexboard.
 
 use clap::Subcommand;
 
 use crate::commands::Context;
 use crate::error::CliResult;
-use crate::mcp::AGENT_GUIDE;
+use crate::mcp::{AGENT_GUIDE, DECK_OUTLINE_GUIDE};
 
 const DOCS_HOME: &str = "https://mexboard.com/docs";
 
@@ -12,11 +12,14 @@ const DOCS_HOME: &str = "https://mexboard.com/docs";
 pub enum AgentCommand {
     /// Print the guide for AI agents that matches this version of mxb
     Guide,
+    /// Print how to write a deck outline for `mxb slides apply`
+    Outline,
 }
 
 pub fn run(command: AgentCommand) -> CliResult<()> {
     match command {
         AgentCommand::Guide => print!("{AGENT_GUIDE}"),
+        AgentCommand::Outline => print!("{DECK_OUTLINE_GUIDE}"),
     }
     Ok(())
 }
