@@ -19,6 +19,7 @@ mod relay;
 mod schema;
 mod settings;
 mod settings_registry;
+mod shared_decks;
 mod shortcuts;
 mod sync_encryption;
 mod system_theme;
