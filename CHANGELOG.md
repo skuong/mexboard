@@ -1,3 +1,14 @@
+# [1.41.0-beta.2](https://github.com/skuong/mexboard/compare/v1.41.0-beta.1...v1.41.0-beta.2) (2026-12-20)
+
+
+### Features
+
+* **sharing:** add the Share dialog to the drawing window ([292f9bc](https://github.com/skuong/mexboard/commit/292f9bc01889792bb5237a6bacb17d3ddf2b16ed))
+* **sharing:** commands to share drawings and open decks shared with you ([6f29df0](https://github.com/skuong/mexboard/commit/6f29df0d221d6339e78374a9f7961800faf98ccd))
+* **sharing:** list decks shared with you and open them read-only ([6f2f539](https://github.com/skuong/mexboard/commit/6f2f539f70b2ad4d909ca90f49cc5b059320a536))
+* **sharing:** seal deck keys to each account's sharing key ([4b5a55b](https://github.com/skuong/mexboard/commit/4b5a55bcbdd98751cefa00faeea0669f0fa6a098))
+* **sharing:** upload and download sealed decks through the server ([e329edb](https://github.com/skuong/mexboard/commit/e329edb1c6f40e1a04ebbf908df38ee38d3fe39f))
+
 # [1.41.0-beta.1](https://github.com/skuong/mexboard/compare/v1.40.0...v1.41.0-beta.1) (2026-12-20)
 
 
