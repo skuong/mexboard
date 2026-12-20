@@ -1,3 +1,13 @@
+# [1.41.0-beta.3](https://github.com/skuong/mexboard/compare/v1.41.0-beta.2...v1.41.0-beta.3) (2026-12-20)
+
+
+### Features
+
+* **slide-library:** ask before saving a deck from a Copy link ([953e2a3](https://github.com/skuong/mexboard/commit/953e2a3978f9786b714f33654db8efb0cbb3fc07))
+* **slide-library:** remember published drawings and copy library decks ([dbbbfa9](https://github.com/skuong/mexboard/commit/dbbbfa9d2f7d9ea92936b3fc50862ada9c9ffe9e))
+* **slide-library:** Share menu and published panel ([1848764](https://github.com/skuong/mexboard/commit/18487648d962fe100a8b9464f34715717d872916))
+* **slide-library:** three-step publish dialog ([65d2854](https://github.com/skuong/mexboard/commit/65d28547a4e4e2588758d4c586ac9ba5f03d14da))
+
 # [1.41.0-beta.2](https://github.com/skuong/mexboard/compare/v1.41.0-beta.1...v1.41.0-beta.2) (2026-12-20)
 
 
