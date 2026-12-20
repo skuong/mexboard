@@ -73,6 +73,7 @@ function frameCustomData(frame: ExcalidrawElement) {
 		transition: 'morph',
 		transitionMs: MORPH_MS,
 		notes: '',
+		richNotes: null,
 		hidden: false,
 	});
 }
