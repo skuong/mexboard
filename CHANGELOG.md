@@ -1,3 +1,15 @@
+# [1.41.0-beta.1](https://github.com/skuong/mexboard/compare/v1.40.0...v1.41.0-beta.1) (2026-12-20)
+
+
+### Features
+
+* **presentation:** add Morph and Zoom slide transitions ([16584ba](https://github.com/skuong/mexboard/commit/16584ba4a990b492ebc7bac985b37d4953a9a971))
+* **presentation:** estimate how long notes take to say ([32ca682](https://github.com/skuong/mexboard/commit/32ca682d55bdad3998e23c9a6d8000ec4885b99a))
+* **presentation:** keep keys typed in notes away from drawing shortcuts ([c4f8ca0](https://github.com/skuong/mexboard/commit/c4f8ca0e9dc76cfcde7d6d8172ac8f6b6f6fc36c))
+* **presentation:** save formatted notes next to their plain text ([ea9fe29](https://github.com/skuong/mexboard/commit/ea9fe296540750441e06df100ea0de1d0496a07f))
+* **presentation:** show formatted notes in the presenter window ([3c351ad](https://github.com/skuong/mexboard/commit/3c351ad58c931138a7c3d93f544a64d435839e3e))
+* **presentation:** write speaker notes in a TipTap composer card ([f525cb3](https://github.com/skuong/mexboard/commit/f525cb3d3076ea01e7567bc33a504704bfeec845))
+
 # [1.40.0](https://github.com/skuong/mexboard/compare/v1.39.0...v1.40.0) (2026-12-19)
 
 
