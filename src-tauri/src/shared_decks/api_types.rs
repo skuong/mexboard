@@ -1,0 +1,113 @@
+//! What the server's shared-deck routes send and receive. Titles and keys are
+//! sealed text the server can't read.
+
+use serde::{Deserialize, Serialize};
+
+/// What someone may do with a shared deck.
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, specta::Type, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+pub enum ShareRole {
+    Owner,
+    /// Open, present and save an editable copy.
+    Copy,
+    /// Open and present.
+    View,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StoredSharingKey {
+    pub sealed_private_key: String,
+    pub key_id: String,
+    pub sync_key_id: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SharingKeyUpload {
+    pub public_key: String,
+    pub sealed_private_key: String,
+    pub key_id: String,
+    pub sync_key_id: String,
+}
+
+/// One looked-up email.
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LookedUpPerson {
+    pub email: String,
+    /// Null when the email can't receive decks yet and gets an invite instead.
+    pub public_key: Option<String>,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeckOwner {
+    pub name: String,
+}
+
+/// A deck as the caller sees it, with their own sealed copy of the deck key.
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeckSummary {
+    pub id: String,
+    pub role: ShareRole,
+    pub owner: DeckOwner,
+    pub current_version: Option<u32>,
+    pub chunk_count: usize,
+    pub sealed_title: Option<String>,
+    pub deck_key_id: Option<String>,
+    pub sealed_deck_key: Option<String>,
+    pub sealed_deck_key_id: Option<String>,
+    pub opened_version: Option<u32>,
+    pub updated_at: f64,
+}
+
+/// Someone a deck is shared with, as the owner sees them.
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeckMember {
+    pub id: String,
+    pub email: String,
+    pub name: Option<String>,
+    pub role: ShareRole,
+    pub has_account: bool,
+    pub public_key: Option<String>,
+    pub holds_current_deck_key: bool,
+    pub opened_version: Option<u32>,
+}
+
+#[derive(Deserialize)]
+pub struct DeckDetailsResponse {
+    pub deck: DeckSummary,
+    pub members: Option<Vec<DeckMember>>,
+}
+
+/// The deck key sealed to one person, and which keys those were. All empty
+/// while the person can't receive it yet.
+#[derive(Clone, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SealedDeckKey {
+    pub sealed_deck_key: Option<String>,
+    pub deck_key_id: Option<String>,
+    pub sealed_for_key_id: Option<String>,
+}
+
+/// A person to add or update.
+#[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MemberChange {
+    pub email: String,
+    pub role: ShareRole,
+    #[serde(flatten)]
+    pub sealed: SealedDeckKey,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VersionUpload {
+    pub chunk_count: usize,
+    pub size_bytes: usize,
+    pub deck_key_id: String,
+    pub sealed_title: String,
+}
