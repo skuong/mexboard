@@ -244,6 +244,17 @@ export const commands = {
 	saveReceivedDeckCopy: (server: SyncServer, deckId: string) => typedError<string, string>(__TAURI_INVOKE("save_received_deck_copy", { server, deckId })),
 	/**  Leaves a deck someone shared, so it no longer shows here. */
 	leaveReceivedDeck: (server: SyncServer, deckId: string) => typedError<null, string>(__TAURI_INVOKE("leave_received_deck", { server, deckId })),
+	/**  The drawing's public deck, or None when it was never published. */
+	getDrawingPublication: (fileName: string) => typedError<{
+	deckId: string,
+	hasUnpublishedChanges: boolean,
+} | null, string>(__TAURI_INVOKE("get_drawing_publication", { fileName })),
+	/**  Notes that the drawing, as saved now, was just published as this deck. */
+	rememberDrawingPublication: (fileName: string, deckId: string) => typedError<null, string>(__TAURI_INVOKE("remember_drawing_publication", { fileName, deckId })),
+	/**  Forgets the drawing's public deck, after it was unpublished. */
+	forgetDrawingPublication: (fileName: string) => typedError<null, string>(__TAURI_INVOKE("forget_drawing_publication", { fileName })),
+	/**  Saves a library deck as "Copy of <title>" and returns the new drawing's file name. */
+	copyLibraryDeck: (server: SyncServer, deckId: string) => typedError<string, string>(__TAURI_INVOKE("copy_library_deck", { server, deckId })),
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
 	/**  One page of the history items whose text contains every word of `query`. */
 	searchClipboardItems: (query: string, limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("search_clipboard_items", { query, limit, offset })),
@@ -312,6 +323,12 @@ export type DraggableMedia = {
 export type DrawingFile = {
 	fileName: string,
 	modifiedAt: string,
+};
+
+/**  A drawing's public deck, and whether the drawing changed since it was published. */
+export type DrawingPublication = {
+	deckId: string,
+	hasUnpublishedChanges: boolean,
 };
 
 /**  A drawing's share as its owner sees it in the Share dialog. */

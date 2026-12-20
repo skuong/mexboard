@@ -21,6 +21,8 @@ use crate::devices::*;
 use crate::file_transfers::commands::*;
 use crate::icons::thesvg::*;
 use crate::klipy::*;
+use crate::public_decks::library_copy::*;
+use crate::public_decks::publication_commands::*;
 use crate::relay::commands::*;
 use crate::shared_decks::received_commands::*;
 use crate::shared_decks::share_commands::*;
@@ -106,6 +108,10 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         open_received_deck,
         save_received_deck_copy,
         leave_received_deck,
+        get_drawing_publication,
+        remember_drawing_publication,
+        forget_drawing_publication,
+        copy_library_deck,
         // Start: Database
         get_all_clipboard_items,
         search_clipboard_items,

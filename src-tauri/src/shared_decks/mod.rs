@@ -15,7 +15,7 @@ pub mod local_shares;
 mod member_keys;
 mod owned_drawing;
 pub mod received_commands;
-mod received_copy;
+pub mod received_copy;
 pub mod share_commands;
 pub mod share_member_commands;
 mod sharing_context;
