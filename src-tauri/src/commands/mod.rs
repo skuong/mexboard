@@ -22,6 +22,9 @@ use crate::file_transfers::commands::*;
 use crate::icons::thesvg::*;
 use crate::klipy::*;
 use crate::relay::commands::*;
+use crate::shared_decks::received_commands::*;
+use crate::shared_decks::share_commands::*;
+use crate::shared_decks::share_member_commands::*;
 use crate::sync_encryption::commands::*;
 use crate::system_theme::*;
 use crate::websocket::*;
@@ -92,6 +95,16 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
         cancel_file_transfer,
         dismiss_file_transfer,
         received_files_folder,
+        get_drawing_share,
+        share_drawing,
+        send_drawing_update,
+        stop_sharing_drawing,
+        change_share_role,
+        remove_share_person,
+        list_received_decks,
+        open_received_deck,
+        save_received_deck_copy,
+        leave_received_deck,
         // Start: Database
         get_all_clipboard_items,
         search_clipboard_items,

@@ -208,6 +208,41 @@ export const commands = {
 	/**  Takes a finished transfer off the list. Saved files stay where they are. */
 	dismissFileTransfer: (id: string) => __TAURI_INVOKE<void>("dismiss_file_transfer", { id }),
 	receivedFilesFolder: () => typedError<string, string>(__TAURI_INVOKE("received_files_folder")),
+	/**
+	 *  The drawing's share, or None when it isn't shared. Hands the deck key to
+	 *  anyone who has set up Mexboard since they were invited.
+	 */
+	getDrawingShare: (server: SyncServer, fileName: string) => typedError<{
+	deckId: string,
+	version: number | null,
+	hasUnsharedChanges: boolean,
+	people: SharePerson[],
+} | null, string>(__TAURI_INVOKE("get_drawing_share", { server, fileName })),
+	/**  Shares the drawing with these emails, starting a share when there is none. */
+	shareDrawing: (server: SyncServer, fileName: string, emails: string[], role: ShareRole) => typedError<DrawingShare, string>(__TAURI_INVOKE("share_drawing", { server, fileName, emails, role })),
+	/**  Uploads the drawing as saved now, so everyone gets the new version. */
+	sendDrawingUpdate: (server: SyncServer, fileName: string) => typedError<DrawingShare, string>(__TAURI_INVOKE("send_drawing_update", { server, fileName })),
+	/**  Stops sharing: the server deletes the deck, and nobody can download it again. */
+	stopSharingDrawing: (server: SyncServer, fileName: string) => typedError<null, string>(__TAURI_INVOKE("stop_sharing_drawing", { server, fileName })),
+	/**  Changes one person between Can view and Can copy. */
+	changeShareRole: (server: SyncServer, fileName: string, memberId: string, role: ShareRole) => typedError<DrawingShare, string>(__TAURI_INVOKE("change_share_role", { server, fileName, memberId, role })),
+	/**
+	 *  Removes someone, then sends the drawing again under a new deck key, so
+	 *  later versions are out of their reach. Copies they already opened stay
+	 *  with them.
+	 */
+	removeSharePerson: (server: SyncServer, fileName: string, memberId: string) => typedError<DrawingShare, string>(__TAURI_INVOKE("remove_share_person", { server, fileName, memberId })),
+	/**
+	 *  Decks shared with this account, newest first. Also hands the deck key of
+	 *  this account's own decks to anyone who can take it now.
+	 */
+	listReceivedDecks: (server: SyncServer) => typedError<ReceivedDeck[], string>(__TAURI_INVOKE("list_received_decks", { server })),
+	/**  Downloads and opens a deck someone shared, to view or present it. */
+	openReceivedDeck: (server: SyncServer, deckId: string) => typedError<OpenedSharedDeck, string>(__TAURI_INVOKE("open_received_deck", { server, deckId })),
+	/**  Saves an editable copy among this account's drawings, when the owner allows it. */
+	saveReceivedDeckCopy: (server: SyncServer, deckId: string) => typedError<string, string>(__TAURI_INVOKE("save_received_deck_copy", { server, deckId })),
+	/**  Leaves a deck someone shared, so it no longer shows here. */
+	leaveReceivedDeck: (server: SyncServer, deckId: string) => typedError<null, string>(__TAURI_INVOKE("leave_received_deck", { server, deckId })),
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
 	/**  One page of the history items whose text contains every word of `query`. */
 	searchClipboardItems: (query: string, limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("search_clipboard_items", { query, limit, offset })),
@@ -276,6 +311,14 @@ export type DraggableMedia = {
 export type DrawingFile = {
 	fileName: string,
 	modifiedAt: string,
+};
+
+/**  A drawing's share as its owner sees it in the Share dialog. */
+export type DrawingShare = {
+	deckId: string,
+	version: number | null,
+	hasUnsharedChanges: boolean,
+	people: SharePerson[],
 };
 
 /**  How a device finished with an offer. */
@@ -365,6 +408,16 @@ export type KeyRequestPrompt = {
  */
 export type KlipyError = { kind: "missingApiKey" } | { kind: "invalidApiKey" } | { kind: "rateLimited" } | { kind: "network"; message: string } | { kind: "badResponse"; message: string };
 
+export type OpenedSharedDeck = {
+	deckId: string,
+	title: string,
+	ownerName: string,
+	role: ShareRole,
+	version: number,
+	/**  The `.excalidraw` document. */
+	content: string,
+};
+
 export type OutgoingStatus = "uploading" | "sent" | "failed" | "cancelled";
 
 /**  Files this computer is sending. */
@@ -388,6 +441,43 @@ export type PastePermission =
 "notNeeded" | "granted" | 
 /**  macOS: Mexboard isn't allowed under Privacy & Security > Accessibility. */
 "missing";
+
+/**  A deck someone shared with this account, for the Shared with me list. */
+export type ReceivedDeck = {
+	deckId: string,
+	/**  Null while the deck key hasn't reached this account yet. */
+	title: string | null,
+	ownerName: string,
+	role: ShareRole,
+	version: number | null,
+	isNewVersion: boolean,
+	canOpen: boolean,
+	updatedAt: number | null,
+};
+
+export type SharePerson = {
+	id: string,
+	email: string,
+	name: string | null,
+	role: ShareRole,
+	state: SharePersonState,
+	hasOpenedCurrentVersion: boolean,
+};
+
+export type SharePersonState = 
+/**  Holds the current deck key and can open the slides. */
+"ready" | 
+/**  The email has no Mexboard account yet. */
+"waitingForAccount" | 
+/**  Has an account, but no sharing key yet, or a new one since. */
+"waitingForKey";
+
+/**  What someone may do with a shared deck. */
+export type ShareRole = "owner" | 
+/**  Open, present and save an editable copy. */
+"copy" | 
+/**  Open and present. */
+"view";
 
 /**  What the app shows about encryption. */
 export type SyncEncryptionStatus = 
