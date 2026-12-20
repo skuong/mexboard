@@ -12,6 +12,7 @@ export const commands = {
 	/**  Puts a history item back on the system clipboard. */
 	writeClipboardItemToSystemClipboard: (id: number) => typedError<null, string>(__TAURI_INVOKE("write_clipboard_item_to_system_clipboard", { id })),
 	openDrawWindow: (fileName: string | null) => typedError<null, string>(__TAURI_INVOKE("open_draw_window", { fileName })),
+	openSharedDeckWindow: (deckId: string) => typedError<null, string>(__TAURI_INVOKE("open_shared_deck_window", { deckId })),
 	listDrawings: () => typedError<DrawingFile[], string>(__TAURI_INVOKE("list_drawings")),
 	readDrawing: (fileName: string) => typedError<string, string>(__TAURI_INVOKE("read_drawing", { fileName })),
 	drawingExists: (fileName: string) => typedError<boolean, string>(__TAURI_INVOKE("drawing_exists", { fileName })),

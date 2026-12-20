@@ -22,6 +22,9 @@ import {
 import { Input } from '@/components/ui/input';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { TabsContent } from '@/components/ui/tabs';
+import { DrawingListToggle } from '@/features/shared-decks/components/drawing-list-toggle';
+import { ReceivedDecksList } from '@/features/shared-decks/components/received-decks-list';
+import { useDrawingListViewStore } from '@/features/shared-decks/stores/drawing-list-view-store';
 import { cn } from '@/lib/utils';
 
 const displayName = (fileName: string) => fileName.replace(/\.excalidraw$/i, '');
@@ -38,6 +41,7 @@ export function DrawingTabsContent() {
 	const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
 	const [actionError, setActionError] = useState<string | null>(null);
 	const [actionPending, setActionPending] = useState(false);
+	const listView = useDrawingListViewStore((state) => state.view);
 	useEffect(() => {
 		let unlisten: (() => void) | undefined;
 		void getCurrentWebviewWindow()
@@ -137,13 +141,16 @@ export function DrawingTabsContent() {
 					<FilePlus2 />
 				</Button>
 			</header>
+			<DrawingListToggle />
 			<div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
 				{openError && (
 					<div className="mb-3 rounded bg-destructive px-3 py-2 text-sm text-destructive-foreground">
 						Could not open drawing: {openError}
 					</div>
 				)}
-				{error ? (
+				{listView === 'shared-with-me' ? (
+					<ReceivedDecksList />
+				) : error ? (
 					<div className="py-8 text-center text-sm text-destructive">
 						Could not load drawings: {error.message}
 					</div>
