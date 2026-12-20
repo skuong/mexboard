@@ -10,6 +10,7 @@ mod crypto;
 mod database;
 mod deep_link;
 mod devices;
+mod drawing_jobs;
 mod file_transfers;
 mod icons;
 mod klipy;
@@ -82,6 +83,7 @@ fn main() {
         .manage(ClipboardManager::default())
         .manage(clipboard::monitoring::MonitorState::default())
         .manage(agent_access::activity::AgentActivity::default())
+        .manage(drawing_jobs::DrawingJobs::default())
         .manage(shortcuts::RegisteredShortcuts::default())
         .manage(paste_sequence::PasteSequence::default())
         .manage(WebSocketState::default())

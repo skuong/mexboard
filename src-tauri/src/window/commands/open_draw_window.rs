@@ -67,6 +67,7 @@ fn show_draw_window(app: &AppHandle, content: DrawWindowContent) -> Result<(), S
     window.on_window_event(move |event| {
         if let tauri::WindowEvent::Destroyed = event {
             crate::window::close_library_window(&close_app);
+            crate::drawing_jobs::forget_open_drawing(&close_app);
             crate::window::close_presentation_windows(&close_app);
         }
     });
