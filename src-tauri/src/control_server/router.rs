@@ -13,6 +13,7 @@ use serde_json::Value;
 use tauri::AppHandle;
 
 use super::caller::Caller;
+use super::drawing_router;
 use super::handlers::{app_actions, clip_read, clip_write, doctor, settings, status};
 
 pub async fn dispatch(
@@ -52,6 +53,9 @@ pub async fn dispatch(
             reply::<ResetSetting>(settings::reset(app, parse::<ResetSetting>(params)?)?)
         }
         RunDoctor::NAME => reply::<RunDoctor>(doctor::run(app).await),
+        drawing if drawing_router::handles(drawing) => {
+            drawing_router::dispatch(app, drawing, params).await
+        }
         unknown => Err(ResponseError::new(
             ErrorCode::UnknownMethod,
             format!("There's no method named {unknown}."),
@@ -61,7 +65,7 @@ pub async fn dispatch(
 }
 
 /// A missing `params` is read as `{}`, so methods with no parameters can leave it out.
-fn parse<M: Method>(params: Value) -> Result<M::Params, ResponseError> {
+pub(super) fn parse<M: Method>(params: Value) -> Result<M::Params, ResponseError> {
     let params = if params.is_null() {
         Value::Object(Default::default())
     } else {
@@ -75,7 +79,7 @@ fn parse<M: Method>(params: Value) -> Result<M::Params, ResponseError> {
     })
 }
 
-fn reply<M: Method>(output: M::Output) -> Result<Value, ResponseError> {
+pub(super) fn reply<M: Method>(output: M::Output) -> Result<Value, ResponseError> {
     serde_json::to_value(output)
         .map_err(|error| ResponseError::new(ErrorCode::Internal, error.to_string()))
 }

@@ -15,7 +15,7 @@ members = ["crates/mexboard-protocol", "crates/mexboard-cli"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-mexboard-protocol = { path = "crates/mexboard-protocol" }
+mexboard-protocol = { path = "crates/mexboard-protocol", features = ["specta"] }
 tauri = { version = "2.11.2", features = ["tray-icon", "dbus"] }
 
 serde = { version = "1", features = ["derive"] }

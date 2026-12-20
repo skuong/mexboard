@@ -7,6 +7,7 @@
 mod agent_policy;
 mod caller;
 mod connection;
+mod drawing_router;
 mod handlers;
 mod router;
 
