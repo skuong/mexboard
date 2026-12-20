@@ -1,16 +1,16 @@
 import { Sidebar } from '@excalidraw/excalidraw';
 import { Play, Presentation } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ShareButton } from '@/features/shared-decks/components/share-button';
 import { SharedDeckBar } from '@/features/shared-decks/components/shared-deck-bar';
 import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-deck-view-store';
 import { ExportButton } from '../../export/components/export-button';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { PRESENTATION_SIDEBAR_NAME } from '../lib/sidebar-name';
 import { startPresentation } from '../lib/start-presentation';
+import { ShareMenu } from './share-menu';
 
 /**
- * The Share, Export and Present buttons, and the button that opens the
+ * The Share menu, the Export and Present buttons, and the button that opens the
  * presentation panel. A deck someone shared shows whose it is instead of Share.
  */
 export function PresentationTopRight() {
@@ -23,7 +23,7 @@ export function PresentationTopRight() {
 
 	return (
 		<div className="flex items-center gap-2">
-			{sharedDeck ? <SharedDeckBar key={sharedDeck.deckId} /> : <ShareButton />}
+			{sharedDeck ? <SharedDeckBar key={sharedDeck.deckId} /> : <ShareMenu />}
 			{canExport && <ExportButton disabled={!hasSlides} />}
 			<Button
 				size="sm"
