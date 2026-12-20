@@ -1,0 +1,56 @@
+use mexboard_protocol::methods::drawing_changes::{
+    AppliedOutline, ApplyOutline, ApplyOutlineParams, UpdateSlide, UpdateSlideParams, UpdatedSlide,
+};
+use rmcp::handler::server::wrapper::Parameters;
+use rmcp::{tool, tool_router, Json, Peer, RoleServer};
+
+use super::app_call::call;
+use super::server::MexboardServer;
+
+#[tool_router(router = slide_tools, vis = "pub(super)")]
+impl MexboardServer {
+    #[tool(
+        description = "Makes or updates slides from a deck outline. Give each slide a key \
+            and a title, plus bullets, a subtitle or a Mermaid diagram; Mexboard lays out \
+            16:9 frames in its hand-drawn style. Applying again updates the slides with the \
+            same keys, so fix a slide by changing its entry and applying again. Makes the \
+            drawing if none has that name. Read mexboard://docs/deck-outline for layouts \
+            and tips, and check each slide with render_drawing afterwards.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = false
+        )
+    )]
+    async fn apply_deck_outline(
+        &self,
+        peer: Peer<RoleServer>,
+        Parameters(params): Parameters<ApplyOutlineParams>,
+    ) -> Result<Json<AppliedOutline>, String> {
+        call::<ApplyOutline>(&self.slow_options(), &peer, params)
+            .await
+            .map(Json)
+    }
+
+    #[tool(
+        description = "Changes one slide's name, speaker notes, transition or hidden state, \
+            or moves it to another place in the deck. Works on any slide, including ones a \
+            person drew. Only the fields you give change.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = false
+        )
+    )]
+    async fn update_slide(
+        &self,
+        peer: Peer<RoleServer>,
+        Parameters(params): Parameters<UpdateSlideParams>,
+    ) -> Result<Json<UpdatedSlide>, String> {
+        call::<UpdateSlide>(&self.slow_options(), &peer, params)
+            .await
+            .map(Json)
+    }
+}

@@ -8,18 +8,21 @@ mod app_call;
 mod clip_piece;
 mod params;
 mod prompts;
+mod resource_drawing;
 mod resources;
 mod server;
 mod tools_app;
 mod tools_clip_changes;
 mod tools_clip_reads;
+mod tools_drawings;
 mod tools_settings;
+mod tools_slides;
 
 use rmcp::{transport::stdio, ServiceExt};
 
 use crate::args::GlobalOptions;
 use crate::error::{CliError, CliResult};
-pub use resources::AGENT_GUIDE;
+pub use resources::{AGENT_GUIDE, DECK_OUTLINE_GUIDE};
 use server::MexboardServer;
 
 pub fn run(options: &GlobalOptions) -> CliResult<()> {

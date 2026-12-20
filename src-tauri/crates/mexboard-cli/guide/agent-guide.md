@@ -11,8 +11,9 @@ Mexboard is a clipboard manager for Linux, macOS and Windows that keeps everythi
 ## What you can and can't do
 
 - You can list, read, add, copy, pin and delete clips, read and change settings, and run health checks.
+- You can read drawings, make slides from an outline, change one slide, look at a picture of your work, and open or present a drawing.
 - You never see secret clips. They show up in lists, but reading one answers `SECRET_HIDDEN`.
-- You can't clear the history, paste into another app, change encryption, sign in or out, or approve devices. Ask the person to do those in Mexboard.
+- You can't clear the history, paste into another app, change encryption, sign in or out, approve devices, or delete drawings or slides. Ask the person to do those in Mexboard.
 - Deleting a clip can't be undone. Check with the person before you call `delete_clip`.
 - Long text comes in pieces of up to 32 KB. Pass `nextOffset` back as `offset` to read the next piece.
 - Mexboard lists each step you take, without clip content, in Settings, so the person can see what you did.
@@ -34,6 +35,15 @@ A clip is named by its id, such as `42`, or by its place in the history, such as
 | `files.autoDownloadSmall` | Download files under 25 MB from the person's devices on their own |
 
 `list_settings` gives each one's current value and allowed values.
+
+## Drawings and slides
+
+A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide. Don't write Excalidraw elements yourself: write a deck outline and let Mexboard lay the slides out, then fix slides by key. `mexboard://docs/deck-outline` describes the outline.
+
+- A slide is named by its number in deck order such as `2`, its outline key such as `goals`, or its name.
+- Applying an outline again updates the slides with the same keys and adds no copies. Text and diagrams a person drew in a frame are left alone.
+- Every change can take `ifRevision`, the revision from your last read, so it can't overwrite a change you haven't seen. A refusal is `DRAWING_CHANGED`: read the drawing again.
+- If the person has the drawing open, your change shows on screen at once and they can undo it. When they have unsaved changes of their own, `saved` is `unsavedInOpenWindow` and the change waits for them to save.
 
 ## Worked tasks
 
@@ -61,8 +71,16 @@ A clip is named by its id, such as `42`, or by its place in the history, such as
 3. On COSMIC, if `clipboard.read` fails, the person sets `COSMIC_DATA_CONTROL_ENABLED=1` and logs in again.
 4. On macOS, pasting into other apps needs Accessibility permission, under System Settings > Privacy & Security > Accessibility.
 
+### Make a presentation from notes
+
+1. Read `mexboard://docs/deck-outline`.
+2. Plan the deck: a title slide, one idea per slide, at most five short bullets, a Mermaid diagram where a picture explains better than words, and speaker notes for each slide.
+3. Call `apply_deck_outline` with a drawing name and the outline.
+4. Call `render_drawing` for each slide and look at it. Change the entries of crowded or unclear slides and apply the outline again.
+5. Tell the person the drawing's name. Open or present it only when they ask, with `open_drawing`.
+
 ## Without MCP
 
-Agents that only run shell commands can use `mxb` with `--json`. Every command prints one JSON object whose first field, `schema`, names its shape. Exit codes: 0 done, 1 something failed, 2 wrong usage, 3 not found, 4 the app can't be reached, 5 a yes or a terminal is needed, 6 a conflict such as a taken shortcut. The plain CLI acts for the person, so ask before you change or delete anything with it.
+Agents that only run shell commands can use `mxb` with `--json`. Every command prints one JSON object whose first field, `schema`, names its shape. Exit codes: 0 done, 1 something failed, 2 wrong usage, 3 not found, 4 the app can't be reached, 5 a yes or a terminal is needed, 6 a conflict such as a taken shortcut or a drawing that changed. The plain CLI acts for the person, so ask before you change or delete anything with it.
 
 Docs: https://mexboard.com/docs

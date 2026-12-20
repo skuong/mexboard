@@ -3,9 +3,11 @@
 pub mod agent;
 pub mod clip;
 mod doctor;
+pub mod drawing;
 mod logs;
 pub mod mcp_install;
 pub mod settings;
+pub mod slides;
 mod status;
 mod version;
 mod window;
@@ -34,6 +36,12 @@ impl Context<'_> {
     pub fn connect_if_running(&self) -> CliResult<AppConnection> {
         AppConnection::open(self.options, WhenNotRunning::Fail)
     }
+
+    /// Connects, waiting at least this long for each answer, for slow work.
+    pub fn connect_with_timeout(&self, seconds: u64) -> CliResult<AppConnection> {
+        let options = self.options.with_timeout_at_least(seconds);
+        AppConnection::open(&options, WhenNotRunning::StartIt)
+    }
 }
 
 /// Runs a command and gives the exit code for success. Most commands give 0;
@@ -44,6 +52,9 @@ pub fn run(command: Command, options: &GlobalOptions, output: &Output) -> CliRes
         Command::Status => status::run(&context),
         Command::Clip(command) => clip::run(command, &context),
         Command::Settings(command) => settings::run(command, &context),
+        Command::Drawing(command) => drawing::run(command, &context),
+        Command::Slides(command) => slides::run(command, &context),
+        Command::Present(args) => drawing::present(&args, &context),
         Command::Doctor => return doctor::run(&context),
         Command::Logs(args) => logs::run(&args, &context),
         Command::Show => window::show(&context),
