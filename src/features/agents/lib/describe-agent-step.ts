@@ -13,6 +13,12 @@ const STEP_DESCRIPTIONS: Record<string, string> = {
 	'settings.set': 'Changed a setting',
 	'settings.reset': 'Reset a setting',
 	'doctor.run': 'Ran the checks',
+	'drawing.list': 'Listed drawings',
+	'drawing.get': 'Read a drawing',
+	'drawing.applyOutline': 'Made or updated slides',
+	'drawing.updateSlide': 'Changed a slide',
+	'drawing.render': 'Looked at a drawing',
+	'drawing.open': 'Opened a drawing',
 };
 
 export function describeAgentStep(method: string): string {
