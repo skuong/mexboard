@@ -1,13 +1,11 @@
 import {
 	Excalidraw,
-	exportToBlob,
 	getNonDeletedElements,
 	hashElementsVersion,
 	serializeAsJSON,
 } from '@excalidraw/excalidraw';
 import '@excalidraw/excalidraw/index.css';
-import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
-import type { AppState, BinaryFiles, ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { createFileRoute } from '@tanstack/react-router';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { useTheme } from 'next-themes';
@@ -23,6 +21,8 @@ import {
 	DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { useOpenDrawingSession } from '@/features/agent-drawing/hooks/use-open-drawing-session';
+import { createThumbnail } from '@/features/drawing-files/lib/create-thumbnail';
 import { useDrawingLibrary } from '@/features/drawing-library/hooks/use-drawing-library';
 import { LIBRARY_RETURN_URL } from '@/features/drawing-library/lib/library-links';
 import { PresentationSidebar } from '@/features/presentation/editor/components/presentation-sidebar';
@@ -165,6 +165,12 @@ function RouteComponent() {
 		},
 		[api, markClean],
 	);
+
+	const saveWithoutAsking = useCallback(
+		(fileName: string) => saveToFile(fileName, true),
+		[saveToFile],
+	);
+	useOpenDrawingSession({ hasUnsavedChanges: isDirty, saveAs: saveWithoutAsking });
 
 	const completePendingTransition = useCallback(async () => {
 		const transition = pendingTransitionRef.current;
@@ -379,44 +385,6 @@ function RouteComponent() {
 			)}
 		</div>
 	);
-}
-
-const THUMBNAIL_MAX_SIZE = 1280;
-
-/**
- * Renders a PNG preview of the scene as base64, or null for an empty canvas.
- * Always uses the light theme so previews look the same whatever the app theme.
- * A failed preview must never block the save.
- */
-async function createThumbnail(
-	elements: readonly ExcalidrawElement[],
-	appState: AppState,
-	files: BinaryFiles,
-): Promise<string | null> {
-	const visibleElements = getNonDeletedElements(elements);
-	if (visibleElements.length === 0) return null;
-	try {
-		const blob = await exportToBlob({
-			elements: visibleElements,
-			appState: { ...appState, exportBackground: true, exportWithDarkMode: false },
-			files,
-			mimeType: 'image/png',
-			maxWidthOrHeight: THUMBNAIL_MAX_SIZE,
-		});
-		return await blobToBase64(blob);
-	} catch (thumbnailError) {
-		console.warn('Could not create drawing preview', thumbnailError);
-		return null;
-	}
-}
-
-function blobToBase64(blob: Blob): Promise<string> {
-	return new Promise((resolve, reject) => {
-		const reader = new FileReader();
-		reader.onload = () => resolve(String(reader.result).split(',', 2)[1] ?? '');
-		reader.onerror = () => reject(reader.error);
-		reader.readAsDataURL(blob);
-	});
 }
 
 function defaultDrawingName() {

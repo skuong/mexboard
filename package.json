@@ -20,6 +20,7 @@
 		"@crabnebula/tauri-plugin-drag": "^2.1.0",
 		"@dnd-kit/react": "^0.3.2",
 		"@excalidraw/excalidraw": "^0.18.1",
+		"@excalidraw/mermaid-to-excalidraw": "2.2.2",
 		"@fontsource-variable/figtree": "^5.2.10",
 		"@hookform/resolvers": "^5.2.2",
 		"@hugeicons/core-free-icons": "^4.0.0",
