@@ -4,6 +4,7 @@ import type { BinaryFiles } from '@excalidraw/excalidraw/types';
 import type { OutlineSlide_Serialize } from '@/bindings';
 import { DEFAULT_BUILD_STEP, withBuildStep } from '@/features/presentation/model/build-step';
 import type { SceneRect } from '@/features/presentation/model/deck';
+import { loadDrawingFonts } from './load-drawing-fonts';
 import { mermaidDiagram } from './mermaid-diagram';
 import { type OutlinePart, withOutlinePart } from './outline-part';
 import { type PlacedText, planSlide } from './slide-layout';
@@ -17,6 +18,7 @@ export async function slideElements(
 	frameId: string,
 	rect: SceneRect,
 ): Promise<SlideElements> {
+	await loadDrawingFonts();
 	const plan = planSlide(slide, rect, wrapLines);
 	const texts = plan.texts.map((text, index) => textElement(text, slide, index, frameId));
 	if (!plan.diagramArea || !slide.diagram) return { elements: texts, files: {} };
