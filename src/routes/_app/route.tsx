@@ -7,6 +7,7 @@ import { ClipboardTab } from '@/features/clipboard/components/clipboard-tab';
 import { useContextMenu } from '@/features/context-menu/hooks/use-context-menu';
 import { useThisDeviceRegistration } from '@/features/devices/hooks/use-this-device-registration';
 import { FileTransfersRoot } from '@/features/file-transfers/components/file-transfers-root';
+import { useOpenSettingsShortcut } from '@/features/preferences/hooks/use-open-settings-shortcut';
 import { useSettingsChangedByMxb } from '@/features/preferences/hooks/use-settings-changed-by-mxb';
 import { LibraryCopyDialog } from '@/features/slide-library/components/library-copy-dialog';
 import { useAutoConnectSync } from '@/features/sync/hooks/use-auto-connect-sync';
@@ -33,6 +34,7 @@ function RouteComponent() {
 	useAutoConnectSync();
 	useThisDeviceRegistration();
 	useSettingsChangedByMxb();
+	useOpenSettingsShortcut();
 	return (
 		<div className="h-full relative">
 			<Tabs
