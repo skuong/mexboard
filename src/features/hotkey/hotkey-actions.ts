@@ -1,4 +1,4 @@
-import type { Hotkey } from '@tanstack/react-hotkeys';
+import type { HotkeyChord } from '@tanstack/react-hotkeys';
 import type { GlobalShortcutAction } from '@/bindings';
 
 function detectPlatform(): 'mac' | 'windows' | 'linux' {
@@ -11,7 +11,7 @@ function detectPlatform(): 'mac' | 'windows' | 'linux' {
 
 export const IS_MAC = detectPlatform() === 'mac';
 
-function getToggleWindowDefault(): Hotkey {
+function getToggleWindowDefault(): HotkeyChord {
 	switch (detectPlatform()) {
 		case 'mac':
 			return 'Shift+Meta+V';
@@ -24,7 +24,7 @@ function getToggleWindowDefault(): Hotkey {
 
 type HotkeyMeta = {
 	label: string;
-	defaultKey: Hotkey;
+	defaultKey: HotkeyChord;
 	/** Works in every app, registered with the system by the Rust side. */
 	isGlobal?: boolean;
 	description?: string;
@@ -49,7 +49,7 @@ export const HOTKEY_META = {
 } satisfies Record<string, HotkeyMeta>;
 
 export type HotkeyAction = keyof typeof HOTKEY_META;
-export type HotkeyConfig = Record<HotkeyAction, Hotkey>;
+export type HotkeyConfig = Record<HotkeyAction, HotkeyChord>;
 
 export const HOTKEY_ACTIONS = Object.keys(HOTKEY_META) as HotkeyAction[];
 

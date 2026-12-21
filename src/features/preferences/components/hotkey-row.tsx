@@ -1,4 +1,4 @@
-import type { Hotkey } from '@tanstack/react-hotkeys';
+import type { HotkeyChord } from '@tanstack/react-hotkeys';
 import { formatForDisplay, useHotkeyRecorder } from '@tanstack/react-hotkeys';
 import { RotateCcw } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -16,19 +16,20 @@ export function HotkeyRow({
 	onResetHotkey,
 }: {
 	action: HotkeyAction;
-	hotkey: Hotkey;
+	hotkey: HotkeyChord;
 	isRecording: boolean;
 	onStartRecording: () => void;
 	onStopRecording: () => void;
-	onSetHotkey: (action: HotkeyAction, hotkey: Hotkey) => void;
+	onSetHotkey: (action: HotkeyAction, hotkey: HotkeyChord) => void;
 	onResetHotkey: (action: HotkeyAction) => void;
 }) {
-	const meta: { label: string; defaultKey: Hotkey; description?: string } = HOTKEY_META[action];
+	const meta: { label: string; defaultKey: HotkeyChord; description?: string } =
+		HOTKEY_META[action];
 	const { label, defaultKey, description } = meta;
 	const isCustom = hotkey !== defaultKey;
 
 	const recorder = useHotkeyRecorder({
-		onRecord: (recorded: Hotkey) => {
+		onRecord: (recorded: HotkeyChord) => {
 			onSetHotkey(action, recorded);
 			onStopRecording();
 		},
