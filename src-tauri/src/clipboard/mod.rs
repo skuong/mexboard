@@ -47,8 +47,6 @@ pub struct Clipboard {
     pub updated_at: String,
 }
 
-/// One page of the history list. Long texts are cut to their start: load an
-/// item by id for all of it.
 #[derive(Debug, Serialize, Deserialize, Clone, specta::Type)]
 pub struct ClipboardsResponse {
     pub items: Vec<Clipboard>,
