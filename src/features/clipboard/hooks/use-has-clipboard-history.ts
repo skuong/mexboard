@@ -12,7 +12,6 @@ export const useHasClipboardHistory = (): boolean => {
 
 			return result.data.total > 0;
 		},
-		// Reloaded on change instead; see useRefreshHistoryOnChange.
 		refetchOnWindowFocus: false,
 	});
 

@@ -370,10 +370,6 @@ export type ClipboardImage = {
 	height: number,
 };
 
-/**
- *  One page of the history list. Long texts are cut to their start: load an
- *  item by id for all of it.
- */
 export type ClipboardsResponse = {
 	items: Clipboard[],
 	total: number,

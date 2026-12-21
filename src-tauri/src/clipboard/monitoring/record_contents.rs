@@ -26,7 +26,7 @@ pub async fn record_clipboard_contents(app: &AppHandle) -> ReadOutcome {
     // Copied files come first: a file manager also offers their paths as text.
     match clipboard.read_file_list().await {
         Ok(Some(paths)) => {
-            if record_files(app, &database, &paths) {
+            if record_new_files(app, &database, &paths).is_some() {
                 notify_history_changed(app);
             }
             return ReadOutcome::Finished;
@@ -80,20 +80,19 @@ pub async fn record_and_share_text(app: &AppHandle, text: String) -> database::R
 }
 
 /// Copied files stay on this computer: only their paths are kept, and they
-/// aren't synced. "Send to" on the clip sends the files themselves. Returns
-/// whether the history changed.
-fn record_files(app: &AppHandle, database: &Database, paths: &[std::path::PathBuf]) -> bool {
+/// aren't synced. "Send to" on the clip sends the files themselves.
+fn record_new_files(
+    app: &AppHandle,
+    database: &Database,
+    paths: &[std::path::PathBuf],
+) -> Option<Recorded> {
     let hash = *copied_files_hash(paths).as_bytes();
     if !should_record(paths) || !is_new_content_hash(app, hash) {
-        return false;
+        return None;
     }
-    match record_copied_files(paths, database) {
-        Ok(_) => true,
-        Err(error) => {
-            log::error!("Failed to save copied files: {error}");
-            false
-        }
-    }
+    record_copied_files(paths, database)
+        .inspect_err(|error| log::error!("Failed to save copied files: {error}"))
+        .ok()
 }
 
 /// Whether the clipboard holds something to record: content that changed

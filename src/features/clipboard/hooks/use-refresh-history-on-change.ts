@@ -3,18 +3,9 @@ import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
 import { useEffect } from 'react';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 
-/** Events the app sends when the history changed outside this window. */
-const HISTORY_CHANGE_EVENTS = [
-	// A copy in another app, or a change made with `mxb`.
-	'clipboard::history-changed',
-	// A clip that arrived from another device.
-	'ws::new-clipboard',
-] as const;
+const HISTORY_CHANGED_BY_COPY_OR_MXB = 'clipboard::history-changed';
+const CLIP_RECEIVED_FROM_ANOTHER_DEVICE = 'ws::new-clipboard';
 
-/**
- * Reloads the history when it actually changes, instead of every time the
- * window opens, so opening it costs nothing and keeps the scroll position.
- */
 export function useRefreshHistoryOnChange() {
 	const queryClient = useQueryClient();
 
@@ -22,11 +13,11 @@ export function useRefreshHistoryOnChange() {
 		const currentWindow = getCurrentWebviewWindow();
 		const refreshHistory = () =>
 			queryClient.invalidateQueries({ queryKey: [QUERY_KEY.CLIPBOARDS] });
-		const listening = HISTORY_CHANGE_EVENTS.map((event) =>
-			currentWindow.listen(event, refreshHistory),
+		const listeners = [HISTORY_CHANGED_BY_COPY_OR_MXB, CLIP_RECEIVED_FROM_ANOTHER_DEVICE].map(
+			(event) => currentWindow.listen(event, refreshHistory),
 		);
 		return () => {
-			for (const listener of listening) {
+			for (const listener of listeners) {
 				void listener.then((unlisten) => unlisten());
 			}
 		};

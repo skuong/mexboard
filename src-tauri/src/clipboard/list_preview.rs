@@ -1,19 +1,16 @@
 use super::copied_files::COPIED_FILES_MIME;
 use super::Clipboard;
 
-/// The history list shows a few lines of each clip, so its pages carry only
-/// the start of long texts. Pasting and copying load the whole clip by id.
-const LIST_PREVIEW_CHARS: usize = 2_000;
+const MAX_LIST_PREVIEW_CHARS: usize = 2_000;
 
 impl Clipboard {
-    /// This item as the history list needs it: text longer than
-    /// [`LIST_PREVIEW_CHARS`] is cut. Copied-file lists stay whole, because
-    /// "Send to" reads the paths from them.
     pub fn shortened_for_list(mut self) -> Self {
-        if self.mime.as_deref() != Some(COPIED_FILES_MIME) {
-            if let Some(content) = self.content.as_mut() {
-                keep_first_chars(content, LIST_PREVIEW_CHARS);
-            }
+        let is_copied_files = self.mime.as_deref() == Some(COPIED_FILES_MIME);
+        if is_copied_files {
+            return self;
+        }
+        if let Some(content) = self.content.as_mut() {
+            keep_first_chars(content, MAX_LIST_PREVIEW_CHARS);
         }
         self
     }
