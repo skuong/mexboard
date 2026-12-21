@@ -36,6 +36,7 @@ pub fn registration_body(name: &str, encryption: &SyncEncryptionState) -> Value 
         "pushToken": null,
         "showClipInNotifications": false,
         "canReceiveFiles": true,
+        "canReceiveCompressedFiles": true,
     });
     match HeldSyncKey::of(encryption) {
         HeldSyncKey::NotKnownYet => {}
@@ -65,6 +66,7 @@ mod tests {
         assert!(body.get("syncKeyId").is_none());
         assert_eq!(body["pushToken"], json!(null));
         assert_eq!(body["canReceiveFiles"], json!(true));
+        assert_eq!(body["canReceiveCompressedFiles"], json!(true));
     }
 
     #[test]

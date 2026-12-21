@@ -6,6 +6,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use super::api::FileTransferApi;
 use super::chunk_cipher::FileKey;
+use super::chunk_compression::FileEncoding;
 use super::protocol::SealedFileSize;
 use super::views::{FileTransfers, IncomingTransfer, OutgoingTransfer};
 
@@ -14,6 +15,7 @@ use super::views::{FileTransfers, IncomingTransfer, OutgoingTransfer};
 pub struct OfferedFile {
     pub key: FileKey,
     pub sealed: SealedFileSize,
+    pub encoding: Option<FileEncoding>,
 }
 
 pub struct IncomingEntry {
