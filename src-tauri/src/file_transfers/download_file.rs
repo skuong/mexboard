@@ -9,9 +9,10 @@ use super::api::FileTransferApi;
 use super::chunk_cipher::{open_chunk, ChunkPosition};
 use super::describe_error::describe_error;
 use super::limits::{FILE_CHUNK_SIZE, SEALED_CHUNK_OVERHEAD};
+use super::partial_path::partial_path_for;
 use super::publish::publish;
-use super::received_folder::{free_path_for, partial_path_for};
 use super::state::{is_cancelled, FileTransfersState, OfferedFile};
+use crate::downloads::free_path_in;
 
 pub enum DownloadStop {
     Cancelled,
@@ -41,7 +42,7 @@ pub async fn download_file(
         let _ = tokio::fs::remove_file(&partial_path).await;
         return result.map(|_| PathBuf::new());
     }
-    let saved_path = free_path_for(folder, file.name);
+    let saved_path = free_path_in(folder, file.name);
     tokio::fs::rename(&partial_path, &saved_path)
         .await
         .map_err(|error| {

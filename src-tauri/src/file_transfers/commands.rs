@@ -8,10 +8,10 @@ use super::describe_error::describe_error;
 use super::handle_offer::fetch_waiting_offers;
 use super::protocol::FileOfferOutcome;
 use super::publish::publish;
-use super::received_folder::received_folder;
 use super::state::FileTransfersState;
 use super::views::{FileTransfers, IncomingStatus, OutgoingStatus};
 use super::{receive_files, send_files};
+use crate::downloads::received_files_folder as received_folder;
 use crate::sync_encryption::server_api::SyncServer;
 use crate::websocket::sync_device_id;
 
