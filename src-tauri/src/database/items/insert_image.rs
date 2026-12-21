@@ -2,7 +2,7 @@ use super::super::structs::InsertImageDbParams;
 use super::super::{timestamp_now, Database, Error, Result};
 use super::sort_order::sort_order_above_top;
 use crate::clipboard::OnlyIdSelectClipboards;
-use crate::schema::InsertClipboards;
+use crate::schema::{InsertClipboardImages, InsertClipboards};
 use image::{DynamicImage, ImageFormat, RgbaImage};
 use std::io::Cursor;
 
@@ -28,6 +28,8 @@ impl Database {
         let preview_webp = encode_webp(&image.thumbnail(PREVIEW_SIZE, PREVIEW_SIZE))?;
 
         let drizzle = self.lock()?;
+        // The item and its image are saved together or not at all.
+        let transaction = drizzle.db.conn().unchecked_transaction()?;
         let sort_order = sort_order_above_top(&drizzle)?;
         let now = timestamp_now();
 
@@ -43,12 +45,18 @@ impl Database {
                 now.clone(),
                 now,
             )
-            .with_image(image_webp)
-            .with_image_preview(preview_webp)
             .with_width(width)
             .with_height(height)])
             .returning(OnlyIdSelectClipboards::Select)
             .get()?;
+        drizzle
+            .db
+            .insert(drizzle.schema.clipboard_images)
+            .values([InsertClipboardImages::new(image_webp)
+                .with_clipboard_id(clipboard.id)
+                .with_image_preview(preview_webp)])
+            .execute()?;
+        transaction.commit()?;
 
         Ok(clipboard.id)
     }

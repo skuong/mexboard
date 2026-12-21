@@ -348,8 +348,6 @@ export type Clipboard = {
 	id: number,
 	sort_order: string,
 	content: string | null,
-	image: number[] | null,
-	image_preview: number[] | null,
 	width: number | null,
 	height: number | null,
 	hash: number[],
