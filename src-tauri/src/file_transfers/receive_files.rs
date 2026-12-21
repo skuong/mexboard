@@ -6,9 +6,9 @@ use tauri::{AppHandle, Manager};
 use super::download_file::{download_file, DownloadStop, FileToReceive};
 use super::protocol::FileOfferOutcome;
 use super::publish::publish;
-use super::received_folder::received_folder;
 use super::state::FileTransfersState;
 use super::views::IncomingStatus;
+use crate::downloads::received_files_folder;
 
 /// Downloads every file of an offer, then tells the sender they arrived.
 /// Cancelling puts the offer back as it was, so it can be downloaded later.
@@ -45,7 +45,7 @@ pub async fn receive_files(app: &AppHandle, id: &str) -> Result<(), String> {
         .ok_or("These files are already downloading or gone.")?;
     publish(app);
 
-    let folder = received_folder(app)?;
+    let folder = received_files_folder(app)?;
     tokio::fs::create_dir_all(&folder)
         .await
         .map_err(|error| format!("Mexboard couldn't make {}: {error}", folder.display()))?;

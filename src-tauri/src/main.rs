@@ -10,6 +10,7 @@ mod crypto;
 mod database;
 mod deep_link;
 mod devices;
+mod downloads;
 mod drawing_jobs;
 mod file_transfers;
 mod icons;
