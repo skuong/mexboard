@@ -1,3 +1,11 @@
+## [1.41.1-beta.1](https://github.com/skuong/mexboard/compare/v1.41.0...v1.41.1-beta.1) (2026-12-21)
+
+
+### Performance Improvements
+
+* **clipboard:** reload the history when it changes, not on every open ([fb26ff3](https://github.com/skuong/mexboard/commit/fb26ff342dfaa4c82fcd911d760084e90148b457))
+* **clipboard:** send only the start of long texts to the history list ([d2f228e](https://github.com/skuong/mexboard/commit/d2f228e3927482461725b8bc2e3a22e2dcca0470))
+
 # [1.41.0](https://github.com/skuong/mexboard/compare/v1.40.0...v1.41.0) (2026-12-21)
 
 
