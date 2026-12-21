@@ -4,7 +4,7 @@ use drizzle::core::expr::eq;
 impl Database {
     /// The small WebP preview of an image item, or `None` if the item doesn't
     /// exist or isn't an image. Falls back to the full image for items saved
-    /// without a preview, and only then reads it.
+    /// without a preview.
     pub fn get_preview_by_id(&self, id: u32) -> Result<Option<Vec<u8>>> {
         let preview_row = {
             let drizzle = self.lock()?;

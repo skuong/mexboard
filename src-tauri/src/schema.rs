@@ -34,17 +34,12 @@ pub struct Clipboards {
     pub updated_at: String,
 }
 
-/// The image of each image item, kept out of `clipboards` so that listing or
-/// searching the history never has to step over image data.
 #[SQLiteTable(name = "clipboard_images")]
 pub struct ClipboardImages {
     #[column(primary)]
     pub clipboard_id: u32,
 
-    /// The full image, as WebP.
     pub image: Vec<u8>,
-    /// A small WebP shown in the history list. Missing for images saved by
-    /// versions that didn't make previews.
     pub image_preview: Option<Vec<u8>>,
 }
 
