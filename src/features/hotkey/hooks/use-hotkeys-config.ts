@@ -1,14 +1,13 @@
-import type { HotkeyChord } from '@tanstack/react-hotkeys';
-import { formatForDisplay } from '@tanstack/react-hotkeys';
+import { formatForDisplay, type HotkeyChord } from '@tanstack/react-hotkeys';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { load } from '@tauri-apps/plugin-store';
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 import { commands } from '@/bindings';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import {
 	getDefaultHotkeys,
+	getHotkeyMeta,
 	HOTKEY_ACTIONS,
-	HOTKEY_META,
 	type HotkeyAction,
 	type HotkeyConfig,
 	toGlobalShortcutAction,
@@ -60,28 +59,18 @@ export function useHotkeysConfig() {
 	);
 
 	const resetHotkey = useCallback(
-		(action: HotkeyAction) => setHotkey(action, HOTKEY_META[action].defaultKey),
+		(action: HotkeyAction) => setHotkey(action, getHotkeyMeta(action).defaultKey),
 		[setHotkey],
 	);
 
 	const resetAll = useCallback(() => {
 		for (const action of HOTKEY_ACTIONS) {
-			if (hotkeys[action] !== HOTKEY_META[action].defaultKey) resetHotkey(action);
+			if (hotkeys[action] !== getHotkeyMeta(action).defaultKey) resetHotkey(action);
 		}
 	}, [hotkeys, resetHotkey]);
 
-	const formatted = useMemo(
-		() =>
-			Object.fromEntries(HOTKEY_ACTIONS.map((a) => [a, formatForDisplay(hotkeys[a])])) as Record<
-				HotkeyAction,
-				string
-			>,
-		[hotkeys],
-	);
-
 	return {
 		hotkeys,
-		formatted,
 		setHotkey,
 		resetHotkey,
 		resetAll,

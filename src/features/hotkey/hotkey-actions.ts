@@ -1,15 +1,5 @@
-import type { HotkeyChord } from '@tanstack/react-hotkeys';
+import { detectPlatform, type HotkeyChord } from '@tanstack/react-hotkeys';
 import type { GlobalShortcutAction } from '@/bindings';
-
-function detectPlatform(): 'mac' | 'windows' | 'linux' {
-	if (typeof navigator === 'undefined') return 'linux';
-	const ua = navigator.userAgent;
-	if (/Macintosh|Mac OS X/i.test(ua)) return 'mac';
-	if (/Windows/i.test(ua)) return 'windows';
-	return 'linux';
-}
-
-export const IS_MAC = detectPlatform() === 'mac';
 
 function getToggleWindowDefault(): HotkeyChord {
 	switch (detectPlatform()) {
@@ -22,7 +12,7 @@ function getToggleWindowDefault(): HotkeyChord {
 	}
 }
 
-type HotkeyMeta = {
+export type HotkeyMeta = {
 	label: string;
 	defaultKey: HotkeyChord;
 	/** Works in every app, registered with the system by the Rust side. */
@@ -53,14 +43,17 @@ export type HotkeyConfig = Record<HotkeyAction, HotkeyChord>;
 
 export const HOTKEY_ACTIONS = Object.keys(HOTKEY_META) as HotkeyAction[];
 
+export function getHotkeyMeta(action: HotkeyAction): HotkeyMeta {
+	return HOTKEY_META[action];
+}
+
 /** The action's id on the Rust side, or `null` for a shortcut that only works in Mexboard. */
 export function toGlobalShortcutAction(action: HotkeyAction): GlobalShortcutAction | null {
-	const meta: HotkeyMeta = HOTKEY_META[action];
-	return meta.isGlobal ? (action as GlobalShortcutAction) : null;
+	return getHotkeyMeta(action).isGlobal ? (action as GlobalShortcutAction) : null;
 }
 
 export function getDefaultHotkeys(): HotkeyConfig {
 	return Object.fromEntries(
-		HOTKEY_ACTIONS.map((action) => [action, HOTKEY_META[action].defaultKey]),
+		HOTKEY_ACTIONS.map((action) => [action, getHotkeyMeta(action).defaultKey]),
 	) as HotkeyConfig;
 }
