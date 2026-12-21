@@ -1,29 +1,16 @@
-import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
 import { load } from '@tauri-apps/plugin-store';
 import { useEffect } from 'react';
 import { EmptyState } from '@/components/clipboard-empty-state';
 import { InfiniteScrollSentinelListItem } from '@/features/clipboard/components/infinite-scroll-sentinel-list-item';
 import { SortableClipboardItem } from '@/features/clipboard/components/sortable-clipboard-item';
 import { useClipboardListQuery } from '@/features/clipboard/hooks/use-clipboard-list-query';
+import { useRefreshHistoryOnChange } from '@/features/clipboard/hooks/use-refresh-history-on-change';
 import { useClipboardPerPageLimitStore } from '@/features/clipboard/stores/use-clipboard-per-page-limit-store';
 
 export const ClipboardList = () => {
 	const { perPageLimit, setPerPageLimit } = useClipboardPerPageLimitStore();
-	const { data, hasNextPage, refetch, isSearching } = useClipboardListQuery();
-
-	useEffect(() => {
-		// New clips from other devices, and history changes made with `mxb`.
-		const currentWindow = getCurrentWebviewWindow();
-		const stopListening = [
-			currentWindow.listen('ws::new-clipboard', () => refetch()),
-			currentWindow.listen('clipboard::history-changed', () => refetch()),
-		];
-		return () => {
-			for (const listening of stopListening) {
-				void listening.then((unlisten) => unlisten());
-			}
-		};
-	}, [refetch]);
+	const { data, hasNextPage, isSearching } = useClipboardListQuery();
+	useRefreshHistoryOnChange();
 
 	useEffect(() => {
 		const getPerPageLimitFromTauriStore = async () => {
