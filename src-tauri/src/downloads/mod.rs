@@ -1,5 +1,7 @@
-//! Where Mexboard saves what it downloads.
+//! Where Mexboard saves what it downloads, and the setting that picks it.
 
+pub mod commands;
 mod download_folder;
+mod folder_picker;
 
 pub use download_folder::{exports_folder, free_path_in, received_files_folder};

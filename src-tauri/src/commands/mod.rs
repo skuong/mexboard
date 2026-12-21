@@ -18,6 +18,7 @@ use crate::clipboard::paste_clipboard_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
 use crate::devices::*;
+use crate::downloads::commands::*;
 use crate::drawing_jobs::commands::*;
 use crate::file_transfers::commands::*;
 use crate::icons::thesvg::*;
@@ -102,7 +103,9 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             decline_offered_files,
             cancel_file_transfer,
             dismiss_file_transfer,
-            received_files_folder,
+            download_folder,
+            choose_download_folder,
+            reset_download_folder,
             get_drawing_share,
             share_drawing,
             send_drawing_update,

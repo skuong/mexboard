@@ -49,7 +49,9 @@ function StatusLine({ status, pageCount, hasPages }: StatusLineProps) {
 		case 'saved':
 			return (
 				<>
-					<span className="truncate">Saved to Downloads as {fileNameOf(status.path)}</span>
+					<span className="truncate">
+						Saved to {folderNameOf(status.path)} as {fileNameOf(status.path)}
+					</span>
 					<Button variant="ghost" size="sm" onClick={() => void revealItemInDir(status.path)}>
 						<FolderOpen />
 						Show in folder
@@ -63,6 +65,12 @@ function StatusLine({ status, pageCount, hasPages }: StatusLineProps) {
 
 function fileNameOf(path: string): string {
 	return path.split(/[\\/]/).pop() ?? path;
+}
+
+/** The name of the folder the file was saved in, such as Downloads. */
+function folderNameOf(path: string): string {
+	const parts = path.split(/[\\/]/);
+	return parts[parts.length - 2] || 'your download folder';
 }
 
 function pluralize(count: number, word: string): string {
