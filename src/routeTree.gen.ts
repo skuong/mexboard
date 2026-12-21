@@ -9,15 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as PresentRouteRouteImport } from './routes/present/route'
-import { Route as DrawRouteRouteImport } from './routes/draw/route'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
+import { Route as DrawRouteRouteImport } from './routes/draw/route'
+import { Route as PresentRouteRouteImport } from './routes/present/route'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppSettingsRouteImport } from './routes/_app/settings'
 
-const PresentRouteRoute = PresentRouteRouteImport.update({
-  id: '/present',
-  path: '/present',
+const AppRouteRoute = AppRouteRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DrawRouteRoute = DrawRouteRouteImport.update({
@@ -25,8 +24,9 @@ const DrawRouteRoute = DrawRouteRouteImport.update({
   path: '/draw',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppRouteRoute = AppRouteRouteImport.update({
-  id: '/_app',
+const PresentRouteRoute = PresentRouteRouteImport.update({
+  id: '/present',
+  path: '/present',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -76,11 +76,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/present': {
-      id: '/present'
-      path: '/present'
-      fullPath: '/present'
-      preLoaderRoute: typeof PresentRouteRouteImport
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/draw': {
@@ -90,11 +90,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DrawRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppRouteRouteImport
+    '/present': {
+      id: '/present'
+      path: '/present'
+      fullPath: '/present'
+      preLoaderRoute: typeof PresentRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/': {
