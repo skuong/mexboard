@@ -1,3 +1,12 @@
+# [1.41.0-beta.5](https://github.com/skuong/mexboard/compare/v1.41.0-beta.4...v1.41.0-beta.5) (2026-12-21)
+
+
+### Performance Improvements
+
+* **clipboard:** read the clipboard only when it changes ([783aff4](https://github.com/skuong/mexboard/commit/783aff4b64bc253e5a94dd9975ccd30285f73d07))
+* **database:** keep images in their own table ([615f0ad](https://github.com/skuong/mexboard/commit/615f0adc69f7f283011b724b2255300dad1c4042))
+* **drawing:** load drawing job code with the first job ([59fc6bb](https://github.com/skuong/mexboard/commit/59fc6bbb252d357d586c6ec07b0a6fb9c0aae001))
+
 # [1.41.0-beta.4](https://github.com/skuong/mexboard/compare/v1.41.0-beta.3...v1.41.0-beta.4) (2026-12-21)
 
 
