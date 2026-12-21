@@ -12,27 +12,38 @@ function getToggleWindowDefault(): HotkeyChord {
 	}
 }
 
+/**
+ * Where a shortcut works: inside the Mexboard window, or in every app. `everywhere`
+ * shortcuts are registered with the system by the Rust side.
+ */
+export type HotkeyGroup = 'window' | 'openTab' | 'everywhere';
+
 export type HotkeyMeta = {
 	label: string;
 	defaultKey: HotkeyChord;
-	/** Works in every app, registered with the system by the Rust side. */
-	isGlobal?: boolean;
+	group: HotkeyGroup;
 	description?: string;
 };
 
 export const HOTKEY_META = {
-	cycleTabs: { label: 'Cycle tabs', defaultKey: 'T' },
-	search: { label: 'Focus search', defaultKey: '/' },
+	cycleTabs: { label: 'Cycle tabs', defaultKey: 'T', group: 'window' },
+	search: { label: 'Focus search', defaultKey: '/', group: 'window' },
+	openClipboardTab: { label: 'Open Clipboard', defaultKey: 'C', group: 'openTab' },
+	openEmojiTab: { label: 'Open Emoji', defaultKey: 'E', group: 'openTab' },
+	openGifTab: { label: 'Open GIFs', defaultKey: 'G', group: 'openTab' },
+	openIconsTab: { label: 'Open Icons', defaultKey: 'I', group: 'openTab' },
+	openDrawingTab: { label: 'Open Drawing', defaultKey: 'D', group: 'openTab' },
+	openSettings: { label: 'Open Settings', defaultKey: 'S', group: 'openTab' },
 	toggleWindowVisibility: {
 		label: 'Toggle window visibility',
 		defaultKey: getToggleWindowDefault(),
-		isGlobal: true,
+		group: 'everywhere',
 	},
 	pasteHistoryInOrder: {
 		label: 'Paste history in order',
 		// Control+Option+V on macOS. Must match DEFAULT_PASTE_IN_ORDER_ACCELERATOR in shortcuts.rs.
 		defaultKey: 'Control+Alt+V',
-		isGlobal: true,
+		group: 'everywhere',
 		description:
 			'Each press pastes the next older item. Starts over when you copy something or after 10 seconds.',
 	},
@@ -47,9 +58,13 @@ export function getHotkeyMeta(action: HotkeyAction): HotkeyMeta {
 	return HOTKEY_META[action];
 }
 
+export function getHotkeyActionsInGroup(group: HotkeyGroup): HotkeyAction[] {
+	return HOTKEY_ACTIONS.filter((action) => getHotkeyMeta(action).group === group);
+}
+
 /** The action's id on the Rust side, or `null` for a shortcut that only works in Mexboard. */
 export function toGlobalShortcutAction(action: HotkeyAction): GlobalShortcutAction | null {
-	return getHotkeyMeta(action).isGlobal ? (action as GlobalShortcutAction) : null;
+	return getHotkeyMeta(action).group === 'everywhere' ? (action as GlobalShortcutAction) : null;
 }
 
 export function getDefaultHotkeys(): HotkeyConfig {

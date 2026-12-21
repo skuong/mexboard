@@ -1,9 +1,11 @@
 import { useFormatForDisplay, useHotkeyRecorder } from '@tanstack/react-hotkeys';
 import { RotateCcw } from 'lucide-react';
+import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { getHotkeyMeta, type HotkeyAction } from '@/features/hotkey/hotkey-actions';
+import { findHotkeyConflict } from '@/features/hotkey/lib/find-hotkey-conflict';
 import { cn } from '@/lib/utils';
 
 /** One shortcut in Settings. Click its keys, then press new ones; Escape cancels. */
@@ -14,9 +16,25 @@ export function HotkeyRow({ action }: { action: HotkeyAction }) {
 	const hotkey = hotkeys[action];
 	const isCustom = hotkey !== defaultKey;
 
+	// Why the last keys pressed weren't taken. Recording goes on, so the user can try others.
+	const [rejection, setRejection] = useState<string | null>(null);
+
 	// Starting one recorder cancels any other, so only one row records at a time.
-	const recorder = useHotkeyRecorder({ onRecord: (recorded) => setHotkey(action, recorded) });
+	const recorder = useHotkeyRecorder({
+		validate: (recorded) => {
+			const usedBy = findHotkeyConflict(hotkeys, action, recorded);
+			if (!usedBy) return true;
+			return `${formatForDisplay(recorded)} is already used for ${getHotkeyMeta(usedBy).label}.`;
+		},
+		onReject: ({ message }) => setRejection(message ?? null),
+		onRecord: (recorded) => {
+			setRejection(null);
+			setHotkey(action, recorded);
+		},
+		onCancel: () => setRejection(null),
+	});
 	const { isRecording } = recorder;
+	const problem = rejection ?? error?.message;
 
 	const handleClick = () => {
 		if (isRecording) {
@@ -32,9 +50,9 @@ export function HotkeyRow({ action }: { action: HotkeyAction }) {
 			<div className="flex min-w-0 flex-col gap-0.5">
 				<span className="text-sm">{label}</span>
 				{description && <span className="text-xs text-muted-foreground">{description}</span>}
-				{error && (
+				{problem && (
 					<span role="alert" className="text-xs text-destructive">
-						{error.message}
+						{problem}
 					</span>
 				)}
 			</div>
