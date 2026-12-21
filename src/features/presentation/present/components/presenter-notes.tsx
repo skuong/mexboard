@@ -1,14 +1,18 @@
 import { Minus, Plus } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { DeckSlide } from '../../model/deck';
+import { NotesViewer } from '../../notes/components/notes-viewer';
+import { readNotesDocument } from '../../notes/lib/notes-document';
 
 const FONT_SIZES_PX = [14, 16, 18, 22, 26, 32];
 
 /** The current slide's notes, with buttons to make the text larger or smaller. */
 export function PresenterNotes({ slide }: { slide: DeckSlide }) {
 	const [sizeIndex, setSizeIndex] = useState(2);
-	const notes = slide.settings.notes.trim();
+	const { notes, richNotes } = slide.settings;
+	const hasNotes = notes.trim() !== '';
+	const content = useMemo(() => readNotesDocument({ notes, richNotes }), [notes, richNotes]);
 
 	return (
 		<section className="flex min-h-0 flex-1 flex-col gap-2 rounded-2xl border border-border p-4">
@@ -36,10 +40,14 @@ export function PresenterNotes({ slide }: { slide: DeckSlide }) {
 				</div>
 			</header>
 			<div
-				className="min-h-0 flex-1 overflow-y-auto leading-relaxed whitespace-pre-wrap"
+				className="min-h-0 flex-1 overflow-y-auto"
 				style={{ fontSize: FONT_SIZES_PX[sizeIndex] }}
 			>
-				{notes || <span className="text-muted-foreground">No notes on this slide.</span>}
+				{hasNotes ? (
+					<NotesViewer content={content} />
+				) : (
+					<span className="text-muted-foreground">No notes on this slide.</span>
+				)}
 			</div>
 		</section>
 	);

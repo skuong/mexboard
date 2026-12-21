@@ -10,6 +10,8 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+# mxb, built for the installers by scripts/build-mxb.js
+src-tauri/binaries
 dist
 dist-ssr
 *.local

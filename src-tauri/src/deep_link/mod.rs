@@ -1,7 +1,7 @@
 #[cfg(target_os = "linux")]
 mod linux;
 
-use tauri::AppHandle;
+use tauri::{AppHandle, Manager};
 use tauri_plugin_deep_link::DeepLinkExt;
 use tauri_plugin_notification::NotificationExt;
 use url::Url;
@@ -15,7 +15,7 @@ pub fn handle_links(app: &AppHandle) {
     app.deep_link().on_open_url(move |event| {
         let urls = event.urls();
         log::info!("Deep links opened: {:?}", redacted(&urls));
-        if !urls.is_empty() {
+        if urls.iter().any(is_sign_in_link) {
             // The URL carries the sign-in token, so it must not be shown: the OS
             // keeps notifications in its history.
             let _ = app_handle
@@ -24,6 +24,13 @@ pub fn handle_links(app: &AppHandle) {
                 .title("Mexboard")
                 .body("Sign-in link received")
                 .show();
+        }
+        if urls.iter().any(is_library_link) {
+            // The main window asks whether to save the deck, so it has to be seen.
+            if let Some(window) = app_handle.get_webview_window("main") {
+                let _ = window.show();
+                let _ = window.set_focus();
+            }
         }
     });
 }
@@ -41,6 +48,16 @@ pub fn register_all(app: &AppHandle) {
     let _ = app;
 }
 
+/// Sign-in links are mexboard://api/auth/…; library links are handled by the window.
+fn is_sign_in_link(url: &Url) -> bool {
+    url.host_str() == Some("api") && url.path().starts_with("/auth/")
+}
+
+/// "Copy into Mexboard" on a deck page opens mexboard://library/<deck id>.
+fn is_library_link(url: &Url) -> bool {
+    url.host_str() == Some("library")
+}
+
 /// A URL without its query and fragment, which may hold secrets such as the
 /// sign-in token, for logging.
 pub fn redact(url: &Url) -> String {
@@ -56,8 +73,18 @@ fn redacted(urls: &[Url]) -> Vec<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::redact;
+    use super::{is_library_link, is_sign_in_link, redact};
     use url::Url;
+
+    #[test]
+    fn tells_sign_in_links_from_library_links() {
+        let sign_in = Url::parse("mexboard://api/auth/magic-link/verify?token=x").unwrap();
+        let library = Url::parse("mexboard://library/0b7c").unwrap();
+        assert!(is_sign_in_link(&sign_in));
+        assert!(!is_sign_in_link(&library));
+        assert!(is_library_link(&library));
+        assert!(!is_library_link(&sign_in));
+    }
 
     #[test]
     fn drops_the_query_and_fragment() {

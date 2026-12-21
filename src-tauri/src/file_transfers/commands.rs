@@ -8,7 +8,6 @@ use super::describe_error::describe_error;
 use super::handle_offer::fetch_waiting_offers;
 use super::protocol::FileOfferOutcome;
 use super::publish::publish;
-use super::received_folder::received_folder;
 use super::state::FileTransfersState;
 use super::views::{FileTransfers, IncomingStatus, OutgoingStatus};
 use super::{receive_files, send_files};
@@ -103,10 +102,4 @@ pub async fn cancel_file_transfer(app: AppHandle, id: String) -> Result<(), Stri
 pub fn dismiss_file_transfer(app: AppHandle, id: String) {
     app.state::<FileTransfersState>().remove(&id);
     publish(&app);
-}
-
-#[command]
-#[specta::specta]
-pub fn received_files_folder(app: AppHandle) -> Result<String, String> {
-    received_folder(&app).map(|folder| folder.to_string_lossy().into_owned())
 }

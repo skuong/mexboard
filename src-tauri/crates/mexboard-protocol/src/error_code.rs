@@ -19,6 +19,13 @@ pub enum ErrorCode {
     Timeout,
     ClipNotFound,
     UnknownSetting,
+    DrawingNotFound,
+    /// No slide in the drawing has that number, key or name.
+    SlideNotFound,
+    /// The drawing changed after the revision the client read.
+    DrawingChanged,
+    /// A Mermaid diagram couldn't be read.
+    DiagramNotUnderstood,
     InvalidSettingValue,
     /// A shortcut is already taken by another action or app.
     ShortcutUnavailable,
@@ -55,12 +62,13 @@ impl ErrorCode {
         match self {
             Self::InvalidRequest | Self::UnknownMethod => 2,
             Self::ClipNotFound | Self::UnknownSetting => 3,
+            Self::DrawingNotFound | Self::SlideNotFound => 3,
             Self::AppNotRunning | Self::AppStartFailed | Self::Timeout => 4,
             Self::ProtocolMismatch => 4,
             Self::NeedsConfirmation | Self::NeedsTerminal => 5,
             Self::AgentsTurnedOff | Self::SecretHidden | Self::NotAllowedForAgents => 5,
-            Self::ShortcutUnavailable => 6,
-            Self::InvalidSettingValue => 2,
+            Self::ShortcutUnavailable | Self::DrawingChanged => 6,
+            Self::InvalidSettingValue | Self::DiagramNotUnderstood => 2,
             Self::ClipboardFailed | Self::Internal => 1,
         }
     }

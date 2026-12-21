@@ -1,21 +1,30 @@
 import { Sidebar } from '@excalidraw/excalidraw';
 import { Play, Presentation } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { SharedDeckBar } from '@/features/shared-decks/components/shared-deck-bar';
+import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-deck-view-store';
 import { ExportButton } from '../../export/components/export-button';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { PRESENTATION_SIDEBAR_NAME } from '../lib/sidebar-name';
 import { startPresentation } from '../lib/start-presentation';
+import { ShareMenu } from './share-menu';
 
-/** The Export and Present buttons, and the button that opens the presentation panel. */
+/**
+ * The Share menu, the Export and Present buttons, and the button that opens the
+ * presentation panel. A deck someone shared shows whose it is instead of Share.
+ */
 export function PresentationTopRight() {
 	const api = usePresentationEditorStore((state) => state.api);
 	const hasSlides = usePresentationEditorStore((state) =>
 		state.slides.some((slide) => !slide.settings.hidden),
 	);
+	const sharedDeck = useSharedDeckViewStore((state) => state.openedDeck);
+	const canExport = !sharedDeck || sharedDeck.role === 'copy';
 
 	return (
 		<div className="flex items-center gap-2">
-			<ExportButton disabled={!hasSlides} />
+			{sharedDeck ? <SharedDeckBar key={sharedDeck.deckId} /> : <ShareMenu />}
+			{canExport && <ExportButton disabled={!hasSlides} />}
 			<Button
 				size="sm"
 				disabled={!api || !hasSlides}

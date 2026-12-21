@@ -1,9 +1,10 @@
+import type { JSONContent } from '@tiptap/core';
 import { z } from 'zod';
 
 /** Key under a frame's `customData` that holds its slide settings. */
 export const SLIDE_SETTINGS_KEY = 'mexboardSlide';
 
-export const SLIDE_TRANSITIONS = ['cut', 'fade', 'fly'] as const;
+export const SLIDE_TRANSITIONS = ['cut', 'fade', 'fly', 'zoom', 'morph'] as const;
 export type SlideTransition = (typeof SLIDE_TRANSITIONS)[number];
 
 export type SlideSettings = {
@@ -12,7 +13,10 @@ export type SlideSettings = {
 	/** How this slide comes in from the slide before it. */
 	transition: SlideTransition;
 	transitionMs: number;
+	/** The notes as plain text, read by exports, the phone remote and older versions. */
 	notes: string;
+	/** The notes with their formatting, as a TipTap document; null in files saved before it. */
+	richNotes: JSONContent | null;
 	hidden: boolean;
 };
 
@@ -21,6 +25,7 @@ export const DEFAULT_SLIDE_SETTINGS: SlideSettings = {
 	transition: 'fade',
 	transitionMs: 500,
 	notes: '',
+	richNotes: null,
 	hidden: false,
 };
 
@@ -30,6 +35,11 @@ const slideSettingsSchema = z.object({
 	transition: z.enum(SLIDE_TRANSITIONS).catch(DEFAULT_SLIDE_SETTINGS.transition),
 	transitionMs: z.number().min(0).max(5000).catch(DEFAULT_SLIDE_SETTINGS.transitionMs),
 	notes: z.string().catch(DEFAULT_SLIDE_SETTINGS.notes),
+	// Checked node by node when the notes open, so only the outer shape is checked here.
+	richNotes: z
+		.looseObject({ type: z.literal('doc') })
+		.nullable()
+		.catch(null),
 	hidden: z.boolean().catch(DEFAULT_SLIDE_SETTINGS.hidden),
 });
 

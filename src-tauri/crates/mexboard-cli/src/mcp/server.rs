@@ -1,8 +1,8 @@
 use rmcp::handler::server::router::tool::ToolRouter;
 use rmcp::model::{
     GetPromptRequestParams, GetPromptResponse, Implementation, ListPromptsResult,
-    ListResourcesResult, PaginatedRequestParams, ReadResourceRequestParams, ReadResourceResponse,
-    ServerCapabilities, ServerConfig,
+    ListResourceTemplatesResult, ListResourcesResult, PaginatedRequestParams,
+    ReadResourceRequestParams, ReadResourceResponse, ServerCapabilities, ServerConfig,
 };
 use rmcp::service::RequestContext;
 use rmcp::{tool_handler, ErrorData, RoleServer, ServerHandler};
@@ -24,7 +24,9 @@ impl MexboardServer {
             tool_router: Self::app_tools()
                 + Self::clip_read_tools()
                 + Self::clip_change_tools()
-                + Self::settings_tools(),
+                + Self::settings_tools()
+                + Self::drawing_tools()
+                + Self::slide_tools(),
         }
     }
 }
@@ -57,16 +59,34 @@ impl ServerHandler for MexboardServer {
         Ok(ListResourcesResult::with_all_items(resources::list()))
     }
 
+    async fn list_resource_templates(
+        &self,
+        _request: Option<PaginatedRequestParams>,
+        _context: RequestContext<RoleServer>,
+    ) -> Result<ListResourceTemplatesResult, ErrorData> {
+        Ok(ListResourceTemplatesResult::with_all_items(
+            resources::templates(),
+        ))
+    }
+
     async fn read_resource(
         &self,
         request: ReadResourceRequestParams,
-        _context: RequestContext<RoleServer>,
+        context: RequestContext<RoleServer>,
     ) -> Result<ReadResourceResponse, ErrorData> {
-        resources::read(&request.uri)
-            .map(Into::into)
-            .ok_or_else(|| {
-                ErrorData::resource_not_found(format!("No resource {}", request.uri), None)
-            })
+        if let Some(bundled) = resources::read_bundled(&request.uri) {
+            return Ok(bundled.into());
+        }
+        match resources::drawing_name(&request.uri) {
+            Some(drawing) => {
+                self.read_drawing(&request.uri, drawing, &context.peer)
+                    .await
+            }
+            None => Err(ErrorData::resource_not_found(
+                format!("No resource {}", request.uri),
+                None,
+            )),
+        }
     }
 
     async fn list_prompts(
@@ -82,7 +102,7 @@ impl ServerHandler for MexboardServer {
         request: GetPromptRequestParams,
         _context: RequestContext<RoleServer>,
     ) -> Result<GetPromptResponse, ErrorData> {
-        prompts::get(&request.name)
+        prompts::get(&request.name, request.arguments.as_ref())
             .map(Into::into)
             .ok_or_else(|| ErrorData::invalid_params(format!("No prompt {}", request.name), None))
     }

@@ -1,4 +1,5 @@
 import { Clipboard, ImagePlay, type LucideIcon, Pencil, Shapes, Smile } from 'lucide-react';
+import type { HotkeyAction } from '@/features/hotkey/hotkey-actions';
 
 export type TabValue = 'clipboard' | 'emoji' | 'gif' | 'icons' | 'draw';
 
@@ -7,6 +8,8 @@ export type TabDefinition = {
 	label: string;
 	description: string;
 	Icon: LucideIcon;
+	/** The shortcut that opens this tab. */
+	hotkeyAction: HotkeyAction;
 };
 
 /** The tab that is always shown, so the window never has nothing to open. */
@@ -14,11 +17,41 @@ export const ALWAYS_ON_TAB: TabValue = 'clipboard';
 
 /** Every tab Mexboard can show, in the order a new user sees them. */
 export const TAB_CATALOG: readonly TabDefinition[] = [
-	{ value: 'clipboard', label: 'Clipboard', description: 'What you copied', Icon: Clipboard },
-	{ value: 'emoji', label: 'Emoji', description: 'Search and paste emoji', Icon: Smile },
-	{ value: 'gif', label: 'GIFs', description: 'GIFs from KLIPY', Icon: ImagePlay },
-	{ value: 'icons', label: 'Icons', description: 'SVG icons and brand logos', Icon: Shapes },
-	{ value: 'draw', label: 'Drawing', description: 'Sketch with Excalidraw', Icon: Pencil },
+	{
+		value: 'clipboard',
+		label: 'Clipboard',
+		description: 'What you copied',
+		Icon: Clipboard,
+		hotkeyAction: 'openClipboardTab',
+	},
+	{
+		value: 'emoji',
+		label: 'Emoji',
+		description: 'Search and paste emoji',
+		Icon: Smile,
+		hotkeyAction: 'openEmojiTab',
+	},
+	{
+		value: 'gif',
+		label: 'GIFs',
+		description: 'GIFs from KLIPY',
+		Icon: ImagePlay,
+		hotkeyAction: 'openGifTab',
+	},
+	{
+		value: 'icons',
+		label: 'Icons',
+		description: 'SVG icons and brand logos',
+		Icon: Shapes,
+		hotkeyAction: 'openIconsTab',
+	},
+	{
+		value: 'draw',
+		label: 'Drawing',
+		description: 'Sketch with Excalidraw',
+		Icon: Pencil,
+		hotkeyAction: 'openDrawingTab',
+	},
 ];
 
 const TAB_BY_VALUE = new Map(TAB_CATALOG.map((tab) => [tab.value, tab]));

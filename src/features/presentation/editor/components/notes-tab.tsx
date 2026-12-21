@@ -1,6 +1,9 @@
 import { CaptureUpdateAction } from '@excalidraw/excalidraw';
+import type { JSONContent } from '@tiptap/core';
 import { useState } from 'react';
 import type { DeckSlide } from '../../model/deck';
+import { NotesEditor } from '../../notes/components/notes-editor';
+import { notesSettings, readNotesDocument } from '../../notes/lib/notes-document';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { useCurrentSlide } from '../hooks/use-current-slide';
 import { updateSlideSettings } from '../lib/slide-edits';
@@ -16,31 +19,31 @@ export function NotesTab() {
 		);
 	}
 	// A new key starts the editor afresh when another slide becomes current.
-	return <NotesEditor key={slide.frameId} slide={slide} />;
+	return <SlideNotesEditor key={slide.frameId} slide={slide} />;
 }
 
-function NotesEditor({ slide }: { slide: DeckSlide }) {
+function SlideNotesEditor({ slide }: { slide: DeckSlide }) {
 	const api = usePresentationEditorStore((state) => state.api);
-	const [notes, setNotes] = useState(slide.settings.notes);
+	// Read once: the editor keeps its own copy while it's open.
+	const [initialContent] = useState(() => readNotesDocument(slide.settings));
 
-	const save = (next: string) => {
-		setNotes(next);
+	const save = (doc: JSONContent) => {
 		// Typing joins the next undo step instead of making one per key.
 		if (api)
-			updateSlideSettings(api, slide.frameId, { notes: next }, CaptureUpdateAction.EVENTUALLY);
+			updateSlideSettings(api, slide.frameId, notesSettings(doc), CaptureUpdateAction.EVENTUALLY);
 	};
 
 	return (
 		<div className="flex flex-col gap-2">
-			<label htmlFor="presentation-notes" className="text-sm font-medium">
-				Notes for {slide.name}
-			</label>
-			<textarea
-				id="presentation-notes"
-				value={notes}
-				onChange={(event) => save(event.target.value)}
-				placeholder="What to say on this slide. Only you see these while presenting."
-				className="min-h-48 resize-y text-sm leading-relaxed whitespace-pre-wrap"
+			<p className="px-1 text-xs text-muted-foreground">
+				<span className="font-medium text-foreground">{slide.name}</span> · what to say on this
+				slide
+			</p>
+			<NotesEditor
+				initialContent={initialContent}
+				label={`Notes for ${slide.name}`}
+				placeholder="Only you see these notes while presenting."
+				onChange={save}
 			/>
 		</div>
 	);

@@ -1,14 +1,13 @@
-import type { Hotkey } from '@tanstack/react-hotkeys';
-import { formatForDisplay } from '@tanstack/react-hotkeys';
+import { formatForDisplay, type HotkeyChord } from '@tanstack/react-hotkeys';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { load } from '@tauri-apps/plugin-store';
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 import { commands } from '@/bindings';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import {
 	getDefaultHotkeys,
+	getHotkeyMeta,
 	HOTKEY_ACTIONS,
-	HOTKEY_META,
 	type HotkeyAction,
 	type HotkeyConfig,
 	toGlobalShortcutAction,
@@ -24,12 +23,12 @@ async function loadHotkeys(): Promise<HotkeyConfig> {
 	const hotkeys = getDefaultHotkeys();
 	for (const action of HOTKEY_ACTIONS) {
 		const saved = await store.get<string>(action);
-		if (typeof saved === 'string' && saved.length > 0) hotkeys[action] = saved as Hotkey;
+		if (typeof saved === 'string' && saved.length > 0) hotkeys[action] = saved as HotkeyChord;
 	}
 	return hotkeys;
 }
 
-async function saveHotkey({ action, hotkey }: { action: HotkeyAction; hotkey: Hotkey }) {
+async function saveHotkey({ action, hotkey }: { action: HotkeyAction; hotkey: HotkeyChord }) {
 	const globalAction = toGlobalShortcutAction(action);
 	if (globalAction) {
 		// Register first, so a combo another app owns isn't saved.
@@ -55,33 +54,23 @@ export function useHotkeysConfig() {
 	const { mutate } = mutation;
 
 	const setHotkey = useCallback(
-		(action: HotkeyAction, hotkey: Hotkey) => mutate({ action, hotkey }),
+		(action: HotkeyAction, hotkey: HotkeyChord) => mutate({ action, hotkey }),
 		[mutate],
 	);
 
 	const resetHotkey = useCallback(
-		(action: HotkeyAction) => setHotkey(action, HOTKEY_META[action].defaultKey),
+		(action: HotkeyAction) => setHotkey(action, getHotkeyMeta(action).defaultKey),
 		[setHotkey],
 	);
 
 	const resetAll = useCallback(() => {
 		for (const action of HOTKEY_ACTIONS) {
-			if (hotkeys[action] !== HOTKEY_META[action].defaultKey) resetHotkey(action);
+			if (hotkeys[action] !== getHotkeyMeta(action).defaultKey) resetHotkey(action);
 		}
 	}, [hotkeys, resetHotkey]);
 
-	const formatted = useMemo(
-		() =>
-			Object.fromEntries(HOTKEY_ACTIONS.map((a) => [a, formatForDisplay(hotkeys[a])])) as Record<
-				HotkeyAction,
-				string
-			>,
-		[hotkeys],
-	);
-
 	return {
 		hotkeys,
-		formatted,
 		setHotkey,
 		resetHotkey,
 		resetAll,

@@ -1,3 +1,61 @@
+# [1.41.0-beta.5](https://github.com/skuong/mexboard/compare/v1.41.0-beta.4...v1.41.0-beta.5) (2026-12-21)
+
+
+### Performance Improvements
+
+* **clipboard:** read the clipboard only when it changes ([783aff4](https://github.com/skuong/mexboard/commit/783aff4b64bc253e5a94dd9975ccd30285f73d07))
+* **database:** keep images in their own table ([615f0ad](https://github.com/skuong/mexboard/commit/615f0adc69f7f283011b724b2255300dad1c4042))
+* **drawing:** load drawing job code with the first job ([59fc6bb](https://github.com/skuong/mexboard/commit/59fc6bbb252d357d586c6ec07b0a6fb9c0aae001))
+
+# [1.41.0-beta.4](https://github.com/skuong/mexboard/compare/v1.41.0-beta.3...v1.41.0-beta.4) (2026-12-21)
+
+
+### Bug Fixes
+
+* **drawing:** load the hand-drawn font before measuring slide text ([0bd41f0](https://github.com/skuong/mexboard/commit/0bd41f03e2f72629f9ab924dcc09eb00c9078ce3))
+
+
+### Features
+
+* **agents:** name drawing steps in the agent activity list ([3642d28](https://github.com/skuong/mexboard/commit/3642d2869b6f6252904a9461d6402227b182ab58))
+* **app:** hand drawing work from the control socket to a window ([e105f59](https://github.com/skuong/mexboard/commit/e105f5922b037fb29e4db2776d310fe5b43f987a))
+* **drawing:** lay out slides from an agent's deck outline ([1114edd](https://github.com/skuong/mexboard/commit/1114eddf24f377aca92331273529a3047bf22c01))
+* **mxb:** add drawing and slide commands and MCP tools ([177ca1a](https://github.com/skuong/mexboard/commit/177ca1ac9f2d10a58455774e4a3709377d9cc243))
+* **protocol:** add drawing and slide methods for agents ([e4bddda](https://github.com/skuong/mexboard/commit/e4bddda8440d93fb21321926936a8d185b1223ca))
+
+# [1.41.0-beta.3](https://github.com/skuong/mexboard/compare/v1.41.0-beta.2...v1.41.0-beta.3) (2026-12-20)
+
+
+### Features
+
+* **slide-library:** ask before saving a deck from a Copy link ([953e2a3](https://github.com/skuong/mexboard/commit/953e2a3978f9786b714f33654db8efb0cbb3fc07))
+* **slide-library:** remember published drawings and copy library decks ([dbbbfa9](https://github.com/skuong/mexboard/commit/dbbbfa9d2f7d9ea92936b3fc50862ada9c9ffe9e))
+* **slide-library:** Share menu and published panel ([1848764](https://github.com/skuong/mexboard/commit/18487648d962fe100a8b9464f34715717d872916))
+* **slide-library:** three-step publish dialog ([65d2854](https://github.com/skuong/mexboard/commit/65d28547a4e4e2588758d4c586ac9ba5f03d14da))
+
+# [1.41.0-beta.2](https://github.com/skuong/mexboard/compare/v1.41.0-beta.1...v1.41.0-beta.2) (2026-12-20)
+
+
+### Features
+
+* **sharing:** add the Share dialog to the drawing window ([292f9bc](https://github.com/skuong/mexboard/commit/292f9bc01889792bb5237a6bacb17d3ddf2b16ed))
+* **sharing:** commands to share drawings and open decks shared with you ([6f29df0](https://github.com/skuong/mexboard/commit/6f29df0d221d6339e78374a9f7961800faf98ccd))
+* **sharing:** list decks shared with you and open them read-only ([6f2f539](https://github.com/skuong/mexboard/commit/6f2f539f70b2ad4d909ca90f49cc5b059320a536))
+* **sharing:** seal deck keys to each account's sharing key ([4b5a55b](https://github.com/skuong/mexboard/commit/4b5a55bcbdd98751cefa00faeea0669f0fa6a098))
+* **sharing:** upload and download sealed decks through the server ([e329edb](https://github.com/skuong/mexboard/commit/e329edb1c6f40e1a04ebbf908df38ee38d3fe39f))
+
+# [1.41.0-beta.1](https://github.com/skuong/mexboard/compare/v1.40.0...v1.41.0-beta.1) (2026-12-20)
+
+
+### Features
+
+* **presentation:** add Morph and Zoom slide transitions ([16584ba](https://github.com/skuong/mexboard/commit/16584ba4a990b492ebc7bac985b37d4953a9a971))
+* **presentation:** estimate how long notes take to say ([32ca682](https://github.com/skuong/mexboard/commit/32ca682d55bdad3998e23c9a6d8000ec4885b99a))
+* **presentation:** keep keys typed in notes away from drawing shortcuts ([c4f8ca0](https://github.com/skuong/mexboard/commit/c4f8ca0e9dc76cfcde7d6d8172ac8f6b6f6fc36c))
+* **presentation:** save formatted notes next to their plain text ([ea9fe29](https://github.com/skuong/mexboard/commit/ea9fe296540750441e06df100ea0de1d0496a07f))
+* **presentation:** show formatted notes in the presenter window ([3c351ad](https://github.com/skuong/mexboard/commit/3c351ad58c931138a7c3d93f544a64d435839e3e))
+* **presentation:** write speaker notes in a TipTap composer card ([f525cb3](https://github.com/skuong/mexboard/commit/f525cb3d3076ea01e7567bc33a504704bfeec845))
+
 # [1.40.0](https://github.com/skuong/mexboard/compare/v1.39.0...v1.40.0) (2026-12-19)
 
 

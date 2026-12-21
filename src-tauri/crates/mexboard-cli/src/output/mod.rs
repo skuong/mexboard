@@ -29,6 +29,14 @@ pub struct Output {
     quiet: bool,
 }
 
+/// A value's name as it appears in JSON, such as `fade` for a transition.
+pub fn serde_name(value: &impl Serialize) -> String {
+    match serde_json::to_value(value) {
+        Ok(Value::String(name)) => name,
+        _ => String::new(),
+    }
+}
+
 impl Output {
     pub fn new(options: &GlobalOptions) -> Self {
         let format = if options.json {

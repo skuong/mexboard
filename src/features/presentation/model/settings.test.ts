@@ -10,6 +10,11 @@ describe('slide settings', () => {
 		expect(readSlideSettings(frame)).toEqual({ ...DEFAULT_SLIDE_SETTINGS, notes: 'Hello' });
 	});
 
+	it('drops formatted notes that are not a document', () => {
+		const frame = { customData: { mexboardSlide: { notes: 'Hi', richNotes: '<b>Hi</b>' } } };
+		expect(readSlideSettings(frame).richNotes).toBeNull();
+	});
+
 	it('keeps other custom data when settings change', () => {
 		const frame = { customData: { other: 1 } };
 		expect(withSlideSettings(frame, { hidden: true })).toEqual({

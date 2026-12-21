@@ -41,7 +41,8 @@ jobs:
           KLIPY_API_KEY: ${{ secrets.KLIPY_API_KEY }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        run: pnpm tauri build --bundles app dmg
+        # The extra config bundles the mxb command line beside the app.
+        run: pnpm tauri build --config src-tauri/tauri.bundle-mxb.conf.json --bundles app dmg
 
       # The updater installs the signed .app.tar.gz, not the dmg. Tauri names it
       # without version or arch, so give it the dmg's name to keep release

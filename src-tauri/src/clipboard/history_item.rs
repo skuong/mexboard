@@ -26,7 +26,7 @@ impl HistoryContent {
             }
             return Ok(Self::Text(text));
         }
-        let Some(webp_bytes) = item.image else {
+        let Some(webp_bytes) = database.get_image_by_id(id)? else {
             return Err(format!("Clipboard item {id} has neither text nor an image"));
         };
         let image = image::load_from_memory_with_format(&webp_bytes, ImageFormat::WebP)

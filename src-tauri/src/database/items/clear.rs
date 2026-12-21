@@ -1,9 +1,16 @@
 use super::super::{Database, Result};
 
 impl Database {
+    /// Deletes every item and image.
     pub fn clear(&self) -> Result<()> {
         let drizzle = self.lock()?;
+        let transaction = drizzle.db.conn().unchecked_transaction()?;
+        drizzle
+            .db
+            .delete(drizzle.schema.clipboard_images)
+            .execute()?;
         drizzle.db.delete(drizzle.schema.clipboards).execute()?;
+        transaction.commit()?;
         Ok(())
     }
 }

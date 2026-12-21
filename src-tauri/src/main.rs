@@ -10,15 +10,19 @@ mod crypto;
 mod database;
 mod deep_link;
 mod devices;
+mod downloads;
+mod drawing_jobs;
 mod file_transfers;
 mod icons;
 mod klipy;
 mod media;
 mod paste_sequence;
+mod public_decks;
 mod relay;
 mod schema;
 mod settings;
 mod settings_registry;
+mod shared_decks;
 mod shortcuts;
 mod sync_encryption;
 mod system_theme;
@@ -77,9 +81,11 @@ fn main() {
         )
         .plugin(tauri_plugin_drag::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
         .manage(ClipboardManager::default())
         .manage(clipboard::monitoring::MonitorState::default())
         .manage(agent_access::activity::AgentActivity::default())
+        .manage(drawing_jobs::DrawingJobs::default())
         .manage(shortcuts::RegisteredShortcuts::default())
         .manage(paste_sequence::PasteSequence::default())
         .manage(WebSocketState::default())

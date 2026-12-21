@@ -11,13 +11,19 @@ export type LayerPlan = {
 	frameId: string;
 	/** The step that animates this run, or null for elements that never move. */
 	stepId: string | null;
+	/** The shape this run draws alone because it morphs, or null for any other run. */
+	morphId: string | null;
 	elementIds: string[];
 };
 
-/** Splits the slides' elements into layers, in z-order. Only elements inside slides are kept. */
+/**
+ * Splits the slides' elements into layers, in z-order. Only elements inside
+ * slides are kept. Each of `morphingIds` gets a layer of its own (with its label).
+ */
 export function planLayers(
 	elements: readonly ExcalidrawElement[],
 	slides: readonly DeckSlide[],
+	morphingIds: ReadonlySet<string> = new Set(),
 ): LayerPlan[] {
 	const slideIds = new Set(slides.map((slide) => slide.frameId));
 	const byId = new Map(elements.map((element) => [element.id, element]));
@@ -31,12 +37,14 @@ export function planLayers(
 		// A label must be drawn with its shape, so it joins the shape's layer below.
 		if (isBoundText(element, byId)) continue;
 		const stepId = effectiveBuildStep(element, byId)?.id ?? null;
+		const morphId = morphingIds.has(element.id) ? element.id : null;
 		const last = layers[layers.length - 1];
 		const frameId = element.frameId as string;
-		const layer =
-			last && last.stepId === stepId && last.frameId === frameId
-				? last
-				: { key: `layer-${layers.length}`, frameId, stepId, elementIds: [] };
+		const joinsLast =
+			last && !morphId && !last.morphId && last.stepId === stepId && last.frameId === frameId;
+		const layer: LayerPlan = joinsLast
+			? last
+			: { key: `layer-${layers.length}`, frameId, stepId, morphId, elementIds: [] };
 		if (layer !== last) layers.push(layer);
 		layer.elementIds.push(element.id);
 		layerOfElement.set(element.id, layer);
