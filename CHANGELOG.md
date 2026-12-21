@@ -1,3 +1,19 @@
+# [1.41.0-beta.4](https://github.com/skuong/mexboard/compare/v1.41.0-beta.3...v1.41.0-beta.4) (2026-12-21)
+
+
+### Bug Fixes
+
+* **drawing:** load the hand-drawn font before measuring slide text ([0bd41f0](https://github.com/skuong/mexboard/commit/0bd41f03e2f72629f9ab924dcc09eb00c9078ce3))
+
+
+### Features
+
+* **agents:** name drawing steps in the agent activity list ([3642d28](https://github.com/skuong/mexboard/commit/3642d2869b6f6252904a9461d6402227b182ab58))
+* **app:** hand drawing work from the control socket to a window ([e105f59](https://github.com/skuong/mexboard/commit/e105f5922b037fb29e4db2776d310fe5b43f987a))
+* **drawing:** lay out slides from an agent's deck outline ([1114edd](https://github.com/skuong/mexboard/commit/1114eddf24f377aca92331273529a3047bf22c01))
+* **mxb:** add drawing and slide commands and MCP tools ([177ca1a](https://github.com/skuong/mexboard/commit/177ca1ac9f2d10a58455774e4a3709377d9cc243))
+* **protocol:** add drawing and slide methods for agents ([e4bddda](https://github.com/skuong/mexboard/commit/e4bddda8440d93fb21321926936a8d185b1223ca))
+
 # [1.41.0-beta.3](https://github.com/skuong/mexboard/compare/v1.41.0-beta.2...v1.41.0-beta.3) (2026-12-20)
 
 
