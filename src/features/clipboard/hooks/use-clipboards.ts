@@ -17,7 +17,8 @@ export function useClipboards(limit: number, searchQuery: string) {
 	>({
 		queryKey: [QUERY_KEY.CLIPBOARDS, limit.toString(), searchQuery],
 		initialPageParam: 0,
-		refetchOnWindowFocus: true,
+		// Reloaded on change instead; see useRefreshHistoryOnChange.
+		refetchOnWindowFocus: false,
 		// Keep the previous results on screen while the next search runs.
 		placeholderData: keepPreviousData,
 		getNextPageParam: (lastPage, allPages) => {
