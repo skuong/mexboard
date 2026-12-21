@@ -23,22 +23,21 @@ export function useDrawingJobRunner() {
 	}, []);
 }
 
-/**
- * The job code pulls in all of Excalidraw, so it loads with the first job
- * instead of with every window. If it can't load, the job is still answered,
- * so the app never waits for it.
- */
 async function loadAndAnswerJob(request: DrawingJobRequest_Serialize): Promise<void> {
 	let answerJob: typeof import('../lib/answer-job').answerJob;
 	try {
 		({ answerJob } = await import('../lib/answer-job'));
 	} catch (error) {
 		console.error('Could not load the drawing job code', error);
-		await commands.finishDrawingJob(request.jobId, {
-			status: 'failed',
-			error: { code: 'internal', message: 'The drawing tools failed to load.', hint: null },
-		});
+		await reportJobCodeFailedToLoad(request.jobId);
 		return;
 	}
 	await answerJob(request);
+}
+
+function reportJobCodeFailedToLoad(jobId: DrawingJobRequest_Serialize['jobId']) {
+	return commands.finishDrawingJob(jobId, {
+		status: 'failed',
+		error: { code: 'internal', message: 'The drawing tools failed to load.', hint: null },
+	});
 }
