@@ -35,6 +35,7 @@ fn opens_what_it_seals() {
         size: 12,
         mime_type: "text/plain".into(),
         key: base64url::encode(&[7u8; FILE_KEY_LENGTH]),
+        encoding: Some(FileEncoding::Zstd),
     }]);
     let sealed = seal_manifest(&key, &manifest);
     let opened = open_manifest(&key, &sealed).unwrap();
@@ -56,4 +57,23 @@ fn a_manifest_for_another_key_is_refused() {
         open_manifest(&SyncKey::generate(), &sealed),
         Err(SyncEncryptionError::WrongKey)
     );
+}
+
+#[test]
+fn a_file_sent_as_it_is_names_no_encoding() {
+    let file = ManifestFile {
+        name: "photo.jpg".into(),
+        size: 5,
+        mime_type: "image/jpeg".into(),
+        key: base64url::encode(&[7u8; FILE_KEY_LENGTH]),
+        encoding: None,
+    };
+    let json = serde_json::to_value(&file).unwrap();
+    assert!(json.get("encoding").is_none());
+}
+
+#[test]
+fn an_unknown_encoding_is_refused() {
+    let json = r#"{"name":"a","size":1,"mimeType":"text/plain","key":"AA","encoding":"lzma"}"#;
+    assert!(serde_json::from_str::<ManifestFile>(json).is_err());
 }

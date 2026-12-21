@@ -2,6 +2,7 @@
 
 use std::path::PathBuf;
 
+use super::chunk_compression::FileEncoding;
 use super::limits::{MAX_FILES_PER_TRANSFER, MAX_FILE_SIZE};
 use super::mime_type::mime_type_of;
 
@@ -10,6 +11,8 @@ pub struct FileToSend {
     pub name: String,
     pub size: u64,
     pub mime_type: &'static str,
+    /// Chosen once the devices it goes to are known. `None` sends it as it is.
+    pub encoding: Option<FileEncoding>,
 }
 
 /// Reads each file's name and size. Fails, in words the window can show,
@@ -45,6 +48,7 @@ pub async fn files_to_send(paths: Vec<String>) -> Result<Vec<FileToSend>, String
             path,
             name,
             size: metadata.len(),
+            encoding: None,
         });
     }
     Ok(files)

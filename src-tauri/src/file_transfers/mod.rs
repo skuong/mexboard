@@ -22,6 +22,7 @@ mod partial_path;
 mod protocol;
 mod publish;
 mod receive_files;
+mod recipient_devices;
 pub(crate) mod safe_file_name;
 mod send_files;
 mod state;

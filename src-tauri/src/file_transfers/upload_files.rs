@@ -6,6 +6,7 @@ use tokio::io::AsyncReadExt;
 
 use super::api::FileTransferApi;
 use super::chunk_cipher::{seal_chunk, ChunkPosition, FileKey};
+use super::compression_policy::ChunkEncoder;
 use super::describe_error::describe_error;
 use super::files_to_send::FileToSend;
 use super::limits::{count_chunks, FILE_CHUNK_SIZE};
@@ -71,6 +72,7 @@ async fn upload_file(
     // Read no more than the size the manifest names, even if the file grew.
     let mut reader = opened.take(file.size);
     let chunk_count = count_chunks(file.size);
+    let mut encoder = ChunkEncoder::new(file.encoding);
     for chunk_index in 0..chunk_count {
         if is_cancelled(cancelled) {
             return Err(UploadStop::Cancelled);
@@ -91,12 +93,13 @@ async fn upload_file(
             chunk_index,
             is_last_chunk: chunk_index + 1 == chunk_count,
         };
-        let sealed = seal_chunk(key, position, &plaintext);
+        let plaintext_length = plaintext.len() as f64;
+        let sealed = seal_chunk(key, position, &encoder.encode(plaintext));
         api.upload_chunk(id, file_index, chunk_index, sealed)
             .await
             .map_err(|error| UploadStop::Failed(describe_error(&error)))?;
         app.state::<FileTransfersState>()
-            .update_outgoing(id, |entry| entry.view.sent_bytes += plaintext.len() as f64);
+            .update_outgoing(id, |entry| entry.view.sent_bytes += plaintext_length);
         publish(app);
     }
     Ok(())
