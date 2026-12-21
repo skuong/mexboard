@@ -1,5 +1,7 @@
-import { QueryClient, QueryClientProvider, focusManager } from '@tanstack/react-query';
+import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createHashHistory, createRouter, RouterProvider } from '@tanstack/react-router';
+import type { UnlistenFn } from '@tauri-apps/api/event';
+import { getCurrentWindow } from '@tauri-apps/api/window';
 import { ThemeProvider } from 'next-themes';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
@@ -8,10 +10,7 @@ import {
 	authBearerTokenStore,
 	useAuthBearerTokenStore,
 } from '@/features/auth/stores/auth-bearer-token-store';
-import { getCurrentWindow } from '@tauri-apps/api/window';
-
 import { routeTree } from './routeTree.gen';
-import { UnlistenFn } from '@tauri-apps/api/event';
 
 const queryClient = new QueryClient({
 	defaultOptions: {
