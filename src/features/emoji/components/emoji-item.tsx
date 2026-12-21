@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { commands } from '@/bindings';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import type { Emoji } from '@/features/emoji/data/emoji-data';
 import { useEmojiStore } from '@/features/emoji/stores/emoji-store';
 import { cn } from '@/utils/cn';
