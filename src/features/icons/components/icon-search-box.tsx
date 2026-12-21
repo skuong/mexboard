@@ -1,4 +1,4 @@
-import { formatForDisplay, useHotkey } from '@tanstack/react-hotkeys';
+import { useFormatForDisplay, useHotkey } from '@tanstack/react-hotkeys';
 import { useDebouncedCallback } from '@tanstack/react-pacer';
 import { Search } from 'lucide-react';
 import { type ComponentProps, useEffect, useRef } from 'react';
@@ -11,6 +11,7 @@ export function IconSearchBox({ className }: ComponentProps<'div'>) {
 	const searchInputRef = useRef<HTMLInputElement>(null);
 	const setSearchQuery = useIconSearchQueryStore((state) => state.setSearchQuery);
 	const { hotkeys } = useHotkeysConfig();
+	const formatForDisplay = useFormatForDisplay();
 
 	const debouncedSetSearchQuery = useDebouncedCallback(setSearchQuery, {
 		wait: 150,

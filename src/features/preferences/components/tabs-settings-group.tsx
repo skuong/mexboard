@@ -1,6 +1,6 @@
 import { DragDropProvider } from '@dnd-kit/react';
 import { isSortable } from '@dnd-kit/react/sortable';
-import { formatForDisplay } from '@tanstack/react-hotkeys';
+import { useFormatForDisplay } from '@tanstack/react-hotkeys';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { SettingsGroup } from '@/features/preferences/components/settings-group';
 import { SortableTabRow } from '@/features/preferences/components/sortable-tab-row';
@@ -11,6 +11,7 @@ export function TabsSettingsGroup() {
 	const tabs = useTabSettingsStore((state) => state.tabs);
 	const moveTab = useTabSettingsStore((state) => state.moveTab);
 	const { hotkeys } = useHotkeysConfig();
+	const formatForDisplay = useFormatForDisplay();
 
 	return (
 		<DragDropProvider
