@@ -3,9 +3,6 @@ use super::{wayland, x11};
 use std::sync::Arc;
 use std::thread;
 
-/// Watches clipboard owner changes on a background thread: through the
-/// Wayland data-control protocol when a Wayland session offers it, otherwise
-/// through X11's XFixes extension, the same order arboard uses for reading.
 pub struct ClipboardChangeSignal {
     counter: Arc<ChangeCounter>,
 }
@@ -23,8 +20,6 @@ impl ClipboardChangeSignal {
         Self { counter }
     }
 
-    /// Changes whenever something new is copied. `None` means changes can't
-    /// be seen, so the clipboard has to be read every time.
     pub fn change_number(&self) -> Option<u64> {
         self.counter.change_number()
     }

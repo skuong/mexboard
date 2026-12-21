@@ -1,6 +1,5 @@
 use objc2_app_kit::NSPasteboard;
 
-/// macOS counts every change of the general pasteboard's content.
 pub struct ClipboardChangeSignal;
 
 impl ClipboardChangeSignal {
