@@ -1,12 +1,3 @@
-//! Tells the clipboard monitor whether the system clipboard has changed
-//! since its last read, so it reads (and decodes images) only when something
-//! new was copied instead of on every tick.
-//!
-//! Each platform has its own change number: Windows and macOS keep one, and
-//! on Linux a background thread counts the clipboard owner changes that the
-//! display server announces. Where none is available, the monitor reads on
-//! every tick as before.
-
 #[cfg(target_os = "linux")]
 mod change_counter;
 #[cfg(target_os = "linux")]

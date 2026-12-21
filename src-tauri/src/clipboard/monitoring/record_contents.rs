@@ -1,5 +1,3 @@
-//! Reads the system clipboard and records what's new in the history.
-
 use crate::clipboard::copied_files::{copied_files_hash, should_record};
 use crate::clipboard::{
     record_copied_files, record_copied_image, record_copied_text, ClipboardManager, Recorded,
@@ -11,7 +9,6 @@ use crate::sync_encryption::SyncEncryptionState;
 use crate::websocket::{send_text_via_websocket, WebSocketState};
 use tauri::{AppHandle, Manager};
 
-/// After a failed read the next tick reads again, even with no new change.
 #[derive(PartialEq, Eq)]
 pub enum ReadOutcome {
     Finished,

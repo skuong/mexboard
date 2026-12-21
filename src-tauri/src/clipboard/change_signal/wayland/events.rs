@@ -1,5 +1,3 @@
-//! Handling of the compositor's events for the clipboard watcher.
-
 use super::watch_state::{Offer, WatchState};
 use wayland_client::globals::GlobalListContents;
 use wayland_client::protocol::{wl_registry::WlRegistry, wl_seat::WlSeat};
@@ -63,7 +61,6 @@ impl Dispatch<ZwlrDataControlDeviceV1, ()> for WatchState {
     ]);
 }
 
-/// Objects whose events the watcher doesn't need.
 macro_rules! ignore_events {
     ($($proxy:ty => $data:ty),* $(,)?) => {$(
         impl Dispatch<$proxy, $data> for WatchState {

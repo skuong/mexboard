@@ -4,17 +4,10 @@ use x11rb::protocol::xfixes::{ConnectionExt as _, SelectionEventMask};
 use x11rb::protocol::xproto::ConnectionExt as _;
 use x11rb::protocol::Event;
 
-/// Counts changes of the CLIPBOARD selection's owner until the X server
-/// connection closes. Each new copy makes its app the owner.
 pub fn watch(counter: &ChangeCounter) -> Result<(), String> {
     let (connection, screen_number) = x11rb::connect(None).map_err(|error| error.to_string())?;
     let root_window = connection.setup().roots[screen_number].root;
-    // XFixes must be told which version the client speaks before first use.
-    connection
-        .xfixes_query_version(5, 0)
-        .map_err(|error| error.to_string())?
-        .reply()
-        .map_err(|error| format!("XFixes is not available: {error}"))?;
+    announce_xfixes_version(&connection)?;
     let clipboard_atom = connection
         .intern_atom(false, b"CLIPBOARD")
         .map_err(|error| error.to_string())?
@@ -30,13 +23,22 @@ pub fn watch(counter: &ChangeCounter) -> Result<(), String> {
         .check()
         .map_err(|error| error.to_string())?;
 
-    counter.mark_watching();
-    let result = count_owner_changes(&connection, counter);
-    counter.mark_stopped();
+    counter.start_watching();
+    let result = count_clipboard_owner_changes(&connection, counter);
+    counter.stop_watching();
     result
 }
 
-fn count_owner_changes(
+fn announce_xfixes_version(connection: &impl Connection) -> Result<(), String> {
+    connection
+        .xfixes_query_version(5, 0)
+        .map_err(|error| error.to_string())?
+        .reply()
+        .map_err(|error| format!("XFixes is not available: {error}"))?;
+    Ok(())
+}
+
+fn count_clipboard_owner_changes(
     connection: &impl Connection,
     counter: &ChangeCounter,
 ) -> Result<(), String> {

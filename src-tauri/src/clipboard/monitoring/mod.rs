@@ -24,9 +24,7 @@ impl Default for MonitorState {
     }
 }
 
-/// Checks the system clipboard on a timer and records anything new in the
-/// history. The clipboard itself is read only when its change signal moved,
-/// because reading an image means fetching and decoding all of it.
+/// Polls the system clipboard and records anything new in the history.
 pub fn start(app: &AppHandle) {
     let app = app.clone();
     let change_signal = ClipboardChangeSignal::start();
@@ -45,13 +43,12 @@ pub fn start(app: &AppHandle) {
             {
                 continue;
             }
-            // Taken before reading, so a copy made during the read is read next time.
-            let change = change_signal.change_number();
-            if change.is_some() && change == last_read_change {
+            let change_before_read = change_signal.change_number();
+            if change_before_read.is_some() && change_before_read == last_read_change {
                 continue;
             }
             if record_clipboard_contents(&app).await == ReadOutcome::Finished {
-                last_read_change = change;
+                last_read_change = change_before_read;
             }
         }
     });
