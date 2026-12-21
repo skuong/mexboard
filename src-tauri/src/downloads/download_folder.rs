@@ -19,6 +19,22 @@ pub fn chosen_folder(app: &AppHandle) -> Option<PathBuf> {
     saved.is_absolute().then_some(saved)
 }
 
+/// Saves the user's pick. `None` goes back to the Downloads folder.
+pub fn save_chosen_folder(app: &AppHandle, folder: Option<&Path>) -> Result<(), String> {
+    let store = app
+        .store(settings::file_name())
+        .map_err(|error| format!("Mexboard couldn't open its settings: {error}"))?;
+    match folder {
+        Some(folder) => store.set(STORE_KEY, folder.to_string_lossy().into_owned()),
+        None => {
+            store.delete(STORE_KEY);
+        }
+    }
+    store
+        .save()
+        .map_err(|error| format!("Mexboard couldn't save its settings: {error}"))
+}
+
 /// The system's Downloads folder.
 pub fn downloads_folder(app: &AppHandle) -> Result<PathBuf, String> {
     app.path()

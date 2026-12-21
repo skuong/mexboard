@@ -214,7 +214,18 @@ export const commands = {
 	cancelFileTransfer: (id: string) => typedError<null, string>(__TAURI_INVOKE("cancel_file_transfer", { id })),
 	/**  Takes a finished transfer off the list. Saved files stay where they are. */
 	dismissFileTransfer: (id: string) => __TAURI_INVOKE<void>("dismiss_file_transfer", { id }),
-	receivedFilesFolder: () => typedError<string, string>(__TAURI_INVOKE("received_files_folder")),
+	downloadFolder: () => typedError<DownloadFolder, string>(__TAURI_INVOKE("download_folder")),
+	/**  Opens the folder picker and saves the pick. `None` if the user cancels. */
+	chooseDownloadFolder: () => typedError<{
+	/**  The folder the user chose, or their Downloads folder. */
+	path: string,
+	/**  False until the user chooses a folder of their own. */
+	isChosen: boolean,
+	/**  The chosen folder was deleted or is on a drive that's gone. */
+	isMissing: boolean,
+} | null, string>(__TAURI_INVOKE("choose_download_folder")),
+	/**  Goes back to saving in the Downloads folder. */
+	resetDownloadFolder: () => typedError<DownloadFolder, string>(__TAURI_INVOKE("reset_download_folder")),
 	/**
 	 *  The drawing's share, or None when it isn't shared. Hands the deck key to
 	 *  anyone who has set up Mexboard since they were invited.
@@ -387,6 +398,15 @@ export type DeckOutline_Serialize = {
 export type Delivery = {
 	deviceId: string,
 	outcome: FileOfferOutcome,
+};
+
+export type DownloadFolder = {
+	/**  The folder the user chose, or their Downloads folder. */
+	path: string,
+	/**  False until the user chooses a folder of their own. */
+	isChosen: boolean,
+	/**  The chosen folder was deleted or is on a drive that's gone. */
+	isMissing: boolean,
 };
 
 /**  A downloaded media file and the small icon shown while dragging it. */

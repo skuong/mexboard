@@ -11,7 +11,6 @@ use super::publish::publish;
 use super::state::FileTransfersState;
 use super::views::{FileTransfers, IncomingStatus, OutgoingStatus};
 use super::{receive_files, send_files};
-use crate::downloads::received_files_folder as received_folder;
 use crate::sync_encryption::server_api::SyncServer;
 use crate::websocket::sync_device_id;
 
@@ -103,10 +102,4 @@ pub async fn cancel_file_transfer(app: AppHandle, id: String) -> Result<(), Stri
 pub fn dismiss_file_transfer(app: AppHandle, id: String) {
     app.state::<FileTransfersState>().remove(&id);
     publish(&app);
-}
-
-#[command]
-#[specta::specta]
-pub fn received_files_folder(app: AppHandle) -> Result<String, String> {
-    received_folder(&app).map(|folder| folder.to_string_lossy().into_owned())
 }

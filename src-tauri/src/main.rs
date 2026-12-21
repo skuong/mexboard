@@ -81,6 +81,7 @@ fn main() {
         )
         .plugin(tauri_plugin_drag::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
         .manage(ClipboardManager::default())
         .manage(clipboard::monitoring::MonitorState::default())
         .manage(agent_access::activity::AgentActivity::default())
