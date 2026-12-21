@@ -14,7 +14,7 @@ const TIMESTAMPS_TO_MILLISECONDS: &str = "
     WHERE updated_at LIKE '____-__-__T%' AND julianday(updated_at) IS NOT NULL;
 ";
 
-pub(super) fn run(db: &Drizzle) -> rusqlite::Result<()> {
+pub(super) fn convert_to_milliseconds(db: &Drizzle) -> rusqlite::Result<()> {
     db.conn().execute_batch(TIMESTAMPS_TO_MILLISECONDS)
 }
 
@@ -50,9 +50,9 @@ mod tests {
                             ('a1', x'02', 0, 0, 0, '1765447200000', '1765447200000');",
                 )
                 .unwrap();
-            super::run(&drizzle.db).unwrap();
+            super::convert_to_milliseconds(&drizzle.db).unwrap();
             // A second run must be a no-op.
-            super::run(&drizzle.db).unwrap();
+            super::convert_to_milliseconds(&drizzle.db).unwrap();
         }
 
         assert_eq!(

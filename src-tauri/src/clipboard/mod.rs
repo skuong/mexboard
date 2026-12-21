@@ -23,8 +23,6 @@ pub struct Clipboard {
 
     pub content: Option<String>,
 
-    pub image: Option<Vec<u8>>,
-    pub image_preview: Option<Vec<u8>>,
     pub width: Option<u32>,
     pub height: Option<u32>,
 
@@ -62,8 +60,6 @@ impl From<SelectClipboards> for Clipboard {
 
             content: item.content,
 
-            image: item.image,
-            image_preview: item.image_preview,
             width: item.width,
             height: item.height,
 
@@ -149,8 +145,6 @@ impl From<PartialSelectClipboards> for Clipboard {
             created_at: item.created_at,
             updated_at: item.updated_at,
 
-            image: None,
-            image_preview: None,
             source_app: None,
             note: None,
             detected_date: None,

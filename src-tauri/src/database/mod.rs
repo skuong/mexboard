@@ -36,10 +36,11 @@ impl Database {
 
     fn from_connection(connection: Connection) -> Result<Self> {
         connection.execute_batch("PRAGMA journal_mode=WAL;")?;
+        migrations::run_before_schema_push(&connection)?;
         let schema = Schema::new();
         let (db, _) = Drizzle::new(connection, ());
         db.push(&schema)?;
-        migrations::run(&db)?;
+        migrations::run_after_schema_push(&db)?;
         Ok(Self {
             drizzle: Mutex::new(DrizzleState { db, schema }),
         })

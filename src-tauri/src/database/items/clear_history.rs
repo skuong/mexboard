@@ -1,4 +1,5 @@
 use super::super::{Database, Result};
+use super::delete_orphaned_images::delete_orphaned_images;
 use drizzle::core::expr::{alias, count, eq};
 
 /// How many items a clear would delete and keep.
@@ -45,12 +46,15 @@ impl Database {
             return Ok(counts);
         }
         let drizzle = self.lock()?;
+        let transaction = drizzle.db.conn().unchecked_transaction()?;
         let clipboards = &drizzle.schema.clipboards;
         drizzle
             .db
             .delete(*clipboards)
             .r#where(eq(clipboards.is_favorite, false))
             .execute()?;
+        delete_orphaned_images(&drizzle)?;
+        transaction.commit()?;
         Ok(counts)
     }
 }
