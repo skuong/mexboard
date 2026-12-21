@@ -21,49 +21,51 @@ export const ClipboardItemCard = memo(function ClipboardItem() {
 	const item = useClipboardItem();
 
 	return (
-		<Card
-			ref={cardRef}
-			className="group py-2 ring-accent/80"
-			onClick={async () => {
-				await commands.pasteClipboardToOtherApp(item.id);
-			}}
-		>
-			<ContextMenu>
-				<ContextMenuTrigger className="w-full h-full">
-					<CardContent className="relative px-2 select-none">
-						<ClipboardItemContent />
-					</CardContent>
-				</ContextMenuTrigger>
+		<ContextMenu>
+			<ContextMenuTrigger
+				render={
+					<Card
+						ref={cardRef}
+						className="group py-2 ring-accent/80"
+						onClick={async () => {
+							await commands.pasteClipboardToOtherApp(item.id);
+						}}
+					/>
+				}
+			>
+				<CardContent className="relative px-2 select-none">
+					<ClipboardItemContent />
+				</CardContent>
+			</ContextMenuTrigger>
 
-				<ContextMenuContent>
-					<ContextMenuGroup>
-						<ContextMenuItem
-							onClick={async () => {
-								const { status } = await commands.writeClipboardItemToSystemClipboard(item.id);
-								if (status === 'ok') {
-									queryClient.invalidateQueries({ queryKey: [QUERY_KEY.CLIPBOARDS] });
-								}
-							}}
-							className="cursor-pointer"
-						>
-							Copy
-						</ContextMenuItem>
+			<ContextMenuContent>
+				<ContextMenuGroup>
+					<ContextMenuItem
+						onClick={async () => {
+							const { status } = await commands.writeClipboardItemToSystemClipboard(item.id);
+							if (status === 'ok') {
+								queryClient.invalidateQueries({ queryKey: [QUERY_KEY.CLIPBOARDS] });
+							}
+						}}
+						className="cursor-pointer"
+					>
+						Copy
+					</ContextMenuItem>
 
-						<ContextMenuItem
-							onClick={async () => {
-								const { status } = await commands.deleteClipboardItem(item.id);
-								if (status === 'ok') {
-									queryClient.invalidateQueries({ queryKey: [QUERY_KEY.CLIPBOARDS] });
-								}
-							}}
-							className="cursor-pointer"
-						>
-							Delete
-						</ContextMenuItem>
-					</ContextMenuGroup>
-					<CopiedFilesMenuItems />
-				</ContextMenuContent>
-			</ContextMenu>
-		</Card>
+					<ContextMenuItem
+						onClick={async () => {
+							const { status } = await commands.deleteClipboardItem(item.id);
+							if (status === 'ok') {
+								queryClient.invalidateQueries({ queryKey: [QUERY_KEY.CLIPBOARDS] });
+							}
+						}}
+						className="cursor-pointer"
+					>
+						Delete
+					</ContextMenuItem>
+				</ContextMenuGroup>
+				<CopiedFilesMenuItems />
+			</ContextMenuContent>
+		</ContextMenu>
 	);
 });
