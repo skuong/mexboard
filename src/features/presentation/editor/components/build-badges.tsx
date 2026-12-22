@@ -2,10 +2,11 @@ import { getCommonBounds } from '@excalidraw/excalidraw';
 import { createPortal } from 'react-dom';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { useCurrentSlide } from '../hooks/use-current-slide';
+import { useSlidePreviewStore } from '../preview/slide-preview-store';
 
 /**
  * Numbers over the current slide's animated shapes, showing their build order,
- * while the Animate tab is open.
+ * while the Animate tab is open and no preview plays.
  */
 export function BuildBadges() {
 	const slide = useCurrentSlide();
@@ -14,7 +15,9 @@ export function BuildBadges() {
 	const visible = usePresentationEditorStore(
 		(state) => state.sidebarOpen && state.activeTab === 'animate',
 	);
-	if (!visible || !slide) return null;
+	// The preview plays over the slide, so the numbers step aside meanwhile.
+	const previewing = useSlidePreviewStore((state) => state.preview !== null);
+	if (!visible || !slide || previewing) return null;
 
 	const byId = new Map(elements.map((element) => [element.id, element]));
 	const steps = slide.clicks.flatMap((click) => click.steps);
