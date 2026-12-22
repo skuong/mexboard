@@ -38,7 +38,7 @@ export function AnimateTab() {
 			>
 				<BuildStepList slide={slide} />
 			</Section>
-			<Section title="Transition">
+			<Section title="Arrives with">
 				<SlideTransitionForm slide={slide} />
 			</Section>
 		</div>
