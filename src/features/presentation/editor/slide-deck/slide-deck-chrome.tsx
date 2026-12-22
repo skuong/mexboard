@@ -1,6 +1,7 @@
 import { AnimatePresence } from 'motion/react';
 import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-deck-view-store';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
+import { MorphGhostLayer } from '../morph/morph-ghost-layer';
 import { SlidePreviewOverlay } from '../preview/slide-preview-overlay';
 import { SlideBar } from './slide-bar';
 import { SlideGrid } from './slide-grid';
@@ -23,6 +24,7 @@ export function SlideOverlaysOnCanvas() {
 	return (
 		<>
 			<div className="pointer-events-none absolute inset-0 overflow-hidden">
+				{!readOnly && <MorphGhostLayer />}
 				{!readOnly && <SlideBar />}
 				<SlidePreviewOverlay />
 			</div>
