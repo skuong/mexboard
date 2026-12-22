@@ -17,7 +17,8 @@ type ArrivalTilesProps = {
 /** How a slide arrives from the slide before, each choice playing a small sample of itself. */
 export function ArrivalTiles({ value, onChange }: ArrivalTilesProps) {
 	return (
-		<div role="radiogroup" aria-label="Arrives with" className="grid grid-cols-5 gap-1.5">
+		<fieldset className="grid grid-cols-5 gap-1.5">
+			<legend className="sr-only">Arrives with</legend>
 			{SLIDE_TRANSITIONS.map((transition) => (
 				<TileButton
 					key={transition}
@@ -37,6 +38,6 @@ export function ArrivalTiles({ value, onChange }: ArrivalTilesProps) {
 					/>
 				</TileButton>
 			))}
-		</div>
+		</fieldset>
 	);
 }

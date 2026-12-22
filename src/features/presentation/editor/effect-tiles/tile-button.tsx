@@ -9,8 +9,7 @@ export function TileButton({ label, picked, onPick, children }: TileButtonProps)
 	return (
 		<button
 			type="button"
-			role="radio"
-			aria-checked={picked}
+			aria-pressed={picked}
 			data-picked={picked}
 			onClick={onPick}
 			className={cn(

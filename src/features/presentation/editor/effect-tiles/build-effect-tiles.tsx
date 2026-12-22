@@ -7,7 +7,8 @@ type BuildEffectTilesProps = { value: BuildEffect; onChange: (effect: BuildEffec
 /** How shapes come in, each choice playing a small sample of itself. */
 export function BuildEffectTiles({ value, onChange }: BuildEffectTilesProps) {
 	return (
-		<div role="radiogroup" aria-label="Effect" className="grid grid-cols-3 gap-1.5">
+		<fieldset className="grid grid-cols-3 gap-1.5">
+			<legend className="sr-only">Effect</legend>
 			{BUILD_EFFECTS.map((effect) => (
 				<TileButton
 					key={effect}
@@ -25,6 +26,6 @@ export function BuildEffectTiles({ value, onChange }: BuildEffectTilesProps) {
 					/>
 				</TileButton>
 			))}
-		</div>
+		</fieldset>
 	);
 }

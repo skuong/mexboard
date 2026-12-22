@@ -3,212 +3,210 @@
 .arrival-sample {
 	animation-iteration-count: infinite;
 }
-@media (prefers-reduced-motion: reduce) {
-	.effect-tile :is(.effect-sample, .arrival-sample) {
-		animation: none !important;
-	}
-}
 
-.effect-sample {
-	animation-duration: 1.6s;
-	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible) .effect-sample[data-effect="fade"] {
-	animation-name: effect-fade;
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible) .effect-sample[data-effect="rise"] {
-	animation-name: effect-rise;
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible) .effect-sample[data-effect="zoom"] {
-	animation-name: effect-zoom;
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible) .effect-sample[data-effect="pop"] {
-	animation-name: effect-pop;
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible) .effect-sample[data-effect="wipe"] {
-	animation-name: effect-wipe;
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible)
-	.effect-sample[data-effect="sketchIn"] {
-	animation-name: effect-sketch;
-}
+/* Nothing plays for people who ask their system for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+	.effect-sample {
+		animation-duration: 1.6s;
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible) .effect-sample[data-effect="fade"] {
+		animation-name: effect-fade;
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible) .effect-sample[data-effect="rise"] {
+		animation-name: effect-rise;
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible) .effect-sample[data-effect="zoom"] {
+		animation-name: effect-zoom;
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible) .effect-sample[data-effect="pop"] {
+		animation-name: effect-pop;
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible) .effect-sample[data-effect="wipe"] {
+		animation-name: effect-wipe;
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible)
+		.effect-sample[data-effect="sketchIn"] {
+		animation-name: effect-sketch;
+	}
 
-@keyframes effect-fade {
-	0%,
-	15% {
-		opacity: 0;
+	@keyframes effect-fade {
+		0%,
+		15% {
+			opacity: 0;
+		}
+		55%,
+		100% {
+			opacity: 1;
+		}
 	}
-	55%,
-	100% {
-		opacity: 1;
+	@keyframes effect-rise {
+		0%,
+		15% {
+			opacity: 0;
+			transform: translateY(9px);
+		}
+		55%,
+		100% {
+			opacity: 1;
+			transform: none;
+		}
 	}
-}
-@keyframes effect-rise {
-	0%,
-	15% {
-		opacity: 0;
-		transform: translateY(9px);
+	@keyframes effect-zoom {
+		0%,
+		15% {
+			opacity: 0;
+			transform: scale(0.4);
+		}
+		55%,
+		100% {
+			opacity: 1;
+			transform: none;
+		}
 	}
-	55%,
-	100% {
-		opacity: 1;
-		transform: none;
+	@keyframes effect-pop {
+		0%,
+		15% {
+			transform: scale(0);
+		}
+		45% {
+			transform: scale(1.25);
+		}
+		60%,
+		100% {
+			transform: none;
+		}
 	}
-}
-@keyframes effect-zoom {
-	0%,
-	15% {
-		opacity: 0;
-		transform: scale(0.4);
+	@keyframes effect-wipe {
+		0%,
+		15% {
+			clip-path: inset(0 100% 0 0);
+		}
+		55%,
+		100% {
+			clip-path: inset(0);
+		}
 	}
-	55%,
-	100% {
-		opacity: 1;
-		transform: none;
+	@keyframes effect-sketch {
+		0%,
+		15% {
+			clip-path: polygon(0 0, 0 0, 0 0);
+		}
+		55%,
+		100% {
+			clip-path: polygon(0 0, 300% 0, 0 300%);
+		}
 	}
-}
-@keyframes effect-pop {
-	0%,
-	15% {
-		transform: scale(0);
-	}
-	45% {
-		transform: scale(1.25);
-	}
-	60%,
-	100% {
-		transform: none;
-	}
-}
-@keyframes effect-wipe {
-	0%,
-	15% {
-		clip-path: inset(0 100% 0 0);
-	}
-	55%,
-	100% {
-		clip-path: inset(0);
-	}
-}
-@keyframes effect-sketch {
-	0%,
-	15% {
-		clip-path: polygon(0 0, 0 0, 0 0);
-	}
-	55%,
-	100% {
-		clip-path: polygon(0 0, 300% 0, 0 300%);
-	}
-}
 
-.arrival-sample {
-	animation-duration: 1.8s;
-	animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible)
-	.arrival-sample[data-arrival="cut"][data-part="in"] {
-	animation-name: arrive-cut;
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible)
-	.arrival-sample[data-arrival="fade"][data-part="in"] {
-	animation-name: arrive-fade;
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible)
-	.arrival-sample[data-arrival="fly"][data-part="in"] {
-	animation-name: arrive-fly-in;
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible)
-	.arrival-sample[data-arrival="fly"][data-part="out"] {
-	animation-name: arrive-fly-out;
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible)
-	.arrival-sample[data-arrival="zoom"][data-part="in"] {
-	animation-name: arrive-zoom-in;
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible)
-	.arrival-sample[data-arrival="zoom"][data-part="out"] {
-	animation-name: arrive-zoom-out;
-}
-.effect-tile:is([data-picked="true"], :hover, :focus-visible)
-	.arrival-sample[data-arrival="morph"][data-part="in"] {
-	animation-name: arrive-morph;
-}
+	.arrival-sample {
+		animation-duration: 1.8s;
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible)
+		.arrival-sample[data-arrival="cut"][data-part="in"] {
+		animation-name: arrive-cut;
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible)
+		.arrival-sample[data-arrival="fade"][data-part="in"] {
+		animation-name: arrive-fade;
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible)
+		.arrival-sample[data-arrival="fly"][data-part="in"] {
+		animation-name: arrive-fly-in;
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible)
+		.arrival-sample[data-arrival="fly"][data-part="out"] {
+		animation-name: arrive-fly-out;
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible)
+		.arrival-sample[data-arrival="zoom"][data-part="in"] {
+		animation-name: arrive-zoom-in;
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible)
+		.arrival-sample[data-arrival="zoom"][data-part="out"] {
+		animation-name: arrive-zoom-out;
+	}
+	.effect-tile:is([data-picked="true"], :hover, :focus-visible)
+		.arrival-sample[data-arrival="morph"][data-part="in"] {
+		animation-name: arrive-morph;
+	}
 
-@keyframes arrive-cut {
-	0%,
-	49% {
-		opacity: 0;
+	@keyframes arrive-cut {
+		0%,
+		49% {
+			opacity: 0;
+		}
+		50%,
+		100% {
+			opacity: 1;
+		}
 	}
-	50%,
-	100% {
-		opacity: 1;
+	@keyframes arrive-fade {
+		0%,
+		20% {
+			opacity: 0;
+		}
+		70%,
+		100% {
+			opacity: 1;
+		}
 	}
-}
-@keyframes arrive-fade {
-	0%,
-	20% {
-		opacity: 0;
+	@keyframes arrive-fly-in {
+		0%,
+		20% {
+			opacity: 1;
+			transform: translateX(40px);
+		}
+		70%,
+		100% {
+			opacity: 1;
+			transform: none;
+		}
 	}
-	70%,
-	100% {
-		opacity: 1;
+	@keyframes arrive-fly-out {
+		0%,
+		20% {
+			transform: none;
+		}
+		70%,
+		100% {
+			transform: translateX(-40px);
+		}
 	}
-}
-@keyframes arrive-fly-in {
-	0%,
-	20% {
-		opacity: 1;
-		transform: translateX(40px);
+	@keyframes arrive-zoom-out {
+		0%,
+		20% {
+			opacity: 1;
+			transform: none;
+		}
+		50%,
+		100% {
+			opacity: 0;
+			transform: scale(0.3);
+		}
 	}
-	70%,
-	100% {
-		opacity: 1;
-		transform: none;
+	@keyframes arrive-zoom-in {
+		0%,
+		45% {
+			opacity: 0;
+			transform: scale(2);
+		}
+		80%,
+		100% {
+			opacity: 1;
+			transform: none;
+		}
 	}
-}
-@keyframes arrive-fly-out {
-	0%,
-	20% {
-		transform: none;
-	}
-	70%,
-	100% {
-		transform: translateX(-40px);
-	}
-}
-@keyframes arrive-zoom-out {
-	0%,
-	20% {
-		opacity: 1;
-		transform: none;
-	}
-	50%,
-	100% {
-		opacity: 0;
-		transform: scale(0.3);
-	}
-}
-@keyframes arrive-zoom-in {
-	0%,
-	45% {
-		opacity: 0;
-		transform: scale(2);
-	}
-	80%,
-	100% {
-		opacity: 1;
-		transform: none;
-	}
-}
-@keyframes arrive-morph {
-	0%,
-	20% {
-		opacity: 1;
-		transform: scale(0.5) translateX(-30%);
-	}
-	70%,
-	100% {
-		opacity: 1;
-		transform: none;
+	@keyframes arrive-morph {
+		0%,
+		20% {
+			opacity: 1;
+			transform: scale(0.5) translateX(-30%);
+		}
+		70%,
+		100% {
+			opacity: 1;
+			transform: none;
+		}
 	}
 }

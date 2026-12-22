@@ -31,7 +31,7 @@ export function MorphGhostLayer() {
 	const onScreen = (rect: SceneRect) => toScreen(rect, viewport);
 
 	return (
-		<svg className="absolute inset-0 z-[3] size-full text-primary" aria-hidden>
+		<svg className="absolute inset-0 z-[3] size-full text-primary" aria-hidden="true">
 			<defs>
 				<marker
 					id="morph-arrow"

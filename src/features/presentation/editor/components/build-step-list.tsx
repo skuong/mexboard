@@ -25,10 +25,9 @@ export function BuildStepList({ slide }: { slide: DeckSlide }) {
 		<ol className="flex flex-col gap-3">
 			{slide.clicks.map((click, clickIndex) =>
 				click.steps.length === 0 ? null : (
-					// Clicks have no id of their own; their place in the slide names them.
-					// biome-ignore lint/suspicious/noArrayIndexKey: see above.
+					// Clicks have no id of their own, so each is named by its first step.
 					<li
-						key={clickIndex}
+						key={click.steps[0].step.id}
 						className={cn(
 							'flex flex-col gap-1 rounded-lg transition-shadow duration-200',
 							previewedClick === clickIndex && 'bg-primary/5 ring-1 ring-primary/40',
