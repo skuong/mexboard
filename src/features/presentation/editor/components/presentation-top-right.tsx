@@ -1,12 +1,11 @@
 import { Sidebar } from '@excalidraw/excalidraw';
-import { Play, Presentation } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Presentation } from 'lucide-react';
 import { SharedDeckBar } from '@/features/shared-decks/components/shared-deck-bar';
 import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-deck-view-store';
 import { ExportButton } from '../../export/components/export-button';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { PRESENTATION_SIDEBAR_NAME } from '../lib/sidebar-name';
-import { startPresentation } from '../lib/start-presentation';
+import { PresentButton } from './present-button';
 import { ShareMenu } from './share-menu';
 
 /**
@@ -14,7 +13,6 @@ import { ShareMenu } from './share-menu';
  * presentation panel. A deck someone shared shows whose it is instead of Share.
  */
 export function PresentationTopRight() {
-	const api = usePresentationEditorStore((state) => state.api);
 	const hasSlides = usePresentationEditorStore((state) =>
 		state.slides.some((slide) => !slide.settings.hidden),
 	);
@@ -25,15 +23,7 @@ export function PresentationTopRight() {
 		<div className="flex items-center gap-2">
 			{sharedDeck ? <SharedDeckBar key={sharedDeck.deckId} /> : <ShareMenu />}
 			{canExport && <ExportButton disabled={!hasSlides} />}
-			<Button
-				size="sm"
-				disabled={!api || !hasSlides}
-				title={hasSlides ? 'Present from the first slide' : 'Add a frame to present'}
-				onClick={() => api && startPresentation(api)}
-			>
-				<Play data-icon="inline-start" />
-				Present
-			</Button>
+			<PresentButton />
 			<Sidebar.Trigger
 				name={PRESENTATION_SIDEBAR_NAME}
 				title="Slides and animations"

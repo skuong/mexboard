@@ -31,6 +31,8 @@ export type PresentationSnapshot = {
 	viewBackgroundColor: string;
 	/** The slide to start on; null starts on the first. */
 	startFrameId: string | null;
+	/** A rehearsal opens only the presenter view and keeps the time spent on each slide. */
+	rehearsing?: boolean;
 };
 
 export type SceneRequest = { from: string };
