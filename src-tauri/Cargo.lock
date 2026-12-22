@@ -3618,6 +3618,7 @@ dependencies = [
  "chacha20poly1305",
  "chrono",
  "dbus",
+ "dirs",
  "dotenvy",
  "drizzle",
  "enigo",

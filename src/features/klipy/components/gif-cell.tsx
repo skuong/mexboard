@@ -24,7 +24,7 @@ export const GifCell = memo(function GifCell({
 	onActiveChange,
 	onPick,
 }: GifCellProps) {
-	const { pointerHandlers, wasDragged } = useDragGifOut(gif.fileUrl);
+	const { pointerHandlers, wasDragged } = useDragGifOut(gif);
 
 	return (
 		<button

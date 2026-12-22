@@ -68,7 +68,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             get_system_theme,
             get_thesvg_icons,
             get_thesvg_icon_svg,
-            download_media_to_temp,
+            download_media,
             get_trending_gifs,
             search_gifs,
             paste_gif_to_other_app,
