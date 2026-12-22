@@ -25,10 +25,12 @@ mod receive_files;
 mod recipient_devices;
 pub(crate) mod safe_file_name;
 mod send_files;
+mod send_requests;
 mod state;
 mod transfer_id;
 mod upload_files;
 mod views;
 
 pub use handle_file_message::{handle_file_message, FileMessage};
+pub use send_requests::{request_send, SendRequests};
 pub use state::FileTransfersState;

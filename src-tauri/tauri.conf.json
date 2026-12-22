@@ -36,6 +36,18 @@
     "cli": {
       "description": "Mexboard CLI",
       "subcommands": {
+        "send": {
+          "description": "Open Mexboard's Send dialog for these files, to pick the devices they go to. File manager menus run it.",
+          "args": [
+            {
+              "name": "files",
+              "description": "The files to send",
+              "index": 1,
+              "takesValue": true,
+              "multiple": true
+            }
+          ]
+        },
         "paste-next": {
           "description": "Paste the next older clipboard item into the focused app. Bind it to a keyboard shortcut in your desktop settings (needed on Wayland)."
         },

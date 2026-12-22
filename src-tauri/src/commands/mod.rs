@@ -99,6 +99,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             start_file_transfers,
             list_file_transfers,
             send_files_to_devices,
+            take_send_requests,
             download_offered_files,
             decline_offered_files,
             cancel_file_transfer,

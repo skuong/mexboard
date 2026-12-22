@@ -8,6 +8,7 @@ use super::describe_error::describe_error;
 use super::handle_offer::fetch_waiting_offers;
 use super::protocol::FileOfferOutcome;
 use super::publish::publish;
+use super::send_requests::SendRequests;
 use super::state::FileTransfersState;
 use super::views::{FileTransfers, IncomingStatus, OutgoingStatus};
 use super::{receive_files, send_files};
@@ -40,6 +41,14 @@ pub async fn send_files_to_devices(
     to_device_ids: Vec<String>,
 ) -> Result<String, String> {
     send_files::send_files(&app, paths, to_device_ids).await
+}
+
+/// Files another program asked to send, such as a file manager's
+/// "Send to device" menu, for the Send dialog. Each is handed over once.
+#[command]
+#[specta::specta]
+pub fn take_send_requests(app: AppHandle) -> Vec<String> {
+    app.state::<SendRequests>().take()
 }
 
 #[command]
