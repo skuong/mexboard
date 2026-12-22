@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { memo, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { commands } from '@/bindings';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -12,6 +12,7 @@ import {
 import { ClipboardItemContent } from '@/features/clipboard/components/clipboard-item-content';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
+import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
 import { CopiedFilesMenuItems } from '@/features/file-transfers/components/copied-files-menu-items';
 
 export const ClipboardItemCard = memo(function ClipboardItem() {
@@ -19,6 +20,11 @@ export const ClipboardItemCard = memo(function ClipboardItem() {
 
 	const cardRef = useRef<HTMLDivElement>(null);
 	const item = useClipboardItem();
+	const isSelected = useSelectedClipboardItemStore((state) => state.selectedId === item.id);
+
+	useEffect(() => {
+		if (isSelected) cardRef.current?.scrollIntoView({ block: 'nearest' });
+	}, [isSelected]);
 
 	return (
 		<ContextMenu>
@@ -26,7 +32,8 @@ export const ClipboardItemCard = memo(function ClipboardItem() {
 				render={
 					<Card
 						ref={cardRef}
-						className="group py-2 ring-accent/80"
+						data-selected={isSelected || undefined}
+						className="group py-2 ring-accent/80 data-selected:bg-muted data-selected:ring-2 data-selected:ring-foreground/25"
 						onClick={async () => {
 							await commands.pasteClipboardToOtherApp(item.id);
 						}}

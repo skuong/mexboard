@@ -1,16 +1,24 @@
 import { load } from '@tauri-apps/plugin-store';
-import { useEffect } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { EmptyState } from '@/components/clipboard-empty-state';
 import { InfiniteScrollSentinelListItem } from '@/features/clipboard/components/infinite-scroll-sentinel-list-item';
 import { SortableClipboardItem } from '@/features/clipboard/components/sortable-clipboard-item';
+import { useClearSelectionOnNewList } from '@/features/clipboard/hooks/use-clear-selection-on-new-list';
+import { useClipboardListKeys } from '@/features/clipboard/hooks/use-clipboard-list-keys';
 import { useClipboardListQuery } from '@/features/clipboard/hooks/use-clipboard-list-query';
 import { useRefreshHistoryOnChange } from '@/features/clipboard/hooks/use-refresh-history-on-change';
 import { useClipboardPerPageLimitStore } from '@/features/clipboard/stores/use-clipboard-per-page-limit-store';
 
 export const ClipboardList = () => {
 	const { perPageLimit, setPerPageLimit } = useClipboardPerPageLimitStore();
-	const { data, hasNextPage, isSearching } = useClipboardListQuery();
+	const { data, hasNextPage, isSearching, searchQuery } = useClipboardListQuery();
 	useRefreshHistoryOnChange();
+
+	const listRef = useRef<HTMLUListElement>(null);
+	const clipboards = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data]);
+	const clipboardIds = useMemo(() => clipboards.map((clipboard) => clipboard.id), [clipboards]);
+	useClipboardListKeys(listRef, clipboardIds);
+	useClearSelectionOnNewList(searchQuery);
 
 	useEffect(() => {
 		const getPerPageLimitFromTauriStore = async () => {
@@ -24,14 +32,12 @@ export const ClipboardList = () => {
 		getPerPageLimitFromTauriStore();
 	}, [perPageLimit, setPerPageLimit]);
 
-	const clipboards = data?.pages.flatMap((page) => page.items) ?? [];
-
 	if (clipboards.length === 0) {
 		return <EmptyState isSearching={isSearching} />;
 	}
 
 	return (
-		<ul className="grid grid-cols-1 gap-3 px-4 pt-1 md:grid-cols-2">
+		<ul ref={listRef} className="grid grid-cols-1 gap-3 px-4 pt-1 @3xl:grid-cols-2">
 			{clipboards.map((clipboard) => (
 				<SortableClipboardItem key={clipboard.id} item={clipboard} />
 			))}
