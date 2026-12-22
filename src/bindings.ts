@@ -98,7 +98,7 @@ export const commands = {
 	 *  Downloads a GIF, puts the file on the clipboard, hides Mexboard and
 	 *  pastes it into the app underneath.
 	 */
-	pasteGifToOtherApp: (url: string) => typedError<null, string>(__TAURI_INVOKE("paste_gif_to_other_app", { url })),
+	pasteGifToOtherApp: (gif: Gif) => typedError<null, string>(__TAURI_INVOKE("paste_gif_to_other_app", { gif })),
 	/**  Registers `accelerator` as the system-wide shortcut for `action`. */
 	setGlobalShortcut: (action: GlobalShortcutAction, accelerator: string) => typedError<null, string>(__TAURI_INVOKE("set_global_shortcut", { action, accelerator })),
 	getPastePermission: () => __TAURI_INVOKE<PastePermission>("get_paste_permission"),

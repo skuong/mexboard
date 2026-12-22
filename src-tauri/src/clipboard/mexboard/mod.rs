@@ -17,6 +17,7 @@ pub(crate) use record_copied_image::record_copied_image;
 pub(crate) use record_copied_text::record_copied_text;
 pub(crate) use recorded::Recorded;
 
+use super::file_offer::{write_file_offer, FileOffer, WebCopy};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
 /// Access to the system clipboard, shared as Tauri state.
@@ -53,11 +54,32 @@ impl ClipboardManager {
         write_image::write_image(self, image).await
     }
 
-    pub async fn write_file(&self, path: std::path::PathBuf) -> Result<(), String> {
-        write_file::write_files(self, std::slice::from_ref(&path)).await
+    /// Puts files on the clipboard so pasting inserts the files themselves.
+    pub async fn write_files(&self, paths: &[std::path::PathBuf]) -> Result<(), String> {
+        let offer = FileOffer {
+            paths,
+            web_copy: None,
+        };
+        write_file_offer(self, offer).await
     }
 
-    pub async fn write_files(&self, paths: &[std::path::PathBuf]) -> Result<(), String> {
+    /// Puts a file downloaded from the web on the clipboard. Apps that paste
+    /// text or HTML rather than files get `web_copy`'s address instead.
+    pub async fn write_downloaded_file(
+        &self,
+        path: std::path::PathBuf,
+        web_copy: WebCopy<'_>,
+    ) -> Result<(), String> {
+        let offer = FileOffer {
+            paths: std::slice::from_ref(&path),
+            web_copy: Some(web_copy),
+        };
+        write_file_offer(self, offer).await
+    }
+
+    /// Puts files on the clipboard as a plain file list (`text/uri-list` on
+    /// Linux), the only way where the richer offer isn't possible.
+    pub(crate) async fn write_file_list(&self, paths: &[std::path::PathBuf]) -> Result<(), String> {
         write_file::write_files(self, paths).await
     }
 
