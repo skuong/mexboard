@@ -4,6 +4,7 @@
 //! is skipped instead of failing the whole page.
 
 use super::gif::{Gif, GifPage};
+use super::paste_file::gif_file_to_paste;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
@@ -55,6 +56,9 @@ pub struct Rendition {
     pub url: String,
     pub width: u32,
     pub height: u32,
+    /// The file's size in bytes.
+    #[serde(default)]
+    pub size: Option<u64>,
 }
 
 /// The formats requested from KLIPY: only what [`Item::into_gif`] uses, which
@@ -77,8 +81,9 @@ impl Response {
 }
 
 impl Item {
-    /// Picks the small still and MP4 for the grid and the full GIF for
-    /// pasting. Returns `None` for anything that isn't a usable GIF.
+    /// Picks the small still and MP4 for the grid and, for pasting, the
+    /// largest GIF within chat apps' upload limits. Returns `None` for
+    /// anything that isn't a usable GIF.
     pub fn into_gif(self) -> Option<Gif> {
         if self.kind.as_deref().is_some_and(|kind| kind != "gif") {
             return None;
@@ -93,11 +98,7 @@ impl Item {
             .find(|formats| formats.jpg.as_ref().is_some_and(Rendition::has_size))?;
         let still = preview_size.jpg.as_ref()?;
 
-        // The largest GIF file, as the old GIF tab pasted.
-        let file = [&sizes.hd, &sizes.md, &sizes.sm]
-            .into_iter()
-            .flatten()
-            .find_map(|formats| formats.gif.as_ref())?;
+        let file = gif_file_to_paste(&sizes)?;
 
         Some(Gif {
             title: self.title.unwrap_or_else(|| slug.clone()),
