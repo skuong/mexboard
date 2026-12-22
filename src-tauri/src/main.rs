@@ -12,6 +12,7 @@ mod deep_link;
 mod devices;
 mod downloads;
 mod drawing_jobs;
+mod file_manager_menus;
 mod file_transfers;
 mod icons;
 mod klipy;
@@ -114,6 +115,8 @@ fn main() {
 
             deep_link::register_all(app.handle());
             deep_link::handle_links(app.handle());
+
+            file_manager_menus::sync(app.handle());
 
             Ok(())
         })

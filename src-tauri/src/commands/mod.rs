@@ -20,6 +20,7 @@ use crate::database::*;
 use crate::devices::*;
 use crate::downloads::commands::*;
 use crate::drawing_jobs::commands::*;
+use crate::file_manager_menus::commands::*;
 use crate::file_transfers::commands::*;
 use crate::icons::thesvg::*;
 use crate::klipy::*;
@@ -100,6 +101,8 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             list_file_transfers,
             send_files_to_devices,
             take_send_requests,
+            file_manager_menu_is_on,
+            set_file_manager_menu,
             download_offered_files,
             decline_offered_files,
             cancel_file_transfer,
