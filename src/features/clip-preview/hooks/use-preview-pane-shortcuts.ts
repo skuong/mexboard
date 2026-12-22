@@ -51,8 +51,8 @@ export function usePreviewPaneShortcuts(listRef: RefObject<HTMLElement | null>, 
 
 function togglePreviewOf(ids: number[]) {
 	const { selectedId, select } = useSelectedClipboardItemStore.getState();
-	const topId = ids[0];
-	if (selectedId === null && topId !== undefined) select(topId);
-	if (useSelectedClipboardItemStore.getState().selectedId === null) return;
+	const idToShow = selectedId ?? ids[0];
+	if (idToShow === undefined) return;
+	select(idToShow);
 	void usePreviewPaneStore.getState().toggle();
 }
