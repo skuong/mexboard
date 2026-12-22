@@ -1,10 +1,11 @@
 import { openUrl } from '@tauri-apps/plugin-opener';
-import { ExternalLink, Eye, EyeOff, Link } from 'lucide-react';
+import { CirclePlay, ExternalLink, Eye, EyeOff, Link } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ClipActions } from '@/features/clip-preview/components/clip-actions';
 import { Fact } from '@/features/clip-preview/components/fact';
 import { LinkDetails } from '@/features/clip-preview/components/link-details';
+import { LinkPreviewPanel } from '@/features/clip-preview/components/link-preview-panel';
 import { PreviewFrame } from '@/features/clip-preview/components/preview-frame';
 import { SignInLinkWarning } from '@/features/clip-preview/components/sign-in-link-warning';
 import { TextPreview } from '@/features/clip-preview/components/text-preview';
@@ -17,12 +18,18 @@ export function LinkClipPreview() {
 	const link = useMemo(() => analyzeLink(address), [address]);
 	const [showsSecrets, setShowsSecrets] = useState(false);
 	if (!link) return <TextPreview />;
+	const isVideo = link.youtubeVideoId !== null;
 
 	return (
 		<PreviewFrame
-			icon={Link}
-			title={`Link · ${link.site}`}
-			facts={link.hiddenCount > 0 && <Fact value={link.hiddenCount} label="values hidden" />}
+			icon={isVideo ? CirclePlay : Link}
+			title={`${isVideo ? 'Video link' : 'Link'} · ${link.site}`}
+			facts={
+				<>
+					{link.youtubeVideoId && <Fact value={link.youtubeVideoId} label="video" />}
+					{link.hiddenCount > 0 && <Fact value={link.hiddenCount} label="values hidden" />}
+				</>
+			}
 			actions={
 				<>
 					<Button variant="outline" size="sm" onClick={() => void openUrl(address)}>
@@ -34,6 +41,9 @@ export function LinkClipPreview() {
 		>
 			{link.looksLikeSignIn && <SignInLinkWarning />}
 			<LinkDetails link={link} showsSecrets={showsSecrets} />
+			<div className="mt-5">
+				<LinkPreviewPanel address={address} link={link} />
+			</div>
 			{showsSecrets && (
 				<p className="mt-4 rounded-lg bg-muted p-3 font-mono text-xs break-all select-text">
 					{address}
