@@ -14,6 +14,7 @@ pub use shortcuts::*;
 pub use system::*;
 
 use crate::agent_access::commands::*;
+use crate::clipboard::copied_file_details::*;
 use crate::clipboard::paste_clipboard_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
@@ -23,6 +24,7 @@ use crate::drawing_jobs::commands::*;
 use crate::file_transfers::commands::*;
 use crate::icons::thesvg::*;
 use crate::klipy::*;
+use crate::link_preview::*;
 use crate::public_decks::library_copy::*;
 use crate::public_decks::publication_commands::*;
 use crate::relay::commands::*;
@@ -126,6 +128,11 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             bump_clipboard_item,
             clear_clipboard,
             delete_clipboard_item,
+            get_clipboard_item,
+            open_preview_space,
+            close_preview_space,
+            describe_copied_files,
+            load_link_preview,
             toggle_clipboard_item_favorite,
             // End: Database
         ])

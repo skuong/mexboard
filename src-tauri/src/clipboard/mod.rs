@@ -1,5 +1,6 @@
 mod change_signal;
 mod commands;
+pub(crate) mod copied_file_details;
 pub(crate) mod copied_files;
 mod file_offer;
 pub(crate) mod history_item;

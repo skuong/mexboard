@@ -1,11 +1,12 @@
-use crate::database::Database;
+use super::clipboard_images::{clipboard_full_image, clipboard_preview, copied_picture_file};
 use tauri::{
-    http::Request, http::Response, http::StatusCode, Manager, UriSchemeContext, UriSchemeResponder,
-    Wry,
+    http::Request, http::Response, http::StatusCode, UriSchemeContext, UriSchemeResponder, Wry,
 };
 
 /// Serves images to the webview on the `image://` scheme:
 /// - `/preview?id=<clipboard id>`: an image item's preview, as WebP
+/// - `/full?id=<clipboard id>`: an image item's whole picture, as WebP
+/// - `/copied-file?id=<clipboard id>&index=<n>`: a copied picture file
 /// - `/drawing?name=<file name>`: a saved drawing's preview, as PNG
 pub fn image_protocol_handler(
     context: UriSchemeContext<'_, Wry>,
@@ -16,41 +17,27 @@ pub fn image_protocol_handler(
     let query = request.uri().query().unwrap_or("");
     match request.uri().path() {
         "/preview" => clipboard_preview(app, query, responder),
+        "/full" => clipboard_full_image(app, query, responder),
+        "/copied-file" => copied_picture_file(app, query, responder),
         "/drawing" => drawing_thumbnail(app, query, responder),
         _ => responder.respond(status_response(StatusCode::NOT_FOUND)),
     }
 }
 
-fn clipboard_preview(app: &tauri::AppHandle, query: &str, responder: UriSchemeResponder) {
-    let Some(Ok(id)) = query_param(query, "id").map(|id| id.parse::<u32>()) else {
-        responder.respond(status_response(StatusCode::BAD_REQUEST));
-        return;
-    };
-    let response = match app.state::<Database>().get_preview_by_id(id) {
-        Ok(Some(bytes)) => image_response("image/webp", bytes),
-        Ok(None) => status_response(StatusCode::NOT_FOUND),
-        Err(error) => {
-            log::error!("Failed to load the preview of clipboard item {id}: {error}");
-            status_response(StatusCode::INTERNAL_SERVER_ERROR)
-        }
-    };
-    responder.respond(response);
-}
-
-fn query_param(query: &str, name: &str) -> Option<String> {
+pub(super) fn query_param(query: &str, name: &str) -> Option<String> {
     url::form_urlencoded::parse(query.as_bytes())
         .find(|(key, _)| key == name)
         .map(|(_, value)| value.into_owned())
 }
 
-fn image_response(content_type: &str, bytes: Vec<u8>) -> Response<Vec<u8>> {
+pub(super) fn image_response(content_type: &str, bytes: Vec<u8>) -> Response<Vec<u8>> {
     Response::builder()
         .header("Content-Type", content_type)
         .body(bytes)
         .expect("a static content type is a valid header")
 }
 
-fn status_response(status: StatusCode) -> Response<Vec<u8>> {
+pub(super) fn status_response(status: StatusCode) -> Response<Vec<u8>> {
     Response::builder()
         .status(status)
         .body(Vec::new())

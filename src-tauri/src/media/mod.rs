@@ -1,3 +1,4 @@
+mod clipboard_images;
 pub(crate) mod downloads;
 mod image_protocol_handler;
 

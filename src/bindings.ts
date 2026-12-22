@@ -282,6 +282,19 @@ export const commands = {
 	bumpClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("bump_clipboard_item", { id })),
 	clearClipboard: () => typedError<null, string>(__TAURI_INVOKE("clear_clipboard")),
 	deleteClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("delete_clipboard_item", { id })),
+	/**
+	 *  One clip with its whole text, for the preview pane. The list only gets the
+	 *  start of long texts.
+	 */
+	getClipboardItem: (id: number) => typedError<Clipboard, string>(__TAURI_INVOKE("get_clipboard_item", { id })),
+	/**  Widens the main window for the preview pane when the screen has room. */
+	openPreviewSpace: () => typedError<PreviewLayout, string>(__TAURI_INVOKE("open_preview_space")),
+	/**  Narrows the main window back to the list's width. */
+	closePreviewSpace: () => typedError<null, string>(__TAURI_INVOKE("close_preview_space")),
+	/**  Details of each file in copied-files clip `id`. */
+	describeCopiedFiles: (id: number) => typedError<CopiedFileDetails[], string>(__TAURI_INVOKE("describe_copied_files", { id })),
+	/**  Visits `url` once and reads its title, description and preview picture. */
+	loadLinkPreview: (url: string) => typedError<LinkPreview, string>(__TAURI_INVOKE("load_link_preview", { url })),
 	toggleClipboardItemFavorite: (id: number) => typedError<boolean, string>(__TAURI_INVOKE("toggle_clipboard_item_favorite", { id })),
 };
 
@@ -376,6 +389,18 @@ export type ClipboardImage = {
 export type ClipboardsResponse = {
 	items: Clipboard[],
 	total: number,
+};
+
+export type CopiedFileDetails = {
+	path: string,
+	/**  False when the file was moved or deleted after it was copied. */
+	exists: boolean,
+	isFolder: boolean,
+	isPicture: boolean,
+	/**  In bytes. `None` for folders and missing files. */
+	size: number | null,
+	/**  When the file last changed, as RFC 3339. */
+	modifiedAt: string | null,
 };
 
 export type DeckOutline = DeckOutline_Serialize | DeckOutline_Deserialize;
@@ -638,6 +663,18 @@ export type KeyRequestPrompt = {
  */
 export type KlipyError = { kind: "missingApiKey" } | { kind: "invalidApiKey" } | { kind: "rateLimited" } | { kind: "network"; message: string } | { kind: "badResponse"; message: string };
 
+export type LinkPreview = {
+	title: string | null,
+	description: string | null,
+	siteName: string | null,
+	/**  The channel or author, for videos. */
+	authorName: string | null,
+	/**  The preview picture as a `data:` URL, so the webview makes no request. */
+	imageDataUrl: string | null,
+	/**  Where the link led after redirects. */
+	finalUrl: string,
+};
+
 export type OpenedSharedDeck = {
 	deckId: string,
 	title: string,
@@ -740,6 +777,13 @@ export type PresentParams = {
 	drawing: string,
 	slide: string | null,
 };
+
+/**  Where the preview pane shows. */
+export type PreviewLayout = 
+/**  Beside the list, in a window widened for it. */
+"beside" | 
+/**  Over the list, in the window as it is, because the screen is too narrow. */
+"over";
 
 /**  A deck someone shared with this account, for the Shared with me list. */
 export type ReceivedDeck = {

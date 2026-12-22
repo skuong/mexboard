@@ -15,3 +15,6 @@ pub use bump_clipboard_item::*;
 
 pub mod toggle_clipboard_item_favorite;
 pub use toggle_clipboard_item_favorite::*;
+
+pub mod get_clipboard_item;
+pub use get_clipboard_item::*;
