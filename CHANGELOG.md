@@ -1,3 +1,11 @@
+# [1.42.0-beta.2](https://github.com/skuong/mexboard/compare/v1.42.0-beta.1...v1.42.0-beta.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **drawing:** ship Excalidraw's fonts with the app so slides keep their look offline ([e84931d](https://github.com/skuong/mexboard/commit/e84931d242295672ba9a6bf55a488a287eb5285b))
+* **presentation:** frame a picked slide clear of the panel, without selecting it ([51b5129](https://github.com/skuong/mexboard/commit/51b512912bf2d13c9611704a6422eb06370454d4))
+
 # [1.42.0-beta.1](https://github.com/skuong/mexboard/compare/v1.41.1-beta.1...v1.42.0-beta.1) (2026-12-22)
 
 
