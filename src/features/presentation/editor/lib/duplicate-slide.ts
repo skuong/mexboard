@@ -8,7 +8,7 @@ import { copySlideElements } from './copy-slide-elements';
 
 /**
  * Copies a slide right after itself in the deck, placed after the last slide
- * on the canvas, and brings the copy into view. Returns the copy's frame id.
+ * on the canvas. Returns the copy's frame id, for goToSlide to show.
  */
 export function duplicateSlide(
 	api: ExcalidrawImperativeAPI,
@@ -34,9 +34,7 @@ export function duplicateSlide(
 
 	api.updateScene({
 		elements: [...scene, ...copies].map(withOrder),
-		appState: { selectedElementIds: { [frameCopy.id]: true } },
 		captureUpdate: CaptureUpdateAction.IMMEDIATELY,
 	});
-	api.scrollToContent(frameCopy, { fitToContent: true, animate: true });
 	return frameCopy.id;
 }

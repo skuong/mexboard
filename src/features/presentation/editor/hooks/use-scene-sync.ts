@@ -47,8 +47,16 @@ export function useSceneSync(api: ExcalidrawImperativeAPI | null) {
 			const sidebarOpen = appState.openSidebar?.name === PRESENTATION_SIDEBAR_NAME;
 			if (sidebarOpen !== store.sidebarOpen) store.setSidebarOpen(sidebarOpen);
 
-			const { scrollX, scrollY, offsetLeft, offsetTop } = appState;
-			const viewport = { scrollX, scrollY, offsetLeft, offsetTop, zoom: appState.zoom.value };
+			const { scrollX, scrollY, offsetLeft, offsetTop, width, height } = appState;
+			const viewport = {
+				scrollX,
+				scrollY,
+				offsetLeft,
+				offsetTop,
+				width,
+				height,
+				zoom: appState.zoom.value,
+			};
 			const viewportKey = Object.values(viewport).join(',');
 			if (viewportKey !== lastViewportKey) {
 				lastViewportKey = viewportKey;
