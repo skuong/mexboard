@@ -1,4 +1,4 @@
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 /// One GIF, reduced to what the GIF tab needs.
 ///
@@ -6,7 +6,7 @@ use serde::Serialize;
 /// `preview_url` (a small MP4) only for the GIF the user points at. Animated
 /// GIF or WebP files are never shown in the grid, because the webview keeps
 /// every decoded frame of them in memory.
-#[derive(Debug, Clone, PartialEq, Serialize, specta::Type)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct Gif {
     pub slug: String,

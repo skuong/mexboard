@@ -3664,6 +3664,7 @@ dependencies = [
  "wayland-protocols-wlr",
  "windows-native-keyring-store",
  "windows-sys 0.60.2",
+ "wl-clipboard-rs",
  "x-wing",
  "x11rb",
  "zbus-secret-service-keyring-store",

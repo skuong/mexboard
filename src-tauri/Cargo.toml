@@ -80,6 +80,7 @@ dbus = "0.9"
 x11rb = { version = "0.13", features = ["xfixes"] }
 wayland-client = "0.31"
 wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+wl-clipboard-rs = "0.9"
 wayland-protocols-wlr = { version = "0.3", features = ["client"] }
 zbus-secret-service-keyring-store = { version = "1", features = ["crypto-rust"] }
 

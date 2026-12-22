@@ -21,7 +21,7 @@ export function GifTab() {
 			if (pastingSlug) return;
 			setPastingSlug(gif.slug);
 			setPasteError(null);
-			const result = await commands.pasteGifToOtherApp(gif.fileUrl);
+			const result = await commands.pasteGifToOtherApp(gif);
 			setPastingSlug(null);
 			if (result.status === 'error') setPasteError(result.error);
 		},
