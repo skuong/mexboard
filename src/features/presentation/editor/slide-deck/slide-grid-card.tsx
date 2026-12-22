@@ -25,8 +25,7 @@ export function SlideGridCard({
 	canReorder,
 	onOpen,
 }: SlideGridCardProps) {
-	// The slide's button is the drag handle, so pressing it still opens the slide.
-	const { ref, handleRef, isDragging } = useSortable({
+	const { ref, isDragging } = useSortable({
 		id: slide.frameId,
 		index,
 		disabled: !canReorder,
@@ -45,7 +44,6 @@ export function SlideGridCard({
 			)}
 		>
 			<button
-				ref={handleRef}
 				type="button"
 				onDoubleClick={onOpen}
 				onKeyDown={(event) => event.key === 'Enter' && onOpen()}

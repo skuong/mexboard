@@ -5,6 +5,7 @@ import { usePresentationEditorStore } from '../../stores/presentation-editor-sto
 import { useCurrentSlide } from '../hooks/use-current-slide';
 import { addSlideAndGoToIt } from './new-slide';
 import { saveDroppedSlideOrder } from './save-dropped-slide-order';
+import { SLIDE_DRAG_SENSORS } from './slide-drag-sensors';
 import { presentedNumbers } from './slide-numbers';
 import { SlideRailItem } from './slide-rail-item';
 
@@ -37,7 +38,7 @@ export function SlideRail({ readOnly }: { readOnly: boolean }) {
 					<LayoutGrid />
 				</Button>
 			</header>
-			<DragDropProvider onDragEnd={saveDroppedSlideOrder}>
+			<DragDropProvider sensors={SLIDE_DRAG_SENSORS} onDragEnd={saveDroppedSlideOrder}>
 				<ol className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-2 pb-2">
 					{slides.map((slide, index) => (
 						<SlideRailItem

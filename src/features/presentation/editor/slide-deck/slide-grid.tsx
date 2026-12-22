@@ -9,6 +9,7 @@ import { useCurrentSlide } from '../hooks/use-current-slide';
 import { goToSlide } from '../lib/go-to-slide';
 import { addSlideAndGoToIt } from './new-slide';
 import { saveDroppedSlideOrder } from './save-dropped-slide-order';
+import { SLIDE_DRAG_SENSORS } from './slide-drag-sensors';
 import { SlideGridCard } from './slide-grid-card';
 import { presentedNumbers } from './slide-numbers';
 
@@ -53,7 +54,7 @@ export function SlideGrid({ readOnly }: { readOnly: boolean }) {
 					Close
 				</Button>
 			</header>
-			<DragDropProvider onDragEnd={saveDroppedSlideOrder}>
+			<DragDropProvider sensors={SLIDE_DRAG_SENSORS} onDragEnd={saveDroppedSlideOrder}>
 				<ol className="grid min-h-0 flex-1 auto-rows-min grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-3 overflow-y-auto px-6 pb-6">
 					{slides.map((slide, index) => (
 						<SlideGridCard

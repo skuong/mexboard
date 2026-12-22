@@ -21,8 +21,7 @@ type SlideRailItemProps = {
 /** One slide in the rail. Drag it to move it in the deck; press it to go to it. */
 export function SlideRailItem({ slide, index, number, isCurrent, canReorder }: SlideRailItemProps) {
 	const api = usePresentationEditorStore((state) => state.api);
-	// The slide's button is the drag handle, so pressing it still opens the slide.
-	const { ref, handleRef, isDragging } = useSortable({
+	const { ref, isDragging } = useSortable({
 		id: slide.frameId,
 		index,
 		disabled: !canReorder,
@@ -39,7 +38,6 @@ export function SlideRailItem({ slide, index, number, isCurrent, canReorder }: S
 			)}
 		>
 			<button
-				ref={handleRef}
 				type="button"
 				aria-current={isCurrent ? 'true' : undefined}
 				className="flex w-full items-start gap-2 text-left"
