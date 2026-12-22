@@ -10,6 +10,7 @@ import { DARK_THEME_FILTER } from '../lib/dark-theme-filter';
 import type { PreparedShow } from '../lib/prepare-show';
 import { InkLayer } from './ink-layer';
 import { LaserDot } from './laser-dot';
+import { LaserTrail } from './laser-trail';
 import { StageLayers } from './stage-layers';
 
 type StageProps = {
@@ -83,6 +84,7 @@ export function Stage({
 				<div ref={world} className="absolute top-0 left-0 origin-top-left">
 					<StageLayers layers={layers} />
 					{animated && <InkLayer />}
+					{animated && <LaserTrail />}
 					{animated && <LaserDot />}
 				</div>
 			</div>
