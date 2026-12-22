@@ -36,6 +36,16 @@ function toOklch(r: number, g: number, b: number): [number, number, number] {
 	return [L, C, h];
 }
 
+/** The formats a color clip can be copied as. */
+export const COLOR_FORMATS = [
+	{ format: 'hex', label: 'HEX' },
+	{ format: 'hex-no-hash', label: 'HEX (no #)' },
+	{ format: 'rgb', label: 'RGB' },
+	{ format: 'hsl', label: 'HSL' },
+	{ format: 'hwb', label: 'HWB' },
+	{ format: 'oklch', label: 'OKLCH' },
+] as const;
+
 export function convertColor(text: string, format: string): string | null {
 	const c = colord(text);
 	if (!c.isValid()) return null;

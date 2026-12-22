@@ -1,6 +1,7 @@
 import { load } from '@tauri-apps/plugin-store';
 import { useEffect, useMemo, useRef } from 'react';
 import { EmptyState } from '@/components/clipboard-empty-state';
+import { usePreviewPaneShortcuts } from '@/features/clip-preview/hooks/use-preview-pane-shortcuts';
 import { InfiniteScrollSentinelListItem } from '@/features/clipboard/components/infinite-scroll-sentinel-list-item';
 import { SortableClipboardItem } from '@/features/clipboard/components/sortable-clipboard-item';
 import { useClearSelectionOnNewList } from '@/features/clipboard/hooks/use-clear-selection-on-new-list';
@@ -18,6 +19,7 @@ export const ClipboardList = () => {
 	const clipboards = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data]);
 	const clipboardIds = useMemo(() => clipboards.map((clipboard) => clipboard.id), [clipboards]);
 	useClipboardListKeys(listRef, clipboardIds);
+	usePreviewPaneShortcuts(listRef, clipboardIds);
 	useClearSelectionOnNewList(searchQuery);
 
 	useEffect(() => {

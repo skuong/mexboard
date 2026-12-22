@@ -28,6 +28,13 @@ export type HotkeyMeta = {
 export const HOTKEY_META = {
 	cycleTabs: { label: 'Cycle tabs', defaultKey: 'T', group: 'window' },
 	search: { label: 'Focus search', defaultKey: '/', group: 'window' },
+	togglePreview: {
+		label: 'Show or hide preview',
+		defaultKey: 'Mod+Y',
+		group: 'window',
+		description:
+			'Shows the selected clip in full beside the list. Space does the same in the list.',
+	},
 	openClipboardTab: { label: 'Open Clipboard', defaultKey: 'C', group: 'openTab' },
 	openEmojiTab: { label: 'Open Emoji', defaultKey: 'E', group: 'openTab' },
 	openGifTab: { label: 'Open GIFs', defaultKey: 'G', group: 'openTab' },

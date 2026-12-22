@@ -9,6 +9,8 @@ import {
 	ContextMenuItem,
 	ContextMenuTrigger,
 } from '@/components/ui/context-menu';
+import { PreviewButton } from '@/features/clip-preview/components/preview-button';
+import { usePreviewPaneStore } from '@/features/clip-preview/stores/preview-pane-store';
 import { ClipboardItemContent } from '@/features/clipboard/components/clipboard-item-content';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
@@ -42,11 +44,22 @@ export const ClipboardItemCard = memo(function ClipboardItem() {
 			>
 				<CardContent className="relative px-2 select-none">
 					<ClipboardItemContent />
+					<PreviewButton isSelected={isSelected} />
 				</CardContent>
 			</ContextMenuTrigger>
 
 			<ContextMenuContent>
 				<ContextMenuGroup>
+					<ContextMenuItem
+						onClick={() => {
+							useSelectedClipboardItemStore.getState().select(item.id);
+							void usePreviewPaneStore.getState().open();
+						}}
+						className="cursor-pointer"
+					>
+						Preview
+					</ContextMenuItem>
+
 					<ContextMenuItem
 						onClick={async () => {
 							const { status } = await commands.writeClipboardItemToSystemClipboard(item.id);
