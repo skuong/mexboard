@@ -28,7 +28,7 @@ pub fn content_to_paths(content: &str) -> Vec<PathBuf> {
 /// Whether to keep copied files in the history. A GIF that Mexboard put on
 /// the clipboard to paste it is left out.
 pub fn should_record(paths: &[PathBuf]) -> bool {
-    let media_folder = crate::commands::media_download_folder();
+    let media_folder = crate::media::downloads::media_download_folder();
     !paths.iter().all(|path| path.starts_with(&media_folder))
 }
 

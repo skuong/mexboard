@@ -83,10 +83,13 @@ export const commands = {
 	 */
 	getThesvgIconSvg: (slug: string, variant: string) => typedError<string, string>(__TAURI_INVOKE("get_thesvg_icon_svg", { slug, variant })),
 	/**
-	 *  Downloads a media URL to a temporary file (once per URL) and makes a small
-	 *  PNG icon for the drag preview.
+	 *  Downloads a media URL (once per URL) into the user's cache folder and makes
+	 *  a small PNG icon for the drag preview.
+	 * 
+	 *  `file_name` (such as a GIF's slug) names the file that people receive when
+	 *  it is pasted into a chat; without it a generic name is used.
 	 */
-	downloadMediaToTemp: (url: string) => typedError<DraggableMedia, string>(__TAURI_INVOKE("download_media_to_temp", { url })),
+	downloadMedia: (url: string, fileName: string | null) => typedError<DraggableMedia, string>(__TAURI_INVOKE("download_media", { url, fileName })),
 	/**  One page (counting from 1) of KLIPY's trending GIFs. */
 	getTrendingGifs: (page: number) => typedError<GifPage, KlipyError>(__TAURI_INVOKE("get_trending_gifs", { page })),
 	/**  One page (counting from 1) of KLIPY's GIFs matching `query`. */

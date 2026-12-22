@@ -2,7 +2,7 @@ use super::client::{fetch_page, Feed};
 use super::error::KlipyError;
 use super::gif::GifPage;
 use crate::clipboard::ClipboardManager;
-use crate::commands::download_media_to_temp;
+use crate::commands::download_media;
 use crate::utils::simulate_ctrl_v::simulate_ctrl_v;
 use tauri::{AppHandle, Manager, State};
 
@@ -29,7 +29,7 @@ pub async fn paste_gif_to_other_app(
     manager: State<'_, ClipboardManager>,
     app_handle: AppHandle,
 ) -> Result<(), String> {
-    let media = download_media_to_temp(url).await?;
+    let media = download_media(url, None).await?;
     // If the clipboard wasn't updated, pasting would insert whatever was there before.
     manager.write_file(media.file_path.into()).await?;
 

@@ -1,6 +1,6 @@
 import { startDrag } from '@crabnebula/tauri-plugin-drag';
 import { type PointerEvent, useRef } from 'react';
-import { commands } from '@/bindings';
+import { commands, type Gif } from '@/bindings';
 
 /** How far (px) the pointer must move while pressed before it counts as a drag, not a click. */
 const DRAG_DISTANCE = 5;
@@ -12,7 +12,7 @@ const DRAG_DISTANCE = 5;
  * Spread `pointerHandlers` on the element and check `wasDragged()` in its
  * click handler, so releasing after a drag doesn't also paste.
  */
-export function useDragGifOut(fileUrl: string) {
+export function useDragGifOut(gif: Gif) {
 	const pressedAt = useRef<{ x: number; y: number } | null>(null);
 	const dragged = useRef(false);
 
@@ -30,7 +30,7 @@ export function useDragGifOut(fileUrl: string) {
 
 			pressedAt.current = null;
 			dragged.current = true;
-			void dragFileOut(fileUrl);
+			void dragFileOut(gif);
 		},
 		onPointerUp: () => {
 			pressedAt.current = null;
@@ -43,8 +43,8 @@ export function useDragGifOut(fileUrl: string) {
 	return { pointerHandlers, wasDragged: () => dragged.current };
 }
 
-async function dragFileOut(fileUrl: string) {
-	const media = await commands.downloadMediaToTemp(fileUrl);
+async function dragFileOut(gif: Gif) {
+	const media = await commands.downloadMedia(gif.fileUrl, gif.slug);
 	if (media.status === 'error') {
 		console.error('[useDragGifOut] download failed:', media.error);
 		return;
