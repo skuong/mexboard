@@ -9,6 +9,10 @@ import { LIBRARY_RETURN_URL } from '@/features/drawing-library/lib/library-links
 import { PresentationSidebar } from '@/features/presentation/editor/components/presentation-sidebar';
 import { PresentationTopRight } from '@/features/presentation/editor/components/presentation-top-right';
 import { usePresentationEditor } from '@/features/presentation/editor/hooks/use-presentation-editor';
+import {
+	SlideOverlaysOnCanvas,
+	SlideRailBesideCanvas,
+} from '@/features/presentation/editor/slide-deck/slide-deck-chrome';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
 import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-deck-view-store';
 import { useAutosave } from '../hooks/use-autosave';
@@ -66,21 +70,25 @@ export function DrawingWindow() {
 	};
 
 	return (
-		<div className="h-screen w-screen overflow-hidden">
-			<Excalidraw
-				theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
-				excalidrawAPI={setApi}
-				viewModeEnabled={viewingSharedDeck}
-				libraryReturnUrl={LIBRARY_RETURN_URL}
-				renderTopRightUI={renderPresentationTopRight}
-				onPointerDown={closeStartCard}
-			>
-				<MexboardMainMenu />
-				<Footer>
-					<DrawingStatusChip />
-				</Footer>
-				<PresentationSidebar />
-			</Excalidraw>
+		<div className="flex h-screen w-screen overflow-hidden">
+			<SlideRailBesideCanvas />
+			<div className="relative min-w-0 flex-1">
+				<Excalidraw
+					theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
+					excalidrawAPI={setApi}
+					viewModeEnabled={viewingSharedDeck}
+					libraryReturnUrl={LIBRARY_RETURN_URL}
+					renderTopRightUI={renderPresentationTopRight}
+					onPointerDown={closeStartCard}
+				>
+					<MexboardMainMenu />
+					<Footer>
+						<DrawingStatusChip />
+					</Footer>
+					<PresentationSidebar />
+				</Excalidraw>
+				<SlideOverlaysOnCanvas />
+			</div>
 			<StartCardLayer />
 			<SaveBeforeLeavingDialog
 				open={leaveGuard.savePromptOpen}
