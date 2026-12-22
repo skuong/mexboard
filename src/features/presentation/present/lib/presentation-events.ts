@@ -1,5 +1,6 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { BinaryFiles } from '@excalidraw/excalidraw/types';
+import type { SceneRect } from '../../model/deck';
 import type { DeckPosition } from '../../model/deck-position';
 import type { PresentationTimer } from '../../model/presentation-timer';
 
@@ -40,7 +41,16 @@ export type SharedPresentationState = {
 	blackout: boolean;
 	laserOn: boolean;
 	timer: PresentationTimer;
+	/** Lines the presenter drew over the current slide, in scene coordinates. */
+	ink: InkStroke[];
+	/** The part of the slide the presenter zoomed into, or null for the whole slide. */
+	zoom: SceneRect | null;
+	/** True once the presenter moves on past the last click: the room sees the end screen. */
+	ended: boolean;
 };
+
+/** One line drawn with the pen, as points in scene coordinates. */
+export type InkStroke = { points: [number, number][] };
 
 export type StateMessage = { from: string; state: SharedPresentationState };
 
