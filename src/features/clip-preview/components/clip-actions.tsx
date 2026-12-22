@@ -5,8 +5,17 @@ import { Button } from '@/components/ui/button';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 
-/** Copy the clip, or paste it into the app the user came from. Enter pastes too. */
+/** The pane's usual buttons: copy the clip, or paste it. */
 export function ClipActions() {
+	return (
+		<>
+			<CopyClipButton />
+			<PasteClipButton />
+		</>
+	);
+}
+
+export function CopyClipButton() {
 	const item = useClipboardItem();
 	const queryClient = useQueryClient();
 
@@ -16,13 +25,19 @@ export function ClipActions() {
 	};
 
 	return (
-		<>
-			<Button variant="outline" size="sm" onClick={() => void copy()}>
-				<Copy /> Copy
-			</Button>
-			<Button size="sm" onClick={() => void commands.pasteClipboardToOtherApp(item.id)}>
-				Paste <kbd className="text-xs font-normal opacity-70">Enter</kbd>
-			</Button>
-		</>
+		<Button variant="outline" size="sm" onClick={() => void copy()}>
+			<Copy /> Copy
+		</Button>
+	);
+}
+
+/** Pastes the clip into the app the user came from, as Enter does. */
+export function PasteClipButton() {
+	const item = useClipboardItem();
+
+	return (
+		<Button size="sm" onClick={() => void commands.pasteClipboardToOtherApp(item.id)}>
+			Paste <kbd className="text-xs font-normal opacity-70">Enter</kbd>
+		</Button>
 	);
 }
