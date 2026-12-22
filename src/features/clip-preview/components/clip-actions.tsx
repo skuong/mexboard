@@ -37,7 +37,7 @@ export function PasteClipButton() {
 
 	return (
 		<Button size="sm" onClick={() => void commands.pasteClipboardToOtherApp(item.id)}>
-			Paste <kbd className="text-xs font-normal opacity-70">Enter</kbd>
+			Paste <kbd className="font-sans text-xs font-normal opacity-70">Enter</kbd>
 		</Button>
 	);
 }

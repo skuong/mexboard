@@ -42,7 +42,7 @@ export const ClipboardItemCard = memo(function ClipboardItem() {
 					/>
 				}
 			>
-				<CardContent className="relative px-2 select-none">
+				<CardContent className="relative px-2 select-none group-data-selected:pr-10">
 					<ClipboardItemContent />
 					<PreviewButton isSelected={isSelected} />
 				</CardContent>

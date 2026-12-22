@@ -23,7 +23,7 @@ export function LinkClipPreview() {
 	return (
 		<PreviewFrame
 			icon={isVideo ? CirclePlay : Link}
-			title={`${isVideo ? 'Video link' : 'Link'} · ${link.site}`}
+			title={`${isVideo ? 'Video link' : 'Link'} · ${link.site.replace(/^www\./, '')}`}
 			facts={
 				<>
 					{link.youtubeVideoId && <Fact value={link.youtubeVideoId} label="video" />}
@@ -41,20 +41,23 @@ export function LinkClipPreview() {
 		>
 			{link.looksLikeSignIn && <SignInLinkWarning />}
 			<LinkDetails link={link} showsSecrets={showsSecrets} />
-			<div className="mt-5">
-				<LinkPreviewPanel address={address} link={link} />
-			</div>
+			{link.hiddenCount > 0 && (
+				<Button
+					variant="outline"
+					size="sm"
+					className="mt-3"
+					onClick={() => setShowsSecrets(!showsSecrets)}
+				>
+					{showsSecrets ? <EyeOff /> : <Eye />} {showsSecrets ? 'Hide secrets' : 'Show full link'}
+				</Button>
+			)}
 			{showsSecrets && (
-				<p className="mt-4 rounded-lg bg-muted p-3 font-mono text-xs break-all select-text">
+				<p className="mt-3 rounded-lg bg-muted p-3 font-mono text-xs break-all select-text">
 					{address}
 				</p>
 			)}
-			<div className="mt-4 flex flex-wrap gap-2">
-				{link.hiddenCount > 0 && (
-					<Button variant="outline" size="sm" onClick={() => setShowsSecrets(!showsSecrets)}>
-						{showsSecrets ? <EyeOff /> : <Eye />} {showsSecrets ? 'Hide secrets' : 'Show full link'}
-					</Button>
-				)}
+			<div className="mt-5">
+				<LinkPreviewPanel address={address} link={link} />
 			</div>
 		</PreviewFrame>
 	);
