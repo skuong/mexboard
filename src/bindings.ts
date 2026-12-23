@@ -103,6 +103,8 @@ export const commands = {
 	pasteGifToOtherApp: (gif: Gif) => typedError<null, string>(__TAURI_INVOKE("paste_gif_to_other_app", { gif })),
 	/**  Registers `accelerator` as the system-wide shortcut for `action`. */
 	setGlobalShortcut: (action: GlobalShortcutAction, accelerator: string) => typedError<null, string>(__TAURI_INVOKE("set_global_shortcut", { action, accelerator })),
+	/**  Whether the system-wide shortcut for `action` works, and who owns it. */
+	getGlobalShortcutStatus: (action: GlobalShortcutAction) => __TAURI_INVOKE<GlobalShortcutStatus>("get_global_shortcut_status", { action }),
 	getPastePermission: () => __TAURI_INVOKE<PastePermission>("get_paste_permission"),
 	/**  Asks for the permission and opens the settings page where it's granted. */
 	openPastePermissionSettings: () => typedError<null, string>(__TAURI_INVOKE("open_paste_permission_settings")),
@@ -632,6 +634,18 @@ export type GlobalShortcutAction =
 /**  Pastes the next older history item, starting from the newest. */
 "pasteHistoryInOrder";
 
+export type GlobalShortcutStatus = {
+	owner: ShortcutOwner,
+	/**  The keys Mexboard registers, when it is the owner. */
+	keys: string | null,
+	/**  Whether the system took the keys. Always false when the desktop owns them. */
+	isRegistered: boolean,
+	/**  The command the desktop's shortcut should run, when it is the owner. */
+	desktopCommand: string | null,
+	/**  The day, as YYYY-MM-DD, the shortcut last reached Mexboard. */
+	lastUsedOn: string | null,
+};
+
 export type IncomingStatus = 
 /**  Waiting for the user to download or decline it. */
 "offered" | "downloading" | "received" | "failed" | 
@@ -873,6 +887,13 @@ export type ShareRole = "owner" |
 "copy" | 
 /**  Open and present. */
 "view";
+
+/**  Who turns the keys into a Mexboard action. */
+export type ShortcutOwner = 
+/**  Mexboard registers the keys with the system itself. */
+"mexboard" | 
+/**  The desktop's keyboard settings run a Mexboard command (Wayland). */
+"desktop";
 
 export type SlideChange = "created" | "updated" | "unchanged";
 

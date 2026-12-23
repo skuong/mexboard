@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use tauri::{AppHandle, Manager};
 
 use super::cosmic_actions_list::{with_send_action, without_send_action, ActionsListError};
-use crate::utils::launcher_path::launcher_path;
+use crate::utils::launcher_path::launcher_command;
 
 /// COSMIC Files' config, under the user's config folder.
 const FILES_CONFIG_FOLDER: &str = "cosmic/com.system76.CosmicFiles";
@@ -26,8 +26,8 @@ pub fn add_send_action(app: &AppHandle) -> Result<(), String> {
     let Some(files_config) = files_config_folder(app) else {
         return Ok(());
     };
-    let launcher = launcher_path(app).map_err(|error| error.to_string())?;
-    let command = format!("{} send %F", shell_quoted(&launcher));
+    let launcher = launcher_command(app).map_err(|error| error.to_string())?;
+    let command = format!("{launcher} send %F");
     update_actions(app, &files_config, |list| with_send_action(list, &command))
 }
 
@@ -82,39 +82,4 @@ fn back_up(app: &AppHandle, list: &str) -> Result<(), String> {
     fs::create_dir_all(&folder)
         .and_then(|()| fs::write(folder.join(BACKUP_FILE), list))
         .map_err(|error| format!("Can't back up COSMIC Files' context actions: {error}"))
-}
-
-/// COSMIC Files splits each step into arguments the way a POSIX shell does.
-fn shell_quoted(path: &Path) -> String {
-    let path = path.to_string_lossy();
-    let is_plain = path
-        .chars()
-        .all(|c| c.is_ascii_alphanumeric() || "/._-+".contains(c));
-    if is_plain {
-        path.into_owned()
-    } else {
-        format!("'{}'", path.replace('\'', r"'\''"))
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::shell_quoted;
-    use std::path::Path;
-
-    #[test]
-    fn leaves_a_plain_path_bare() {
-        assert_eq!(
-            shell_quoted(Path::new("/usr/bin/mexboard")),
-            "/usr/bin/mexboard"
-        );
-    }
-
-    #[test]
-    fn quotes_a_path_with_spaces_and_quotes() {
-        assert_eq!(
-            shell_quoted(Path::new("/home/me/Bob's Apps/Mexboard.AppImage")),
-            r"'/home/me/Bob'\''s Apps/Mexboard.AppImage'"
-        );
-    }
 }

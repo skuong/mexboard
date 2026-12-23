@@ -25,13 +25,15 @@ You can add the command to your system keymap.
 
 Example:
 
-- Super + v: mexboard show --tab=clipboards. Then you can open Mexboard window using Super + v.
+- Super + v: `mexboard show --from-shortcut`. Then you can open Mexboard window using Super + v.
+
+`--from-shortcut` tells Mexboard that a shortcut ran the command, so Settings > Shortcuts can show that the shortcut works. On Wayland, Mexboard also uses the desktop's activation token so its window gets focus.
 
 Details for **Pop OS 24.04**:
 Navigate to `Settings` > `Input devices` > `Keyboard` > `Keyboard shortcuts` > `Custom`, then click `Add shortcut`:
 
 - Shortcut name: `Mexboard` (or whatever you like)
-- Command: `mexboard show --tab=clipboards`
+- Command: `mexboard show --from-shortcut`
 - Shortcut: `Super + v` (make sure there's no conflict)
 
 ### Windows
@@ -60,7 +62,7 @@ Details for **PowerToys**:
 Press `Ctrl + Alt + V` (`Control + Option + V` on macOS) to paste your newest clipboard item into the app you're in. Each further press pastes the next older item. It starts again from the newest when you copy something new, open Mexboard, or wait 10 seconds. Secret items are skipped. You can change the shortcut in Preferences > Keyboard.
 
 - **macOS:** Mexboard needs Accessibility permission (System Settings > Privacy & Security > Accessibility) to paste. Preferences shows a button to open that page when it's missing.
-- **Linux on Wayland (COSMIC, GNOME, KDE...):** apps can't register shortcuts that work everywhere, so add a custom shortcut in your desktop's keyboard settings with the command `mexboard paste-next`, the same way as `mexboard show` above.
+- **Linux on Wayland (COSMIC, GNOME, KDE...):** apps can't register shortcuts that work everywhere, so add a custom shortcut in your desktop's keyboard settings with the command `mexboard paste-next --from-shortcut`, the same way as `mexboard show` above.
 - **Windows and Linux on X11:** if you keep holding the shortcut's keys, Mexboard pastes when you let go of them.
 
 ## 🤝 Contributing
