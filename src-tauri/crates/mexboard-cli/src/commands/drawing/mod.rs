@@ -2,6 +2,7 @@
 
 mod list;
 mod open;
+mod rename;
 mod render;
 mod show;
 
@@ -26,6 +27,8 @@ pub enum DrawingCommand {
     Open(OneDrawing),
     /// Save a PNG of a drawing or one of its slides
     Render(render::RenderArgs),
+    /// Give a drawing a new name
+    Rename(rename::RenameArgs),
 }
 
 #[derive(Debug, Args)]
@@ -40,5 +43,6 @@ pub fn run(command: DrawingCommand, context: &Context) -> CliResult<()> {
         DrawingCommand::Show(args) => show::run(&args, context),
         DrawingCommand::Open(one) => open::open(&one.drawing, context),
         DrawingCommand::Render(args) => render::run(&args, context),
+        DrawingCommand::Rename(args) => rename::run(&args, context),
     }
 }

@@ -2,21 +2,23 @@
 
 use mexboard_protocol::methods::drawing::{GetDrawing, ListDrawings, OpenDrawing};
 use mexboard_protocol::methods::drawing_changes::{ApplyOutline, UpdateSlide};
+use mexboard_protocol::methods::drawing_rename::RenameDrawing;
 use mexboard_protocol::methods::drawing_render::RenderDrawing;
 use mexboard_protocol::{ErrorCode, Method, ResponseError};
 use serde_json::Value;
 use tauri::AppHandle;
 
-use super::handlers::drawings;
+use super::handlers::{drawing_names, drawings};
 use super::router::{parse, reply};
 
-const METHODS: [&str; 6] = [
+const METHODS: [&str; 7] = [
     ListDrawings::NAME,
     GetDrawing::NAME,
     ApplyOutline::NAME,
     UpdateSlide::NAME,
     RenderDrawing::NAME,
     OpenDrawing::NAME,
+    RenameDrawing::NAME,
 ];
 
 pub fn handles(method: &str) -> bool {
@@ -44,6 +46,9 @@ pub async fn dispatch(
         }
         OpenDrawing::NAME => {
             reply::<OpenDrawing>(drawings::open(app, parse::<OpenDrawing>(params)?).await?)
+        }
+        RenameDrawing::NAME => {
+            reply::<RenameDrawing>(drawing_names::rename(app, parse::<RenameDrawing>(params)?)?)
         }
         other => Err(ResponseError::new(
             ErrorCode::UnknownMethod,

@@ -14,6 +14,7 @@ mod server;
 mod tools_app;
 mod tools_clip_changes;
 mod tools_clip_reads;
+mod tools_drawing_names;
 mod tools_drawings;
 mod tools_settings;
 mod tools_slides;

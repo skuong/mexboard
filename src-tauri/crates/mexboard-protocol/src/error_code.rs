@@ -24,6 +24,8 @@ pub enum ErrorCode {
     SlideNotFound,
     /// The drawing changed after the revision the client read.
     DrawingChanged,
+    /// Another drawing already has the name.
+    DrawingNameTaken,
     /// A Mermaid diagram couldn't be read.
     DiagramNotUnderstood,
     InvalidSettingValue,
@@ -67,7 +69,7 @@ impl ErrorCode {
             Self::ProtocolMismatch => 4,
             Self::NeedsConfirmation | Self::NeedsTerminal => 5,
             Self::AgentsTurnedOff | Self::SecretHidden | Self::NotAllowedForAgents => 5,
-            Self::ShortcutUnavailable | Self::DrawingChanged => 6,
+            Self::ShortcutUnavailable | Self::DrawingChanged | Self::DrawingNameTaken => 6,
             Self::InvalidSettingValue | Self::DiagramNotUnderstood => 2,
             Self::ClipboardFailed | Self::Internal => 1,
         }
