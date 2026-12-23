@@ -1,5 +1,6 @@
 import { Excalidraw, Footer } from '@excalidraw/excalidraw';
 import '@excalidraw/excalidraw/index.css';
+import './drawing-window.css';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { useTheme } from 'next-themes';
 import { useCallback, useState } from 'react';

@@ -12,6 +12,7 @@ import { usePresentationEditorStore } from '../../stores/presentation-editor-sto
 import { useCurrentSlide } from '../hooks/use-current-slide';
 import { usePresentShortcuts } from '../hooks/use-present-shortcuts';
 import { startPresentation, startRehearsal } from '../lib/start-presentation';
+import { TopBarLabel } from './top-bar-label';
 
 /** Present from the first slide, or open the menu to start from this slide or rehearse. */
 export function PresentButton() {
@@ -34,7 +35,7 @@ export function PresentButton() {
 				onClick={() => void startPresentation(api)}
 			>
 				<Play data-icon="inline-start" />
-				Present
+				<TopBarLabel>Present</TopBarLabel>
 			</Button>
 			<DropdownMenu>
 				<DropdownMenuTrigger
