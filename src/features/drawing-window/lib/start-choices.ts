@@ -4,8 +4,9 @@ import type { BinaryFiles, ExcalidrawImperativeAPI } from '@excalidraw/excalidra
 import { commands } from '@/bindings';
 import { mermaidDiagram } from '@/features/agent-drawing/lib/outline/mermaid-diagram';
 import { addSlide } from '@/features/presentation/editor/lib/add-slide';
-import { focusSlide } from '@/features/presentation/editor/lib/focus-slide';
+import { goToSlide } from '@/features/presentation/editor/lib/go-to-slide';
 import { PRESENTATION_SIDEBAR_NAME } from '@/features/presentation/editor/lib/sidebar-name';
+import { whenCanvasSettles } from '@/features/presentation/editor/lib/when-canvas-settles';
 import type { SceneRect } from '@/features/presentation/model/deck';
 import { looksLikeMermaid } from './mermaid-text';
 
@@ -24,7 +25,7 @@ export async function applyStartChoice(api: ExcalidrawImperativeAPI, choice: Sta
 function startDeck(api: ExcalidrawImperativeAPI) {
 	const frameId = addSlide(api, []);
 	api.toggleSidebar({ name: PRESENTATION_SIDEBAR_NAME, force: true });
-	focusSlide(api, frameId);
+	whenCanvasSettles(api, () => goToSlide(api, frameId));
 }
 
 async function placeClipboard(api: ExcalidrawImperativeAPI) {

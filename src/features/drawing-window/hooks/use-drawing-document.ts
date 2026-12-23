@@ -3,6 +3,9 @@ import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { useCallback, useRef, useState } from 'react';
 import { commands } from '@/bindings';
+import { goToSlide } from '@/features/presentation/editor/lib/go-to-slide';
+import { whenCanvasSettles } from '@/features/presentation/editor/lib/when-canvas-settles';
+import { buildDeck } from '@/features/presentation/model/deck';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
 import { applySceneDocument } from '@/features/shared-decks/lib/apply-scene-document';
 import { openSharedDeckInEditor } from '@/features/shared-decks/lib/open-shared-deck-in-editor';
@@ -79,6 +82,9 @@ export function useDrawingDocument(api: ExcalidrawImperativeAPI | null) {
 				api.history.clear();
 				markClean(fileName);
 				useDrawingWindowStore.getState().setStartCardOpen(fileName === null);
+				// A deck opens on its first slide.
+				const [firstSlide] = buildDeck(api.getSceneElements());
+				if (firstSlide) whenCanvasSettles(api, () => goToSlide(api, firstSlide.frameId));
 			} catch (loadError) {
 				setError(errorMessage(loadError));
 			}

@@ -25,14 +25,21 @@ export function canvasOffsetsFrom(edges: PanelEdges): CanvasOffsets {
 	};
 }
 
-/** Measures Excalidraw's toolbar, left menu and docked sidebar in the page. */
+/**
+ * Measures Excalidraw's toolbar, left menu and docked sidebar, from the
+ * canvas's own corner, since the slide rail can sit left of the canvas.
+ */
 export function measureCanvasOffsets(canvasWidth: number): CanvasOffsets {
+	const canvas = document.querySelector('.excalidraw')?.getBoundingClientRect();
 	const rectOf = (selector: string) =>
 		document.querySelector(`.excalidraw ${selector}`)?.getBoundingClientRect();
+	const fromLeft = (x: number | undefined) =>
+		x === undefined ? undefined : x - (canvas?.left ?? 0);
+	const fromTop = (y: number | undefined) => (y === undefined ? undefined : y - (canvas?.top ?? 0));
 	return canvasOffsetsFrom({
 		canvasWidth,
-		toolbarBottom: rectOf('.App-toolbar')?.bottom,
-		sidebarLeft: rectOf('.sidebar')?.left,
-		leftMenuRight: rectOf('.App-menu__left')?.right,
+		toolbarBottom: fromTop(rectOf('.App-toolbar')?.bottom),
+		sidebarLeft: fromLeft(rectOf('.sidebar')?.left),
+		leftMenuRight: fromLeft(rectOf('.App-menu__left')?.right),
 	});
 }

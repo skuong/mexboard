@@ -4,7 +4,7 @@ import type { DeckSlide } from '../../model/deck';
 import { newSlideRect } from '../../model/new-slide-rect';
 import { withSlideSettings } from '../../model/slide-settings';
 
-/** Adds an empty frame after the last slide, selects it and brings it into view. */
+/** Adds an empty frame after the last slide and returns its id, for goToSlide to show. */
 export function addSlide(api: ExcalidrawImperativeAPI, slides: readonly DeckSlide[]) {
 	const rect = newSlideRect(slides[slides.length - 1]?.rect);
 	const hasSavedOrder = slides.some((slide) => slide.settings.order !== null);
@@ -20,9 +20,7 @@ export function addSlide(api: ExcalidrawImperativeAPI, slides: readonly DeckSlid
 	]);
 	api.updateScene({
 		elements: [...api.getSceneElementsIncludingDeleted(), frame],
-		appState: { selectedElementIds: { [frame.id]: true } },
 		captureUpdate: CaptureUpdateAction.IMMEDIATELY,
 	});
-	api.scrollToContent(frame, { fitToContent: true, animate: true });
 	return frame.id;
 }
