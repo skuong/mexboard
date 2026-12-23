@@ -103,6 +103,8 @@ export const commands = {
 	setGlobalShortcut: (action: GlobalShortcutAction, accelerator: string) => typedError<null, string>(__TAURI_INVOKE("set_global_shortcut", { action, accelerator })),
 	/**  Whether the system-wide shortcut for `action` works, and who owns it. */
 	getGlobalShortcutStatus: (action: GlobalShortcutAction) => __TAURI_INVOKE<GlobalShortcutStatus>("get_global_shortcut_status", { action }),
+	/**  Starts or ends the check, from the first-run setup. */
+	setShortcutPressCheck: (isChecking: boolean) => __TAURI_INVOKE<void>("set_shortcut_press_check", { isChecking }),
 	/**
 	 *  Adds a shortcut for `action` to the desktop's own keyboard settings, with
 	 *  these keys, such as `Meta+V`. With `take_keys`, a desktop shortcut that
