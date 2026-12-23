@@ -5,6 +5,7 @@ use tauri::AppHandle;
 
 use super::{is_registered, load_accelerator, presses, GlobalShortcutAction};
 use crate::commands::is_wayland_session;
+use crate::desktop_shortcuts::{self, DesktopShortcutSetup};
 
 /// Who turns the keys into a Mexboard action.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, specta::Type)]
@@ -20,7 +21,9 @@ pub enum ShortcutOwner {
 #[serde(rename_all = "camelCase")]
 pub struct GlobalShortcutStatus {
     pub owner: ShortcutOwner,
-    /// The keys Mexboard registers, when it is the owner.
+    /// How the desktop's shortcut gets set up, when the desktop is the owner.
+    pub desktop_setup: Option<DesktopShortcutSetup>,
+    /// The keys, when Mexboard registers them or can read them from the desktop.
     pub keys: Option<String>,
     /// Whether the system took the keys. Always false when the desktop owns them.
     pub is_registered: bool,
@@ -35,7 +38,8 @@ pub fn status(app: &AppHandle, action: GlobalShortcutAction) -> GlobalShortcutSt
     if is_wayland_session() {
         return GlobalShortcutStatus {
             owner: ShortcutOwner::Desktop,
-            keys: None,
+            desktop_setup: Some(desktop_shortcuts::setup()),
+            keys: desktop_shortcuts::keys(action),
             is_registered: false,
             desktop_command: Some(desktop_command(app, action)),
             last_used_on,
@@ -43,6 +47,7 @@ pub fn status(app: &AppHandle, action: GlobalShortcutAction) -> GlobalShortcutSt
     }
     GlobalShortcutStatus {
         owner: ShortcutOwner::Mexboard,
+        desktop_setup: None,
         keys: Some(load_accelerator(app, action)),
         is_registered: is_registered(app, action),
         desktop_command: None,
@@ -53,11 +58,7 @@ pub fn status(app: &AppHandle, action: GlobalShortcutAction) -> GlobalShortcutSt
 /// The command for the desktop's shortcut. `--from-shortcut` tells Mexboard
 /// that a shortcut ran it, so it can count the press.
 pub fn desktop_command(app: &AppHandle, action: GlobalShortcutAction) -> String {
-    let subcommand = match action {
-        GlobalShortcutAction::ToggleWindowVisibility => "show",
-        GlobalShortcutAction::PasteHistoryInOrder => "paste-next",
-    };
-    format!("{} {subcommand} --from-shortcut", launcher(app))
+    format!("{} {} --from-shortcut", launcher(app), action.subcommand())
 }
 
 #[cfg(target_os = "linux")]
