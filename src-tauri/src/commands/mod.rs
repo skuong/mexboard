@@ -18,6 +18,7 @@ use crate::clipboard::copied_file_details::*;
 use crate::clipboard::paste_clipboard_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
+use crate::desktop_shortcuts::commands::*;
 use crate::devices::*;
 use crate::downloads::commands::*;
 use crate::drawing_jobs::commands::*;
@@ -77,6 +78,8 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             paste_gif_to_other_app,
             set_global_shortcut,
             get_global_shortcut_status,
+            add_desktop_shortcut,
+            remove_desktop_shortcut,
             get_paste_permission,
             open_paste_permission_settings,
             get_session_token,
