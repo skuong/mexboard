@@ -5,19 +5,20 @@ import { Button } from '@/components/ui/button';
 import { ManualShortcutSteps } from '@/features/first-run/components/manual-shortcut-steps';
 import { PressStatus } from '@/features/first-run/components/press-status';
 import { RecordKeysButton } from '@/features/hotkey/components/record-keys-button';
+import { TakeKeysOffer } from '@/features/hotkey/components/take-keys-offer';
 import { useAddDesktopShortcut } from '@/features/hotkey/hooks/use-add-desktop-shortcut';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
+import type { DesktopShortcutPage } from '@/features/hotkey/lib/desktop-shortcut-pages';
 
-const COSMIC_SHORTCUTS_PAGE =
-	'Settings \u203a Input devices \u203a Keyboard \u203a Keyboard shortcuts \u203a Custom shortcuts';
-
-/** On COSMIC, Mexboard adds the shortcut to COSMIC's own settings when the user asks. */
-export function CosmicShortcutSetup({
+/** On COSMIC and older GNOME, Mexboard adds the shortcut to the desktop's settings when asked. */
+export function AddToDesktopSetup({
 	action,
 	status,
+	page,
 }: {
 	action: GlobalShortcutAction;
 	status: GlobalShortcutStatus;
+	page: DesktopShortcutPage;
 }) {
 	const formatForDisplay = useFormatForDisplay();
 	const { hotkeys } = useHotkeysConfig();
@@ -27,12 +28,16 @@ export function CosmicShortcutSetup({
 	const suggestedKeys = hotkeys[action];
 
 	const add = (keys: HotkeyChord) => addShortcut.mutate({ action, keys });
+	const takeKeysAndAdd = () => {
+		const refusedKeys = addShortcut.variables?.keys;
+		if (refusedKeys) addShortcut.mutate({ action, keys: refusedKeys, takeKeys: true });
+	};
 
 	if (addedKeys) {
 		return (
 			<div className="flex flex-col gap-3">
 				<p className="text-sm text-muted-foreground">
-					COSMIC runs Mexboard when you press <b>{formatForDisplay(addedKeys)}</b>.
+					{page.desktopName} runs Mexboard when you press <b>{formatForDisplay(addedKeys)}</b>.
 				</p>
 				<PressStatus action={action} keys={formatForDisplay(addedKeys)} />
 				<RecordKeysButton label="Use other keys" onRecord={add} />
@@ -45,11 +50,7 @@ export function CosmicShortcutSetup({
 			<Button onClick={() => add(suggestedKeys)} disabled={addShortcut.isPending}>
 				Add {formatForDisplay(suggestedKeys)} for me
 			</Button>
-			{addShortcut.error && (
-				<p role="alert" className="text-xs text-destructive">
-					{addShortcut.error.message}
-				</p>
-			)}
+			<TakeKeysOffer error={addShortcut.error} onTakeKeys={takeKeysAndAdd} />
 			<div className="flex justify-between">
 				<RecordKeysButton label="Use other keys" onRecord={add} />
 				<Button variant="ghost" size="sm" onClick={() => setIsDoingItThemselves((is) => !is)}>
@@ -57,7 +58,7 @@ export function CosmicShortcutSetup({
 				</Button>
 			</div>
 			{isDoingItThemselves && status.desktopCommand && (
-				<ManualShortcutSteps command={status.desktopCommand} settingsPath={COSMIC_SHORTCUTS_PAGE} />
+				<ManualShortcutSteps command={status.desktopCommand} settingsPath={page.settingsPath} />
 			)}
 		</div>
 	);
