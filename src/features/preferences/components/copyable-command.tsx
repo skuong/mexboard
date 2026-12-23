@@ -18,7 +18,7 @@ export function CopyableCommand({ command }: { command: string }) {
 
 	return (
 		<div className="flex items-center gap-2 rounded-xl bg-muted py-1 pr-1 pl-2.5">
-			<code className="min-w-0 flex-1 truncate text-xs">{command}</code>
+			<code className="min-w-0 flex-1 break-all text-xs">{command}</code>
 			<Button variant="outline" size="xs" onClick={copy} className="cursor-pointer">
 				{isCopied ? <Check className="size-3" /> : <Copy className="size-3" />}
 				{isCopied ? 'Copied' : 'Copy'}
