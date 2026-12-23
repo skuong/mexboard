@@ -82,6 +82,8 @@ wayland-client = "0.31"
 wayland-protocols = { version = "0.32", features = ["client", "staging"] }
 wl-clipboard-rs = "0.9"
 wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+# Reads and writes COSMIC Files' context actions (file_manager_menus).
+ron = "0.12"
 zbus-secret-service-keyring-store = { version = "1", features = ["crypto-rust"] }
 
 [target.'cfg(target_os = "windows")'.dependencies]

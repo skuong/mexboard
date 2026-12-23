@@ -204,6 +204,14 @@ export const commands = {
 	listFileTransfers: () => __TAURI_INVOKE<FileTransfers>("list_file_transfers"),
 	/**  Seals and uploads files for the chosen devices. Returns the transfer's id. */
 	sendFilesToDevices: (paths: string[], toDeviceIds: string[]) => typedError<string, string>(__TAURI_INVOKE("send_files_to_devices", { paths, toDeviceIds })),
+	/**
+	 *  Files another program asked to send, such as a file manager's
+	 *  "Send to device" menu, for the Send dialog. Each is handed over once.
+	 */
+	takeSendRequests: () => __TAURI_INVOKE<string[]>("take_send_requests"),
+	fileManagerMenuIsOn: () => __TAURI_INVOKE<boolean>("file_manager_menu_is_on"),
+	/**  Adds "Send to device" to file managers' menus, or takes it out. */
+	setFileManagerMenu: (isOn: boolean) => typedError<null, string>(__TAURI_INVOKE("set_file_manager_menu", { isOn })),
 	downloadOfferedFiles: (id: string) => typedError<null, string>(__TAURI_INVOKE("download_offered_files", { id })),
 	/**
 	 *  "Not now": the sender is told, and the server deletes the files once no

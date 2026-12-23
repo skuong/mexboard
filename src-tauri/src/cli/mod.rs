@@ -1,11 +1,18 @@
+mod files_to_send;
+
+use std::path::Path;
+
 use tauri_plugin_cli::CliExt;
 use url::Url;
 
 pub const DEEP_LINK_SCHEME: &str = "mexboard";
 
+/// Runs what Mexboard was started with, or what a second `mexboard` passed
+/// on. `cwd` is the folder that command ran in.
 pub fn handle_cli_args<R: tauri::Runtime>(
     manager: &impl tauri::Manager<R>,
     args: Option<Vec<String>>,
+    cwd: &Path,
 ) {
     if args.as_deref().is_some_and(contains_deep_link_arg) {
         // Deep links are handled by the deep-link plugin. Don't log the
@@ -29,12 +36,11 @@ pub fn handle_cli_args<R: tauri::Runtime>(
         }
     };
 
-    match matches
-        .subcommand
-        .as_ref()
-        .map(|subcommand| subcommand.name.as_str())
-    {
-        Some("show") => {
+    let Some(subcommand) = matches.subcommand.as_deref() else {
+        return;
+    };
+    match subcommand.name.as_str() {
+        "show" => {
             if let Some(window) = manager.get_webview_window("main") {
                 window.show().ok();
                 window.set_focus().ok();
@@ -43,10 +49,15 @@ pub fn handle_cli_args<R: tauri::Runtime>(
         // `mexboard paste-next` is meant for a desktop keyboard shortcut. If
         // it started Mexboard, the history isn't loaded yet and nothing should
         // be pasted.
-        Some("paste-next") if is_first_launch => {
+        "paste-next" if is_first_launch => {
             log::info!("Mexboard started by paste-next; pasting starts with the next press");
         }
-        Some("paste-next") => crate::paste_sequence::press(manager.app_handle()),
+        "paste-next" => crate::paste_sequence::press(manager.app_handle()),
+        // The window waits for these files if it hasn't loaded yet.
+        "send" => crate::file_transfers::request_send(
+            manager.app_handle(),
+            files_to_send::files_to_send(subcommand, cwd),
+        ),
         _ => {}
     }
 }

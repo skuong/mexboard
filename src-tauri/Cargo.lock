@@ -3633,6 +3633,7 @@ dependencies = [
  "objc2-app-kit",
  "os_info",
  "reqwest 0.12.28",
+ "ron",
  "rusqlite",
  "serde",
  "serde_json",
@@ -5496,6 +5497,19 @@ dependencies = [
  "quote",
  "serde_json",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "ron"
+version = "0.12.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "97b3fe97c18ff24299ea56f802c5693eb34266fb0bc8317f4e101debc8a3ceaf"
+dependencies = [
+ "bitflags 2.11.1",
+ "serde",
+ "serde_derive",
+ "typeid",
+ "unicode-ident",
 ]
 
 [[package]]

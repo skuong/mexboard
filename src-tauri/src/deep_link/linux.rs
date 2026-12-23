@@ -4,9 +4,11 @@
 //! path in `Exec`. `xdg-open` keeps those quotes on desktops it doesn't know,
 //! such as COSMIC, and then opens the link in the browser.
 
-use std::{fs, path::PathBuf, process::Command};
+use std::{fs, process::Command};
 
 use tauri::{AppHandle, Manager};
+
+use crate::utils::launcher_path::launcher_path;
 
 pub fn register(app: &AppHandle, scheme: &str) -> Result<(), Box<dyn std::error::Error>> {
     let current_exe = tauri::utils::platform::current_exe()?;
@@ -18,7 +20,7 @@ pub fn register(app: &AppHandle, scheme: &str) -> Result<(), Box<dyn std::error:
             .unwrap_or_default()
             .to_string_lossy()
     );
-    let exe = app.env().appimage.map(PathBuf::from).unwrap_or(current_exe);
+    let exe = launcher_path(app)?;
 
     let name = app
         .config()
