@@ -1,10 +1,12 @@
 import { useHotkey } from '@tanstack/react-hotkeys';
 import { useDebouncer } from '@tanstack/react-pacer';
 import { type ComponentProps, type KeyboardEvent, useCallback, useRef } from 'react';
+import { commands } from '@/bindings';
 import { ClipboardFilterMenu } from '@/components/clipboard-filter-menu';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { useClearSearchWhenWindowHides } from '@/features/clipboard/hooks/use-clear-search-when-window-hides';
 import { useClipboardSearchQueryStore } from '@/features/clipboard/stores/clipboard-search-query-store';
+import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
 import { pasteTopSearchMatch } from '@/features/clipboard/utils/paste-top-search-match';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { cn } from '@/utils/cn';
@@ -37,7 +39,9 @@ export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 		if (event.nativeEvent.isComposing) return;
 		if (event.key === 'Enter') {
 			event.preventDefault();
-			pasteTopSearchMatch(typedQuery);
+			const { selectedId } = useSelectedClipboardItemStore.getState();
+			if (selectedId === null) pasteTopSearchMatch(typedQuery);
+			else void commands.pasteClipboardToOtherApp(selectedId);
 		}
 		if (event.key === 'Escape' && typedQuery) {
 			event.preventDefault();
@@ -56,6 +60,7 @@ export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 					value={typedQuery}
 					onChange={(event) => changeQuery(event.target.value)}
 					onKeyDown={handleKeyDown}
+					data-clipboard-search=""
 				/>
 
 				<InputGroupAddon align="inline-end">

@@ -16,6 +16,7 @@ mod file_manager_menus;
 mod file_transfers;
 mod icons;
 mod klipy;
+mod link_preview;
 mod media;
 mod paste_sequence;
 mod public_decks;

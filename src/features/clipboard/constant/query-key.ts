@@ -1,5 +1,9 @@
 export const QUERY_KEY = {
 	CLIPBOARDS: 'clipboards',
+	CLIPBOARD_ITEM: 'clipboard-item',
+	COPIED_FILE_DETAILS: 'copied-file-details',
+	LINK_PREVIEW: 'link-preview',
+	ALWAYS_LOAD_PREVIEW_SITES: 'always-load-preview-sites',
 	HOTKEYS: 'hotkeys',
 	PASTE_PERMISSION: 'paste-permission',
 	USER_DEVICES: 'user-devices',

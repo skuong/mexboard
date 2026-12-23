@@ -1,6 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
-import { platform } from '@tauri-apps/plugin-os';
 import { Ellipsis, FilePlus2, LineSquiggle, Pencil, Search, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { commands, type DrawingFile } from '@/bindings';
@@ -26,6 +25,7 @@ import { DrawingListToggle } from '@/features/shared-decks/components/drawing-li
 import { ReceivedDecksList } from '@/features/shared-decks/components/received-decks-list';
 import { useDrawingListViewStore } from '@/features/shared-decks/stores/drawing-list-view-store';
 import { cn } from '@/lib/utils';
+import { imageProtocolUrl } from '@/utils/image-protocol-url';
 
 const displayName = (fileName: string) => fileName.replace(/\.excalidraw$/i, '');
 
@@ -292,9 +292,7 @@ export function DrawingTabsContent() {
 }
 
 function drawingPreviewUrl(drawing: DrawingFile) {
-	const base = platform() === 'windows' ? 'http://image.localhost' : 'image://localhost';
-	const query = new URLSearchParams({ name: drawing.fileName, v: drawing.modifiedAt });
-	return `${base}/drawing?${query}`;
+	return imageProtocolUrl('/drawing', { name: drawing.fileName, v: drawing.modifiedAt });
 }
 
 /** 16:9 preview from the image protocol, or a placeholder if the drawing has none yet. */
