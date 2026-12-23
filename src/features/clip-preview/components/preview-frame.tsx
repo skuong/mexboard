@@ -2,6 +2,7 @@ import { ArrowLeft, type LucideIcon, X } from 'lucide-react';
 import type { PropsWithChildren, ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { ClipActions } from '@/features/clip-preview/components/clip-actions';
+import { usePreviewLayout } from '@/features/clip-preview/hooks/use-preview-layout';
 import { usePreviewPaneStore } from '@/features/clip-preview/stores/preview-pane-store';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 import { clipTimestampToDate } from '@/features/clipboard/utils/clip-timestamp';
@@ -66,7 +67,8 @@ function describeOrigin(sourceApp: string | null, copiedAt: Date | null): string
 }
 
 function BackToListButton() {
-	const { layout, close } = usePreviewPaneStore();
+	const close = usePreviewPaneStore((state) => state.close);
+	const layout = usePreviewLayout();
 	if (layout !== 'over') return null;
 	return (
 		<Button
@@ -81,7 +83,8 @@ function BackToListButton() {
 }
 
 function ClosePreviewButton() {
-	const { layout, close } = usePreviewPaneStore();
+	const close = usePreviewPaneStore((state) => state.close);
+	const layout = usePreviewLayout();
 	if (layout !== 'beside') return null;
 	return (
 		<Button variant="ghost" size="icon-sm" aria-label="Close preview" onClick={() => void close()}>
