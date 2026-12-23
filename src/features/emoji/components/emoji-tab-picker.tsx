@@ -9,8 +9,11 @@ import {
 	EmojiPickerFooter,
 	EmojiPickerSearch,
 } from '@/components/ui/emoji-picker';
+import { InputGroupAddon } from '@/components/ui/input-group';
 import { Kbd } from '@/components/ui/kbd';
 import { useClearSearchWhenWindowHides } from '@/features/clipboard/hooks/use-clear-search-when-window-hides';
+import { EmojiCategoryBar } from '@/features/emoji/components/emoji-category-bar';
+import { EmojiSkinToneMenu } from '@/features/emoji/components/emoji-skin-tone-menu';
 import { useEmojiDataResolver } from '@/features/emoji/hooks/use-emoji-data-resolver';
 import { pickerViewportOf } from '@/features/emoji/lib/emoji-picker-viewport';
 import { useEmojiSearchQueryStore } from '@/features/emoji/stores/emoji-search-query-store';
@@ -61,8 +64,13 @@ export function EmojiTabPicker() {
 					pickerViewportOf(event.currentTarget)?.scrollTo({ top: 0 });
 				}}
 				className="mt-1 mb-1 border-none ring-2 ring-muted"
-			/>
+			>
+				<InputGroupAddon align="inline-end">
+					<EmojiSkinToneMenu />
+				</InputGroupAddon>
+			</EmojiPickerSearch>
 			<EmojiPickerContent />
+			<EmojiCategoryBar />
 			<EmojiPickerFooter>
 				<span className="flex items-center gap-1.5 text-xs text-muted-foreground">
 					<Kbd>
