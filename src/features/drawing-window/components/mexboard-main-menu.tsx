@@ -1,0 +1,72 @@
+import { MainMenu } from '@excalidraw/excalidraw';
+import { Copy, FilePlus2, PenLine } from 'lucide-react';
+import { useState } from 'react';
+import { drawingTitle } from '@/features/presentation/editor/lib/drawing-title';
+import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
+import { renameDrawing, saveCopy } from '../lib/drawing-files';
+import { useDrawingWindowStore } from '../stores/drawing-window-store';
+import { DrawingNameDialog } from './drawing-name-dialog';
+
+type OpenDialog = 'rename' | 'copy' | null;
+
+/**
+ * Mexboard's menu in place of Excalidraw's: drawings are saved in Mexboard, so
+ * Excalidraw's "Open" and "Save to…" (which write elsewhere) and its links are
+ * left out, and clearing the canvas comes last.
+ */
+export function MexboardMainMenu() {
+	const api = usePresentationEditorStore((state) => state.api);
+	const fileName = usePresentationEditorStore((state) => state.drawingFileName);
+	const actions = useDrawingWindowStore((state) => state.actions);
+	const [openDialog, setOpenDialog] = useState<OpenDialog>(null);
+	const title = drawingTitle(fileName);
+
+	return (
+		<>
+			<MainMenu>
+				<MainMenu.Item
+					icon={<FilePlus2 className="size-4" />}
+					onSelect={() => actions?.newDrawing()}
+				>
+					New drawing
+				</MainMenu.Item>
+				<MainMenu.Item
+					icon={<PenLine className="size-4" />}
+					onSelect={() => (fileName ? setOpenDialog('rename') : actions?.askForName())}
+				>
+					{fileName ? 'Rename…' : 'Name and save…'}
+				</MainMenu.Item>
+				<MainMenu.Item icon={<Copy className="size-4" />} onSelect={() => setOpenDialog('copy')}>
+					Save a copy…
+				</MainMenu.Item>
+				<MainMenu.DefaultItems.SaveAsImage />
+				<MainMenu.DefaultItems.SearchMenu />
+				<MainMenu.DefaultItems.Help />
+				<MainMenu.Separator />
+				<MainMenu.DefaultItems.ChangeCanvasBackground />
+				<MainMenu.Separator />
+				<MainMenu.DefaultItems.ClearCanvas />
+			</MainMenu>
+			{openDialog === 'rename' && fileName && (
+				<DrawingNameDialog
+					title="Rename drawing"
+					description="The drawing keeps everything in it; only its name changes."
+					initialName={title}
+					confirmLabel="Rename"
+					onConfirm={(name) => renameDrawing(fileName, name)}
+					onClose={() => setOpenDialog(null)}
+				/>
+			)}
+			{openDialog === 'copy' && api && (
+				<DrawingNameDialog
+					title="Save a copy"
+					description="The copy is saved to your drawings. You keep editing this one."
+					initialName={`${title} copy`}
+					confirmLabel="Save copy"
+					onConfirm={(name) => saveCopy(api, name)}
+					onClose={() => setOpenDialog(null)}
+				/>
+			)}
+		</>
+	);
+}
