@@ -35,6 +35,14 @@ impl GlobalShortcutAction {
         }
     }
 
+    /// The `mexboard` subcommand a desktop's shortcut runs for the action.
+    pub fn subcommand(self) -> &'static str {
+        match self {
+            Self::ToggleWindowVisibility => "show",
+            Self::PasteHistoryInOrder => "paste-next",
+        }
+    }
+
     pub fn default_accelerator(self) -> &'static str {
         match self {
             Self::ToggleWindowVisibility => DEFAULT_TOGGLE_ACCELERATOR,
