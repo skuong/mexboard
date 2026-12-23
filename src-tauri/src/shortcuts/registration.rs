@@ -97,7 +97,7 @@ pub fn handle(app: &AppHandle, shortcut: &Shortcut, event: ShortcutEvent) {
     };
     presses::record(app, action);
     match action {
-        GlobalShortcutAction::ToggleWindowVisibility => crate::window::toggle_main(app),
+        GlobalShortcutAction::ToggleWindowVisibility => crate::window::toggle_main(app, None),
         GlobalShortcutAction::PasteHistoryInOrder => crate::paste_sequence::press(app),
     }
 }
