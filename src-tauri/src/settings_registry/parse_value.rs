@@ -16,6 +16,7 @@ pub fn parse(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
         SettingType::Number => parse_per_page(key, raw),
         SettingType::Shortcut => parse_shortcut(key, raw),
         SettingType::Tabs => parse_tabs(key, raw),
+        SettingType::Choice => parse_choice(key, raw),
     }
 }
 
@@ -105,6 +106,19 @@ fn parse_tabs(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
     Ok(json!(names))
 }
 
+fn parse_choice(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
+    let choices = key.allowed_values().unwrap_or_default();
+    let picked = raw.as_str().map(|text| json!(text.trim().to_lowercase()));
+    match picked {
+        Some(choice) if choices.contains(&choice) => Ok(choice),
+        _ => {
+            let names: Vec<&str> = choices.iter().filter_map(Value::as_str).collect();
+            Err(invalid(key, "isn't one of the choices")
+                .with_hint(format!("Use one of {}.", names.join(", "))))
+        }
+    }
+}
+
 fn invalid(key: SettingKey, problem: &str) -> ResponseError {
     ResponseError::new(
         ErrorCode::InvalidSettingValue,
@@ -132,6 +146,16 @@ mod tests {
             json!(50)
         );
         assert!(parse(SettingKey::ClipsPerPage, &json!(17)).is_err());
+    }
+
+    #[test]
+    fn accepts_only_the_theme_choices() {
+        assert_eq!(
+            parse(SettingKey::Theme, &json!(" Dark ")).unwrap(),
+            json!("dark")
+        );
+        assert!(parse(SettingKey::Theme, &json!("blue")).is_err());
+        assert!(parse(SettingKey::Theme, &json!(true)).is_err());
     }
 
     #[test]

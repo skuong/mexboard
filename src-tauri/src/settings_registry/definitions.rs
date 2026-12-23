@@ -19,10 +19,14 @@ pub enum SettingKey {
     PasteInOrderShortcut,
     ConnectSyncAutomatically,
     AutoDownloadSmallFiles,
+    Theme,
 }
 
+/// The choices for the theme. `system` follows the desktop's light or dark.
+pub const THEME_CHOICES: [&str; 3] = ["system", "light", "dark"];
+
 impl SettingKey {
-    pub const ALL: [Self; 7] = [
+    pub const ALL: [Self; 8] = [
         Self::ClipsPerPage,
         Self::SavingNewCopies,
         Self::ShownTabs,
@@ -30,6 +34,7 @@ impl SettingKey {
         Self::PasteInOrderShortcut,
         Self::ConnectSyncAutomatically,
         Self::AutoDownloadSmallFiles,
+        Self::Theme,
     ];
 
     /// The name clients use, such as `clipboard.perPage`.
@@ -42,6 +47,7 @@ impl SettingKey {
             Self::PasteInOrderShortcut => "shortcuts.pasteInOrder",
             Self::ConnectSyncAutomatically => "sync.connectAutomatically",
             Self::AutoDownloadSmallFiles => "files.autoDownloadSmall",
+            Self::Theme => "appearance.theme",
         }
     }
 
@@ -60,6 +66,7 @@ impl SettingKey {
             Self::AutoDownloadSmallFiles => {
                 "Download files under 25 MB from your devices on their own"
             }
+            Self::Theme => "Light or dark look. system follows the desktop",
         }
     }
 
@@ -68,6 +75,7 @@ impl SettingKey {
             Self::ClipsPerPage => SettingType::Number,
             Self::ShownTabs => SettingType::Tabs,
             Self::ToggleWindowShortcut | Self::PasteInOrderShortcut => SettingType::Shortcut,
+            Self::Theme => SettingType::Choice,
             Self::SavingNewCopies
             | Self::ConnectSyncAutomatically
             | Self::AutoDownloadSmallFiles => SettingType::Boolean,
@@ -78,6 +86,7 @@ impl SettingKey {
         match self {
             Self::ClipsPerPage => json!(per_page_options()[0]),
             Self::ShownTabs => json!(["clipboard"]),
+            Self::Theme => json!(THEME_CHOICES[0]),
             Self::ToggleWindowShortcut | Self::PasteInOrderShortcut => {
                 json!(self
                     .shortcut_action()
@@ -100,6 +109,7 @@ impl SettingKey {
                     .map(|name| json!(name))
                     .collect(),
             ),
+            Self::Theme => Some(THEME_CHOICES.iter().map(|choice| json!(choice)).collect()),
             _ => None,
         }
     }
@@ -119,7 +129,8 @@ impl SettingKey {
             | Self::ToggleWindowShortcut
             | Self::PasteInOrderShortcut
             | Self::ConnectSyncAutomatically
-            | Self::AutoDownloadSmallFiles => true,
+            | Self::AutoDownloadSmallFiles
+            | Self::Theme => true,
         }
     }
 

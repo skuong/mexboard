@@ -16,6 +16,8 @@ pub enum SettingType {
     Shortcut,
     /// Tab names in the order they're shown, such as `clipboard,emoji`.
     Tabs,
+    /// A word from `allowedValues`, such as `dark`.
+    Choice,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

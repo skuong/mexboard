@@ -20,6 +20,7 @@ fn file_field(key: SettingKey) -> Option<&'static str> {
         SettingKey::ShownTabs => Some("tabs"),
         SettingKey::ConnectSyncAutomatically => Some("syncConnectAutomatically"),
         SettingKey::AutoDownloadSmallFiles => Some("fileTransfersAutoDownloadSmall"),
+        SettingKey::Theme => Some("theme"),
         SettingKey::ToggleWindowShortcut | SettingKey::PasteInOrderShortcut => {
             key.shortcut_action().map(|action| action.settings_field())
         }

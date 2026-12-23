@@ -1,10 +1,12 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
 import { useEffect } from 'react';
+import { themeSetting } from '@/features/appearance/theme-setting';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { useClipboardMonitoringStore } from '@/features/clipboard/stores/clipboard-monitoring-store';
 import { useClipboardPerPageLimitStore } from '@/features/clipboard/stores/use-clipboard-per-page-limit-store';
 import { useAutoDownloadSettingStore } from '@/features/file-transfers/stores/auto-download-setting-store';
+import { announceStoredSettingChange } from '@/features/preferences/lib/stored-setting';
 import { useAutoConnectSettingStore } from '@/features/sync/stores/auto-connect-setting-store';
 import { useTabSettingsStore } from '@/features/tab/stores/tab-settings-store';
 
@@ -42,6 +44,10 @@ export function useSettingsChangedByMxb() {
 					return;
 				case 'files.autoDownloadSmall':
 					void useAutoDownloadSettingStore.getState().load();
+					return;
+				case 'appearance.theme':
+					// Every window shows the theme, so tell them all.
+					void announceStoredSettingChange(themeSetting.fileKey);
 					return;
 				case 'shortcuts.toggleWindow':
 				case 'shortcuts.pasteInOrder':
