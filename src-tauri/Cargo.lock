@@ -3632,6 +3632,7 @@ dependencies = [
  "log",
  "mexboard-protocol",
  "objc2-app-kit",
+ "objc2-foundation",
  "os_info",
  "reqwest 0.12.28",
  "ron",

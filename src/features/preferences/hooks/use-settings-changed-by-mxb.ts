@@ -3,6 +3,7 @@ import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
 import { useEffect } from 'react';
 import { themeSetting } from '@/features/appearance/theme-setting';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
+import { skipMarkedPasswordsSetting } from '@/features/clipboard/settings/skip-marked-passwords-setting';
 import { useClipboardMonitoringStore } from '@/features/clipboard/stores/clipboard-monitoring-store';
 import { useClipboardPerPageLimitStore } from '@/features/clipboard/stores/use-clipboard-per-page-limit-store';
 import { useAutoDownloadSettingStore } from '@/features/file-transfers/stores/auto-download-setting-store';
@@ -48,6 +49,9 @@ export function useSettingsChangedByMxb() {
 				case 'appearance.theme':
 					// Every window shows the theme, so tell them all.
 					void announceStoredSettingChange(themeSetting.fileKey);
+					return;
+				case 'clipboard.skipPasswords':
+					void announceStoredSettingChange(skipMarkedPasswordsSetting.fileKey);
 					return;
 				case 'shortcuts.toggleWindow':
 				case 'shortcuts.pasteInOrder':

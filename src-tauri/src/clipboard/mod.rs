@@ -7,6 +7,7 @@ pub(crate) mod history_item;
 mod list_preview;
 mod mexboard;
 pub mod monitoring;
+mod secret_mark;
 
 use drizzle::sqlite::SQLiteFromRow;
 pub(crate) use file_offer::WebCopy;

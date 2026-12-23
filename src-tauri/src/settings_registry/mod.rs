@@ -36,6 +36,14 @@ pub fn reset(app: &AppHandle, name: &str) -> Result<SettingInfo, ResponseError> 
     Ok(info(app, key))
 }
 
+/// The value of a true-or-false setting, or its default when the file holds something else.
+pub fn is_on(app: &AppHandle, key: SettingKey) -> bool {
+    stored_value::read(app, key)
+        .as_bool()
+        .or_else(|| key.default_value().as_bool())
+        .unwrap_or(false)
+}
+
 fn info(app: &AppHandle, key: SettingKey) -> SettingInfo {
     SettingInfo {
         key: key.name().to_string(),
