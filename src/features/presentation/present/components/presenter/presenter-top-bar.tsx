@@ -11,6 +11,7 @@ type PresenterTopBarProps = { show: PreparedShow; onShowAllSlides: () => void };
 export function PresenterTopBar({ show, onShowAllSlides }: PresenterTopBarProps) {
 	const { position, ended } = usePresentationSessionStore((state) => state.shared);
 	const ready = useReadyLight(show.slides);
+	const rehearsing = usePresentationSessionStore((state) => state.snapshot?.rehearsing === true);
 	const clickCount = (show.slides[position.slideIndex]?.clicks.length ?? 1) - 1;
 
 	return (
@@ -45,6 +46,11 @@ export function PresenterTopBar({ show, onShowAllSlides }: PresenterTopBarProps)
 					</span>
 				)}
 				{!ended && <ReadyLight ready={ready} />}
+				{rehearsing && (
+					<span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs text-amber-600 dark:text-amber-400">
+						Rehearsing · each slide's time is kept
+					</span>
+				)}
 			</div>
 			<PresenterClock slideShare={(position.slideIndex + 1) / Math.max(show.slides.length, 1)} />
 			<div className="flex justify-end">

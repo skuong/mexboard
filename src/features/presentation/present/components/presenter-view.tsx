@@ -6,6 +6,7 @@ import { Stage } from '../../player/components/stage';
 import type { PreparedShow } from '../../player/lib/prepare-show';
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
 import { usePresenterKeys } from '../hooks/use-presenter-keys';
+import { useRehearsalTimings } from '../hooks/use-rehearsal-timings';
 import { presentationActions } from '../lib/presentation-actions';
 import { NextUp } from './presenter/next-up';
 import { PresenterEnd } from './presenter/presenter-end';
@@ -21,6 +22,8 @@ export function PresenterView({ show }: { show: PreparedShow }) {
 	const showAllSlides = useCallback(() => setOverviewOpen(true), []);
 	const closeOverview = useCallback(() => setOverviewOpen(false), []);
 	usePresenterKeys(showAllSlides);
+	const rehearsing = usePresentationSessionStore((state) => state.snapshot?.rehearsing === true);
+	const rehearsalTimings = useRehearsalTimings(rehearsing);
 	const slide = show.slides[position.slideIndex];
 
 	return (
@@ -28,7 +31,7 @@ export function PresenterView({ show }: { show: PreparedShow }) {
 			<PresenterTopBar show={show} onShowAllSlides={showAllSlides} />
 			<main className="grid min-h-0 flex-1 grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-4">
 				{ended ? (
-					<PresenterEnd />
+					<PresenterEnd show={show} rehearsalTimings={rehearsing ? rehearsalTimings : null} />
 				) : (
 					<Stage
 						show={show}
