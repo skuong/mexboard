@@ -106,6 +106,7 @@ fn main() {
             tray::setup(app)?;
             window::setup(app);
 
+            clipboard::monitoring::restore_saved_pause(app.handle());
             clipboard::monitoring::start(app.handle());
 
             control_server::start(app.handle());

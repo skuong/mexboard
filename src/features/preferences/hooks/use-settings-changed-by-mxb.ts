@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import { themeSetting } from '@/features/appearance/theme-setting';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { skipMarkedPasswordsSetting } from '@/features/clipboard/settings/skip-marked-passwords-setting';
-import { useClipboardMonitoringStore } from '@/features/clipboard/stores/clipboard-monitoring-store';
 import { useClipboardPerPageLimitStore } from '@/features/clipboard/stores/use-clipboard-per-page-limit-store';
 import { useAutoDownloadSettingStore } from '@/features/file-transfers/stores/auto-download-setting-store';
 import { announceStoredSettingChange } from '@/features/preferences/lib/stored-setting';
@@ -30,11 +29,6 @@ export function useSettingsChangedByMxb() {
 				case 'clipboard.perPage':
 					if (typeof value === 'number') {
 						useClipboardPerPageLimitStore.setState({ perPageLimit: value });
-					}
-					return;
-				case 'clipboard.monitoring':
-					if (typeof value === 'boolean') {
-						useClipboardMonitoringStore.setState({ isMonitoring: value });
 					}
 					return;
 				case 'tabs.shown':

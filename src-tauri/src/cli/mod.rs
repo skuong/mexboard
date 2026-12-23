@@ -1,9 +1,12 @@
 mod files_to_send;
+mod pause;
 
 use std::path::Path;
 
 use tauri_plugin_cli::CliExt;
 use url::Url;
+
+use crate::clipboard::monitoring::{change_saving, SavingChange};
 
 pub const DEEP_LINK_SCHEME: &str = "mexboard";
 
@@ -53,6 +56,9 @@ pub fn handle_cli_args<R: tauri::Runtime>(
             log::info!("Mexboard started by paste-next; pasting starts with the next press");
         }
         "paste-next" => crate::paste_sequence::press(manager.app_handle()),
+        "pause" => change_saving(manager.app_handle(), pause::pause_change(subcommand)),
+        "resume" => change_saving(manager.app_handle(), SavingChange::Resume),
+        "skip-next" => change_saving(manager.app_handle(), SavingChange::SkipNextCopy),
         // The window waits for these files if it hasn't loaded yet.
         "send" => crate::file_transfers::request_send(
             manager.app_handle(),

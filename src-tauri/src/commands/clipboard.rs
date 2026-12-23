@@ -1,8 +1,7 @@
-use crate::clipboard::monitoring::MonitorState;
+use crate::clipboard::monitoring::{self, MonitorState, SavingChange, SavingStatus};
 use crate::clipboard::{ClipboardImage, ClipboardManager};
 use crate::paste_sequence::PasteSequence;
 use crate::utils::simulate_ctrl_v::simulate_ctrl_v;
-use std::sync::atomic::Ordering;
 use tauri::{AppHandle, Manager, State};
 
 #[tauri::command]
@@ -81,6 +80,13 @@ pub async fn reinitialize_clipboard(manager: State<'_, ClipboardManager>) -> Res
 
 #[tauri::command]
 #[specta::specta]
-pub fn set_monitoring(enabled: bool, state: State<'_, MonitorState>) {
-    state.is_monitoring.store(enabled, Ordering::Relaxed);
+pub fn get_saving_status(state: State<'_, MonitorState>) -> SavingStatus {
+    state.status()
+}
+
+/// Pauses or resumes saving new copies.
+#[tauri::command]
+#[specta::specta]
+pub fn change_saving(change: SavingChange, app: AppHandle) {
+    monitoring::change_saving(&app, change);
 }

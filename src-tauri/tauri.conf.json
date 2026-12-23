@@ -51,6 +51,23 @@
         "paste-next": {
           "description": "Paste the next older clipboard item into the focused app. Bind it to a keyboard shortcut in your desktop settings (needed on Wayland)."
         },
+        "pause": {
+          "description": "Stop saving new copies until `mexboard resume`, or for --minutes. Bind it to a keyboard shortcut in your desktop settings.",
+          "args": [
+            {
+              "name": "minutes",
+              "short": "m",
+              "description": "Start saving again on its own after this many minutes",
+              "takesValue": true
+            }
+          ]
+        },
+        "resume": {
+          "description": "Start saving new copies again after `mexboard pause`."
+        },
+        "skip-next": {
+          "description": "Leave the next copy out of the history, such as a password you're about to copy."
+        },
         "show": {
           "args": [
             {

@@ -1,5 +1,3 @@
-use std::sync::atomic::Ordering;
-
 use mexboard_protocol::methods::doctor::{Check, CheckStatus};
 use tauri::{AppHandle, Manager};
 
@@ -33,11 +31,7 @@ fn clipboard_fix() -> &'static str {
 
 pub fn saving_new_copies(app: &AppHandle) -> Check {
     let title = "New copies are saved";
-    if app
-        .state::<MonitorState>()
-        .is_monitoring
-        .load(Ordering::Relaxed)
-    {
+    if app.state::<MonitorState>().is_saving() {
         Check::new(
             "clipboard.monitoring",
             title,
