@@ -33,6 +33,7 @@ use crate::relay::commands::*;
 use crate::shared_decks::received_commands::*;
 use crate::shared_decks::share_commands::*;
 use crate::shared_decks::share_member_commands::*;
+use crate::shortcuts::press_check::*;
 use crate::sync_encryption::commands::*;
 use crate::system_theme::*;
 use crate::websocket::*;
@@ -78,6 +79,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             paste_gif_to_other_app,
             set_global_shortcut,
             get_global_shortcut_status,
+            set_shortcut_press_check,
             add_desktop_shortcut,
             remove_desktop_shortcut,
             bind_portal_shortcuts,

@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
-import { useState } from 'react';
-import type { GlobalShortcutAction } from '@/bindings';
+import { useEffect, useState } from 'react';
+import { commands, type GlobalShortcutAction } from '@/bindings';
 import { Button } from '@/components/ui/button';
 import { ShortcutStep } from '@/features/first-run/components/shortcut-step';
 import { StepDots } from '@/features/first-run/components/step-dots';
@@ -24,6 +24,7 @@ function FirstRunSteps({ onFinish }: { onFinish: () => void }) {
 	const [stepIndex, setStepIndex] = useState(0);
 	useTrackShortcutPresses();
 	useRefreshShortcutStatusOnPress();
+	useShowOnShortcutPress();
 	const step = STEPS[stepIndex];
 	const isLastStep = stepIndex === STEPS.length - 1;
 
@@ -46,4 +47,14 @@ function FirstRunSteps({ onFinish }: { onFinish: () => void }) {
 			</div>
 		</div>
 	);
+}
+
+/** While the setup is open, the show-or-hide shortcut shows Mexboard and never hides it. */
+function useShowOnShortcutPress() {
+	useEffect(() => {
+		void commands.setShortcutPressCheck(true);
+		return () => {
+			void commands.setShortcutPressCheck(false);
+		};
+	}, []);
 }

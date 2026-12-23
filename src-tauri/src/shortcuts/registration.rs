@@ -4,7 +4,7 @@ use tauri::{AppHandle, Manager};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut, ShortcutEvent, ShortcutState};
 use tauri_plugin_store::StoreExt;
 
-use super::{hints::CONFLICT_HINT, presses, GlobalShortcutAction, WAYLAND_HINT};
+use super::{hints::CONFLICT_HINT, press_check, presses, GlobalShortcutAction, WAYLAND_HINT};
 use crate::commands::is_wayland_session;
 
 /// The shortcut registered for each action.
@@ -97,6 +97,9 @@ pub fn handle(app: &AppHandle, shortcut: &Shortcut, event: ShortcutEvent) {
     };
     presses::record(app, action);
     match action {
+        GlobalShortcutAction::ToggleWindowVisibility if press_check::is_checking() => {
+            crate::window::show_main(app, None)
+        }
         GlobalShortcutAction::ToggleWindowVisibility => crate::window::toggle_main(app, None),
         GlobalShortcutAction::PasteHistoryInOrder => crate::paste_sequence::press(app),
     }

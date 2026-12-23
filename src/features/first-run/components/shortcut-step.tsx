@@ -1,12 +1,13 @@
-import { type HotkeyChord, useFormatForDisplay } from '@tanstack/react-hotkeys';
 import { ClipboardPaste, Keyboard, type LucideIcon } from 'lucide-react';
 import type { GlobalShortcutAction, GlobalShortcutStatus } from '@/bindings';
 import { AddToDesktopSetup } from '@/features/first-run/components/add-to-desktop-setup';
 import { ManualShortcutSteps } from '@/features/first-run/components/manual-shortcut-steps';
 import { PortalSetup } from '@/features/first-run/components/portal-setup';
 import { PressStatus } from '@/features/first-run/components/press-status';
+import { RegisteredShortcutSetup } from '@/features/first-run/components/registered-shortcut-setup';
 import { useGlobalShortcutStatus } from '@/features/hotkey/hooks/use-global-shortcut-status';
 import { DESKTOP_SHORTCUT_PAGES } from '@/features/hotkey/lib/desktop-shortcut-pages';
+import { PasteSetupNotes } from '@/features/preferences/components/paste-setup-notes';
 
 const STEP_TEXT: Record<
 	GlobalShortcutAction,
@@ -40,6 +41,7 @@ export function ShortcutStep({ action }: { action: GlobalShortcutAction }) {
 				<p className="text-sm text-muted-foreground">{description}</p>
 			</div>
 			{status && <SetupForStatus action={action} status={status} />}
+			{action === 'pasteHistoryInOrder' && <PasteSetupNotes />}
 		</div>
 	);
 }
@@ -51,8 +53,6 @@ function SetupForStatus({
 	action: GlobalShortcutAction;
 	status: GlobalShortcutStatus;
 }) {
-	const formatForDisplay = useFormatForDisplay();
-
 	const desktopPage = status.desktopSetup && DESKTOP_SHORTCUT_PAGES[status.desktopSetup];
 	if (desktopPage) {
 		return <AddToDesktopSetup action={action} status={status} page={desktopPage} />;
@@ -71,14 +71,5 @@ function SetupForStatus({
 			</>
 		);
 	}
-	const keys = formatForDisplay((status.keys ?? '') as HotkeyChord);
-	if (!status.isRegistered) {
-		return (
-			<p role="alert" className="text-sm text-destructive">
-				{keys} couldn&apos;t be set up. Another app may be using it. Pick other keys in Settings
-				&gt; Shortcuts.
-			</p>
-		);
-	}
-	return <PressStatus action={action} keys={keys} />;
+	return <RegisteredShortcutSetup action={action} status={status} />;
 }

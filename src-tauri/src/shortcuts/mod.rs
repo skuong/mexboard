@@ -3,6 +3,7 @@
 //! keyboard settings run `mexboard show` or `mexboard paste-next` instead.
 
 mod hints;
+pub mod press_check;
 pub mod presses;
 mod registration;
 pub mod status;
