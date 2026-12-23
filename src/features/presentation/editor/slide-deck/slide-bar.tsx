@@ -6,7 +6,8 @@ import {
 	usePresentationEditorStore,
 } from '../../stores/presentation-editor-store';
 import { useCurrentSlide } from '../hooks/use-current-slide';
-import { startPresentation } from '../lib/start-presentation';
+import { startPreview } from '../preview/preview-control';
+import { useSlidePreviewStore } from '../preview/slide-preview-store';
 import { openPresentationPanel } from './open-presentation-panel';
 import { clickCount } from './slide-numbers';
 import { TransitionPicker } from './transition-picker';
@@ -22,9 +23,10 @@ export function SlideBar() {
 	const api = usePresentationEditorStore((state) => state.api);
 	const viewport = usePresentationEditorStore((state) => state.viewport);
 	const gridOpen = usePresentationEditorStore((state) => state.slideGridOpen);
+	const previewing = useSlidePreviewStore((state) => state.preview !== null);
 	const slide = useCurrentSlide();
 	const position = slide ? barPosition(slide, viewport) : null;
-	if (!api || !slide || !position || gridOpen) return null;
+	if (!api || !slide || !position || gridOpen || previewing) return null;
 	const clicks = clickCount(slide);
 
 	return (
@@ -44,9 +46,17 @@ export function SlideBar() {
 				Notes
 			</BarButton>
 			<Separator />
-			<BarButton onClick={() => void startPresentation(api, slide.frameId)}>
+			<BarButton
+				disabled={slide.settings.hidden}
+				title={
+					slide.settings.hidden
+						? "Skipped slides don't play"
+						: 'Play this slide here, as the room sees it'
+				}
+				onClick={() => void startPreview(api, slide.frameId)}
+			>
 				<Play className="size-3.5 fill-current" />
-				Present
+				Preview
 			</BarButton>
 		</div>
 	);
@@ -67,12 +77,21 @@ function barPosition(
 	};
 }
 
-function BarButton({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+type BarButtonProps = {
+	onClick: () => void;
+	disabled?: boolean;
+	title?: string;
+	children: ReactNode;
+};
+
+function BarButton({ onClick, disabled, title, children }: BarButtonProps) {
 	return (
 		<button
 			type="button"
 			onClick={onClick}
-			className="flex h-8 items-center gap-1.5 rounded-md px-2 text-xs hover:bg-muted"
+			disabled={disabled}
+			title={title}
+			className="flex h-8 items-center gap-1.5 rounded-md px-2 text-xs hover:bg-muted disabled:opacity-50"
 		>
 			{children}
 		</button>
