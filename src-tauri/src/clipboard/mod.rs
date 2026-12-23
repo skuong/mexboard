@@ -1,11 +1,15 @@
 mod change_signal;
 mod commands;
+pub(crate) mod copied_file_details;
 pub(crate) mod copied_files;
+mod file_offer;
 pub(crate) mod history_item;
+mod list_preview;
 mod mexboard;
 pub mod monitoring;
 
 use drizzle::sqlite::SQLiteFromRow;
+pub(crate) use file_offer::WebCopy;
 pub use mexboard::{ClipboardImage, ClipboardManager};
 use serde::{Deserialize, Serialize};
 

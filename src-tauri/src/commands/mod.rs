@@ -14,15 +14,18 @@ pub use shortcuts::*;
 pub use system::*;
 
 use crate::agent_access::commands::*;
+use crate::clipboard::copied_file_details::*;
 use crate::clipboard::paste_clipboard_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
 use crate::devices::*;
 use crate::downloads::commands::*;
 use crate::drawing_jobs::commands::*;
+use crate::file_manager_menus::commands::*;
 use crate::file_transfers::commands::*;
 use crate::icons::thesvg::*;
 use crate::klipy::*;
+use crate::link_preview::*;
 use crate::public_decks::library_copy::*;
 use crate::public_decks::publication_commands::*;
 use crate::relay::commands::*;
@@ -68,7 +71,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             get_system_theme,
             get_thesvg_icons,
             get_thesvg_icon_svg,
-            download_media_to_temp,
+            download_media,
             get_trending_gifs,
             search_gifs,
             paste_gif_to_other_app,
@@ -99,6 +102,9 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             start_file_transfers,
             list_file_transfers,
             send_files_to_devices,
+            take_send_requests,
+            file_manager_menu_is_on,
+            set_file_manager_menu,
             download_offered_files,
             decline_offered_files,
             cancel_file_transfer,
@@ -126,6 +132,11 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             bump_clipboard_item,
             clear_clipboard,
             delete_clipboard_item,
+            get_clipboard_item,
+            open_preview_space,
+            close_preview_space,
+            describe_copied_files,
+            load_link_preview,
             toggle_clipboard_item_favorite,
             // End: Database
         ])

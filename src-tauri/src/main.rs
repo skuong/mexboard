@@ -12,9 +12,11 @@ mod deep_link;
 mod devices;
 mod downloads;
 mod drawing_jobs;
+mod file_manager_menus;
 mod file_transfers;
 mod icons;
 mod klipy;
+mod link_preview;
 mod media;
 mod paste_sequence;
 mod public_decks;
@@ -34,6 +36,7 @@ mod window;
 use clipboard::ClipboardManager;
 use commands::create_command_builder;
 use media::image_protocol_handler;
+use std::path::Path;
 use tauri::Manager;
 use tauri_plugin_store::StoreExt;
 use websocket::WebSocketState;
@@ -65,8 +68,8 @@ fn main() {
         .plugin(tauri_plugin_cli::init())
         .plugin(tauri_plugin_log::Builder::new().level(log_level).build())
         .plugin(tauri_plugin_store::Builder::default().build())
-        .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
-            cli::handle_cli_args(app, Some(args));
+        .plugin(tauri_plugin_single_instance::init(|app, args, cwd| {
+            cli::handle_cli_args(app, Some(args), Path::new(&cwd));
         }))
         .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_notification::init())
@@ -91,9 +94,10 @@ fn main() {
         .manage(WebSocketState::default())
         .manage(sync_encryption::SyncEncryptionState::default())
         .manage(file_transfers::FileTransfersState::default())
+        .manage(file_transfers::SendRequests::default())
         .manage(relay::RelayReplayGuard::default())
         .setup(move |app| {
-            cli::handle_cli_args(app, None);
+            cli::handle_cli_args(app, None, &std::env::current_dir().unwrap_or_default());
             commands::init_keyring()?;
             app.store(settings::file_name())?;
 
@@ -112,6 +116,8 @@ fn main() {
 
             deep_link::register_all(app.handle());
             deep_link::handle_links(app.handle());
+
+            file_manager_menus::sync(app.handle());
 
             Ok(())
         })

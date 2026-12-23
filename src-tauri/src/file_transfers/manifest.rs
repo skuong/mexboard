@@ -7,6 +7,7 @@ use chacha20poly1305::{XChaCha20Poly1305, XNonce};
 use serde::{Deserialize, Serialize};
 
 use super::chunk_cipher::{FileKey, FILE_KEY_LENGTH};
+use super::chunk_compression::FileEncoding;
 use crate::sync_encryption::{base64url, SyncEncryptionError, SyncKey};
 
 const NONCE_LENGTH: usize = 24;
@@ -22,6 +23,10 @@ pub struct ManifestFile {
     pub mime_type: String,
     /// The file's own 32-byte key, in base64url.
     pub key: String,
+    /// Left out for a file sent as it is. Apps that can't open compressed
+    /// files are never sent one, so they never see this.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub encoding: Option<FileEncoding>,
 }
 
 impl ManifestFile {

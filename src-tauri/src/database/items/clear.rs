@@ -1,7 +1,6 @@
 use super::super::{Database, Result};
 
 impl Database {
-    /// Deletes every item and image.
     pub fn clear(&self) -> Result<()> {
         let drizzle = self.lock()?;
         let transaction = drizzle.db.conn().unchecked_transaction()?;

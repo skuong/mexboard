@@ -15,7 +15,7 @@ import { SendFilesDeviceList } from '@/features/file-transfers/components/send-f
 import { fileNameOf } from '@/features/file-transfers/lib/copied-files';
 import { useSendFilesDialogStore } from '@/features/file-transfers/stores/send-files-dialog-store';
 
-/** Picks the devices to send files to. Opened by a drop, a clip's menu or a failed send. */
+/** Picks the devices to send files to. Opened by a drop, a clip's menu, a file manager's menu or a failed send. */
 export function SendFilesDialog() {
 	const paths = useSendFilesDialogStore((state) => state.paths);
 	const close = useSendFilesDialogStore((state) => state.close);

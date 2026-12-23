@@ -1,10 +1,6 @@
 use rusqlite::Connection;
 
-/// Older versions kept each image and its preview in `clipboards`, before the
-/// columns every history query reads, so SQLite stepped over image data to
-/// read them. This moves them to `clipboard_images`, created here with the
-/// same definition the schema push uses.
-const MOVE_IMAGES: &str = "
+const MOVE_IMAGES_TO_THEIR_OWN_TABLE: &str = "
     CREATE TABLE IF NOT EXISTS `clipboard_images` (
         `clipboard_id` INTEGER PRIMARY KEY,
         `image` BLOB NOT NULL,
@@ -18,16 +14,17 @@ const MOVE_IMAGES: &str = "
     ALTER TABLE clipboards DROP COLUMN image_preview;
 ";
 
-/// Does nothing for new databases and ones that were already moved.
 pub(super) fn move_images_out_of_history(connection: &Connection) -> rusqlite::Result<()> {
     if !history_has_image_column(connection)? {
         return Ok(());
     }
     let transaction = connection.unchecked_transaction()?;
-    transaction.execute_batch(MOVE_IMAGES)?;
+    transaction.execute_batch(MOVE_IMAGES_TO_THEIR_OWN_TABLE)?;
     transaction.commit()?;
-    // Gives back the space the old columns held. Runs once, so the slow
-    // rewrite of the file happens only on the first launch after updating.
+    reclaim_space_of_dropped_columns(connection)
+}
+
+fn reclaim_space_of_dropped_columns(connection: &Connection) -> rusqlite::Result<()> {
     connection.execute_batch("VACUUM")
 }
 
@@ -42,8 +39,7 @@ mod tests {
     use crate::database::Database;
     use std::path::PathBuf;
 
-    /// The `clipboards` table as older versions created it.
-    const OLD_HISTORY: &str = "
+    const HISTORY_BEFORE_IMAGES_MOVED: &str = "
         CREATE TABLE `clipboards` (
             `id` INTEGER PRIMARY KEY AUTOINCREMENT,
             `sort_order` TEXT NOT NULL UNIQUE,
@@ -75,15 +71,14 @@ mod tests {
         let _ = std::fs::remove_file(&path);
         rusqlite::Connection::open(&path)
             .unwrap()
-            .execute_batch(OLD_HISTORY)
+            .execute_batch(HISTORY_BEFORE_IMAGES_MOVED)
             .unwrap();
         path
     }
 
     #[test]
-    fn moves_old_images_to_their_own_table() {
+    fn moves_old_images_to_their_own_table_and_keeps_them_on_the_next_launch() {
         let path = old_database_file("moves-images");
-        // Opening twice also checks that a second launch keeps the images.
         drop(Database::open(&path).unwrap());
         let database = Database::open(&path).unwrap();
 

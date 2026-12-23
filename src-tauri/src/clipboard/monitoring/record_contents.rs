@@ -1,9 +1,8 @@
-//! Reads the system clipboard and records what's new in the history.
-
 use crate::clipboard::copied_files::{copied_files_hash, should_record};
 use crate::clipboard::{
     record_copied_files, record_copied_image, record_copied_text, ClipboardManager, Recorded,
 };
+use crate::control_server::notify_history_changed;
 use crate::crypto;
 use crate::database::{self, Database};
 use crate::paste_sequence::{Observed, PasteSequence};
@@ -11,7 +10,6 @@ use crate::sync_encryption::SyncEncryptionState;
 use crate::websocket::{send_text_via_websocket, WebSocketState};
 use tauri::{AppHandle, Manager};
 
-/// After a failed read the next tick reads again, even with no new change.
 #[derive(PartialEq, Eq)]
 pub enum ReadOutcome {
     Finished,
@@ -25,7 +23,9 @@ pub async fn record_clipboard_contents(app: &AppHandle) -> ReadOutcome {
     // Copied files come first: a file manager also offers their paths as text.
     match clipboard.read_file_list().await {
         Ok(Some(paths)) => {
-            record_files(app, &database, &paths);
+            if record_new_files(app, &database, &paths).is_some() {
+                notify_history_changed(app);
+            }
             return ReadOutcome::Finished;
         }
         Ok(None) => {}
@@ -34,18 +34,16 @@ pub async fn record_clipboard_contents(app: &AppHandle) -> ReadOutcome {
 
     match clipboard.read_text().await {
         Ok(Some(text)) if !is_new_content(app, text.as_bytes()) => {}
-        Ok(Some(text)) => {
-            if let Err(error) = record_and_share_text(app, text).await {
-                log::error!("Failed to save copied text: {error}");
-            }
-        }
+        Ok(Some(text)) => match record_and_share_text(app, text).await {
+            Ok(_) => notify_history_changed(app),
+            Err(error) => log::error!("Failed to save copied text: {error}"),
+        },
         Ok(None) => match clipboard.read_image().await {
             Ok(Some(image)) if !is_new_content(app, &image.rgba) => {}
-            Ok(Some(image)) => {
-                if let Err(error) = record_copied_image(image, &database) {
-                    log::error!("Failed to save copied image: {error}");
-                }
-            }
+            Ok(Some(image)) => match record_copied_image(image, &database) {
+                Ok(_) => notify_history_changed(app),
+                Err(error) => log::error!("Failed to save copied image: {error}"),
+            },
             Ok(None) => {}
             Err(error) => {
                 log::warn!("{error}");
@@ -80,14 +78,18 @@ pub async fn record_and_share_text(app: &AppHandle, text: String) -> database::R
 
 /// Copied files stay on this computer: only their paths are kept, and they
 /// aren't synced. "Send to" on the clip sends the files themselves.
-fn record_files(app: &AppHandle, database: &Database, paths: &[std::path::PathBuf]) {
+fn record_new_files(
+    app: &AppHandle,
+    database: &Database,
+    paths: &[std::path::PathBuf],
+) -> Option<Recorded> {
     let hash = *copied_files_hash(paths).as_bytes();
     if !should_record(paths) || !is_new_content_hash(app, hash) {
-        return;
+        return None;
     }
-    if let Err(error) = record_copied_files(paths, database) {
-        log::error!("Failed to save copied files: {error}");
-    }
+    record_copied_files(paths, database)
+        .inspect_err(|error| log::error!("Failed to save copied files: {error}"))
+        .ok()
 }
 
 /// Whether the clipboard holds something to record: content that changed

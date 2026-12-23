@@ -1,7 +1,3 @@
-//! The two versions of the data-control protocol: `ext-data-control-v1`
-//! (the standard one) and the older `wlr-data-control-unstable-v1`. Both
-//! send the same events; `events.rs` handles them.
-
 use super::watch_state::WatchState;
 use wayland_client::globals::GlobalList;
 use wayland_client::protocol::wl_seat::WlSeat;
@@ -25,9 +21,7 @@ impl DataControlManager {
             .map_err(|_| "the compositor offers no data-control protocol".to_string())
     }
 
-    /// Asks for the seat's clipboard events. The device lives as long as the
-    /// connection, and its events arrive through `queue`.
-    pub fn watch_seat(&self, seat: &WlSeat, queue: &QueueHandle<WatchState>) {
+    pub fn subscribe_to_clipboard_events(&self, seat: &WlSeat, queue: &QueueHandle<WatchState>) {
         match self {
             Self::Ext(manager) => {
                 manager.get_data_device(seat, queue, ());

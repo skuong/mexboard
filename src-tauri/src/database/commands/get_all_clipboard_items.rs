@@ -11,7 +11,11 @@ pub fn get_all_clipboard_items(
 ) -> Result<ClipboardsResponse, String> {
     let (rows, total) = database.get_all(limit, offset)?;
     Ok(ClipboardsResponse {
-        items: rows.into_iter().map(Clipboard::from).collect(),
+        items: rows
+            .into_iter()
+            .map(Clipboard::from)
+            .map(Clipboard::shortened_for_list)
+            .collect(),
         total,
     })
 }

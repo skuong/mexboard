@@ -3,8 +3,6 @@ use std::sync::Arc;
 use wayland_protocols::ext::data_control::v1::client::ext_data_control_offer_v1::ExtDataControlOfferV1;
 use wayland_protocols_wlr::data_control::v1::client::zwlr_data_control_offer_v1::ZwlrDataControlOfferV1;
 
-/// An offer of clipboard content. The watcher never reads it, but must
-/// destroy it once a newer one replaces it, or the compositor keeps it.
 pub enum Offer {
     Ext(ExtDataControlOfferV1),
     Wlr(ZwlrDataControlOfferV1),
@@ -45,18 +43,16 @@ impl WatchState {
     }
 
     pub fn clipboard_changed(&mut self, offer: Option<Offer>) {
-        replace_offer(&mut self.clipboard_offer, offer);
+        replace_and_destroy_old_offer(&mut self.clipboard_offer, offer);
         self.counter.record_change();
     }
 
-    /// Mexboard doesn't record the primary selection (text that's only
-    /// highlighted), so its offers are just cleaned up.
     pub fn primary_selection_changed(&mut self, offer: Option<Offer>) {
-        replace_offer(&mut self.primary_selection_offer, offer);
+        replace_and_destroy_old_offer(&mut self.primary_selection_offer, offer);
     }
 }
 
-fn replace_offer(slot: &mut Option<Offer>, offer: Option<Offer>) {
+fn replace_and_destroy_old_offer(slot: &mut Option<Offer>, offer: Option<Offer>) {
     if let Some(old) = std::mem::replace(slot, offer) {
         old.destroy();
     }

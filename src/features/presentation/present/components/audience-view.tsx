@@ -3,6 +3,8 @@ import { Stage } from '../../player/components/stage';
 import type { PreparedShow } from '../../player/lib/prepare-show';
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
 import { presentationActions } from '../lib/presentation-actions';
+import { AudienceEndScreen } from './audience-end-screen';
+import { KeycapHint } from './keycap-hint';
 
 const HINT_MS = 3500;
 
@@ -10,6 +12,7 @@ const HINT_MS = 3500;
 export function AudienceView({ show }: { show: PreparedShow }) {
 	const position = usePresentationSessionStore((state) => state.shared.position);
 	const blackout = usePresentationSessionStore((state) => state.shared.blackout);
+	const ended = usePresentationSessionStore((state) => state.shared.ended);
 	const [hintShown, setHintShown] = useState(true);
 
 	useEffect(() => {
@@ -30,13 +33,9 @@ export function AudienceView({ show }: { show: PreparedShow }) {
 			}}
 		>
 			<Stage show={show} position={position} pointsLaser className="size-full" />
+			{ended && <AudienceEndScreen />}
 			{blackout && <div className="absolute inset-0 bg-black" />}
-			<p
-				className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-4 py-2 text-xs text-white/80 transition-opacity duration-700"
-				style={{ opacity: hintShown ? 1 : 0 }}
-			>
-				Click or → for next · P for presenter view · L for laser · Esc to end
-			</p>
+			<KeycapHint shown={hintShown} />
 		</button>
 	);
 }

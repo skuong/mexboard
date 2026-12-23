@@ -6,12 +6,14 @@ use tauri::{AppHandle, Manager};
 use super::api::FileTransferApi;
 use super::api_routes::NewFileTransfer;
 use super::chunk_cipher::generate_file_key;
+use super::compression_policy::choose_encoding;
 use super::describe_error::describe_error;
 use super::files_to_send::{files_to_send, FileToSend};
-use super::limits::{count_chunks, sealed_size_of};
+use super::limits::{count_chunks, largest_sealed_size_of};
 use super::manifest::{seal_manifest, FileManifest, ManifestFile};
 use super::protocol::SealedFileSize;
 use super::publish::publish;
+use super::recipient_devices::every_recipient_opens_compressed;
 use super::state::{FileTransfersState, OutgoingEntry};
 use super::transfer_id::new_transfer_id;
 use super::upload_files::upload_files;
@@ -37,7 +39,12 @@ pub async fn send_files(
     if to_device_ids.is_empty() {
         return Err("Pick a device to send to.".into());
     }
-    let files = files_to_send(paths).await?;
+    let mut files = files_to_send(paths).await?;
+    if every_recipient_opens_compressed(&api.server, &to_device_ids).await {
+        for file in &mut files {
+            file.encoding = choose_encoding(&file.path, file.size);
+        }
+    }
 
     let keys: Vec<_> = files.iter().map(|_| generate_file_key()).collect();
     let manifest = FileManifest::new(
@@ -49,13 +56,14 @@ pub async fn send_files(
                 size: file.size,
                 mime_type: file.mime_type.into(),
                 key: base64url::encode(key),
+                encoding: file.encoding,
             })
             .collect(),
     );
     let sealed_sizes: Vec<SealedFileSize> = files
         .iter()
         .map(|file| SealedFileSize {
-            sealed_size: sealed_size_of(file.size),
+            sealed_size: largest_sealed_size_of(file.size, file.encoding),
             chunk_count: count_chunks(file.size),
         })
         .collect();

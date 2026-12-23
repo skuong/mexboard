@@ -12,7 +12,7 @@ export const useHasClipboardHistory = (): boolean => {
 
 			return result.data.total > 0;
 		},
-		refetchOnWindowFocus: true,
+		refetchOnWindowFocus: false,
 	});
 
 	return data ?? false;

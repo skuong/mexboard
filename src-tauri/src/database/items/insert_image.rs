@@ -28,7 +28,6 @@ impl Database {
         let preview_webp = encode_webp(&image.thumbnail(PREVIEW_SIZE, PREVIEW_SIZE))?;
 
         let drizzle = self.lock()?;
-        // The item and its image are saved together or not at all.
         let transaction = drizzle.db.conn().unchecked_transaction()?;
         let sort_order = sort_order_above_top(&drizzle)?;
         let now = timestamp_now();

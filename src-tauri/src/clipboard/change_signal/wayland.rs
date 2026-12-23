@@ -1,7 +1,3 @@
-//! Watches the Wayland clipboard through the data-control protocol, the one
-//! arboard already needs for reading. The compositor sends a `selection`
-//! event to every data-control device whenever something new is copied.
-
 mod events;
 mod manager;
 mod watch_state;
@@ -14,8 +10,6 @@ use wayland_client::globals::registry_queue_init;
 use wayland_client::protocol::wl_seat::WlSeat;
 use wayland_client::Connection;
 
-/// Counts clipboard changes until the compositor goes away or drops the
-/// data-control device. Returns `Err` when watching can't start.
 pub fn watch(counter: &Arc<ChangeCounter>) -> Result<(), String> {
     let connection = Connection::connect_to_env().map_err(|error| error.to_string())?;
     let (globals, mut queue) =
@@ -27,13 +21,11 @@ pub fn watch(counter: &Arc<ChangeCounter>) -> Result<(), String> {
         .map_err(|error| format!("No Wayland seat: {error}"))?;
     let manager = DataControlManager::bind(&globals, &queue_handle)?;
     let mut state = WatchState::new(Arc::clone(counter));
-    manager.watch_seat(&seat, &queue_handle);
-
-    // The first round trip delivers the current selection.
+    manager.subscribe_to_clipboard_events(&seat, &queue_handle);
     queue
         .roundtrip(&mut state)
         .map_err(|error| error.to_string())?;
-    counter.mark_watching();
+    counter.start_watching();
 
     let result = loop {
         if state.is_device_gone() {
@@ -43,6 +35,6 @@ pub fn watch(counter: &Arc<ChangeCounter>) -> Result<(), String> {
             break Err(format!("Lost the Wayland connection: {error}"));
         }
     };
-    counter.mark_stopped();
+    counter.stop_watching();
     result
 }

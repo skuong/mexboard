@@ -23,7 +23,6 @@ use listener_windows as listener;
 use mexboard_protocol::methods::settings::SettingInfo;
 use tauri::{AppHandle, Emitter};
 
-/// Tells the main window to reload the history after a client changed it.
 const HISTORY_CHANGED_EVENT: &str = "clipboard::history-changed";
 /// Tells the main window which setting a client changed and its new value.
 const SETTING_CHANGED_EVENT: &str = "settings::changed";

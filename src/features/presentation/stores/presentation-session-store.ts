@@ -37,6 +37,9 @@ export const usePresentationSessionStore = create<PresentationSessionState>()((s
 		blackout: false,
 		laserOn: false,
 		timer: startTimer(Date.now()),
+		ink: [],
+		zoom: null,
+		ended: false,
 	},
 	laser: null,
 	setShow: (show, snapshot) =>

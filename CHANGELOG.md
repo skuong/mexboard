@@ -1,3 +1,34 @@
+# [1.42.0-beta.2](https://github.com/skuong/mexboard/compare/v1.42.0-beta.1...v1.42.0-beta.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **drawing:** ship Excalidraw's fonts with the app so slides keep their look offline ([e84931d](https://github.com/skuong/mexboard/commit/e84931d242295672ba9a6bf55a488a287eb5285b))
+* **presentation:** frame a picked slide clear of the panel, without selecting it ([51b5129](https://github.com/skuong/mexboard/commit/51b512912bf2d13c9611704a6422eb06370454d4))
+
+# [1.42.0-beta.1](https://github.com/skuong/mexboard/compare/v1.41.1-beta.1...v1.42.0-beta.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **clipboard:** let sandboxed apps paste copied files on Wayland ([5dbb426](https://github.com/skuong/mexboard/commit/5dbb4264ece6cc6112c01a22170a8fb6bf53d152))
+* **gif:** paste a smaller GIF when the largest is over 8 MB ([87b3713](https://github.com/skuong/mexboard/commit/87b3713a7ef66215a050930115102245cae054be))
+* **media:** download GIFs to the user's cache folder, named after the GIF ([b0c447b](https://github.com/skuong/mexboard/commit/b0c447bc7da7d609e59fbdadf35a3bf2baa9b36d))
+
+
+### Features
+
+* **file-transfers:** compress a file's chunks with zstd before sealing ([0f558c4](https://github.com/skuong/mexboard/commit/0f558c467211cb90069db17be8ef042b356f0017))
+* **file-transfers:** send compressed files to devices that can open them ([ce9a2c1](https://github.com/skuong/mexboard/commit/ce9a2c16b230201f7916f4c4f43c62d234f96c8e))
+
+## [1.41.1-beta.1](https://github.com/skuong/mexboard/compare/v1.41.0...v1.41.1-beta.1) (2026-12-21)
+
+
+### Performance Improvements
+
+* **clipboard:** reload the history when it changes, not on every open ([fb26ff3](https://github.com/skuong/mexboard/commit/fb26ff342dfaa4c82fcd911d760084e90148b457))
+* **clipboard:** send only the start of long texts to the history list ([d2f228e](https://github.com/skuong/mexboard/commit/d2f228e3927482461725b8bc2e3a22e2dcca0470))
+
 # [1.41.0](https://github.com/skuong/mexboard/compare/v1.40.0...v1.41.0) (2026-12-21)
 
 

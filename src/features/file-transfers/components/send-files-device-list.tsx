@@ -8,9 +8,16 @@ type SendFilesDeviceListProps = {
 
 /** The account's other devices as chips, with the picked ones marked. */
 export function SendFilesDeviceList({ pickedIds, onChange }: SendFilesDeviceListProps) {
-	const { devices, isPending } = useReceivingDevices();
+	const { devices, isLoading, isSignedIn } = useReceivingDevices();
 
-	if (isPending) return <p className="text-sm text-muted-foreground">Loading devices…</p>;
+	if (!isSignedIn) {
+		return (
+			<p className="text-sm text-muted-foreground">
+				Sign in to Mexboard in Settings &gt; Cloud to send files to your devices.
+			</p>
+		);
+	}
+	if (isLoading) return <p className="text-sm text-muted-foreground">Loading devices…</p>;
 	if (devices.length === 0) {
 		return (
 			<p className="text-sm text-muted-foreground">

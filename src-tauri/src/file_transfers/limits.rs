@@ -1,6 +1,8 @@
 //! Limits on sending files. They mirror the server's file-transfer-limits.ts
 //! in skuong/mexboard.com and the phone app's file-transfer-limits.ts.
 
+use super::chunk_compression::FileEncoding;
+
 /// How much of a file goes in one sealed chunk, before sealing.
 pub const FILE_CHUNK_SIZE: u64 = 4 * 1024 * 1024;
 
@@ -21,9 +23,42 @@ pub fn count_chunks(size: u64) -> u64 {
     size.div_ceil(FILE_CHUNK_SIZE).max(1)
 }
 
-/// The total size of a file's sealed chunks.
+/// A compressed file's chunks each start with a byte saying how the chunk is
+/// encoded (see chunk_compression.rs).
+pub const CHUNK_ENCODING_LENGTH: u64 = 1;
+
+/// The total size of a file's sealed chunks when it is sent as it is.
 pub fn sealed_size_of(size: u64) -> u64 {
     size + count_chunks(size) * SEALED_CHUNK_OVERHEAD
+}
+
+/// The most a file's sealed chunks can add up to. A compressed file's chunk
+/// that doesn't shrink is sent as it is, plus its encoding byte.
+pub fn largest_sealed_size_of(size: u64, encoding: Option<FileEncoding>) -> u64 {
+    match encoding {
+        None => sealed_size_of(size),
+        Some(FileEncoding::Zstd) => {
+            sealed_size_of(size) + count_chunks(size) * CHUNK_ENCODING_LENGTH
+        }
+    }
+}
+
+/// Whether a sealed chunk has a size its file's chunk can have:
+/// exactly the chunk sealed, or for a compressed file, no more than the
+/// chunk sealed with its encoding byte.
+pub fn fits_chunk(
+    encoding: Option<FileEncoding>,
+    sealed_length: u64,
+    expected_length: u64,
+) -> bool {
+    let sealed_as_it_is = expected_length + SEALED_CHUNK_OVERHEAD;
+    match encoding {
+        None => sealed_length == sealed_as_it_is,
+        Some(FileEncoding::Zstd) => {
+            sealed_length > SEALED_CHUNK_OVERHEAD
+                && sealed_length <= sealed_as_it_is + CHUNK_ENCODING_LENGTH
+        }
+    }
 }
 
 #[cfg(test)]
@@ -44,5 +79,24 @@ mod tests {
             sealed_size_of(FILE_CHUNK_SIZE + 1),
             FILE_CHUNK_SIZE + 1 + 2 * SEALED_CHUNK_OVERHEAD
         );
+    }
+
+    #[test]
+    fn a_compressed_file_can_take_a_byte_more_per_chunk() {
+        assert_eq!(
+            largest_sealed_size_of(FILE_CHUNK_SIZE + 1, Some(FileEncoding::Zstd)),
+            sealed_size_of(FILE_CHUNK_SIZE + 1) + 2
+        );
+    }
+
+    #[test]
+    fn a_compressed_chunk_may_be_smaller_or_a_byte_larger() {
+        let zstd = Some(FileEncoding::Zstd);
+        assert!(fits_chunk(None, 100 + SEALED_CHUNK_OVERHEAD, 100));
+        assert!(!fits_chunk(None, 99 + SEALED_CHUNK_OVERHEAD, 100));
+        assert!(fits_chunk(zstd, 10 + SEALED_CHUNK_OVERHEAD, 100));
+        assert!(fits_chunk(zstd, 101 + SEALED_CHUNK_OVERHEAD, 100));
+        assert!(!fits_chunk(zstd, 102 + SEALED_CHUNK_OVERHEAD, 100));
+        assert!(!fits_chunk(zstd, SEALED_CHUNK_OVERHEAD, 100));
     }
 }

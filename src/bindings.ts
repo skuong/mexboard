@@ -83,10 +83,13 @@ export const commands = {
 	 */
 	getThesvgIconSvg: (slug: string, variant: string) => typedError<string, string>(__TAURI_INVOKE("get_thesvg_icon_svg", { slug, variant })),
 	/**
-	 *  Downloads a media URL to a temporary file (once per URL) and makes a small
-	 *  PNG icon for the drag preview.
+	 *  Downloads a media URL (once per URL) into the user's cache folder and makes
+	 *  a small PNG icon for the drag preview.
+	 * 
+	 *  `file_name` (such as a GIF's slug) names the file that people receive when
+	 *  it is pasted into a chat; without it a generic name is used.
 	 */
-	downloadMediaToTemp: (url: string) => typedError<DraggableMedia, string>(__TAURI_INVOKE("download_media_to_temp", { url })),
+	downloadMedia: (url: string, fileName: string | null) => typedError<DraggableMedia, string>(__TAURI_INVOKE("download_media", { url, fileName })),
 	/**  One page (counting from 1) of KLIPY's trending GIFs. */
 	getTrendingGifs: (page: number) => typedError<GifPage, KlipyError>(__TAURI_INVOKE("get_trending_gifs", { page })),
 	/**  One page (counting from 1) of KLIPY's GIFs matching `query`. */
@@ -95,7 +98,7 @@ export const commands = {
 	 *  Downloads a GIF, puts the file on the clipboard, hides Mexboard and
 	 *  pastes it into the app underneath.
 	 */
-	pasteGifToOtherApp: (url: string) => typedError<null, string>(__TAURI_INVOKE("paste_gif_to_other_app", { url })),
+	pasteGifToOtherApp: (gif: Gif) => typedError<null, string>(__TAURI_INVOKE("paste_gif_to_other_app", { gif })),
 	/**  Registers `accelerator` as the system-wide shortcut for `action`. */
 	setGlobalShortcut: (action: GlobalShortcutAction, accelerator: string) => typedError<null, string>(__TAURI_INVOKE("set_global_shortcut", { action, accelerator })),
 	getPastePermission: () => __TAURI_INVOKE<PastePermission>("get_paste_permission"),
@@ -201,6 +204,14 @@ export const commands = {
 	listFileTransfers: () => __TAURI_INVOKE<FileTransfers>("list_file_transfers"),
 	/**  Seals and uploads files for the chosen devices. Returns the transfer's id. */
 	sendFilesToDevices: (paths: string[], toDeviceIds: string[]) => typedError<string, string>(__TAURI_INVOKE("send_files_to_devices", { paths, toDeviceIds })),
+	/**
+	 *  Files another program asked to send, such as a file manager's
+	 *  "Send to device" menu, for the Send dialog. Each is handed over once.
+	 */
+	takeSendRequests: () => __TAURI_INVOKE<string[]>("take_send_requests"),
+	fileManagerMenuIsOn: () => __TAURI_INVOKE<boolean>("file_manager_menu_is_on"),
+	/**  Adds "Send to device" to file managers' menus, or takes it out. */
+	setFileManagerMenu: (isOn: boolean) => typedError<null, string>(__TAURI_INVOKE("set_file_manager_menu", { isOn })),
 	downloadOfferedFiles: (id: string) => typedError<null, string>(__TAURI_INVOKE("download_offered_files", { id })),
 	/**
 	 *  "Not now": the sender is told, and the server deletes the files once no
@@ -279,6 +290,19 @@ export const commands = {
 	bumpClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("bump_clipboard_item", { id })),
 	clearClipboard: () => typedError<null, string>(__TAURI_INVOKE("clear_clipboard")),
 	deleteClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("delete_clipboard_item", { id })),
+	/**
+	 *  One clip with its whole text, for the preview pane. The list only gets the
+	 *  start of long texts.
+	 */
+	getClipboardItem: (id: number) => typedError<Clipboard, string>(__TAURI_INVOKE("get_clipboard_item", { id })),
+	/**  Widens the main window for the preview pane when the screen has room. */
+	openPreviewSpace: () => typedError<PreviewLayout, string>(__TAURI_INVOKE("open_preview_space")),
+	/**  Narrows the main window back to the list's width. */
+	closePreviewSpace: () => typedError<null, string>(__TAURI_INVOKE("close_preview_space")),
+	/**  Details of each file in copied-files clip `id`. */
+	describeCopiedFiles: (id: number) => typedError<CopiedFileDetails[], string>(__TAURI_INVOKE("describe_copied_files", { id })),
+	/**  Visits `url` once and reads its title, description and preview picture. */
+	loadLinkPreview: (url: string) => typedError<LinkPreview, string>(__TAURI_INVOKE("load_link_preview", { url })),
 	toggleClipboardItemFavorite: (id: number) => typedError<boolean, string>(__TAURI_INVOKE("toggle_clipboard_item_favorite", { id })),
 };
 
@@ -373,6 +397,18 @@ export type ClipboardImage = {
 export type ClipboardsResponse = {
 	items: Clipboard[],
 	total: number,
+};
+
+export type CopiedFileDetails = {
+	path: string,
+	/**  False when the file was moved or deleted after it was copied. */
+	exists: boolean,
+	isFolder: boolean,
+	isPicture: boolean,
+	/**  In bytes. `None` for folders and missing files. */
+	size: number | null,
+	/**  When the file last changed, as RFC 3339. */
+	modifiedAt: string | null,
 };
 
 export type DeckOutline = DeckOutline_Serialize | DeckOutline_Deserialize;
@@ -635,6 +671,18 @@ export type KeyRequestPrompt = {
  */
 export type KlipyError = { kind: "missingApiKey" } | { kind: "invalidApiKey" } | { kind: "rateLimited" } | { kind: "network"; message: string } | { kind: "badResponse"; message: string };
 
+export type LinkPreview = {
+	title: string | null,
+	description: string | null,
+	siteName: string | null,
+	/**  The channel or author, for videos. */
+	authorName: string | null,
+	/**  The preview picture as a `data:` URL, so the webview makes no request. */
+	imageDataUrl: string | null,
+	/**  Where the link led after redirects. */
+	finalUrl: string,
+};
+
 export type OpenedSharedDeck = {
 	deckId: string,
 	title: string,
@@ -737,6 +785,13 @@ export type PresentParams = {
 	drawing: string,
 	slide: string | null,
 };
+
+/**  Where the preview pane shows. */
+export type PreviewLayout = 
+/**  Beside the list, in a window widened for it. */
+"beside" | 
+/**  Over the list, in the window as it is, because the screen is too narrow. */
+"over";
 
 /**  A deck someone shared with this account, for the Shared with me list. */
 export type ReceivedDeck = {

@@ -3,6 +3,9 @@ import { useEffect } from 'react';
 import '@/main.css';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { initializeBetterAuth } from '@/features/auth/lib/initialize-better-auth';
+import { ClipPreviewPane } from '@/features/clip-preview/components/clip-preview-pane';
+import { useClosePreviewWhenAway } from '@/features/clip-preview/hooks/use-close-preview-when-away';
+import { usePreviewPaneStore } from '@/features/clip-preview/stores/preview-pane-store';
 import { ClipboardTab } from '@/features/clipboard/components/clipboard-tab';
 import { useContextMenu } from '@/features/context-menu/hooks/use-context-menu';
 import { useThisDeviceRegistration } from '@/features/devices/hooks/use-this-device-registration';
@@ -18,6 +21,7 @@ import { GifTabsContent } from '@/features/tab/components/gif-tabs-content';
 import { IconsTabsContent } from '@/features/tab/components/icons-tabs-content';
 import { TabStrip } from '@/features/tab/components/tab-strip';
 import { useTabs } from '@/features/tab/hooks/use-tabs';
+import { cn } from '@/utils/cn';
 
 export const Route = createFileRoute('/_app')({
 	component: RouteComponent,
@@ -35,12 +39,20 @@ function RouteComponent() {
 	useThisDeviceRegistration();
 	useSettingsChangedByMxb();
 	useOpenSettingsShortcut();
+	useClosePreviewWhenAway(activeTab);
+	const isPreviewBesideList = usePreviewPaneStore(
+		(state) => state.isOpen && state.layout === 'beside',
+	);
+
 	return (
-		<div className="h-full relative">
+		<div className="h-full relative flex">
 			<Tabs
 				value={activeTab}
 				onValueChange={setActiveTab}
-				className="h-full overflow-hidden bg-background text-foreground pt-3"
+				className={cn(
+					'h-full min-w-0 flex-1 overflow-hidden bg-background text-foreground pt-3',
+					isPreviewBesideList && 'w-[400px] flex-none',
+				)}
 			>
 				<TabsContent
 					value="clipboard"
@@ -61,6 +73,7 @@ function RouteComponent() {
 				<TabStrip tabs={shownTabs} />
 			</Tabs>
 
+			<ClipPreviewPane />
 			<Outlet />
 			<SyncEncryptionDialogs />
 			<LibraryCopyDialog />

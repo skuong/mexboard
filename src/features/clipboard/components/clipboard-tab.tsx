@@ -13,7 +13,7 @@ export function ClipboardTab() {
 		<>
 			<ClipboardTabHeader />
 
-			<div className="flex-1 overflow-y-auto">
+			<div className="@container flex-1 overflow-y-auto">
 				<FileTransfersSection />
 				{!isLoaded ? <ClipboardItemSkeletonList /> : <ClipboardList />}
 			</div>

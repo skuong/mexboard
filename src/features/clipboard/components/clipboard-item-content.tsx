@@ -1,15 +1,12 @@
-import { platform } from '@tauri-apps/plugin-os';
 import { SearchHighlightedText } from '@/features/clipboard/components/search-highlighted-text';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 import { CopiedFilesContent } from '@/features/file-transfers/components/copied-files-content';
 import { isCopiedFiles } from '@/features/file-transfers/lib/copied-files';
+import { imageProtocolUrl } from '@/utils/image-protocol-url';
 
 export function ClipboardItemContent() {
 	const item = useClipboardItem();
-	const previewSrc =
-		platform() === 'windows'
-			? `http://image.localhost/preview?id=${item.id}`
-			: `image://localhost/preview?id=${item.id}`;
+	const previewSrc = imageProtocolUrl('/preview', { id: item.id });
 
 	if (isCopiedFiles(item)) return <CopiedFilesContent />;
 

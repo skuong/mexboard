@@ -27,6 +27,12 @@ export async function openPresentationWindows() {
 	if (elsewhere) await openPresenterWindow(here);
 }
 
+/** A rehearsal needs no room: only the presenter view opens, on this display. */
+export async function openRehearsalWindow() {
+	await closePresentationWindows();
+	await openPresenterWindow(await currentMonitor());
+}
+
 export async function openPresenterWindow(monitor?: Monitor | null) {
 	const existing = await WebviewWindow.getByLabel(PRESENTER_WINDOW_LABEL);
 	if (existing) {

@@ -7,8 +7,9 @@ use tokio::io::AsyncWriteExt;
 
 use super::api::FileTransferApi;
 use super::chunk_cipher::{open_chunk, ChunkPosition};
+use super::chunk_compression::{decode_chunk, FileEncoding};
 use super::describe_error::describe_error;
-use super::limits::{FILE_CHUNK_SIZE, SEALED_CHUNK_OVERHEAD};
+use super::limits::{fits_chunk, FILE_CHUNK_SIZE};
 use super::partial_path::partial_path_for;
 use super::publish::publish;
 use super::state::{is_cancelled, FileTransfersState, OfferedFile};
@@ -80,7 +81,7 @@ async fn write_chunks(
             .await
             .map_err(|error| DownloadStop::Failed(describe_error(&error)))?;
         let expected = (file.size - chunk_index * FILE_CHUNK_SIZE).min(FILE_CHUNK_SIZE);
-        if sealed.len() as u64 != expected + SEALED_CHUNK_OVERHEAD {
+        if !fits_chunk(file.offered.encoding, sealed.len() as u64, expected) {
             return Err(damaged());
         }
         let position = ChunkPosition {
@@ -89,7 +90,13 @@ async fn write_chunks(
             chunk_index,
             is_last_chunk: chunk_index + 1 == chunk_count,
         };
-        let plaintext = open_chunk(&file.offered.key, position, &sealed).map_err(|_| damaged())?;
+        let opened = open_chunk(&file.offered.key, position, &sealed).map_err(|_| damaged())?;
+        let plaintext = match file.offered.encoding {
+            None => opened,
+            Some(FileEncoding::Zstd) => {
+                decode_chunk(&opened, expected as usize).map_err(|_| damaged())?
+            }
+        };
         output.write_all(&plaintext).await.map_err(write_failed)?;
         app.state::<FileTransfersState>()
             .update_incoming(file.transfer_id, |entry| {

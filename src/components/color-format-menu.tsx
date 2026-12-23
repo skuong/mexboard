@@ -3,16 +3,7 @@ import { useCallback } from 'react';
 import { commands } from '@/bindings';
 import { ColorPreview } from '@/components/color-preview';
 import { cn } from '@/lib/utils';
-import { convertColor } from '@/utils/color';
-
-const COLOR_FORMATS = [
-	{ format: 'hex', label: 'HEX' },
-	{ format: 'hex-no-hash', label: 'HEX (no #)' },
-	{ format: 'rgb', label: 'RGB' },
-	{ format: 'hsl', label: 'HSL' },
-	{ format: 'hwb', label: 'HWB' },
-	{ format: 'oklch', label: 'OKLCH' },
-] as const;
+import { COLOR_FORMATS, convertColor } from '@/utils/color';
 
 type ColorFormatMenuProps = {
 	open: boolean;

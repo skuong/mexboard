@@ -1,0 +1,110 @@
+import { Excalidraw, Footer } from '@excalidraw/excalidraw';
+import '@excalidraw/excalidraw/index.css';
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
+import { useTheme } from 'next-themes';
+import { useCallback, useState } from 'react';
+import { useOpenDrawingSession } from '@/features/agent-drawing/hooks/use-open-drawing-session';
+import { useDrawingLibrary } from '@/features/drawing-library/hooks/use-drawing-library';
+import { LIBRARY_RETURN_URL } from '@/features/drawing-library/lib/library-links';
+import { useImagePasteFromSystemClipboard } from '@/features/drawing-paste/hooks/use-image-paste-from-system-clipboard';
+import { PresentationSidebar } from '@/features/presentation/editor/components/presentation-sidebar';
+import { PresentationTopRight } from '@/features/presentation/editor/components/presentation-top-right';
+import { usePresentationEditor } from '@/features/presentation/editor/hooks/use-presentation-editor';
+import {
+	SlideOverlaysOnCanvas,
+	SlideRailBesideCanvas,
+} from '@/features/presentation/editor/slide-deck/slide-deck-chrome';
+import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
+import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-deck-view-store';
+import { useAutosave } from '../hooks/use-autosave';
+import { useDrawingDocument } from '../hooks/use-drawing-document';
+import { useDrawingWindowActions } from '../hooks/use-drawing-window-actions';
+import { useFileEvents } from '../hooks/use-file-events';
+import { useInitialDrawing } from '../hooks/use-initial-drawing';
+import { useLeaveGuard } from '../hooks/use-leave-guard';
+import { useSaveShortcut } from '../hooks/use-save-shortcut';
+import { useDrawingWindowStore } from '../stores/drawing-window-store';
+import { DrawingStatusChip } from './drawing-status-chip';
+import { MexboardMainMenu } from './mexboard-main-menu';
+import { NameDrawingDialog } from './name-drawing-dialog';
+import { SaveBeforeLeavingDialog } from './save-before-leaving-dialog';
+import { StartCardLayer } from './start-card-layer';
+
+// Defined once so Excalidraw doesn't redraw its toolbar on every render.
+const renderPresentationTopRight = () => <PresentationTopRight />;
+const closeStartCard = () => useDrawingWindowStore.getState().setStartCardOpen(false);
+
+/** The Draw window: one drawing or deck on Excalidraw's canvas, saved to Mexboard's Drawings. */
+export function DrawingWindow() {
+	const { resolvedTheme } = useTheme();
+	const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
+	const [naming, setNaming] = useState(false);
+	const viewingSharedDeck = useSharedDeckViewStore((state) => state.openedDeck !== null);
+	useDrawingLibrary(api);
+	usePresentationEditor(api);
+	useImagePasteFromSystemClipboard();
+
+	const drawing = useDrawingDocument(api);
+	const { error, setError, isDirty, saveAs, saveUnderCurrentName } = drawing;
+	const leaveGuard = useLeaveGuard(drawing);
+	const askForName = useCallback(() => setNaming(true), []);
+	const save = useCallback(() => {
+		if (usePresentationEditorStore.getState().drawingFileName) void saveUnderCurrentName();
+		else askForName();
+	}, [askForName, saveUnderCurrentName]);
+	const showDeletedNotice = useCallback(
+		() => setError('This drawing was deleted. Name it to keep a copy.'),
+		[setError],
+	);
+
+	useInitialDrawing(api, drawing);
+	useOpenDrawingSession({ hasUnsavedChanges: isDirty, saveAs });
+	useAutosave({ api, hasUnsavedChanges: isDirty, saveUnderCurrentName });
+	useFileEvents(showDeletedNotice);
+	useDrawingWindowActions({ drawing, leaveGuard, askForName });
+	useSaveShortcut(save);
+
+	const saveBeforeLeaving = () => {
+		if (usePresentationEditorStore.getState().drawingFileName)
+			return void leaveGuard.saveAndLeave();
+		leaveGuard.hideSavePrompt();
+		askForName();
+	};
+
+	return (
+		<div className="flex h-screen w-screen overflow-hidden">
+			<SlideRailBesideCanvas />
+			<div className="relative min-w-0 flex-1">
+				<Excalidraw
+					theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
+					excalidrawAPI={setApi}
+					viewModeEnabled={viewingSharedDeck}
+					libraryReturnUrl={LIBRARY_RETURN_URL}
+					renderTopRightUI={renderPresentationTopRight}
+					onPointerDown={closeStartCard}
+				>
+					<MexboardMainMenu />
+					<Footer>
+						<DrawingStatusChip />
+					</Footer>
+					<PresentationSidebar />
+				</Excalidraw>
+				<SlideOverlaysOnCanvas />
+			</div>
+			<StartCardLayer />
+			<SaveBeforeLeavingDialog
+				open={leaveGuard.savePromptOpen}
+				error={error}
+				onDiscard={() => void leaveGuard.leave()}
+				onStay={leaveGuard.stay}
+				onSave={saveBeforeLeaving}
+			/>
+			{naming && <NameDrawingDialog leaveGuard={leaveGuard} onClose={() => setNaming(false)} />}
+			{error && !leaveGuard.savePromptOpen && !naming && (
+				<div className="fixed bottom-16 left-4 z-50 rounded bg-destructive px-3 py-2 text-sm text-destructive-foreground">
+					{error}
+				</div>
+			)}
+		</div>
+	);
+}
