@@ -1,4 +1,5 @@
 use crate::clipboard::copied_files::{copied_files_hash, should_record};
+use crate::clipboard::secret_mark::clipboard_has_secret_mark;
 use crate::clipboard::{
     record_copied_files, record_copied_image, record_copied_text, ClipboardManager, Recorded,
 };
@@ -6,6 +7,7 @@ use crate::control_server::notify_history_changed;
 use crate::crypto;
 use crate::database::{self, Database};
 use crate::paste_sequence::{Observed, PasteSequence};
+use crate::settings_registry::{self, SettingKey};
 use crate::sync_encryption::SyncEncryptionState;
 use crate::websocket::{send_text_via_websocket, WebSocketState};
 use tauri::{AppHandle, Manager};
@@ -17,6 +19,12 @@ pub enum ReadOutcome {
 }
 
 pub async fn record_clipboard_contents(app: &AppHandle) -> ReadOutcome {
+    if is_marked_password(app) {
+        // Neither saved nor sent to other devices. Its text isn't even read.
+        log::info!("Left out a copy that its app marked as a password");
+        return ReadOutcome::Finished;
+    }
+
     let clipboard = app.state::<ClipboardManager>();
     let database = app.state::<Database>();
 
@@ -56,6 +64,10 @@ pub async fn record_clipboard_contents(app: &AppHandle) -> ReadOutcome {
         }
     }
     ReadOutcome::Finished
+}
+
+fn is_marked_password(app: &AppHandle) -> bool {
+    settings_registry::is_on(app, SettingKey::SkipMarkedPasswords) && clipboard_has_secret_mark()
 }
 
 /// Saves copied text in the history and, when it's new, sends it to the

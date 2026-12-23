@@ -20,13 +20,14 @@ pub enum SettingKey {
     ConnectSyncAutomatically,
     AutoDownloadSmallFiles,
     Theme,
+    SkipMarkedPasswords,
 }
 
 /// The choices for the theme. `system` follows the desktop's light or dark.
 pub const THEME_CHOICES: [&str; 3] = ["system", "light", "dark"];
 
 impl SettingKey {
-    pub const ALL: [Self; 8] = [
+    pub const ALL: [Self; 9] = [
         Self::ClipsPerPage,
         Self::SavingNewCopies,
         Self::ShownTabs,
@@ -35,6 +36,7 @@ impl SettingKey {
         Self::ConnectSyncAutomatically,
         Self::AutoDownloadSmallFiles,
         Self::Theme,
+        Self::SkipMarkedPasswords,
     ];
 
     /// The name clients use, such as `clipboard.perPage`.
@@ -48,6 +50,7 @@ impl SettingKey {
             Self::ConnectSyncAutomatically => "sync.connectAutomatically",
             Self::AutoDownloadSmallFiles => "files.autoDownloadSmall",
             Self::Theme => "appearance.theme",
+            Self::SkipMarkedPasswords => "clipboard.skipPasswords",
         }
     }
 
@@ -67,6 +70,9 @@ impl SettingKey {
                 "Download files under 25 MB from your devices on their own"
             }
             Self::Theme => "Light or dark look. system follows the desktop",
+            Self::SkipMarkedPasswords => {
+                "Leave out copies that password managers mark as passwords"
+            }
         }
     }
 
@@ -78,7 +84,8 @@ impl SettingKey {
             Self::Theme => SettingType::Choice,
             Self::SavingNewCopies
             | Self::ConnectSyncAutomatically
-            | Self::AutoDownloadSmallFiles => SettingType::Boolean,
+            | Self::AutoDownloadSmallFiles
+            | Self::SkipMarkedPasswords => SettingType::Boolean,
         }
     }
 
@@ -94,7 +101,8 @@ impl SettingKey {
             }
             Self::SavingNewCopies
             | Self::ConnectSyncAutomatically
-            | Self::AutoDownloadSmallFiles => {
+            | Self::AutoDownloadSmallFiles
+            | Self::SkipMarkedPasswords => {
                 json!(true)
             }
         }
@@ -119,8 +127,8 @@ impl SettingKey {
         self != Self::SavingNewCopies
     }
 
-    /// Every setting here is safe for an agent to change. A new key that isn't,
-    /// such as one that weakens privacy, answers false.
+    /// Whether an agent may change the setting. One that could weaken privacy,
+    /// such as saving passwords, answers false.
     pub fn agents_may_change(self) -> bool {
         match self {
             Self::ClipsPerPage
@@ -131,6 +139,7 @@ impl SettingKey {
             | Self::ConnectSyncAutomatically
             | Self::AutoDownloadSmallFiles
             | Self::Theme => true,
+            Self::SkipMarkedPasswords => false,
         }
     }
 
