@@ -10,6 +10,7 @@ import { ClipboardTab } from '@/features/clipboard/components/clipboard-tab';
 import { useContextMenu } from '@/features/context-menu/hooks/use-context-menu';
 import { useThisDeviceRegistration } from '@/features/devices/hooks/use-this-device-registration';
 import { FileTransfersRoot } from '@/features/file-transfers/components/file-transfers-root';
+import { FirstRunOverlay } from '@/features/first-run/components/first-run-overlay';
 import { useOpenSettingsShortcut } from '@/features/preferences/hooks/use-open-settings-shortcut';
 import { useSettingsChangedByMxb } from '@/features/preferences/hooks/use-settings-changed-by-mxb';
 import { LibraryCopyDialog } from '@/features/slide-library/components/library-copy-dialog';
@@ -78,6 +79,7 @@ function RouteComponent() {
 			<SyncEncryptionDialogs />
 			<LibraryCopyDialog />
 			<FileTransfersRoot />
+			<FirstRunOverlay />
 		</div>
 	);
 }
