@@ -4,7 +4,8 @@ import { Button } from '@/components/ui/button';
 import { ClipActions } from '@/features/clip-preview/components/clip-actions';
 import { usePreviewPaneStore } from '@/features/clip-preview/stores/preview-pane-store';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
-import { formatRelativeDate } from '@/utils/formatting';
+import { clipTimestampToDate } from '@/features/clipboard/utils/clip-timestamp';
+import { formatTime } from '@/utils/formatting';
 
 type PreviewFrameProps = PropsWithChildren<{
 	icon: LucideIcon;
@@ -27,10 +28,7 @@ export function PreviewFrame({
 	children,
 }: PreviewFrameProps) {
 	const item = useClipboardItem();
-	const copiedWhen = formatRelativeDate(item.created_at);
-	const origin = item.source_app
-		? `From ${item.source_app} · ${copiedWhen}`
-		: `Copied ${copiedWhen}`;
+	const origin = describeOrigin(item.source_app, clipTimestampToDate(item.created_at));
 
 	return (
 		<section aria-label="Clip preview" className="flex h-full min-w-0 flex-col">
@@ -57,6 +55,14 @@ export function PreviewFrame({
 			</footer>
 		</section>
 	);
+}
+
+/** "From Firefox · 2 minutes ago", or as much of it as is known. */
+function describeOrigin(sourceApp: string | null, copiedAt: Date | null): string {
+	const copiedWhen = copiedAt ? formatTime(copiedAt) : null;
+	if (sourceApp && copiedWhen) return `From ${sourceApp} · ${copiedWhen}`;
+	if (sourceApp) return `From ${sourceApp}`;
+	return copiedWhen ? `Copied ${copiedWhen}` : 'Copied';
 }
 
 function BackToListButton() {
