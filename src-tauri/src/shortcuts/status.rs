@@ -1,0 +1,71 @@
+//! Whether a system-wide shortcut works, as Settings and `mxb doctor` show it.
+
+use serde::Serialize;
+use tauri::AppHandle;
+
+use super::{is_registered, load_accelerator, presses, GlobalShortcutAction};
+use crate::commands::is_wayland_session;
+
+/// Who turns the keys into a Mexboard action.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub enum ShortcutOwner {
+    /// Mexboard registers the keys with the system itself.
+    Mexboard,
+    /// The desktop's keyboard settings run a Mexboard command (Wayland).
+    Desktop,
+}
+
+#[derive(Clone, Debug, Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct GlobalShortcutStatus {
+    pub owner: ShortcutOwner,
+    /// The keys Mexboard registers, when it is the owner.
+    pub keys: Option<String>,
+    /// Whether the system took the keys. Always false when the desktop owns them.
+    pub is_registered: bool,
+    /// The command the desktop's shortcut should run, when it is the owner.
+    pub desktop_command: Option<String>,
+    /// The day, as YYYY-MM-DD, the shortcut last reached Mexboard.
+    pub last_used_on: Option<String>,
+}
+
+pub fn status(app: &AppHandle, action: GlobalShortcutAction) -> GlobalShortcutStatus {
+    let last_used_on = presses::last_used_on(app, action);
+    if is_wayland_session() {
+        return GlobalShortcutStatus {
+            owner: ShortcutOwner::Desktop,
+            keys: None,
+            is_registered: false,
+            desktop_command: Some(desktop_command(app, action)),
+            last_used_on,
+        };
+    }
+    GlobalShortcutStatus {
+        owner: ShortcutOwner::Mexboard,
+        keys: Some(load_accelerator(app, action)),
+        is_registered: is_registered(app, action),
+        desktop_command: None,
+        last_used_on,
+    }
+}
+
+/// The command for the desktop's shortcut. `--from-shortcut` tells Mexboard
+/// that a shortcut ran it, so it can count the press.
+pub fn desktop_command(app: &AppHandle, action: GlobalShortcutAction) -> String {
+    let subcommand = match action {
+        GlobalShortcutAction::ToggleWindowVisibility => "show",
+        GlobalShortcutAction::PasteHistoryInOrder => "paste-next",
+    };
+    format!("{} {subcommand} --from-shortcut", launcher(app))
+}
+
+#[cfg(target_os = "linux")]
+fn launcher(app: &AppHandle) -> String {
+    crate::utils::launcher_path::launcher_command(app).unwrap_or_else(|_| "mexboard".into())
+}
+
+#[cfg(not(target_os = "linux"))]
+fn launcher(_app: &AppHandle) -> String {
+    "mexboard".into()
+}
