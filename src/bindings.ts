@@ -105,6 +105,13 @@ export const commands = {
 	setGlobalShortcut: (action: GlobalShortcutAction, accelerator: string) => typedError<null, string>(__TAURI_INVOKE("set_global_shortcut", { action, accelerator })),
 	/**  Whether the system-wide shortcut for `action` works, and who owns it. */
 	getGlobalShortcutStatus: (action: GlobalShortcutAction) => __TAURI_INVOKE<GlobalShortcutStatus>("get_global_shortcut_status", { action }),
+	/**
+	 *  Adds a shortcut for `action` to the desktop's own keyboard settings, with
+	 *  these keys, such as `Meta+V`.
+	 */
+	addDesktopShortcut: (action: GlobalShortcutAction, accelerator: string) => typedError<null, string>(__TAURI_INVOKE("add_desktop_shortcut", { action, accelerator })),
+	/**  Takes the shortcut for `action` out of the desktop's keyboard settings. */
+	removeDesktopShortcut: (action: GlobalShortcutAction) => typedError<null, string>(__TAURI_INVOKE("remove_desktop_shortcut", { action })),
 	getPastePermission: () => __TAURI_INVOKE<PastePermission>("get_paste_permission"),
 	/**  Asks for the permission and opens the settings page where it's granted. */
 	openPastePermissionSettings: () => typedError<null, string>(__TAURI_INVOKE("open_paste_permission_settings")),
@@ -438,6 +445,13 @@ export type Delivery = {
 	outcome: FileOfferOutcome,
 };
 
+/**  How a desktop shortcut gets set up on this desktop. */
+export type DesktopShortcutSetup = 
+/**  Mexboard adds it to COSMIC's keyboard settings, after the user asks. */
+"cosmic" | 
+/**  The user adds it in the desktop's settings, with the command Mexboard shows. */
+"byHand";
+
 export type DownloadFolder = {
 	/**  The folder the user chose, or their Downloads folder. */
 	path: string,
@@ -636,7 +650,9 @@ export type GlobalShortcutAction =
 
 export type GlobalShortcutStatus = {
 	owner: ShortcutOwner,
-	/**  The keys Mexboard registers, when it is the owner. */
+	/**  How the desktop's shortcut gets set up, when the desktop is the owner. */
+	desktopSetup: DesktopShortcutSetup | null,
+	/**  The keys, when Mexboard registers them or can read them from the desktop. */
 	keys: string | null,
 	/**  Whether the system took the keys. Always false when the desktop owns them. */
 	isRegistered: boolean,
