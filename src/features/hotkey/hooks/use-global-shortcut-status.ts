@@ -7,6 +7,9 @@ import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 /** Matches PRESSED_EVENT in shortcuts/presses.rs. */
 export const GLOBAL_SHORTCUT_PRESSED_EVENT = 'global-shortcut-pressed';
 
+/** The event's payload. Matches ShortcutPressed in shortcuts/presses.rs. */
+export type ShortcutPressed = { action: GlobalShortcutAction };
+
 /** Who owns the shortcut's keys, and when it last reached Mexboard. */
 export function useGlobalShortcutStatus(action: GlobalShortcutAction) {
 	return useQuery({
