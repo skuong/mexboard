@@ -45,7 +45,9 @@ export function useSceneSync(api: ExcalidrawImperativeAPI | null) {
 			}
 
 			const sidebarOpen = appState.openSidebar?.name === PRESENTATION_SIDEBAR_NAME;
-			if (sidebarOpen !== store.sidebarOpen) store.setSidebarOpen(sidebarOpen);
+			if (sidebarOpen !== usePresentationEditorStore.getState().sidebarOpen) {
+				store.setSidebarOpen(sidebarOpen);
+			}
 
 			const { scrollX, scrollY, offsetLeft, offsetTop, width, height } = appState;
 			const viewport = {
