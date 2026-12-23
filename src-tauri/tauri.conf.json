@@ -49,7 +49,13 @@
           ]
         },
         "paste-next": {
-          "description": "Paste the next older clipboard item into the focused app. Bind it to a keyboard shortcut in your desktop settings (needed on Wayland)."
+          "description": "Paste the next older clipboard item into the focused app. Bind it to a keyboard shortcut in your desktop settings (needed on Wayland).",
+          "args": [
+            {
+              "name": "from-shortcut",
+              "description": "Set by a desktop shortcut, so Mexboard knows the shortcut works"
+            }
+          ]
         },
         "show": {
           "args": [
@@ -63,6 +69,15 @@
                 "symbols",
                 "emojis"
               ]
+            },
+            {
+              "name": "from-shortcut",
+              "description": "Set by a desktop shortcut, so Mexboard knows the shortcut works"
+            },
+            {
+              "name": "activation-token",
+              "takesValue": true,
+              "description": "The desktop's token that lets the window take focus. Mexboard adds it itself on Wayland."
             },
             {
               "name": "no-default-features",

@@ -42,6 +42,9 @@ use tauri_plugin_store::StoreExt;
 use websocket::WebSocketState;
 
 fn main() {
+    #[cfg(target_os = "linux")]
+    cli::activation_token::pass_on_as_argument();
+
     dotenvy::from_path(".env").ok();
 
     let command_builder = create_command_builder();
@@ -97,7 +100,11 @@ fn main() {
         .manage(file_transfers::SendRequests::default())
         .manage(relay::RelayReplayGuard::default())
         .setup(move |app| {
-            cli::handle_cli_args(app, None, &std::env::current_dir().unwrap_or_default());
+            cli::handle_cli_args(
+                app.handle(),
+                None,
+                &std::env::current_dir().unwrap_or_default(),
+            );
             commands::init_keyring()?;
             app.store(settings::file_name())?;
 

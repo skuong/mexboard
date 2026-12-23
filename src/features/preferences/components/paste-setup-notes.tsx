@@ -5,7 +5,8 @@ import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 
 /**
  * What the system needs before "Paste history in order" (and pasting from the
- * window) can work: Accessibility on macOS, a desktop shortcut on Wayland.
+ * window) can work: Accessibility on macOS. The Wayland shortcut rows say what
+ * to do there.
  */
 export function PasteSetupNotes() {
 	const { data: permission, refetch } = useQuery({
@@ -14,11 +15,6 @@ export function PasteSetupNotes() {
 		// The user grants it in System Settings, outside Mexboard.
 		refetchOnWindowFocus: 'always',
 		refetchInterval: (query) => (query.state.data === 'missing' ? 2000 : false),
-	});
-	const { data: isWayland } = useQuery({
-		queryKey: ['is-wayland-session'],
-		queryFn: () => commands.isWaylandSession(),
-		staleTime: Number.POSITIVE_INFINITY,
 	});
 
 	const openSettings = async () => {
@@ -36,16 +32,6 @@ export function PasteSetupNotes() {
 					Open System Settings
 				</Button>
 			</div>
-		);
-	}
-
-	if (isWayland) {
-		return (
-			<p className="px-1 text-xs text-muted-foreground">
-				Wayland doesn&apos;t let apps set shortcuts that work everywhere. Add custom shortcuts in
-				your desktop&apos;s keyboard settings that run <code>mexboard show</code> and{' '}
-				<code>mexboard paste-next</code>.
-			</p>
 		);
 	}
 

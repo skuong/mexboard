@@ -11,7 +11,8 @@ use tauri_plugin_store::StoreExt;
 use super::definitions::SettingKey;
 use super::tabs;
 use crate::clipboard::monitoring::MonitorState;
-use crate::shortcuts::{self, CONFLICT_HINT};
+use crate::commands::is_wayland_session;
+use crate::shortcuts::{self, CONFLICT_HINT, WAYLAND_HINT};
 
 /// The field in the settings file, shared with the frontend's stores.
 fn file_field(key: SettingKey) -> Option<&'static str> {
@@ -58,11 +59,16 @@ pub fn write(app: &AppHandle, key: SettingKey, value: Value) -> Result<(), Respo
     }
     if let (Some(action), Some(accelerator)) = (key.shortcut_action(), value.as_str()) {
         shortcuts::apply(app, action, accelerator).map_err(|error| {
+            let hint = if is_wayland_session() {
+                WAYLAND_HINT
+            } else {
+                CONFLICT_HINT
+            };
             ResponseError::new(
                 ErrorCode::ShortcutUnavailable,
                 format!("{accelerator} can't be used: {error}."),
             )
-            .with_hint(CONFLICT_HINT)
+            .with_hint(hint)
         })?;
     }
     let saved = match key {

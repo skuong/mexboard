@@ -6,7 +6,8 @@ use tauri::{AppHandle, Manager};
 use crate::clipboard::monitoring::MonitorState;
 use crate::clipboard::ClipboardManager;
 use crate::commands::{get_paste_permission, is_wayland_session, PastePermission};
-use crate::shortcuts::{self, GlobalShortcutAction, CONFLICT_HINT};
+use crate::shortcuts::status::{status, ShortcutOwner};
+use crate::shortcuts::{GlobalShortcutAction, CONFLICT_HINT, WAYLAND_HINT};
 
 pub async fn clipboard_access(app: &AppHandle) -> Check {
     let title = "Clipboard can be read";
@@ -55,43 +56,59 @@ pub fn saving_new_copies(app: &AppHandle) -> Check {
     }
 }
 
-/// Wayland doesn't let apps own system-wide shortcuts, so there the desktop's
-/// own shortcuts run `mexboard show` and `mexboard paste-next` instead.
+/// A shortcut Mexboard registers works once the system takes it. One the
+/// desktop runs (Wayland) shows that it works only when it's pressed.
 pub fn shortcuts(app: &AppHandle) -> Vec<Check> {
     GlobalShortcutAction::ALL
         .into_iter()
-        .map(|action| {
-            let (id, title) = match action {
-                GlobalShortcutAction::ToggleWindowVisibility => {
-                    ("shortcuts.toggleWindow", "Show or hide shortcut works")
-                }
-                GlobalShortcutAction::PasteHistoryInOrder => {
-                    ("shortcuts.pasteInOrder", "Paste in order shortcut works")
-                }
-            };
-            let accelerator = shortcuts::load_accelerator(app, action);
-            if shortcuts::is_registered(app, action) {
-                return Check::new(
+        .map(|action| shortcut_check(app, action))
+        .collect()
+}
+
+fn shortcut_check(app: &AppHandle, action: GlobalShortcutAction) -> Check {
+    let (id, title) = match action {
+        GlobalShortcutAction::ToggleWindowVisibility => {
+            ("shortcuts.toggleWindow", "Show or hide shortcut works")
+        }
+        GlobalShortcutAction::PasteHistoryInOrder => {
+            ("shortcuts.pasteInOrder", "Paste in order shortcut works")
+        }
+    };
+    let shortcut = status(app, action);
+    match (shortcut.owner, shortcut.last_used_on) {
+        (ShortcutOwner::Desktop, Some(day)) => Check::new(
+            id,
+            title,
+            CheckStatus::Pass,
+            format!("Your desktop's shortcut last reached Mexboard on {day}."),
+        ),
+        (ShortcutOwner::Desktop, None) => Check::new(
+            id,
+            title,
+            CheckStatus::Warn,
+            "No shortcut from your desktop has reached Mexboard yet.",
+        )
+        .with_fix(WAYLAND_HINT),
+        (ShortcutOwner::Mexboard, _) => {
+            let keys = shortcut.keys.unwrap_or_default();
+            if shortcut.is_registered {
+                Check::new(
                     id,
                     title,
                     CheckStatus::Pass,
-                    format!("{accelerator} is registered."),
-                );
-            }
-            let status = if is_wayland_session() {
-                CheckStatus::Warn
+                    format!("{keys} is registered."),
+                )
             } else {
-                CheckStatus::Fail
-            };
-            Check::new(
-                id,
-                title,
-                status,
-                format!("{accelerator} couldn't be registered."),
-            )
-            .with_fix(CONFLICT_HINT)
-        })
-        .collect()
+                Check::new(
+                    id,
+                    title,
+                    CheckStatus::Fail,
+                    format!("{keys} couldn't be registered."),
+                )
+                .with_fix(CONFLICT_HINT)
+            }
+        }
+    }
 }
 
 pub fn paste_permission() -> Check {

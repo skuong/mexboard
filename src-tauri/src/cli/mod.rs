@@ -1,19 +1,22 @@
+#[cfg(target_os = "linux")]
+pub mod activation_token;
 mod files_to_send;
+mod shortcut_args;
 
 use std::path::Path;
 
+use tauri::AppHandle;
 use tauri_plugin_cli::CliExt;
 use url::Url;
+
+use crate::shortcuts::{presses, GlobalShortcutAction};
+use shortcut_args::{activation_token, is_from_shortcut};
 
 pub const DEEP_LINK_SCHEME: &str = "mexboard";
 
 /// Runs what Mexboard was started with, or what a second `mexboard` passed
 /// on. `cwd` is the folder that command ran in.
-pub fn handle_cli_args<R: tauri::Runtime>(
-    manager: &impl tauri::Manager<R>,
-    args: Option<Vec<String>>,
-    cwd: &Path,
-) {
+pub fn handle_cli_args(app: &AppHandle, args: Option<Vec<String>>, cwd: &Path) {
     if args.as_deref().is_some_and(contains_deep_link_arg) {
         // Deep links are handled by the deep-link plugin. Don't log the
         // arguments: the link carries the sign-in token.
@@ -24,8 +27,8 @@ pub fn handle_cli_args<R: tauri::Runtime>(
     let is_first_launch = args.is_none();
 
     let arguments = match args {
-        Some(args) => manager.cli().matches_from(args),
-        None => manager.cli().matches(),
+        Some(args) => app.cli().matches_from(args),
+        None => app.cli().matches(),
     };
 
     let matches = match arguments {
@@ -39,25 +42,31 @@ pub fn handle_cli_args<R: tauri::Runtime>(
     let Some(subcommand) = matches.subcommand.as_deref() else {
         return;
     };
+    let from_shortcut = is_from_shortcut(subcommand);
     match subcommand.name.as_str() {
         "show" => {
-            if let Some(window) = manager.get_webview_window("main") {
-                window.show().ok();
-                window.set_focus().ok();
+            crate::window::show_main(app, activation_token(subcommand));
+            if from_shortcut {
+                presses::record(app, GlobalShortcutAction::ToggleWindowVisibility);
             }
         }
         // `mexboard paste-next` is meant for a desktop keyboard shortcut. If
         // it started Mexboard, the history isn't loaded yet and nothing should
         // be pasted.
-        "paste-next" if is_first_launch => {
-            log::info!("Mexboard started by paste-next; pasting starts with the next press");
+        "paste-next" => {
+            if from_shortcut {
+                presses::record(app, GlobalShortcutAction::PasteHistoryInOrder);
+            }
+            if is_first_launch {
+                log::info!("Mexboard started by paste-next; pasting starts with the next press");
+            } else {
+                crate::paste_sequence::press(app);
+            }
         }
-        "paste-next" => crate::paste_sequence::press(manager.app_handle()),
         // The window waits for these files if it hasn't loaded yet.
-        "send" => crate::file_transfers::request_send(
-            manager.app_handle(),
-            files_to_send::files_to_send(subcommand, cwd),
-        ),
+        "send" => {
+            crate::file_transfers::request_send(app, files_to_send::files_to_send(subcommand, cwd))
+        }
         _ => {}
     }
 }

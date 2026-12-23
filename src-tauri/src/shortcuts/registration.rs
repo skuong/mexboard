@@ -1,51 +1,11 @@
-use serde::Deserialize;
 use std::collections::HashMap;
 use std::sync::{Mutex, PoisonError};
-use tauri::{AppHandle, Manager, Runtime};
+use tauri::{AppHandle, Manager};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut, ShortcutEvent, ShortcutState};
 use tauri_plugin_store::StoreExt;
 
-/// What a system-wide shortcut does.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Deserialize, specta::Type)]
-#[serde(rename_all = "camelCase")]
-pub enum GlobalShortcutAction {
-    /// Shows Mexboard, or hides it when it's showing.
-    ToggleWindowVisibility,
-    /// Pastes the next older history item, starting from the newest.
-    PasteHistoryInOrder,
-}
-
-impl GlobalShortcutAction {
-    pub const ALL: [Self; 2] = [Self::ToggleWindowVisibility, Self::PasteHistoryInOrder];
-
-    /// The settings field that holds the shortcut, shared with the frontend.
-    pub fn settings_field(self) -> &'static str {
-        match self {
-            Self::ToggleWindowVisibility => "toggleWindowVisibility",
-            Self::PasteHistoryInOrder => "pasteHistoryInOrder",
-        }
-    }
-
-    pub fn default_accelerator(self) -> &'static str {
-        match self {
-            Self::ToggleWindowVisibility => DEFAULT_TOGGLE_ACCELERATOR,
-            Self::PasteHistoryInOrder => DEFAULT_PASTE_IN_ORDER_ACCELERATOR,
-        }
-    }
-}
-
-#[cfg(target_os = "macos")]
-pub const DEFAULT_TOGGLE_ACCELERATOR: &str = "Shift+Meta+V";
-
-#[cfg(target_os = "windows")]
-pub const DEFAULT_TOGGLE_ACCELERATOR: &str = "Alt+Meta+V";
-
-#[cfg(not(any(target_os = "macos", target_os = "windows")))]
-pub const DEFAULT_TOGGLE_ACCELERATOR: &str = "Meta+V";
-
-/// Control+Option+V on macOS: Cmd+Option+V moves files in Finder and
-/// Cmd+Shift+V is "paste without formatting" in many apps.
-pub const DEFAULT_PASTE_IN_ORDER_ACCELERATOR: &str = "Control+Alt+V";
+use super::{hints::CONFLICT_HINT, presses, GlobalShortcutAction, WAYLAND_HINT};
+use crate::commands::is_wayland_session;
 
 /// The shortcut registered for each action.
 #[derive(Default)]
@@ -53,6 +13,12 @@ pub struct RegisteredShortcuts(Mutex<HashMap<GlobalShortcutAction, Shortcut>>);
 
 /// Registers every action's saved shortcut, or its default.
 pub fn register(app: &AppHandle) {
+    if is_wayland_session() {
+        // The grab would go to XWayland, which says yes but only passes the
+        // keys on while an X11 window has focus.
+        log::info!("Not registering shortcuts on Wayland. {WAYLAND_HINT}");
+        return;
+    }
     for action in GlobalShortcutAction::ALL {
         let accelerator = load_accelerator(app, action);
         match apply(app, action, &accelerator) {
@@ -70,6 +36,9 @@ pub fn apply(
     action: GlobalShortcutAction,
     accelerator: &str,
 ) -> Result<(), String> {
+    if is_wayland_session() {
+        return Err("Wayland doesn't let apps register shortcuts".to_string());
+    }
     let shortcut: Shortcut = to_tauri_accelerator(accelerator)
         .parse()
         .map_err(|e| format!("invalid accelerator: {e}"))?;
@@ -109,7 +78,7 @@ pub fn is_registered(app: &AppHandle, action: GlobalShortcutAction) -> bool {
 }
 
 /// Runs the action of a shortcut the user pressed.
-pub fn handle<R: Runtime>(app: &AppHandle<R>, shortcut: &Shortcut, event: ShortcutEvent) {
+pub fn handle(app: &AppHandle, shortcut: &Shortcut, event: ShortcutEvent) {
     if event.state != ShortcutState::Pressed {
         return;
     }
@@ -122,10 +91,14 @@ pub fn handle<R: Runtime>(app: &AppHandle<R>, shortcut: &Shortcut, event: Shortc
         .find(|(_, registered)| *registered == shortcut)
         .map(|(action, _)| *action);
 
+    let Some(action) = action else {
+        log::debug!("Received an unknown shortcut: {shortcut:?}");
+        return;
+    };
+    presses::record(app, action);
     match action {
-        Some(GlobalShortcutAction::ToggleWindowVisibility) => crate::window::toggle_main(app),
-        Some(GlobalShortcutAction::PasteHistoryInOrder) => crate::paste_sequence::press(app),
-        None => log::debug!("Received an unknown shortcut: {shortcut:?}"),
+        GlobalShortcutAction::ToggleWindowVisibility => crate::window::toggle_main(app),
+        GlobalShortcutAction::PasteHistoryInOrder => crate::paste_sequence::press(app),
     }
 }
 
@@ -148,22 +121,6 @@ pub fn load_accelerator(app: &AppHandle, action: GlobalShortcutAction) -> String
         .and_then(|value| value.as_str().map(String::from))
         .unwrap_or_else(|| action.default_accelerator().to_string())
 }
-
-/// Why registering a shortcut usually fails, and what to do about it.
-#[cfg(target_os = "linux")]
-pub const CONFLICT_HINT: &str = "Another app or your desktop environment likely owns this combo. \
-    Pick a different one in Preferences or free it in system settings. On Wayland, bind \
-    `mexboard show` or `mexboard paste-next` in your desktop's keyboard settings instead.";
-#[cfg(target_os = "windows")]
-pub const CONFLICT_HINT: &str =
-    "Another app has already registered this combo. Pick a different one \
-    in Preferences, or use PowerToys Keyboard Manager to remap a combo to `mexboard.exe show`.";
-#[cfg(target_os = "macos")]
-pub const CONFLICT_HINT: &str =
-    "Another app may own this combo. Check System Settings > Keyboard > \
-    Keyboard Shortcuts, or pick a different one in Preferences.";
-#[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
-pub const CONFLICT_HINT: &str = "";
 
 #[cfg(test)]
 mod tests {

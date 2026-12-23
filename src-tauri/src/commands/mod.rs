@@ -76,6 +76,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             search_gifs,
             paste_gif_to_other_app,
             set_global_shortcut,
+            get_global_shortcut_status,
             get_paste_permission,
             open_paste_permission_settings,
             get_session_token,

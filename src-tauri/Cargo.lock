@@ -3623,6 +3623,7 @@ dependencies = [
  "drizzle",
  "enigo",
  "futures-util",
+ "gtk",
  "hkdf",
  "image",
  "jittered-fractional-indexing",
