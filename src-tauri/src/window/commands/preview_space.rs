@@ -1,10 +1,17 @@
 //! Widens the main window to make room for the clip preview pane, and narrows
 //! it back. The window only changes size: on Wayland an app can't move its
 //! own window, so the room is taken on the right, where the window grows.
+//!
+//! The width is pinned with a minimum and maximum as well as asked for, because
+//! some compositors (COSMIC among them) keep a floating window at the size they
+//! last gave it, and GTK only overrides that size to meet the window's limits.
 
 use serde::Serialize;
 use std::sync::Mutex;
-use tauri::{AppHandle, LogicalPosition, LogicalSize, Manager, WebviewWindow};
+use tauri::{
+    AppHandle, LogicalPosition, LogicalSize, LogicalUnit, Manager, PixelUnit, WebviewWindow,
+    WindowSizeConstraints,
+};
 
 const LIST_WIDTH: f64 = 400.0;
 const WIDTH_WITH_PREVIEW: f64 = 960.0;
@@ -40,17 +47,10 @@ pub fn open_preview_space(app: AppHandle) -> Result<PreviewLayout, String> {
         return Ok(PreviewLayout::Over);
     }
 
-    let height = window
-        .inner_size()
-        .map_err(|e| e.to_string())?
-        .to_logical::<f64>(scale)
-        .height;
     if !crate::commands::is_wayland_session() {
         shift_left_to_fit(&window, scale, screen_left + screen_width)?;
     }
-    window
-        .set_size(LogicalSize::new(WIDTH_WITH_PREVIEW, height))
-        .map_err(|e| e.to_string())?;
+    pin_width(&window, scale, WIDTH_WITH_PREVIEW)?;
     Ok(PreviewLayout::Beside)
 }
 
@@ -60,14 +60,7 @@ pub fn open_preview_space(app: AppHandle) -> Result<PreviewLayout, String> {
 pub fn close_preview_space(app: AppHandle) -> Result<(), String> {
     let window = main_window(&app)?;
     let scale = window.scale_factor().map_err(|e| e.to_string())?;
-    let height = window
-        .inner_size()
-        .map_err(|e| e.to_string())?
-        .to_logical::<f64>(scale)
-        .height;
-    window
-        .set_size(LogicalSize::new(LIST_WIDTH, height))
-        .map_err(|e| e.to_string())?;
+    pin_width(&window, scale, LIST_WIDTH)?;
 
     let shifted_by =
         std::mem::take(&mut *SHIFTED_LEFT_BY.lock().unwrap_or_else(|e| e.into_inner()));
@@ -81,6 +74,26 @@ pub fn close_preview_space(app: AppHandle) -> Result<(), String> {
             .map_err(|e| e.to_string())?;
     }
     Ok(())
+}
+
+/// Sets the window to `width` and holds it there, leaving its height free.
+fn pin_width(window: &WebviewWindow, scale: f64, width: f64) -> Result<(), String> {
+    let pinned = Some(PixelUnit::Logical(LogicalUnit::new(width)));
+    window
+        .set_size_constraints(WindowSizeConstraints {
+            min_width: pinned,
+            max_width: pinned,
+            ..Default::default()
+        })
+        .map_err(|e| e.to_string())?;
+    let height = window
+        .inner_size()
+        .map_err(|e| e.to_string())?
+        .to_logical::<f64>(scale)
+        .height;
+    window
+        .set_size(LogicalSize::new(width, height))
+        .map_err(|e| e.to_string())
 }
 
 /// Moves the window left when the widened window would cross the screen's right edge.
