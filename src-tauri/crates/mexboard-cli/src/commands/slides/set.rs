@@ -18,7 +18,7 @@ pub struct SetArgs {
     pub drawing: String,
     /// The slide: its number, its outline key, or its name
     pub slide: String,
-    /// The slide's name in the slides panel
+    /// The slide's name in the slide rail
     #[arg(long)]
     pub name: Option<String>,
     /// Speaker notes, replacing the old ones

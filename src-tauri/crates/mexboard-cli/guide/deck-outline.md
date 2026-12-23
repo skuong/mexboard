@@ -19,7 +19,7 @@ A deck outline is JSON that describes slides. Mexboard turns each slide into a 1
 | --- | --- |
 | `key` | Required. Your own short name for the slide. Applying again updates the slide with the same key. |
 | `layout` | `title`, `section`, `bullets` or `diagram`. Left out, it follows the content. |
-| `title` | The slide's title. It also names the slide in the slides panel. |
+| `title` | The slide's title. It also names the slide in the slide rail. |
 | `subtitle` | A line under the title, on title and section slides. |
 | `bullets` | One line each, under the title. |
 | `diagram` | Mermaid source. Flowcharts, sequence and class diagrams become shapes the person can edit; other kinds become a picture. |
