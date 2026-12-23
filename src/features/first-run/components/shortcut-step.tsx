@@ -1,10 +1,12 @@
 import { type HotkeyChord, useFormatForDisplay } from '@tanstack/react-hotkeys';
 import { ClipboardPaste, Keyboard, type LucideIcon } from 'lucide-react';
 import type { GlobalShortcutAction, GlobalShortcutStatus } from '@/bindings';
-import { CosmicShortcutSetup } from '@/features/first-run/components/cosmic-shortcut-setup';
+import { AddToDesktopSetup } from '@/features/first-run/components/add-to-desktop-setup';
 import { ManualShortcutSteps } from '@/features/first-run/components/manual-shortcut-steps';
+import { PortalSetup } from '@/features/first-run/components/portal-setup';
 import { PressStatus } from '@/features/first-run/components/press-status';
 import { useGlobalShortcutStatus } from '@/features/hotkey/hooks/use-global-shortcut-status';
+import { DESKTOP_SHORTCUT_PAGES } from '@/features/hotkey/lib/desktop-shortcut-pages';
 
 const STEP_TEXT: Record<
 	GlobalShortcutAction,
@@ -51,8 +53,12 @@ function SetupForStatus({
 }) {
 	const formatForDisplay = useFormatForDisplay();
 
-	if (status.desktopSetup === 'cosmic') {
-		return <CosmicShortcutSetup action={action} status={status} />;
+	const desktopPage = status.desktopSetup && DESKTOP_SHORTCUT_PAGES[status.desktopSetup];
+	if (desktopPage) {
+		return <AddToDesktopSetup action={action} status={status} page={desktopPage} />;
+	}
+	if (status.desktopSetup === 'portal') {
+		return <PortalSetup action={action} status={status} />;
 	}
 	if (status.owner === 'desktop') {
 		return (

@@ -107,11 +107,19 @@ export const commands = {
 	getGlobalShortcutStatus: (action: GlobalShortcutAction) => __TAURI_INVOKE<GlobalShortcutStatus>("get_global_shortcut_status", { action }),
 	/**
 	 *  Adds a shortcut for `action` to the desktop's own keyboard settings, with
-	 *  these keys, such as `Meta+V`.
+	 *  these keys, such as `Meta+V`. With `take_keys`, a desktop shortcut that
+	 *  also uses them gives them up, which the user must have agreed to.
 	 */
-	addDesktopShortcut: (action: GlobalShortcutAction, accelerator: string) => typedError<null, string>(__TAURI_INVOKE("add_desktop_shortcut", { action, accelerator })),
+	addDesktopShortcut: (action: GlobalShortcutAction, accelerator: string, takeKeys: boolean) => typedError<null, AddShortcutError>(__TAURI_INVOKE("add_desktop_shortcut", { action, accelerator, takeKeys })),
 	/**  Takes the shortcut for `action` out of the desktop's keyboard settings. */
 	removeDesktopShortcut: (action: GlobalShortcutAction) => typedError<null, string>(__TAURI_INVOKE("remove_desktop_shortcut", { action })),
+	/**
+	 *  Asks for both shortcuts through the desktop's shortcuts portal, which
+	 *  shows its own dialog.
+	 */
+	bindPortalShortcuts: () => typedError<null, string>(__TAURI_INVOKE("bind_portal_shortcuts")),
+	/**  Opens the desktop's own page for changing the portal's shortcuts. */
+	configurePortalShortcuts: () => typedError<null, string>(__TAURI_INVOKE("configure_portal_shortcuts")),
 	getPastePermission: () => __TAURI_INVOKE<PastePermission>("get_paste_permission"),
 	/**  Asks for the permission and opens the settings page where it's granted. */
 	openPastePermissionSettings: () => typedError<null, string>(__TAURI_INVOKE("open_paste_permission_settings")),
@@ -318,6 +326,16 @@ export const commands = {
 };
 
 /* Types */
+/**  Why a shortcut couldn't be added to the desktop's settings. */
+export type AddShortcutError = {
+	message: string,
+	/**
+	 *  The desktop shortcut that uses the keys has other keys too, so it can
+	 *  give these up if the user agrees.
+	 */
+	canTakeKeys: boolean,
+};
+
 /**  One step an agent took. It names the step, never the clip or its text. */
 export type AgentStep = {
 	/**  Such as `Claude Code (mxb mcp 0.1.0)`. */
@@ -449,6 +467,10 @@ export type Delivery = {
 export type DesktopShortcutSetup = 
 /**  Mexboard adds it to COSMIC's keyboard settings, after the user asks. */
 "cosmic" | 
+/**  The desktop's shortcuts portal asks the user, in its own dialog. */
+"portal" | 
+/**  Mexboard adds it to GNOME's custom shortcuts (GNOME 47 and older). */
+"gnomeSettings" | 
 /**  The user adds it in the desktop's settings, with the command Mexboard shows. */
 "byHand";
 
@@ -654,6 +676,8 @@ export type GlobalShortcutStatus = {
 	desktopSetup: DesktopShortcutSetup | null,
 	/**  The keys, when Mexboard registers them or can read them from the desktop. */
 	keys: string | null,
+	/**  The keys in the desktop's own words, when the shortcuts portal gave them. */
+	keysDescription: string | null,
 	/**  Whether the system took the keys. Always false when the desktop owns them. */
 	isRegistered: boolean,
 	/**  The command the desktop's shortcut should run, when it is the owner. */
