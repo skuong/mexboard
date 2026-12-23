@@ -1,3 +1,12 @@
+## [1.42.1-beta.1](https://github.com/skuong/mexboard/compare/v1.42.0...v1.42.1-beta.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **preview:** keep a clip the pane can't show from breaking the window ([847586a](https://github.com/skuong/mexboard/commit/847586ac8ab9b9fe073d4709b402977592f7ff02))
+* **preview:** read clip times as milliseconds so the pane opens ([f6b99c2](https://github.com/skuong/mexboard/commit/f6b99c2054c567c6058106cffff6c93e3f0e9641))
+* **preview:** show copied colors as colors, and count in the singular ([e43169b](https://github.com/skuong/mexboard/commit/e43169b33f12ea04f7384ddc47ba3b6f7ac7d917)), closes [#3b82f6](https://github.com/skuong/mexboard/issues/3b82f6)
+
 # [1.42.0](https://github.com/skuong/mexboard/compare/v1.41.0...v1.42.0) (2026-12-23)
 
 
