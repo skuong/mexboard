@@ -1,8 +1,6 @@
 //! Where each setting lives: the settings file the window also reads, or,
 //! for pausing the history, only in memory.
 
-use std::sync::atomic::Ordering;
-
 use mexboard_protocol::{ErrorCode, ResponseError};
 use serde_json::Value;
 use tauri::{AppHandle, Manager};
@@ -10,7 +8,7 @@ use tauri_plugin_store::StoreExt;
 
 use super::definitions::SettingKey;
 use super::tabs;
-use crate::clipboard::monitoring::MonitorState;
+use crate::clipboard::monitoring::{change_saving, MonitorState, SavingChange};
 use crate::commands::is_wayland_session;
 use crate::shortcuts::{self, CONFLICT_HINT, WAYLAND_HINT};
 
@@ -32,11 +30,7 @@ fn file_field(key: SettingKey) -> Option<&'static str> {
 
 pub fn read(app: &AppHandle, key: SettingKey) -> Value {
     if key == SettingKey::SavingNewCopies {
-        let is_monitoring = app
-            .state::<MonitorState>()
-            .is_monitoring
-            .load(Ordering::Relaxed);
-        return Value::Bool(is_monitoring);
+        return Value::Bool(app.state::<MonitorState>().is_saving());
     }
     let saved =
         file_field(key).and_then(|field| app.store(crate::settings::file_name()).ok()?.get(field));
@@ -51,10 +45,12 @@ pub fn read(app: &AppHandle, key: SettingKey) -> Value {
 /// first, and isn't saved if the system refuses it.
 pub fn write(app: &AppHandle, key: SettingKey, value: Value) -> Result<(), ResponseError> {
     if key == SettingKey::SavingNewCopies {
-        let is_monitoring = value.as_bool().unwrap_or(true);
-        app.state::<MonitorState>()
-            .is_monitoring
-            .store(is_monitoring, Ordering::Relaxed);
+        let change = if value.as_bool().unwrap_or(true) {
+            SavingChange::Resume
+        } else {
+            SavingChange::PauseUntilResumed
+        };
+        change_saving(app, change);
         return Ok(());
     }
     if let (Some(action), Some(accelerator)) = (key.shortcut_action(), value.as_str()) {

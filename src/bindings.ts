@@ -51,7 +51,9 @@ export const commands = {
 	 */
 	pasteTextToOtherApp: (text: string) => typedError<null, string>(__TAURI_INVOKE("paste_text_to_other_app", { text })),
 	reinitializeClipboard: () => typedError<null, string>(__TAURI_INVOKE("reinitialize_clipboard")),
-	setMonitoring: (enabled: boolean) => __TAURI_INVOKE<void>("set_monitoring", { enabled }),
+	getSavingStatus: () => __TAURI_INVOKE<SavingStatus>("get_saving_status"),
+	/**  Pauses or resumes saving new copies. */
+	changeSaving: (change: SavingChange) => __TAURI_INVOKE<void>("change_saving", { change }),
 	/**  The agent steps Settings lists, newest first. */
 	getAgentActivity: () => __TAURI_INVOKE<AgentStep[]>("get_agent_activity"),
 	clearAgentActivity: () => __TAURI_INVOKE<void>("clear_agent_activity"),
@@ -851,6 +853,16 @@ export type RenderedDrawing = {
 	width: number,
 	height: number,
 };
+
+/**  What the Settings row, the tray, `mexboard pause` and `mxb` can ask for. */
+export type SavingChange = { kind: "resume" } | { kind: "pauseFor"; minutes: number } | { kind: "pauseUntilResumed" } | { kind: "skipNextCopy" };
+
+/**  Whether new copies go into the history right now. */
+export type SavingStatus = { kind: "saving" } | 
+/**  Saving starts again on its own at `until_ms`, in milliseconds since the epoch. */
+{ kind: "pausedUntil"; untilMs: number | null } | { kind: "pausedUntilResumed" } | 
+/**  Saving, except for the next new copy. */
+{ kind: "skippingNextCopy" };
 
 export type SharePerson = {
 	id: string,

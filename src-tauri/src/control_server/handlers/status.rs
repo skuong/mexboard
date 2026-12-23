@@ -1,7 +1,5 @@
 //! What `mxb status` shows: versions, sync, encryption, history and folders.
 
-use std::sync::atomic::Ordering;
-
 use mexboard_protocol::methods::app::{AppPaths, AppStatus, EncryptionSummary};
 use mexboard_protocol::ResponseError;
 use tauri::{AppHandle, Manager};
@@ -30,10 +28,7 @@ pub async fn status(app: &AppHandle) -> Result<AppStatus, ResponseError> {
         sync_connected,
         encryption: encryption_summary(app),
         clip_count,
-        monitoring: app
-            .state::<MonitorState>()
-            .is_monitoring
-            .load(Ordering::Relaxed),
+        monitoring: app.state::<MonitorState>().is_saving(),
         agents_allowed: crate::agent_access::is_allowed(app),
         paths: paths(app),
     })

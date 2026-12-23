@@ -1,6 +1,7 @@
 #[cfg(target_os = "linux")]
 pub mod activation_token;
 mod files_to_send;
+mod pause;
 mod shortcut_args;
 
 use std::path::Path;
@@ -9,6 +10,7 @@ use tauri::AppHandle;
 use tauri_plugin_cli::CliExt;
 use url::Url;
 
+use crate::clipboard::monitoring::{change_saving, SavingChange};
 use crate::shortcuts::{presses, GlobalShortcutAction};
 use shortcut_args::{activation_token, is_from_shortcut};
 
@@ -63,6 +65,9 @@ pub fn handle_cli_args(app: &AppHandle, args: Option<Vec<String>>, cwd: &Path) {
                 crate::paste_sequence::press(app);
             }
         }
+        "pause" => change_saving(app, pause::pause_change(subcommand)),
+        "resume" => change_saving(app, SavingChange::Resume),
+        "skip-next" => change_saving(app, SavingChange::SkipNextCopy),
         // The window waits for these files if it hasn't loaded yet.
         "send" => {
             crate::file_transfers::request_send(app, files_to_send::files_to_send(subcommand, cwd))
