@@ -1,3 +1,37 @@
+# [1.42.0-beta.3](https://github.com/skuong/mexboard/compare/v1.42.0-beta.2...v1.42.0-beta.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **file-transfers:** ask to sign in instead of loading devices forever ([2962f61](https://github.com/skuong/mexboard/commit/2962f615ac66ffeafbc874383b0dd5bc042cc87c))
+* **presentation:** let a press on a slide open it while the whole slide still drags ([36e4a1d](https://github.com/skuong/mexboard/commit/36e4a1d4071ddb8199a6e3ce326f1789fb135e50))
+* **preview:** keep the preview button off the selected clip's text, and tidy the link pane ([47dcd1d](https://github.com/skuong/mexboard/commit/47dcd1db7eb9f7e589528650502faf16110591a1))
+
+
+### Features
+
+* **clipboard:** select clips with the arrow keys and paste the selected one with Enter ([05dc678](https://github.com/skuong/mexboard/commit/05dc678e3327fc17c2d04930b5db4c80265fa995))
+* **drawing:** add the drawing name chip and Mexboard's own main menu ([5287c75](https://github.com/skuong/mexboard/commit/5287c759b71b1ea61b0c4dd33f92318462e92428))
+* **drawing:** open new drawings on a start card ([5ed52e6](https://github.com/skuong/mexboard/commit/5ed52e6354b3ee9c061887cadd308490aade6448))
+* **drawing:** save named drawings on their own and track save status ([2294ac7](https://github.com/skuong/mexboard/commit/2294ac74d659f96f4a057fee40f176067bd112bb))
+* **file-transfers:** add "Send to device" to COSMIC Files' right-click menu ([f4a2858](https://github.com/skuong/mexboard/commit/f4a28587aef453b7ac4d3ae1af77b78cd9141acd))
+* **file-transfers:** open the Send dialog with `mexboard send <files>` ([ad67acb](https://github.com/skuong/mexboard/commit/ad67acbe0b30298bc6ddafafb4f8bd54ea7c5b49))
+* **presentation:** add a Present menu to start from the current slide or rehearse, with F5 shortcuts ([21a1b39](https://github.com/skuong/mexboard/commit/21a1b3958a025aaab6670ebdf41a4b54a59a71c6))
+* **presentation:** add the slide rail, the grid of all slides and the bar under each slide ([122545e](https://github.com/skuong/mexboard/commit/122545e164c68b41b0987cd6053dce89df071884))
+* **presentation:** draw where Morph moves each shape from, over the slide ([01e1f58](https://github.com/skuong/mexboard/commit/01e1f58a5f0fdf032ec542b42a97e5bee841994d))
+* **presentation:** light up the previewed click in the build order ([124a0e2](https://github.com/skuong/mexboard/commit/124a0e2ad1ab03910d7bb47e4116fb77a5c2fce7))
+* **presentation:** make the slide in view the current slide and open decks on their first slide ([f88f87d](https://github.com/skuong/mexboard/commit/f88f87dbc32cf4f90a6a60bf2c3d3ec731183f44))
+* **presentation:** pick build effects and arrivals from tiles that play a sample ([b2a21d5](https://github.com/skuong/mexboard/commit/b2a21d576e2dafc8c3f3eab3c8bb9633214f87bc))
+* **presentation:** preview a slide's arrival and clicks in place on the canvas ([1954b55](https://github.com/skuong/mexboard/commit/1954b55e1c1d2fd0223bbb8516fc26ebfeb8beca))
+* **presentation:** rework the presenter view with a ready light, clock and target, tools, all slides and an end panel ([338dcfd](https://github.com/skuong/mexboard/commit/338dcfdd568951809e14b13d04792fb3b93a2aec))
+* **presentation:** share the presenter's pen, zoom and end screen with the room ([c12be3c](https://github.com/skuong/mexboard/commit/c12be3ca2eb7305416cbf8da8661dc85110f4033))
+* **presentation:** show the room's keys as keycaps and leave a short trail behind the laser ([16ae754](https://github.com/skuong/mexboard/commit/16ae75477384aceb39b405b3ada0a71290435071))
+* **preview:** add the backend the clip preview pane needs ([a2fad19](https://github.com/skuong/mexboard/commit/a2fad199d907ef88cd27abcdb68a4f700547e720))
+* **preview:** load a link's preview only when the user asks ([d7e3f48](https://github.com/skuong/mexboard/commit/d7e3f4859fb674feadfa0409e5d51dd1372bb143))
+* **preview:** preview images and copied files ([0dd8a65](https://github.com/skuong/mexboard/commit/0dd8a65b8311065c573ae78d2cbe3a920c8125a8))
+* **preview:** read links on the device and hide values that look like secrets ([ed588aa](https://github.com/skuong/mexboard/commit/ed588aa5076bbd17484c01f9c84bf11eb0e7922e))
+* **preview:** show the selected clip in full in a pane beside the list ([2f3321a](https://github.com/skuong/mexboard/commit/2f3321a79f9c129778ed7edaf388dfc03e29d354))
+
 # [1.42.0-beta.2](https://github.com/skuong/mexboard/compare/v1.42.0-beta.1...v1.42.0-beta.2) (2026-12-22)
 
 
