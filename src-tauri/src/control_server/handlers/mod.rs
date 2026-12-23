@@ -7,6 +7,7 @@ pub mod clip_read;
 pub mod clip_write;
 pub mod doctor;
 mod drawing_files;
+pub mod drawing_names;
 pub mod drawings;
 mod errors;
 pub mod settings;

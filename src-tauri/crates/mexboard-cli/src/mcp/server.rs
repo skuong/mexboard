@@ -26,6 +26,7 @@ impl MexboardServer {
                 + Self::clip_change_tools()
                 + Self::settings_tools()
                 + Self::drawing_tools()
+                + Self::drawing_name_tools()
                 + Self::slide_tools(),
         }
     }

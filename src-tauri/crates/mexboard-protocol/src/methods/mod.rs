@@ -8,6 +8,7 @@ pub mod deck_outline;
 pub mod doctor;
 pub mod drawing;
 pub mod drawing_changes;
+pub mod drawing_rename;
 pub mod drawing_render;
 pub mod drawing_view;
 pub mod settings;
