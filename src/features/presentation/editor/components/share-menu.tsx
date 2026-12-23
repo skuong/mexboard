@@ -13,6 +13,7 @@ import { PublishedPanel } from '@/features/slide-library/components/published-pa
 import { useOpenPublishing } from '@/features/slide-library/hooks/use-open-publishing';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
+import { TopBarLabel } from './top-bar-label';
 
 /** Share with other accounts, or publish to the public slide library on mexboard.com. */
 export function ShareMenu() {
@@ -26,11 +27,11 @@ export function ShareMenu() {
 			<DropdownMenu>
 				<DropdownMenuTrigger
 					disabled={fileName === null}
-					title={fileName ? undefined : 'Save the drawing to share it'}
+					title={fileName ? 'Share' : 'Save the drawing to share it'}
 					render={<Button size="sm" variant="outline" />}
 				>
 					<Users data-icon="inline-start" />
-					Share
+					<TopBarLabel>Share</TopBarLabel>
 					<ChevronDown data-icon="inline-end" />
 				</DropdownMenuTrigger>
 				<DropdownMenuContent align="end" className="w-64">

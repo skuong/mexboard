@@ -1,5 +1,6 @@
 import { Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { TopBarLabel } from '@/features/presentation/editor/components/top-bar-label';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { editorExportScene } from '../lib/editor-export-scene';
 import { useExportDialogStore } from '../stores/export-dialog-store';
@@ -19,7 +20,7 @@ export function ExportButton({ disabled }: { disabled: boolean }) {
 				onClick={() => openDialog(editorExportScene(usePresentationEditorStore.getState()))}
 			>
 				<Download data-icon="inline-start" />
-				Export
+				<TopBarLabel>Export</TopBarLabel>
 			</Button>
 			<ExportDialog />
 		</>
