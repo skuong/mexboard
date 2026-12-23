@@ -51,6 +51,13 @@ impl Keys {
         Ok(Self { modifiers, key })
     }
 
+    /// As people read keys on Linux, such as `Super+V` or `Ctrl+Alt+V`.
+    pub fn to_display(&self) -> String {
+        self.to_accelerator()
+            .replace("Meta", "Super")
+            .replace("Control", "Ctrl")
+    }
+
     /// Back in Mexboard's way of writing keys.
     pub fn to_accelerator(&self) -> String {
         let mut parts: Vec<String> = self
@@ -73,6 +80,7 @@ mod tests {
         assert_eq!(keys.modifiers, vec![Modifier::Ctrl, Modifier::Alt]);
         assert_eq!(keys.key, "v");
         assert_eq!(keys.to_accelerator(), "Control+Alt+V");
+        assert_eq!(keys.to_display(), "Ctrl+Alt+V");
     }
 
     #[test]

@@ -41,7 +41,8 @@ pub fn add(
     command: &str,
     subcommand: &str,
 ) -> Result<(), String> {
-    let binding = Binding::new(&Keys::parse(accelerator)?, name);
+    let keys = Keys::parse(accelerator)?;
+    let binding = Binding::new(&keys, name);
     let custom = config_files::read_custom()?;
     let defaults = config_files::read_defaults();
     let mut taken_by = shortcut_using(&binding, &custom, subcommand);
@@ -50,7 +51,8 @@ pub fn add(
     }
     if let Some(other) = taken_by {
         return Err(format!(
-            "{accelerator} is already COSMIC's shortcut for {other}. Pick other keys, or change that shortcut in COSMIC Settings"
+            "{} is already COSMIC's shortcut for {other}. Pick other keys, or change that shortcut in COSMIC Settings",
+            keys.to_display()
         ));
     }
     let updated = custom
