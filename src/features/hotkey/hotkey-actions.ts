@@ -28,6 +28,18 @@ export type HotkeyMeta = {
 export const HOTKEY_META = {
 	cycleTabs: { label: 'Cycle tabs', defaultKey: 'T', group: 'window' },
 	search: { label: 'Focus search', defaultKey: '/', group: 'window' },
+	selectNextClip: {
+		label: 'Select next clip',
+		defaultKey: 'J',
+		group: 'window',
+		description: 'The Down arrow works too.',
+	},
+	selectPreviousClip: {
+		label: 'Select previous clip',
+		defaultKey: 'K',
+		group: 'window',
+		description: 'The Up arrow works too.',
+	},
 	togglePreview: {
 		label: 'Show or hide preview',
 		defaultKey: 'Mod+Y',
