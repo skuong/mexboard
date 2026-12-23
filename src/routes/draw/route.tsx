@@ -25,6 +25,7 @@ import { useOpenDrawingSession } from '@/features/agent-drawing/hooks/use-open-d
 import { createThumbnail } from '@/features/drawing-files/lib/create-thumbnail';
 import { useDrawingLibrary } from '@/features/drawing-library/hooks/use-drawing-library';
 import { LIBRARY_RETURN_URL } from '@/features/drawing-library/lib/library-links';
+import { useImagePasteFromSystemClipboard } from '@/features/drawing-paste/hooks/use-image-paste-from-system-clipboard';
 import { PresentationSidebar } from '@/features/presentation/editor/components/presentation-sidebar';
 import { PresentationTopRight } from '@/features/presentation/editor/components/presentation-top-right';
 import { usePresentationEditor } from '@/features/presentation/editor/hooks/use-presentation-editor';
@@ -71,6 +72,7 @@ function RouteComponent() {
 	const viewingSharedDeck = useSharedDeckViewStore((state) => state.openedDeck !== null);
 	useDrawingLibrary(api);
 	usePresentationEditor(api);
+	useImagePasteFromSystemClipboard();
 
 	const markClean = useCallback(
 		(fileName: string | null, elements = api?.getSceneElementsIncludingDeleted()) => {
