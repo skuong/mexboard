@@ -1,0 +1,61 @@
+//! The arguments a desktop shortcut adds to `mexboard show` and
+//! `mexboard paste-next`. They match the subcommands' args in tauri.conf.json.
+
+use serde_json::Value;
+use tauri_plugin_cli::SubcommandMatches;
+
+const FROM_SHORTCUT: &str = "from-shortcut";
+const ACTIVATION_TOKEN: &str = "activation-token";
+
+/// Whether a desktop shortcut ran the command.
+pub fn is_from_shortcut(subcommand: &SubcommandMatches) -> bool {
+    subcommand
+        .matches
+        .args
+        .get(FROM_SHORTCUT)
+        .is_some_and(|argument| argument.value == Value::Bool(true))
+}
+
+/// The desktop's token that lets Mexboard's window take focus on Wayland.
+pub fn activation_token(subcommand: &SubcommandMatches) -> Option<&str> {
+    let argument = subcommand.matches.args.get(ACTIVATION_TOKEN)?;
+    argument.value.as_str().filter(|token| !token.is_empty())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use tauri_plugin_cli::ArgData;
+
+    fn show_with(name: &str, value: Value) -> SubcommandMatches {
+        let mut argument = ArgData::default();
+        argument.value = value;
+        let mut show = SubcommandMatches::default();
+        show.matches.args.insert(name.to_string(), argument);
+        show
+    }
+
+    #[test]
+    fn reads_the_from_shortcut_flag() {
+        assert!(is_from_shortcut(&show_with(
+            FROM_SHORTCUT,
+            Value::Bool(true)
+        )));
+        assert!(!is_from_shortcut(&show_with(
+            FROM_SHORTCUT,
+            Value::Bool(false)
+        )));
+        assert!(!is_from_shortcut(&SubcommandMatches::default()));
+    }
+
+    #[test]
+    fn ignores_an_empty_activation_token() {
+        let token = Value::String("abc".into());
+        assert_eq!(
+            activation_token(&show_with(ACTIVATION_TOKEN, token)),
+            Some("abc")
+        );
+        let empty = Value::String(String::new());
+        assert_eq!(activation_token(&show_with(ACTIVATION_TOKEN, empty)), None);
+    }
+}
