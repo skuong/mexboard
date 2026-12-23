@@ -51,14 +51,20 @@ pub fn add(
             *listed != path && from_gnome(&shortcut.binding) == Some(keys.clone())
         })
     {
-        return Err(format!("{accelerator} is already your \"{}\" shortcut", other.name).into());
+        let message = format!(
+            "{} is already your \"{}\" shortcut",
+            keys.to_display(),
+            other.name
+        );
+        return Err(message.into());
     }
     if let Some(gnome_shortcut) = keybindings::shortcut_using(&keys) {
         let can_take_keys = gnome_shortcut.has_other_keys(&keys);
         if !(take_keys && can_take_keys) {
             return Err(AddShortcutError {
                 message: format!(
-                    "{accelerator} is GNOME's shortcut for {}",
+                    "{} is GNOME's shortcut for {}",
+                    keys.to_display(),
                     describe(gnome_shortcut.name())
                 ),
                 can_take_keys,
