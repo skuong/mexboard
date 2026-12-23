@@ -1,63 +1,73 @@
-import { load } from '@tauri-apps/plugin-store';
+import type { SkinTone } from 'frimousse';
 import { create } from 'zustand';
+import { readEmojiSetting, saveEmojiSetting } from '@/features/emoji/lib/emoji-settings-file';
 
-const RECENT_EMOJI_STORE_KEY = 'emojiRecentlyUsed';
+const RECENT_EMOJI_SETTING_KEY = 'emojiRecentlyUsed';
+const SKIN_TONE_SETTING_KEY = 'emojiSkinTone';
 const MAX_RECENT_EMOJIS = 24;
+const SKIN_TONES: readonly SkinTone[] = [
+	'none',
+	'light',
+	'medium-light',
+	'medium',
+	'medium-dark',
+	'dark',
+];
 
 type EmojiState = {
+	/** Pasted emoji, newest first, as pasted (with their skin tone). */
 	recentEmojis: string[];
-	hydrateRecentEmojis: () => Promise<void>;
+	skinTone: SkinTone;
+	hydrateEmojiSettings: () => Promise<void>;
 	addRecentEmoji: (emoji: string) => void;
+	setSkinTone: (skinTone: SkinTone) => void;
 };
 
-let persistenceQueue: Promise<void> = Promise.resolve();
-let hydrationPromise: Promise<void> | undefined;
+const isSkinTone = (value: unknown): value is SkinTone =>
+	SKIN_TONES.some((skinTone) => skinTone === value);
+
+const toRecentEmojis = (value: unknown): string[] =>
+	Array.isArray(value)
+		? value
+				.filter((emoji): emoji is string => typeof emoji === 'string')
+				.slice(0, MAX_RECENT_EMOJIS)
+		: [];
+
+let hydration: Promise<void> | undefined;
 
 export const useEmojiStore = create<EmojiState>()((set, get) => ({
 	recentEmojis: [],
+	skinTone: 'none',
 
-	hydrateRecentEmojis: () => {
-		if (hydrationPromise) return hydrationPromise;
-
-		hydrationPromise = (async () => {
+	hydrateEmojiSettings: () => {
+		hydration ??= (async () => {
 			try {
-				const store = await load(import.meta.env.VITE_SETTINGS_FILE_NAME);
-				const savedEmojis = await store.get<unknown>(RECENT_EMOJI_STORE_KEY);
-				const recentEmojis = Array.isArray(savedEmojis)
-					? savedEmojis.filter((emoji): emoji is string => typeof emoji === 'string')
-					: [];
-
-				if (get().recentEmojis.length === 0) {
-					set({ recentEmojis: recentEmojis.slice(0, MAX_RECENT_EMOJIS) });
-				}
+				const [savedRecents, savedSkinTone] = await Promise.all([
+					readEmojiSetting(RECENT_EMOJI_SETTING_KEY),
+					readEmojiSetting(SKIN_TONE_SETTING_KEY),
+				]);
+				set((state) => ({
+					recentEmojis: state.recentEmojis.length
+						? state.recentEmojis
+						: toRecentEmojis(savedRecents),
+					skinTone: isSkinTone(savedSkinTone) ? savedSkinTone : state.skinTone,
+				}));
 			} catch {
-				// The picker remains usable if saved settings are unavailable.
-			} finally {
-				hydrationPromise = undefined;
+				// The picker stays usable when saved settings can't be read.
 			}
 		})();
-
-		return hydrationPromise;
+		return hydration;
 	},
 
 	addRecentEmoji: (emoji) => {
-		let recentEmojis: string[] = [];
+		const otherRecents = get().recentEmojis.filter((item) => item !== emoji);
+		const recentEmojis = [emoji, ...otherRecents].slice(0, MAX_RECENT_EMOJIS);
+		set({ recentEmojis });
+		saveEmojiSetting(RECENT_EMOJI_SETTING_KEY, recentEmojis);
+	},
 
-		set((state) => {
-			recentEmojis = [emoji, ...state.recentEmojis.filter((item) => item !== emoji)].slice(
-				0,
-				MAX_RECENT_EMOJIS,
-			);
-			return { recentEmojis };
-		});
-
-		persistenceQueue = persistenceQueue
-			.catch(() => undefined)
-			.then(async () => {
-				const store = await load(import.meta.env.VITE_SETTINGS_FILE_NAME);
-				await store.set(RECENT_EMOJI_STORE_KEY, recentEmojis);
-				await store.save();
-			})
-			.catch(() => undefined);
+	setSkinTone: (skinTone) => {
+		set({ skinTone });
+		saveEmojiSetting(SKIN_TONE_SETTING_KEY, skinTone);
 	},
 }));
