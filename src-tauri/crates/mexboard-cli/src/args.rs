@@ -75,7 +75,7 @@ pub enum Command {
     /// Make slides from an outline, and change one slide
     #[command(subcommand)]
     Slides(SlidesCommand),
-    /// Present a drawing full screen, such as `mxb present Roadmap --slide 2`
+    /// Present a drawing full screen, or rehearse it: `mxb present Roadmap --slide 2`
     Present(PresentArgs),
     /// Run every check and say how to fix what fails
     Doctor,

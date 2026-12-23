@@ -69,7 +69,7 @@ pub async fn render(
     }
 }
 
-/// Shows the drawing in the Draw window, and starts presenting if asked.
+/// Shows the drawing in the Draw window, and starts presenting or rehearsing if asked.
 pub async fn open(
     app: &AppHandle,
     params: OpenDrawingParams,
@@ -78,16 +78,19 @@ pub async fn open(
     crate::window::open_draw_window(app.clone(), Some(file_name.clone()))
         .await
         .map_err(internal)?;
-    if params.present {
+    let presenting = params.present || params.rehearse;
+    if presenting {
         let job = DrawingJob::Present(PresentParams {
             drawing: file_name.clone(),
             slide: params.slide,
+            rehearse: params.rehearse,
         });
         run(app, job).await?;
     }
     Ok(OpenedDrawing {
         drawing: file_name,
-        presenting: params.present,
+        presenting,
+        rehearsing: params.rehearse,
     })
 }
 

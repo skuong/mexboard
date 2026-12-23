@@ -36,6 +36,7 @@ pub enum DrawingJob {
 pub struct PresentParams {
     pub drawing: String,
     pub slide: Option<String>,
+    pub rehearse: bool,
 }
 
 impl DrawingJob {
