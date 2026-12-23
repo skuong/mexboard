@@ -1,6 +1,7 @@
 import { ContentPreview } from '@/features/clip-preview/components/content-preview';
 import { PreviewErrorBoundary } from '@/features/clip-preview/components/preview-error-boundary';
 import { SecretPreview } from '@/features/clip-preview/components/secret-preview';
+import { usePreviewLayout } from '@/features/clip-preview/hooks/use-preview-layout';
 import { usePreviewedClip } from '@/features/clip-preview/hooks/use-previewed-clip';
 import { usePreviewPaneStore } from '@/features/clip-preview/stores/preview-pane-store';
 import { ClipboardItemContextProvider } from '@/features/clipboard/components/clipboard-item-context-provider';
@@ -8,10 +9,11 @@ import { cn } from '@/utils/cn';
 
 /**
  * The selected clip in full: beside the list in the widened window, or over
- * the list when the screen had no room to widen it.
+ * the list when the window couldn't widen.
  */
 export function ClipPreviewPane() {
-	const { isOpen, layout } = usePreviewPaneStore();
+	const isOpen = usePreviewPaneStore((state) => state.isOpen);
+	const layout = usePreviewLayout();
 	const { data: clip, isError } = usePreviewedClip();
 	if (!isOpen) return null;
 

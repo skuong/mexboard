@@ -5,6 +5,7 @@ import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { initializeBetterAuth } from '@/features/auth/lib/initialize-better-auth';
 import { ClipPreviewPane } from '@/features/clip-preview/components/clip-preview-pane';
 import { useClosePreviewWhenAway } from '@/features/clip-preview/hooks/use-close-preview-when-away';
+import { usePreviewLayout } from '@/features/clip-preview/hooks/use-preview-layout';
 import { usePreviewPaneStore } from '@/features/clip-preview/stores/preview-pane-store';
 import { ClipboardTab } from '@/features/clipboard/components/clipboard-tab';
 import { useContextMenu } from '@/features/context-menu/hooks/use-context-menu';
@@ -41,9 +42,9 @@ function RouteComponent() {
 	useSettingsChangedByMxb();
 	useOpenSettingsShortcut();
 	useClosePreviewWhenAway(activeTab);
-	const isPreviewBesideList = usePreviewPaneStore(
-		(state) => state.isOpen && state.layout === 'beside',
-	);
+	const isPreviewOpen = usePreviewPaneStore((state) => state.isOpen);
+	const previewLayout = usePreviewLayout();
+	const isPreviewBesideList = isPreviewOpen && previewLayout === 'beside';
 
 	return (
 		<div className="h-full relative flex">
