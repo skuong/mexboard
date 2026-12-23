@@ -784,6 +784,7 @@ export type PastePermission =
 export type PresentParams = {
 	drawing: string,
 	slide: string | null,
+	rehearse: boolean,
 };
 
 /**  Where the preview pane shows. */
@@ -868,7 +869,7 @@ export type SlideChanges = SlideChanges_Serialize | SlideChanges_Deserialize;
 
 /**  Only the fields given change. */
 export type SlideChanges_Deserialize = {
-	/**  The slide's name in the slides panel. */
+	/**  The slide's name in the slide rail. */
 	name?: string | null,
 	notes?: string | null,
 	transition?: SlideTransition | null,
@@ -881,7 +882,7 @@ export type SlideChanges_Deserialize = {
 
 /**  Only the fields given change. */
 export type SlideChanges_Serialize = {
-	/**  The slide's name in the slides panel. */
+	/**  The slide's name in the slide rail. */
 	name?: string | null,
 	notes?: string | null,
 	transition?: SlideTransition | null,

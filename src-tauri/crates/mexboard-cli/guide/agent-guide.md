@@ -11,7 +11,7 @@ Mexboard is a clipboard manager for Linux, macOS and Windows that keeps everythi
 ## What you can and can't do
 
 - You can list, read, add, copy, pin and delete clips, read and change settings, and run health checks.
-- You can read drawings, make slides from an outline, change one slide, look at a picture of your work, and open or present a drawing.
+- You can read drawings, make slides from an outline, change one slide, look at a picture of your work, rename a drawing, and open, present or rehearse a drawing.
 - You never see secret clips. They show up in lists, but reading one answers `SECRET_HIDDEN`.
 - You can't clear the history, paste into another app, change encryption, sign in or out, approve devices, or delete drawings or slides. Ask the person to do those in Mexboard.
 - Deleting a clip can't be undone. Check with the person before you call `delete_clip`.
@@ -77,10 +77,10 @@ A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide
 2. Plan the deck: a title slide, one idea per slide, at most five short bullets, a Mermaid diagram where a picture explains better than words, and speaker notes for each slide.
 3. Call `apply_deck_outline` with a drawing name and the outline.
 4. Call `render_drawing` for each slide and look at it. Change the entries of crowded or unclear slides and apply the outline again.
-5. Tell the person the drawing's name. Open or present it only when they ask, with `open_drawing`.
+5. Tell the person the drawing's name. Open, present or rehearse it only when they ask, with `open_drawing`. Rename it with `rename_drawing` only when they ask; a taken name answers `DRAWING_NAME_TAKEN`.
 
 ## Without MCP
 
-Agents that only run shell commands can use `mxb` with `--json`. Every command prints one JSON object whose first field, `schema`, names its shape. Exit codes: 0 done, 1 something failed, 2 wrong usage, 3 not found, 4 the app can't be reached, 5 a yes or a terminal is needed, 6 a conflict such as a taken shortcut or a drawing that changed. The plain CLI acts for the person, so ask before you change or delete anything with it.
+Agents that only run shell commands can use `mxb` with `--json`. Every command prints one JSON object whose first field, `schema`, names its shape. Exit codes: 0 done, 1 something failed, 2 wrong usage, 3 not found, 4 the app can't be reached, 5 a yes or a terminal is needed, 6 a conflict such as a taken shortcut, a taken drawing name or a drawing that changed. The plain CLI acts for the person, so ask before you change or delete anything with it.
 
 Docs: https://mexboard.com/docs

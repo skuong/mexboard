@@ -69,8 +69,9 @@ impl MexboardServer {
 
     #[tool(
         description = "Shows a drawing in the Draw window, or starts presenting it full \
-            screen from a slide. Presenting takes over the person's screen, so present \
-            only when they ask.",
+            screen from a slide. Set rehearse to run through it alone in the presenter \
+            view instead, timing each slide. Presenting and rehearsing take over the \
+            person's screen, so do either only when they ask.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,

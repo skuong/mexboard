@@ -76,6 +76,10 @@ pub struct OpenDrawingParams {
     /// The slide to start from: its number such as "2", its key, or its name.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub slide: Option<String>,
+    /// Rehearse alone in the presenter view from the first slide, timing each
+    /// slide, with nothing shown to the room. Starts presenting by itself.
+    #[serde(default)]
+    pub rehearse: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -85,4 +89,6 @@ pub struct OpenDrawingParams {
 pub struct OpenedDrawing {
     pub drawing: String,
     pub presenting: bool,
+    #[serde(default)]
+    pub rehearsing: bool,
 }
