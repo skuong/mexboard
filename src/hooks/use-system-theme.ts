@@ -32,11 +32,16 @@ const isAnyWindowVisible = async () => {
  * Theme changes are only followed while at least one window is visible. While
  * every window is hidden they are ignored, and the theme is read again when a
  * window gains focus.
+ *
+ * Does nothing while `isEnabled` is false, such as when Light or Dark is
+ * picked in Settings.
  */
-export function useSystemTheme() {
+export function useSystemTheme({ isEnabled }: { isEnabled: boolean }) {
 	const { setTheme } = useTheme();
 
 	useEffect(() => {
+		if (!isEnabled) return;
+
 		const appWindow = getCurrentWindow();
 		const colorSchemeMediaQuery = window.matchMedia(DARK_COLOR_SCHEME_QUERY);
 		const unlisteners: Array<() => void> = [];
@@ -105,5 +110,5 @@ export function useSystemTheme() {
 			colorSchemeMediaQuery.removeEventListener('change', onPreferColorSchemeChange);
 			for (const unlisten of unlisteners) unlisten();
 		};
-	}, [setTheme]);
+	}, [isEnabled, setTheme]);
 }
