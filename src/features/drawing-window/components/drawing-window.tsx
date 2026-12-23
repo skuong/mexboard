@@ -32,6 +32,11 @@ import { StartCardLayer } from './start-card-layer';
 
 // Defined once so Excalidraw doesn't redraw its toolbar on every render.
 const renderPresentationTopRight = () => <PresentationTopRight />;
+/**
+ * The panel docks only where the bar above the canvas still fits beside it.
+ * Narrower, it lies over the canvas instead, and stays open all the same.
+ */
+const UI_OPTIONS = { dockedSidebarBreakpoint: 1300 };
 const closeStartCard = () => useDrawingWindowStore.getState().setStartCardOpen(false);
 
 /** The Draw window: one drawing or deck on Excalidraw's canvas, saved to Mexboard's Drawings. */
@@ -81,6 +86,7 @@ export function DrawingWindow() {
 					viewModeEnabled={viewingSharedDeck}
 					libraryReturnUrl={LIBRARY_RETURN_URL}
 					renderTopRightUI={renderPresentationTopRight}
+					UIOptions={UI_OPTIONS}
 					onPointerDown={closeStartCard}
 				>
 					<MexboardMainMenu />
