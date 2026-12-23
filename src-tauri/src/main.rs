@@ -9,6 +9,7 @@ mod control_server;
 mod crypto;
 mod database;
 mod deep_link;
+mod desktop_shortcuts;
 mod devices;
 mod downloads;
 mod drawing_jobs;
