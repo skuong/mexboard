@@ -80,6 +80,8 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             get_global_shortcut_status,
             add_desktop_shortcut,
             remove_desktop_shortcut,
+            bind_portal_shortcuts,
+            configure_portal_shortcuts,
             get_paste_permission,
             open_paste_permission_settings,
             get_session_token,

@@ -25,6 +25,8 @@ pub struct GlobalShortcutStatus {
     pub desktop_setup: Option<DesktopShortcutSetup>,
     /// The keys, when Mexboard registers them or can read them from the desktop.
     pub keys: Option<String>,
+    /// The keys in the desktop's own words, when the shortcuts portal gave them.
+    pub keys_description: Option<String>,
     /// Whether the system took the keys. Always false when the desktop owns them.
     pub is_registered: bool,
     /// The command the desktop's shortcut should run, when it is the owner.
@@ -40,6 +42,7 @@ pub fn status(app: &AppHandle, action: GlobalShortcutAction) -> GlobalShortcutSt
             owner: ShortcutOwner::Desktop,
             desktop_setup: Some(desktop_shortcuts::setup()),
             keys: desktop_shortcuts::keys(action),
+            keys_description: desktop_shortcuts::keys_description(action),
             is_registered: false,
             desktop_command: Some(desktop_command(app, action)),
             last_used_on,
@@ -49,6 +52,7 @@ pub fn status(app: &AppHandle, action: GlobalShortcutAction) -> GlobalShortcutSt
         owner: ShortcutOwner::Mexboard,
         desktop_setup: None,
         keys: Some(load_accelerator(app, action)),
+        keys_description: None,
         is_registered: is_registered(app, action),
         desktop_command: None,
         last_used_on,

@@ -1,4 +1,9 @@
 use super::*;
+use crate::desktop_shortcuts::keys::Keys;
+
+fn binding(accelerator: &str, description: &str) -> Binding {
+    Binding::new(&Keys::parse(accelerator).unwrap(), description)
+}
 
 const USER_FILE: &str = r#"{
     (modifiers: [Super], key: "t", description: Some("Terminal")): Spawn("cosmic-term"),
@@ -17,7 +22,7 @@ fn reads_each_binding_and_its_command() {
 
 #[test]
 fn replaces_an_entry_that_already_runs_mexboard_show() {
-    let binding = Binding::from_accelerator("Meta+V", "Mexboard").unwrap();
+    let binding = binding("Meta+V", "Mexboard");
     let file = ShortcutsFile::parse(USER_FILE).unwrap().with_spawn(
         &binding,
         "/usr/bin/mexboard show --from-shortcut",
@@ -41,7 +46,7 @@ fn leaves_other_subcommands_alone() {
 
 #[test]
 fn starts_a_map_when_the_file_is_empty() {
-    let binding = Binding::from_accelerator("Control+Alt+V", "Mexboard").unwrap();
+    let binding = binding("Control+Alt+V", "Mexboard");
     let written = ShortcutsFile::parse("")
         .unwrap()
         .with_spawn(
@@ -76,7 +81,7 @@ fn knows_an_appimage_by_its_name() {
 
 #[test]
 fn takes_out_a_disabled_default_on_the_same_keys() {
-    let binding = Binding::from_accelerator("Meta+V", "Mexboard").unwrap();
+    let binding = binding("Meta+V", "Mexboard");
     let file = ShortcutsFile::parse(r#"{ (modifiers: [Super], key: "v"): Disable }"#).unwrap();
     assert!(file.disables(&binding));
     let written = file

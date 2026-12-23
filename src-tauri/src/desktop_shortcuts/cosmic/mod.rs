@@ -4,12 +4,12 @@
 
 mod binding;
 mod config_files;
-mod key_names;
 mod raw_entries;
 mod shortcuts_file;
 
 use tauri::AppHandle;
 
+use super::keys::Keys;
 use binding::Binding;
 use shortcuts_file::ShortcutsFile;
 
@@ -41,7 +41,7 @@ pub fn add(
     command: &str,
     subcommand: &str,
 ) -> Result<(), String> {
-    let binding = Binding::from_accelerator(accelerator, name)?;
+    let binding = Binding::new(&Keys::parse(accelerator)?, name);
     let custom = config_files::read_custom()?;
     let defaults = config_files::read_defaults();
     let mut taken_by = shortcut_using(&binding, &custom, subcommand);

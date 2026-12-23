@@ -119,6 +119,7 @@ fn main() {
             control_server::start(app.handle());
 
             shortcuts::register(app.handle());
+            desktop_shortcuts::start(app.handle());
 
             system_theme::watch(app.handle());
 
