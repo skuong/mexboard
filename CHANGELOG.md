@@ -1,3 +1,24 @@
+# [1.43.0-beta.1](https://github.com/skuong/mexboard/compare/v1.42.1-beta.1...v1.43.0-beta.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **drawing:** keep the slides and animations panel open until it's closed ([a790412](https://github.com/skuong/mexboard/commit/a7904123c95ea643dd7cec5073e6344f1915b9bc))
+* **drawing:** open the Draw window wide enough to show Library ([f0c4d76](https://github.com/skuong/mexboard/commit/f0c4d76d90d9ec5bbe96114a232fa4218089a017))
+* **presentation:** notice when the slides and animations panel closes ([034d9c6](https://github.com/skuong/mexboard/commit/034d9c672c3efd9384a3d563262d60c874bf0871))
+
+
+### Features
+
+* **clipboard:** move through clips with J/K or the arrows, and leave search with Escape ([5ec6e1f](https://github.com/skuong/mexboard/commit/5ec6e1fff86dff97a9d86c5da9e813fa5cc44cc8))
+* **clipboard:** paste the top nine clips with Ctrl+1 to Ctrl+9 ([6115138](https://github.com/skuong/mexboard/commit/61151384f8f1758cbf3c47ab040c504beb5f56fb))
+* **emoji:** add a skin tone menu and a category bar ([b52d508](https://github.com/skuong/mexboard/commit/b52d5080716ef09c7496f26cb9559ced632f7eaf))
+* **emoji:** list every emoji, recently used first, with keyboard selection ([59f8448](https://github.com/skuong/mexboard/commit/59f844825821a11df3f477ce551b8e5d1ec86c83))
+* **mxb:** rehearse a drawing with mxb present --rehearse ([6b4a13c](https://github.com/skuong/mexboard/commit/6b4a13cd43f1d6440137a47ad43f60995826b258))
+* **mxb:** rename drawings with mxb drawing rename and an agent tool ([02b7fe6](https://github.com/skuong/mexboard/commit/02b7fe66288bea4f258e4dedbe5b1300c4ab7fe0))
+* **ui:** add the shadcn Kbd and emoji picker components ([e413531](https://github.com/skuong/mexboard/commit/e41353199374d4de5713b48394de96f83564798b))
+* **ui:** add the shadcn Kbd component ([35b58b2](https://github.com/skuong/mexboard/commit/35b58b20123e6b5214d494b1192ab25a6a8a9e56))
+
 ## [1.42.1-beta.1](https://github.com/skuong/mexboard/compare/v1.42.0...v1.42.1-beta.1) (2026-12-23)
 
 
