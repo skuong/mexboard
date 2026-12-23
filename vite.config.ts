@@ -3,6 +3,7 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { bundledScript } from './vite-plugins/bundled-script';
+import { emojibaseData } from './vite-plugins/emojibase-data';
 import { excalidrawFonts } from './vite-plugins/excalidraw-fonts';
 
 const host = process.env.TAURI_DEV_HOST;
@@ -19,6 +20,7 @@ export default defineConfig(async () => ({
 		tailwindcss(),
 		bundledScript(alias),
 		excalidrawFonts(),
+		emojibaseData(),
 	],
 	resolve: { alias },
 

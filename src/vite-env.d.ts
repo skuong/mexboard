@@ -5,3 +5,8 @@ declare module '*?bundled-script' {
 	const code: string;
 	export default code;
 }
+
+/** Where the emojibase-data Vite plugin serves the shipped Emojibase emoji list. */
+declare module 'virtual:emojibase-url' {
+	export const EMOJIBASE_URL: string;
+}
