@@ -27,7 +27,12 @@ export function LinkClipPreview() {
 			facts={
 				<>
 					{link.youtubeVideoId && <Fact value={link.youtubeVideoId} label="video" />}
-					{link.hiddenCount > 0 && <Fact value={link.hiddenCount} label="values hidden" />}
+					{link.hiddenCount > 0 && (
+						<Fact
+							value={link.hiddenCount}
+							label={link.hiddenCount === 1 ? 'value hidden' : 'values hidden'}
+						/>
+					)}
 				</>
 			}
 			actions={
