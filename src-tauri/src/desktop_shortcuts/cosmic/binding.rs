@@ -1,18 +1,9 @@
 //! One key combination in COSMIC's shortcuts config (`Binding` in
-//! cosmic-settings-daemon), and how it maps to Mexboard's own way of
-//! writing keys, such as `Meta+V`.
+//! cosmic-settings-daemon).
 
 use serde::Deserialize;
 
-use super::key_names::{accelerator_key_name, modifier_name, modifier_ron_name, xkb_key_name};
-
-#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
-pub enum Modifier {
-    Ctrl,
-    Alt,
-    Shift,
-    Super,
-}
+use crate::desktop_shortcuts::keys::{Keys, Modifier};
 
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Eq)]
 pub struct Binding {
@@ -30,38 +21,13 @@ pub struct Binding {
 }
 
 impl Binding {
-    /// From keys written the way Mexboard's settings write them, such as
-    /// `Meta+V` or `Control+Alt+V`.
-    pub fn from_accelerator(accelerator: &str, description: &str) -> Result<Self, String> {
-        let mut modifiers = Vec::new();
-        let mut key = None;
-        for part in accelerator.split('+').map(str::trim) {
-            match part {
-                "Meta" | "Super" => modifiers.push(Modifier::Super),
-                "Control" | "Ctrl" | "Mod" | "CmdOrCtrl" => modifiers.push(Modifier::Ctrl),
-                "Alt" => modifiers.push(Modifier::Alt),
-                "Shift" => modifiers.push(Modifier::Shift),
-                other => key = Some(xkb_key_name(other)?),
-            }
-        }
-        let key = key.ok_or_else(|| format!("{accelerator} has no key besides modifiers"))?;
-        if modifiers
-            .iter()
-            .all(|modifier| *modifier == Modifier::Shift)
-        {
-            // Shift alone would take a capital letter from typing.
-            return Err(format!(
-                "{accelerator} needs Super, Ctrl or Alt with the key"
-            ));
-        }
-        modifiers.sort();
-        modifiers.dedup();
-        Ok(Self {
-            modifiers,
-            key: Some(key),
+    pub fn new(keys: &Keys, description: &str) -> Self {
+        Self {
+            modifiers: keys.modifiers.clone(),
+            key: Some(keys.key.clone()),
             keycode: None,
             description: Some(description.to_string()),
-        })
+        }
     }
 
     /// Whether pressing one would also trigger the other.
@@ -80,23 +46,16 @@ impl Binding {
 
     /// The keys in Mexboard's way of writing them, such as `Meta+V`.
     pub fn to_accelerator(&self) -> Option<String> {
-        let key = self.key.as_deref()?;
-        let mut parts: Vec<String> = self
-            .modifiers
-            .iter()
-            .map(|m| modifier_name(*m).to_string())
-            .collect();
-        parts.push(accelerator_key_name(key));
-        Some(parts.join("+"))
+        let mut modifiers = self.modifiers.clone();
+        modifiers.sort();
+        modifiers.dedup();
+        let key = self.key.clone()?;
+        Some(Keys { modifiers, key }.to_accelerator())
     }
 
     /// The binding in COSMIC's RON format.
     pub fn to_ron(&self) -> String {
-        let modifiers: Vec<&str> = self
-            .modifiers
-            .iter()
-            .map(|m| modifier_ron_name(*m))
-            .collect();
+        let modifiers: Vec<&str> = self.modifiers.iter().map(|m| ron_name(*m)).collect();
         let mut fields = vec![format!("modifiers: [{}]", modifiers.join(", "))];
         if let Some(key) = &self.key {
             fields.push(format!("key: {}", ron_string(key)));
@@ -105,6 +64,15 @@ impl Binding {
             fields.push(format!("description: Some({})", ron_string(description)));
         }
         format!("({})", fields.join(", "))
+    }
+}
+
+fn ron_name(modifier: Modifier) -> &'static str {
+    match modifier {
+        Modifier::Ctrl => "Ctrl",
+        Modifier::Alt => "Alt",
+        Modifier::Shift => "Shift",
+        Modifier::Super => "Super",
     }
 }
 
