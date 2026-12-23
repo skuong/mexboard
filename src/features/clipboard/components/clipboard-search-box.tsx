@@ -1,13 +1,11 @@
 import { useHotkey } from '@tanstack/react-hotkeys';
 import { useDebouncer } from '@tanstack/react-pacer';
-import { type ComponentProps, type KeyboardEvent, useCallback, useRef } from 'react';
-import { commands } from '@/bindings';
+import { type ComponentProps, useCallback, useRef } from 'react';
 import { ClipboardFilterMenu } from '@/components/clipboard-filter-menu';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { useClearSearchWhenWindowHides } from '@/features/clipboard/hooks/use-clear-search-when-window-hides';
+import { useClipboardSearchKeys } from '@/features/clipboard/hooks/use-clipboard-search-keys';
 import { useClipboardSearchQueryStore } from '@/features/clipboard/stores/clipboard-search-query-store';
-import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
-import { pasteTopSearchMatch } from '@/features/clipboard/utils/paste-top-search-match';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { cn } from '@/utils/cn';
 
@@ -33,21 +31,7 @@ export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 	}, [searchQueryDebouncer, clearSearch]);
 	useClearSearchWhenWindowHides(clearSearchNow);
 
-	const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-		// While an input method is composing (e.g. a Khmer or Japanese keyboard),
-		// Enter and Escape belong to the input method, not to the search.
-		if (event.nativeEvent.isComposing) return;
-		if (event.key === 'Enter') {
-			event.preventDefault();
-			const { selectedId } = useSelectedClipboardItemStore.getState();
-			if (selectedId === null) pasteTopSearchMatch(typedQuery);
-			else void commands.pasteClipboardToOtherApp(selectedId);
-		}
-		if (event.key === 'Escape' && typedQuery) {
-			event.preventDefault();
-			clearSearchNow();
-		}
-	};
+	useClipboardSearchKeys({ searchInputRef, typedQuery, clearSearch: clearSearchNow });
 
 	return (
 		<div className={cn('relative size-full', className)}>
@@ -59,7 +43,6 @@ export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 					aria-label="Search clipboard history"
 					value={typedQuery}
 					onChange={(event) => changeQuery(event.target.value)}
-					onKeyDown={handleKeyDown}
 					data-clipboard-search=""
 				/>
 

@@ -8,6 +8,7 @@ import { useClearSelectionOnNewList } from '@/features/clipboard/hooks/use-clear
 import { useClipboardListKeys } from '@/features/clipboard/hooks/use-clipboard-list-keys';
 import { useClipboardListQuery } from '@/features/clipboard/hooks/use-clipboard-list-query';
 import { useRefreshHistoryOnChange } from '@/features/clipboard/hooks/use-refresh-history-on-change';
+import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
 import { useClipboardPerPageLimitStore } from '@/features/clipboard/stores/use-clipboard-per-page-limit-store';
 
 export const ClipboardList = () => {
@@ -18,7 +19,9 @@ export const ClipboardList = () => {
 	const listRef = useRef<HTMLUListElement>(null);
 	const clipboards = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data]);
 	const clipboardIds = useMemo(() => clipboards.map((clipboard) => clipboard.id), [clipboards]);
-	useClipboardListKeys(listRef, clipboardIds);
+	const setListedIds = useSelectedClipboardItemStore((state) => state.setListedIds);
+	useEffect(() => setListedIds(clipboardIds), [clipboardIds, setListedIds]);
+	useClipboardListKeys(listRef);
 	usePreviewPaneShortcuts(listRef, clipboardIds);
 	useClearSelectionOnNewList(searchQuery);
 

@@ -2,7 +2,7 @@
 export const CLIPBOARD_SEARCH_ATTRIBUTE = 'data-clipboard-search';
 
 /** Something else owns the keyboard: an open dialog, or a shortcut being recorded. */
-function isKeyboardTakenElsewhere(): boolean {
+export function isKeyboardTakenElsewhere(): boolean {
 	return (
 		document.querySelector('[role="dialog"], [role="alertdialog"], [data-recording-hotkey]') !==
 		null
