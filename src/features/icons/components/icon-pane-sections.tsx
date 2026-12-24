@@ -24,12 +24,7 @@ export function IconPaneSections({
 	if (!recentRow) {
 		return (
 			<>
-				<IconSectionHeading
-					title={gridTitle}
-					detail={gridDetail}
-					action={menu}
-					className="mb-2.5"
-				/>
+				<IconSectionHeading title={gridTitle} detail={gridDetail} action={menu} className="mb-2" />
 				{grid}
 			</>
 		);
@@ -37,9 +32,9 @@ export function IconPaneSections({
 
 	return (
 		<>
-			<IconSectionHeading title="Recently used" action={menu} className="mb-2.5" />
+			<IconSectionHeading title="Recently used" action={menu} className="mb-2" />
 			{recentRow}
-			<IconSectionHeading title={gridTitle} detail={gridDetail} className="mb-2.5 mt-4" />
+			<IconSectionHeading title={gridTitle} detail={gridDetail} className="mt-4 mb-2" />
 			{grid}
 		</>
 	);

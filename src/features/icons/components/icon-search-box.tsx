@@ -3,6 +3,7 @@ import { useDebouncedCallback } from '@tanstack/react-pacer';
 import { Search } from 'lucide-react';
 import { type ComponentProps, useEffect, useRef } from 'react';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
+import { Kbd } from '@/components/ui/kbd';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { useIconSearchQueryStore } from '@/features/icons/stores/icon-search-query-store';
 import { cn } from '@/utils/cn';
@@ -26,7 +27,7 @@ export function IconSearchBox({ className }: ComponentProps<'div'>) {
 
 	return (
 		<div className={cn('relative size-full', className)}>
-			<InputGroup className="h-9 border-none bg-muted/50 ring-1 ring-border">
+			<InputGroup className="border-none ring-2 ring-muted">
 				<InputGroupAddon>
 					<Search />
 				</InputGroupAddon>
@@ -39,9 +40,7 @@ export function IconSearchBox({ className }: ComponentProps<'div'>) {
 					onChange={(event) => debouncedSetSearchQuery(event.target.value)}
 				/>
 				<InputGroupAddon align="inline-end" className="peer-[:not(:placeholder-shown)]:hidden">
-					<kbd data-slot="kbd" className="font-mono text-[10px]">
-						{formatForDisplay(hotkeys.search)}
-					</kbd>
+					<Kbd>{formatForDisplay(hotkeys.search)}</Kbd>
 				</InputGroupAddon>
 			</InputGroup>
 		</div>
