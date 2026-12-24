@@ -125,7 +125,7 @@ export const commands = {
 	getPastePermission: () => __TAURI_INVOKE<PastePermission>("get_paste_permission"),
 	/**  Asks for the permission and opens the settings page where it's granted. */
 	openPastePermissionSettings: () => typedError<null, string>(__TAURI_INVOKE("open_paste_permission_settings")),
-	getSessionToken: () => __TAURI_INVOKE<string | null>("get_session_token"),
+	getSessionToken: () => typedError<string | null, string>(__TAURI_INVOKE("get_session_token")),
 	saveSessionToken: (token: string) => typedError<null, string>(__TAURI_INVOKE("save_session_token", { token })),
 	deleteSessionToken: () => typedError<null, string>(__TAURI_INVOKE("delete_session_token")),
 	isWebsocketConnected: () => typedError<boolean, string>(__TAURI_INVOKE("is_websocket_connected")),

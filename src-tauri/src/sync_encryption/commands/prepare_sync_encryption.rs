@@ -23,28 +23,36 @@ pub async fn prepare_sync_encryption(
     server: SyncServer,
 ) -> Result<SyncEncryptionStatus, String> {
     let state = app.state::<SyncEncryptionState>();
-    let stored_key = load_sync_key().map_err(|error| error.to_string())?;
+    let stored_key = load_sync_key().await.map_err(|error| error.to_string())?;
     let had_stored_key = stored_key.is_some();
     // Loaded before asking the server, so syncing works even if that fails.
     state.set_local_key(stored_key);
-    state.set_turned_off_here(load_turned_off_here().map_err(|error| error.to_string())?);
+    state.set_turned_off_here(
+        load_turned_off_here()
+            .await
+            .map_err(|error| error.to_string())?,
+    );
     let mut account_key_id = server.account_key_id().await?;
 
     if !had_stored_key && !state.turned_off_here() && account_key_id.is_none() {
         let new_key = SyncKey::generate();
         // Saved first, so a key the server accepted is never lost.
-        save_sync_key(&new_key).map_err(|error| error.to_string())?;
+        save_sync_key(&new_key)
+            .await
+            .map_err(|error| error.to_string())?;
         let key_id = server.turn_on_encryption_if_off(&new_key.key_id()).await?;
         if key_id == new_key.key_id() {
             state.set_local_key(Some(new_key));
             // Lets the window explain, once, that clips are now encrypted.
             let _ = app.emit("sync-encryption::turned-on-here", ());
         } else {
-            delete_sync_key().map_err(|error| error.to_string())?;
+            delete_sync_key().await.map_err(|error| error.to_string())?;
         }
         account_key_id = Some(key_id);
     }
 
-    record_account_key_id(&state, account_key_id).map_err(|error| error.to_string())?;
+    record_account_key_id(&state, account_key_id)
+        .await
+        .map_err(|error| error.to_string())?;
     Ok(publish_status(&app))
 }

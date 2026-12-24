@@ -7,7 +7,7 @@ use tauri::{AppHandle, Manager};
 use super::app_actions::{app_version, APP_VERSION};
 use super::errors::from_database;
 use crate::clipboard::monitoring::MonitorState;
-use crate::commands::{get_session_token, is_wayland_session};
+use crate::commands::{is_signed_in, is_wayland_session};
 use crate::database::Database;
 use crate::sync_encryption::status::SyncEncryptionStatus;
 use crate::sync_encryption::SyncEncryptionState;
@@ -24,7 +24,8 @@ pub async fn status(app: &AppHandle) -> Result<AppStatus, ResponseError> {
         release_channel: release_channel().to_string(),
         os: std::env::consts::OS.to_string(),
         display_server: display_server(),
-        signed_in: get_session_token().is_some(),
+        // `mxb doctor` says when the keyring itself fails.
+        signed_in: is_signed_in().await.unwrap_or(false),
         sync_connected,
         encryption: encryption_summary(app),
         clip_count,

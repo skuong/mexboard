@@ -1,12 +1,11 @@
-//! The Linux keyring talks to the Secret Service through zbus's blocking API,
-//! and async commands call it from Tauri's tokio threads. That works only while
-//! zbus runs its own executor: with zbus's "tokio" feature, which any crate in
-//! the build can switch on, each blocking call starts a runtime inside the
-//! runtime and panics. Sync then never connects, and the panic poisons the
-//! keyring's lock, so the next read on the main thread crashes the app.
+//! zbus's blocking API, which the Linux keyring store uses, works on any
+//! thread only while zbus runs its own executor. With zbus's "tokio" feature,
+//! which any crate in the build can switch on, each blocking call starts a
+//! tokio runtime and panics on a thread that already runs async work. That
+//! broke sync and crashed the Draw window in 1.43.0-beta.2.
 
 #[test]
-fn keyring_calls_can_block_inside_async_commands() {
+fn zbus_blocking_calls_work_on_async_threads() {
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .build()
         .expect("a runtime to stand in for Tauri's");

@@ -57,7 +57,9 @@ pub async fn check_sync_key_request(
     if account_key_id.as_deref() != Some(key.key_id().as_str()) {
         return Err("The key sent doesn't match this account's key".into());
     }
-    record_account_key_id(&state, account_key_id).map_err(|error| error.to_string())?;
+    record_account_key_id(&state, account_key_id)
+        .await
+        .map_err(|error| error.to_string())?;
     state.set_unconfirmed_key(Some(key));
     publish_status(&app);
     Ok(KeyRequestOutcome::Approved)

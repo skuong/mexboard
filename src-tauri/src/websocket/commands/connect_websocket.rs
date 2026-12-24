@@ -48,7 +48,7 @@ pub async fn connect_websocket(
     let reader_task = tokio::spawn(async move {
         while let Some(message) = reader.next().await {
             match message {
-                Ok(Message::Text(frame)) => handle_server_message(&app, &frame),
+                Ok(Message::Text(frame)) => handle_server_message(&app, &frame).await,
                 // Pings are answered by tungstenite; other frames carry no messages.
                 Ok(_) => {}
                 Err(error) => {

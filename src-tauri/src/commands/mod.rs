@@ -1,15 +1,14 @@
 mod clipboard;
-mod keyring;
 mod media;
 mod paste_permission;
+mod session_token;
 mod shortcuts;
 mod system;
 
 pub use clipboard::*;
-pub use keyring::init as init_keyring;
-pub use keyring::*;
 pub use media::*;
 pub use paste_permission::*;
+pub use session_token::*;
 pub use shortcuts::*;
 pub use system::*;
 
