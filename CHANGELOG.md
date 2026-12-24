@@ -1,3 +1,25 @@
+# [1.43.0-beta.2](https://github.com/skuong/mexboard/compare/v1.43.0-beta.1...v1.43.0-beta.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **shortcuts:** name keys as Linux does in desktop shortcut errors ([e57ee20](https://github.com/skuong/mexboard/commit/e57ee20f4b6f91f938a50df83b662cacd7560295))
+
+
+### Features
+
+* **clipboard:** pause saving for a while, or skip just the next copy ([52c69df](https://github.com/skuong/mexboard/commit/52c69df5a93a086e7c18cf3d6e53c5a32ec18bdc))
+* **clipboard:** skip copies that password managers mark as passwords ([80b58e5](https://github.com/skuong/mexboard/commit/80b58e56d93554a34c45576f4815901c7a08bb0b))
+* **first-run:** pick other keys and test the press on Windows, macOS and X11 ([8714a14](https://github.com/skuong/mexboard/commit/8714a14d4fc5abc0200c2280c8b896148ccda356))
+* **first-run:** set up shortcuts with GNOME and the shortcuts portal ([4d0fcf4](https://github.com/skuong/mexboard/commit/4d0fcf44e8b0686cdd9becf400fc766c05a1e9ef))
+* **first-run:** set up the shortcuts the first time Mexboard opens ([cb13441](https://github.com/skuong/mexboard/commit/cb13441b8e74cf4ae600302109245b724a05474d))
+* **settings:** pick Auto, Light or Dark for the theme ([78a46e7](https://github.com/skuong/mexboard/commit/78a46e7215ac90164066a199f411eb4f870d0ad0))
+* **settings:** pick Auto, Light or Dark for the theme ([e1f1b9e](https://github.com/skuong/mexboard/commit/e1f1b9ef0630184aae80da8fe0f24e2e59761b4e))
+* **settings:** show what to bind for desktop shortcuts and whether they work ([8ab4037](https://github.com/skuong/mexboard/commit/8ab40372ce2dfa6b6e0f6e8b182c769fab24b4ef))
+* **shortcuts:** add Mexboard's shortcuts to COSMIC's keyboard settings ([ab49830](https://github.com/skuong/mexboard/commit/ab49830d814047a9c683461f09be566e9de3269c))
+* **shortcuts:** set up shortcuts through the portal and GNOME's settings ([fae2c97](https://github.com/skuong/mexboard/commit/fae2c97e944e281f81160163d5a00d51b38ffaea))
+* **shortcuts:** tell the truth about shortcuts on Wayland ([473452a](https://github.com/skuong/mexboard/commit/473452a7e4274a5e5418c3ff05a5a6a75332446d))
+
 # [1.43.0-beta.1](https://github.com/skuong/mexboard/compare/v1.42.1-beta.1...v1.43.0-beta.1) (2026-12-23)
 
 
