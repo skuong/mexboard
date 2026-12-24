@@ -85,12 +85,17 @@ wayland-protocols = { version = "0.32", features = ["client", "staging"] }
 wl-clipboard-rs = "0.9"
 wayland-protocols-wlr = { version = "0.3", features = ["client"] }
 # The GlobalShortcuts portal, for shortcuts on GNOME 48+ and KDE (desktop_shortcuts).
-ashpd = { version = "0.12", default-features = false, features = ["tokio"] }
+# Not its "tokio" feature: that moves every zbus user onto a tokio runtime of its
+# own, and the keyring's blocking calls then panic inside async commands.
+ashpd = { version = "0.12", default-features = false, features = ["async-std"] }
 # GNOME's custom shortcuts before it had the portal (desktop_shortcuts).
 gio = "0.18"
 # Reads and writes COSMIC Files' context actions (file_manager_menus).
 ron = "0.12"
 zbus-secret-service-keyring-store = { version = "1", features = ["crypto-rust"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+zbus = { version = "5", default-features = false, features = ["blocking-api"] }
 
 [target.'cfg(target_os = "windows")'.dependencies]
 windows-native-keyring-store = "1"

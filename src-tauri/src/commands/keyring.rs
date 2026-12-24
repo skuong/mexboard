@@ -53,3 +53,7 @@ pub fn delete_session_token() -> Result<(), String> {
         Err(e) => Err(e.to_string()),
     }
 }
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "keyring_tests.rs"]
+mod tests;
