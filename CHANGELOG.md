@@ -1,3 +1,11 @@
+# [1.43.0-beta.3](https://github.com/skuong/mexboard/compare/v1.43.0-beta.2...v1.43.0-beta.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **preview:** pin the window width so COSMIC lets it widen for the pane ([6ff988f](https://github.com/skuong/mexboard/commit/6ff988f5bd3a2c5d77b8d83ec03e675a4d4daa23))
+* **preview:** show the pane over the list while the window is narrow ([7cb7661](https://github.com/skuong/mexboard/commit/7cb7661150e8a7600713b641967cc34c2447c10f))
+
 # [1.43.0-beta.2](https://github.com/skuong/mexboard/compare/v1.43.0-beta.1...v1.43.0-beta.2) (2026-12-24)
 
 
