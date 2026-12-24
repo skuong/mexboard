@@ -2,6 +2,7 @@ import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { BinaryFiles, ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { create } from 'zustand';
 import { buildDeck, type DeckSlide } from '../model/deck';
+import { isSameDeck } from '../model/same-deck';
 
 export type PresentationTab = 'animate' | 'notes';
 
@@ -67,7 +68,11 @@ export const usePresentationEditorStore = create<PresentationEditorState>()((set
 	drawingFileName: null,
 	slideGridOpen: false,
 	setApi: (api) => set({ api }),
-	setScene: (scene) => set({ ...scene, slides: buildDeck(scene.elements) }),
+	setScene: (scene) =>
+		set((state) => {
+			const deck = buildDeck(scene.elements);
+			return { ...scene, slides: isSameDeck(deck, state.slides) ? state.slides : deck };
+		}),
 	setSelection: (selectedElementIds) => set({ selectedElementIds }),
 	setViewport: (viewport) => set({ viewport }),
 	setActiveTab: (activeTab) => set({ activeTab }),
