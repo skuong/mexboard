@@ -1,11 +1,12 @@
 //! Whether a system-wide shortcut works, as Settings and `mxb doctor` show it.
 
 use serde::Serialize;
-use tauri::AppHandle;
+use tauri::{AppHandle, Manager};
 
 use super::{is_registered, load_accelerator, presses, GlobalShortcutAction};
 use crate::commands::is_wayland_session;
 use crate::desktop_shortcuts::{self, DesktopShortcutSetup};
+use crate::paste_sequence::PasteSequence;
 
 /// Who turns the keys into a Mexboard action.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, specta::Type)]
@@ -33,10 +34,13 @@ pub struct GlobalShortcutStatus {
     pub desktop_command: Option<String>,
     /// The day, as YYYY-MM-DD, the shortcut last reached Mexboard.
     pub last_used_on: Option<String>,
+    /// Why the last press reached Mexboard but did nothing, in the user's words.
+    pub last_press_failure: Option<String>,
 }
 
 pub fn status(app: &AppHandle, action: GlobalShortcutAction) -> GlobalShortcutStatus {
     let last_used_on = presses::last_used_on(app, action);
+    let last_press_failure = last_press_failure(app, action);
     if is_wayland_session() {
         return GlobalShortcutStatus {
             owner: ShortcutOwner::Desktop,
@@ -46,6 +50,7 @@ pub fn status(app: &AppHandle, action: GlobalShortcutAction) -> GlobalShortcutSt
             is_registered: false,
             desktop_command: Some(desktop_command(app, action)),
             last_used_on,
+            last_press_failure,
         };
     }
     GlobalShortcutStatus {
@@ -56,6 +61,16 @@ pub fn status(app: &AppHandle, action: GlobalShortcutAction) -> GlobalShortcutSt
         is_registered: is_registered(app, action),
         desktop_command: None,
         last_used_on,
+        last_press_failure,
+    }
+}
+
+/// Only a paste can quietly do nothing once the press arrived, so only it keeps
+/// a failure.
+fn last_press_failure(app: &AppHandle, action: GlobalShortcutAction) -> Option<String> {
+    match action {
+        GlobalShortcutAction::PasteHistoryInOrder => app.state::<PasteSequence>().last_failure(),
+        GlobalShortcutAction::ToggleWindowVisibility => None,
     }
 }
 
