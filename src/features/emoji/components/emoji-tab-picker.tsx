@@ -19,6 +19,7 @@ import { pickerViewportOf } from '@/features/emoji/lib/emoji-picker-viewport';
 import { useEmojiSearchQueryStore } from '@/features/emoji/stores/emoji-search-query-store';
 import { useEmojiStore } from '@/features/emoji/stores/emoji-store';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
+import { useSearchBoxEscape } from '@/hooks/use-search-box-escape';
 
 const COLUMNS = 8;
 
@@ -31,6 +32,16 @@ export function EmojiTabPicker() {
 	const { searchQuery, setSearchQuery } = useEmojiSearchQueryStore();
 	const clearSearch = useCallback(() => setSearchQuery(''), [setSearchQuery]);
 	useClearSearchWhenWindowHides(clearSearch);
+
+	const showFullListFromTop = () => {
+		clearSearch();
+		pickerViewportOf(searchInputRef.current)?.scrollTo({ top: 0 });
+	};
+	useSearchBoxEscape({
+		searchInputRef,
+		hasText: searchQuery !== '',
+		clearSearch: showFullListFromTop,
+	});
 
 	const { recentEmojis, skinTone, hydrateEmojiSettings, addRecentEmoji } = useEmojiStore();
 	useEffect(() => {
