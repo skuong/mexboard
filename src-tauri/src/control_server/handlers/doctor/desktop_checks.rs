@@ -69,6 +69,17 @@ fn shortcut_check(app: &AppHandle, action: GlobalShortcutAction) -> Check {
         }
     };
     let shortcut = status(app, action);
+    if let Some(failure) = shortcut.last_press_failure {
+        return Check::new(
+            id,
+            title,
+            CheckStatus::Fail,
+            format!("The last press reached Mexboard, but nothing was pasted. {failure}."),
+        )
+        .with_fix(
+            "Press the shortcut again and let go of its keys. If it still pastes nothing, run `mxb logs` and report what it shows.",
+        );
+    }
     match (shortcut.owner, shortcut.last_used_on) {
         (ShortcutOwner::Desktop, Some(day)) => Check::new(
             id,

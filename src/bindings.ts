@@ -686,6 +686,8 @@ export type GlobalShortcutStatus = {
 	desktopCommand: string | null,
 	/**  The day, as YYYY-MM-DD, the shortcut last reached Mexboard. */
 	lastUsedOn: string | null,
+	/**  Why the last press reached Mexboard but did nothing, in the user's words. */
+	lastPressFailure: string | null,
 };
 
 export type IncomingStatus = 
