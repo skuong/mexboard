@@ -26,7 +26,9 @@ pub async fn reset_sync_key(
     server: SyncServer,
 ) -> Result<SyncEncryptionStatus, String> {
     let key = SyncKey::generate();
-    save_sync_key(&key).map_err(|error| error.to_string())?;
+    save_sync_key(&key)
+        .await
+        .map_err(|error| error.to_string())?;
     let body = Some(json!({ "keyId": key.key_id() }));
     let (status, _) = server
         .call::<serde_json::Value>(Method::PUT, "/api/sync-encryption", body)
@@ -35,7 +37,9 @@ pub async fn reset_sync_key(
         return Err(format!("Could not reset the key ({status})"));
     }
     let state = app.state::<SyncEncryptionState>();
-    record_account_key_id(&state, Some(key.key_id())).map_err(|error| error.to_string())?;
+    record_account_key_id(&state, Some(key.key_id()))
+        .await
+        .map_err(|error| error.to_string())?;
     state.set_unconfirmed_key(None);
     state.set_local_key(Some(key));
     Ok(publish_status(&app))
@@ -57,7 +61,9 @@ pub async fn turn_off_sync_encryption(
     if !status.is_success() {
         return Err(format!("Could not turn off encryption ({status})"));
     }
-    save_turned_off_here(true).map_err(|error| error.to_string())?;
+    save_turned_off_here(true)
+        .await
+        .map_err(|error| error.to_string())?;
     let state = app.state::<SyncEncryptionState>();
     state.set_turned_off_here(true);
     state.set_account(AccountEncryption::Off);

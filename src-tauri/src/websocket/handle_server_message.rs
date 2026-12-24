@@ -11,7 +11,9 @@ use crate::sync_encryption::commands::{publish_status, KeyRequestPrompt};
 use crate::sync_encryption::sealed_clip::open_clip;
 use crate::sync_encryption::state::SyncEncryptionState;
 
-pub fn handle_server_message(app: &AppHandle, frame: &str) {
+/// Awaited message by message, so each one is handled before the next.
+/// Only the encryption setting waits, on the keyring.
+pub async fn handle_server_message(app: &AppHandle, frame: &str) {
     if let Ok(message) = serde_json::from_str::<FileMessage>(frame) {
         return handle_file_message(app, message);
     }
@@ -24,7 +26,7 @@ pub fn handle_server_message(app: &AppHandle, frame: &str) {
         ServerMessage::Backlog { clips } => clips.into_iter().for_each(|clip| save_clip(app, clip)),
         ServerMessage::Encryption { key_id } => {
             let state = app.state::<SyncEncryptionState>();
-            if let Err(error) = record_account_key_id(&state, key_id) {
+            if let Err(error) = record_account_key_id(&state, key_id).await {
                 log::error!("Failed to record the account's encryption setting: {error}");
             }
             publish_status(app);

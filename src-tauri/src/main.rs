@@ -16,6 +16,7 @@ mod drawing_jobs;
 mod file_manager_menus;
 mod file_transfers;
 mod icons;
+mod keyring;
 mod klipy;
 mod link_preview;
 mod media;
@@ -106,7 +107,7 @@ fn main() {
                 None,
                 &std::env::current_dir().unwrap_or_default(),
             );
-            commands::init_keyring()?;
+            keyring::use_platform_store()?;
             app.store(settings::file_name())?;
 
             app.manage(database::initialization::init(app)?);

@@ -10,12 +10,14 @@ use super::publish_status;
 /// that already had the key. The key is saved and clips start syncing.
 #[command]
 #[specta::specta]
-pub fn confirm_approved_sync_key(app: AppHandle) -> Result<SyncEncryptionStatus, String> {
+pub async fn confirm_approved_sync_key(app: AppHandle) -> Result<SyncEncryptionStatus, String> {
     let state = app.state::<SyncEncryptionState>();
     let key = state
         .unconfirmed_key()
         .ok_or("There is no approved key to confirm")?;
-    save_sync_key(&key).map_err(|error| error.to_string())?;
+    save_sync_key(&key)
+        .await
+        .map_err(|error| error.to_string())?;
     state.set_local_key(Some(key));
     state.set_unconfirmed_key(None);
     Ok(publish_status(&app))
