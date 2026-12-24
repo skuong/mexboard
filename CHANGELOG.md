@@ -1,3 +1,16 @@
+# [1.43.0-beta.4](https://github.com/skuong/mexboard/compare/v1.43.0-beta.3...v1.43.0-beta.4) (2026-12-24)
+
+
+### Bug Fixes
+
+* **presentation:** switch to a picked slide even when the computer is busy ([94ff0f9](https://github.com/skuong/mexboard/commit/94ff0f9b49978f68f3b235be29678b2cf9063fcf))
+
+
+### Performance Improvements
+
+* **presentation:** keep the slides and thumbnails still while you draw ([1eb29af](https://github.com/skuong/mexboard/commit/1eb29af8db4fa86d2729584a465ab5ab63c570a3))
+* **presentation:** look at the scene less often during a stroke or drag ([f0821ff](https://github.com/skuong/mexboard/commit/f0821ff15a36576aa5497f3544aa75f041abac3a))
+
 # [1.43.0-beta.3](https://github.com/skuong/mexboard/compare/v1.43.0-beta.2...v1.43.0-beta.3) (2026-12-24)
 
 
