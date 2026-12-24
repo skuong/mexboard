@@ -1,3 +1,15 @@
+# [1.43.0-beta.5](https://github.com/skuong/mexboard/compare/v1.43.0-beta.4...v1.43.0-beta.5) (2026-12-24)
+
+
+### Bug Fixes
+
+* **paste:** wait until the shortcut keys are up before pasting on Wayland ([40ca2ac](https://github.com/skuong/mexboard/commit/40ca2ac0475588948e09630169a7e5d436331773))
+
+
+### Features
+
+* **shortcuts:** say when "paste next" reached Mexboard but pasted nothing ([dcde825](https://github.com/skuong/mexboard/commit/dcde825f87eddf83585417aa1af3b3b07d1ad597))
+
 # [1.43.0-beta.4](https://github.com/skuong/mexboard/compare/v1.43.0-beta.3...v1.43.0-beta.4) (2026-12-24)
 
 
