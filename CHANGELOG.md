@@ -1,3 +1,76 @@
+# [1.43.0-beta.4](https://github.com/skuong/mexboard/compare/v1.43.0-beta.3...v1.43.0-beta.4) (2026-12-24)
+
+
+### Bug Fixes
+
+* **presentation:** switch to a picked slide even when the computer is busy ([94ff0f9](https://github.com/skuong/mexboard/commit/94ff0f9b49978f68f3b235be29678b2cf9063fcf))
+
+
+### Performance Improvements
+
+* **presentation:** keep the slides and thumbnails still while you draw ([1eb29af](https://github.com/skuong/mexboard/commit/1eb29af8db4fa86d2729584a465ab5ab63c570a3))
+* **presentation:** look at the scene less often during a stroke or drag ([f0821ff](https://github.com/skuong/mexboard/commit/f0821ff15a36576aa5497f3544aa75f041abac3a))
+
+# [1.43.0-beta.3](https://github.com/skuong/mexboard/compare/v1.43.0-beta.2...v1.43.0-beta.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **preview:** pin the window width so COSMIC lets it widen for the pane ([6ff988f](https://github.com/skuong/mexboard/commit/6ff988f5bd3a2c5d77b8d83ec03e675a4d4daa23))
+* **preview:** show the pane over the list while the window is narrow ([7cb7661](https://github.com/skuong/mexboard/commit/7cb7661150e8a7600713b641967cc34c2447c10f))
+
+# [1.43.0-beta.2](https://github.com/skuong/mexboard/compare/v1.43.0-beta.1...v1.43.0-beta.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **shortcuts:** name keys as Linux does in desktop shortcut errors ([e57ee20](https://github.com/skuong/mexboard/commit/e57ee20f4b6f91f938a50df83b662cacd7560295))
+
+
+### Features
+
+* **clipboard:** pause saving for a while, or skip just the next copy ([52c69df](https://github.com/skuong/mexboard/commit/52c69df5a93a086e7c18cf3d6e53c5a32ec18bdc))
+* **clipboard:** skip copies that password managers mark as passwords ([80b58e5](https://github.com/skuong/mexboard/commit/80b58e56d93554a34c45576f4815901c7a08bb0b))
+* **first-run:** pick other keys and test the press on Windows, macOS and X11 ([8714a14](https://github.com/skuong/mexboard/commit/8714a14d4fc5abc0200c2280c8b896148ccda356))
+* **first-run:** set up shortcuts with GNOME and the shortcuts portal ([4d0fcf4](https://github.com/skuong/mexboard/commit/4d0fcf44e8b0686cdd9becf400fc766c05a1e9ef))
+* **first-run:** set up the shortcuts the first time Mexboard opens ([cb13441](https://github.com/skuong/mexboard/commit/cb13441b8e74cf4ae600302109245b724a05474d))
+* **settings:** pick Auto, Light or Dark for the theme ([78a46e7](https://github.com/skuong/mexboard/commit/78a46e7215ac90164066a199f411eb4f870d0ad0))
+* **settings:** pick Auto, Light or Dark for the theme ([e1f1b9e](https://github.com/skuong/mexboard/commit/e1f1b9ef0630184aae80da8fe0f24e2e59761b4e))
+* **settings:** show what to bind for desktop shortcuts and whether they work ([8ab4037](https://github.com/skuong/mexboard/commit/8ab40372ce2dfa6b6e0f6e8b182c769fab24b4ef))
+* **shortcuts:** add Mexboard's shortcuts to COSMIC's keyboard settings ([ab49830](https://github.com/skuong/mexboard/commit/ab49830d814047a9c683461f09be566e9de3269c))
+* **shortcuts:** set up shortcuts through the portal and GNOME's settings ([fae2c97](https://github.com/skuong/mexboard/commit/fae2c97e944e281f81160163d5a00d51b38ffaea))
+* **shortcuts:** tell the truth about shortcuts on Wayland ([473452a](https://github.com/skuong/mexboard/commit/473452a7e4274a5e5418c3ff05a5a6a75332446d))
+
+# [1.43.0-beta.1](https://github.com/skuong/mexboard/compare/v1.42.1-beta.1...v1.43.0-beta.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **drawing:** keep the slides and animations panel open until it's closed ([a790412](https://github.com/skuong/mexboard/commit/a7904123c95ea643dd7cec5073e6344f1915b9bc))
+* **drawing:** open the Draw window wide enough to show Library ([f0c4d76](https://github.com/skuong/mexboard/commit/f0c4d76d90d9ec5bbe96114a232fa4218089a017))
+* **presentation:** notice when the slides and animations panel closes ([034d9c6](https://github.com/skuong/mexboard/commit/034d9c672c3efd9384a3d563262d60c874bf0871))
+
+
+### Features
+
+* **clipboard:** move through clips with J/K or the arrows, and leave search with Escape ([5ec6e1f](https://github.com/skuong/mexboard/commit/5ec6e1fff86dff97a9d86c5da9e813fa5cc44cc8))
+* **clipboard:** paste the top nine clips with Ctrl+1 to Ctrl+9 ([6115138](https://github.com/skuong/mexboard/commit/61151384f8f1758cbf3c47ab040c504beb5f56fb))
+* **emoji:** add a skin tone menu and a category bar ([b52d508](https://github.com/skuong/mexboard/commit/b52d5080716ef09c7496f26cb9559ced632f7eaf))
+* **emoji:** list every emoji, recently used first, with keyboard selection ([59f8448](https://github.com/skuong/mexboard/commit/59f844825821a11df3f477ce551b8e5d1ec86c83))
+* **mxb:** rehearse a drawing with mxb present --rehearse ([6b4a13c](https://github.com/skuong/mexboard/commit/6b4a13cd43f1d6440137a47ad43f60995826b258))
+* **mxb:** rename drawings with mxb drawing rename and an agent tool ([02b7fe6](https://github.com/skuong/mexboard/commit/02b7fe66288bea4f258e4dedbe5b1300c4ab7fe0))
+* **ui:** add the shadcn Kbd and emoji picker components ([e413531](https://github.com/skuong/mexboard/commit/e41353199374d4de5713b48394de96f83564798b))
+* **ui:** add the shadcn Kbd component ([35b58b2](https://github.com/skuong/mexboard/commit/35b58b20123e6b5214d494b1192ab25a6a8a9e56))
+
+## [1.42.1-beta.1](https://github.com/skuong/mexboard/compare/v1.42.0...v1.42.1-beta.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **preview:** keep a clip the pane can't show from breaking the window ([847586a](https://github.com/skuong/mexboard/commit/847586ac8ab9b9fe073d4709b402977592f7ff02))
+* **preview:** read clip times as milliseconds so the pane opens ([f6b99c2](https://github.com/skuong/mexboard/commit/f6b99c2054c567c6058106cffff6c93e3f0e9641))
+* **preview:** show copied colors as colors, and count in the singular ([e43169b](https://github.com/skuong/mexboard/commit/e43169b33f12ea04f7384ddc47ba3b6f7ac7d917)), closes [#3b82f6](https://github.com/skuong/mexboard/issues/3b82f6)
+
 # [1.42.0](https://github.com/skuong/mexboard/compare/v1.41.0...v1.42.0) (2026-12-23)
 
 

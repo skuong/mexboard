@@ -9,12 +9,14 @@ mod control_server;
 mod crypto;
 mod database;
 mod deep_link;
+mod desktop_shortcuts;
 mod devices;
 mod downloads;
 mod drawing_jobs;
 mod file_manager_menus;
 mod file_transfers;
 mod icons;
+mod keyring;
 mod klipy;
 mod link_preview;
 mod media;
@@ -42,6 +44,9 @@ use tauri_plugin_store::StoreExt;
 use websocket::WebSocketState;
 
 fn main() {
+    #[cfg(target_os = "linux")]
+    cli::activation_token::pass_on_as_argument();
+
     dotenvy::from_path(".env").ok();
 
     let command_builder = create_command_builder();
@@ -97,8 +102,12 @@ fn main() {
         .manage(file_transfers::SendRequests::default())
         .manage(relay::RelayReplayGuard::default())
         .setup(move |app| {
-            cli::handle_cli_args(app, None, &std::env::current_dir().unwrap_or_default());
-            commands::init_keyring()?;
+            cli::handle_cli_args(
+                app.handle(),
+                None,
+                &std::env::current_dir().unwrap_or_default(),
+            );
+            keyring::use_platform_store()?;
             app.store(settings::file_name())?;
 
             app.manage(database::initialization::init(app)?);
@@ -106,11 +115,13 @@ fn main() {
             tray::setup(app)?;
             window::setup(app);
 
+            clipboard::monitoring::restore_saved_pause(app.handle());
             clipboard::monitoring::start(app.handle());
 
             control_server::start(app.handle());
 
             shortcuts::register(app.handle());
+            desktop_shortcuts::start(app.handle());
 
             system_theme::watch(app.handle());
 

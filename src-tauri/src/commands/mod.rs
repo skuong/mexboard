@@ -1,15 +1,14 @@
 mod clipboard;
-mod keyring;
 mod media;
 mod paste_permission;
+mod session_token;
 mod shortcuts;
 mod system;
 
 pub use clipboard::*;
-pub use keyring::init as init_keyring;
-pub use keyring::*;
 pub use media::*;
 pub use paste_permission::*;
+pub use session_token::*;
 pub use shortcuts::*;
 pub use system::*;
 
@@ -18,6 +17,7 @@ use crate::clipboard::copied_file_details::*;
 use crate::clipboard::paste_clipboard_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
+use crate::desktop_shortcuts::commands::*;
 use crate::devices::*;
 use crate::downloads::commands::*;
 use crate::drawing_jobs::commands::*;
@@ -32,6 +32,7 @@ use crate::relay::commands::*;
 use crate::shared_decks::received_commands::*;
 use crate::shared_decks::share_commands::*;
 use crate::shared_decks::share_member_commands::*;
+use crate::shortcuts::press_check::*;
 use crate::sync_encryption::commands::*;
 use crate::system_theme::*;
 use crate::websocket::*;
@@ -59,7 +60,8 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             paste_emoji_to_other_app,
             paste_text_to_other_app,
             reinitialize_clipboard,
-            set_monitoring,
+            get_saving_status,
+            change_saving,
             get_agent_activity,
             clear_agent_activity,
             finish_drawing_job,
@@ -76,6 +78,12 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             search_gifs,
             paste_gif_to_other_app,
             set_global_shortcut,
+            get_global_shortcut_status,
+            set_shortcut_press_check,
+            add_desktop_shortcut,
+            remove_desktop_shortcut,
+            bind_portal_shortcuts,
+            configure_portal_shortcuts,
             get_paste_permission,
             open_paste_permission_settings,
             get_session_token,

@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
-import { Ellipsis, FilePlus2, LineSquiggle, Pencil, Search, Trash2 } from 'lucide-react';
+import { Ellipsis, FilePlus2, LineSquiggle, Pencil, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { commands, type DrawingFile } from '@/bindings';
 import { Button } from '@/components/ui/button';
@@ -19,11 +19,11 @@ import {
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { TabsContent } from '@/components/ui/tabs';
 import { DrawingListToggle } from '@/features/shared-decks/components/drawing-list-toggle';
 import { ReceivedDecksList } from '@/features/shared-decks/components/received-decks-list';
 import { useDrawingListViewStore } from '@/features/shared-decks/stores/drawing-list-view-store';
+import { DrawingSearchBox } from '@/features/tab/components/drawing-search-box';
 import { cn } from '@/lib/utils';
 import { imageProtocolUrl } from '@/utils/image-protocol-url';
 
@@ -120,18 +120,7 @@ export function DrawingTabsContent() {
 	return (
 		<TabsContent value="draw" className="flex min-h-0 flex-col overflow-hidden data-hidden:hidden">
 			<header className="flex items-center gap-2 px-4 pb-2 pt-1">
-				<InputGroup className="border-none ring-2 ring-muted">
-					<InputGroupAddon>
-						<Search className="size-4" />
-					</InputGroupAddon>
-					<InputGroupInput
-						type="search"
-						value={searchQuery}
-						onChange={(event) => setSearchQuery(event.target.value)}
-						placeholder="Search drawings…"
-						aria-label="Search drawings"
-					/>
-				</InputGroup>
+				<DrawingSearchBox searchQuery={searchQuery} onSearchQueryChange={setSearchQuery} />
 				<Button
 					size="icon"
 					aria-label="New drawing"

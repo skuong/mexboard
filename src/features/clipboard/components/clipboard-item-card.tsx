@@ -12,6 +12,7 @@ import {
 import { PreviewButton } from '@/features/clip-preview/components/preview-button';
 import { usePreviewPaneStore } from '@/features/clip-preview/stores/preview-pane-store';
 import { ClipboardItemContent } from '@/features/clipboard/components/clipboard-item-content';
+import { QuickPasteKey } from '@/features/clipboard/components/quick-paste-key';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
@@ -45,6 +46,7 @@ export const ClipboardItemCard = memo(function ClipboardItem() {
 				<CardContent className="relative px-2 select-none group-data-selected:pr-10">
 					<ClipboardItemContent />
 					<PreviewButton isSelected={isSelected} />
+					<QuickPasteKey />
 				</CardContent>
 			</ContextMenuTrigger>
 

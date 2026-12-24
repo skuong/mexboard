@@ -12,8 +12,8 @@ const ThesvgIconPane = lazy(() => import('@/features/icons/components/thesvg-ico
 export function IconsTabsContent() {
 	return (
 		<TabsContent value="icons" className="flex min-h-0 flex-col overflow-hidden data-hidden:hidden">
-			<header className="flex items-center gap-2 px-4 pt-3 pb-3">
-				<IconSearchBox className="flex-1 min-w-0" />
+			<header className="flex items-center gap-2 px-4 pb-2 pt-1">
+				<IconSearchBox className="min-w-0 flex-1" />
 			</header>
 
 			<IconProviderPicker />

@@ -1,49 +1,41 @@
 import { useHotkey } from '@tanstack/react-hotkeys';
-import { useDebouncedCallback } from '@tanstack/react-pacer';
 import { Search } from 'lucide-react';
 import { type ComponentProps, useRef } from 'react';
 import { Input } from '@/components/ui/input';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { useGifSearchQueryStore } from '@/features/klipy/stores/gif-search-query-store';
+import { useDebouncedSearch } from '@/hooks/use-debounced-search';
+import { useSearchBoxEscape } from '@/hooks/use-search-box-escape';
 import { cn } from '@/utils/cn';
 
-type GifSearchBoxProps = ComponentProps<'div'> & {
-	isActive?: boolean;
-};
+const SEARCH_DELAY_MS = 300;
 
-export function GifSearchBox({ className, isActive = true }: GifSearchBoxProps) {
-	const ref = useRef<HTMLInputElement>(null);
-
+export function GifSearchBox({ className }: ComponentProps<'div'>) {
+	const searchInputRef = useRef<HTMLInputElement>(null);
 	const setSearchQuery = useGifSearchQueryStore((state) => state.setSearchQuery);
-	// The tab unmounts when you switch away; show the last search when it comes back.
-	const initialSearchQuery = useGifSearchQueryStore.getState().searchQuery;
-
 	const { hotkeys } = useHotkeysConfig();
 
-	const debouncedSetSearchQuery = useDebouncedCallback(setSearchQuery, {
-		wait: 300,
+	const { typedQuery, changeQuery, clearSearch } = useDebouncedSearch({
+		setSearchQuery,
+		waitMs: SEARCH_DELAY_MS,
+		// The tab unmounts when you switch away; show the last search when it comes back.
+		initialQuery: useGifSearchQueryStore.getState().searchQuery,
 	});
 
-	const focusSearch = () => {
-		ref.current?.focus();
-	};
-
-	useHotkey(hotkeys.search, focusSearch, {
-		enabled: isActive,
-		ignoreInputs: true,
-	});
+	useHotkey(hotkeys.search, () => searchInputRef.current?.focus(), { ignoreInputs: true });
+	useSearchBoxEscape({ searchInputRef, hasText: typedQuery !== '', clearSearch });
 
 	return (
 		<div className={cn('relative size-full', className)}>
 			<Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
 
 			<Input
-				ref={ref}
+				ref={searchInputRef}
 				type="search"
 				placeholder="Search KLIPY…"
 				aria-label="Search KLIPY"
-				defaultValue={initialSearchQuery}
-				onChange={(event) => debouncedSetSearchQuery(event.target.value)}
+				value={typedQuery}
+				onChange={(event) => changeQuery(event.target.value)}
 				className="pl-8 h-10 border-none ring-2 ring-muted"
 			/>
 		</div>

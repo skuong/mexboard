@@ -1,6 +1,6 @@
 [package]
 name = "mexboard"
-version = "1.42.0"
+version = "1.43.0-beta.4"
 description = "Clipboard manager with symbols/emojis selection and customizable features"
 authors = ["Sokhuong"]
 edition = "2021"
@@ -77,19 +77,31 @@ tauri-plugin-single-instance = { version = "2.0.0", features = ["deep-link"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 dbus = "0.9"
+# The same GTK as Tauri's, to pass a Wayland activation token to the window.
+gtk = "0.18"
 x11rb = { version = "0.13", features = ["xfixes"] }
 wayland-client = "0.31"
 wayland-protocols = { version = "0.32", features = ["client", "staging"] }
 wl-clipboard-rs = "0.9"
 wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+# The GlobalShortcuts portal, for shortcuts on GNOME 48+ and KDE (desktop_shortcuts).
+# Not its "tokio" feature: that moves every zbus user onto a tokio runtime of its
+# own, and the keyring's blocking calls then panic inside async commands.
+ashpd = { version = "0.12", default-features = false, features = ["async-std"] }
+# GNOME's custom shortcuts before it had the portal (desktop_shortcuts).
+gio = "0.18"
 # Reads and writes COSMIC Files' context actions (file_manager_menus).
 ron = "0.12"
 zbus-secret-service-keyring-store = { version = "1", features = ["crypto-rust"] }
 
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+zbus = { version = "5", default-features = false, features = ["blocking-api"] }
+
 [target.'cfg(target_os = "windows")'.dependencies]
 windows-native-keyring-store = "1"
-windows-sys = { version = "0.60", features = ["Win32_System_DataExchange", "Win32_UI_Input_KeyboardAndMouse"] }
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_UI_Input_KeyboardAndMouse"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 apple-native-keyring-store = { version = "1", features = ["keychain"] }
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSPasteboard"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSEnumerator", "NSString"] }

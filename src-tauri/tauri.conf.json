@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Mexboard",
-  "version": "1.42.0",
+  "version": "1.43.0-4",
   "identifier": "com.mexboard",
   "build": {
     "beforeDevCommand": "pnpm dev",
@@ -49,7 +49,30 @@
           ]
         },
         "paste-next": {
-          "description": "Paste the next older clipboard item into the focused app. Bind it to a keyboard shortcut in your desktop settings (needed on Wayland)."
+          "description": "Paste the next older clipboard item into the focused app. Bind it to a keyboard shortcut in your desktop settings (needed on Wayland).",
+          "args": [
+            {
+              "name": "from-shortcut",
+              "description": "Set by a desktop shortcut, so Mexboard knows the shortcut works"
+            }
+          ]
+        },
+        "pause": {
+          "description": "Stop saving new copies until `mexboard resume`, or for --minutes. Bind it to a keyboard shortcut in your desktop settings.",
+          "args": [
+            {
+              "name": "minutes",
+              "short": "m",
+              "description": "Start saving again on its own after this many minutes",
+              "takesValue": true
+            }
+          ]
+        },
+        "resume": {
+          "description": "Start saving new copies again after `mexboard pause`."
+        },
+        "skip-next": {
+          "description": "Leave the next copy out of the history, such as a password you're about to copy."
         },
         "show": {
           "args": [
@@ -63,6 +86,15 @@
                 "symbols",
                 "emojis"
               ]
+            },
+            {
+              "name": "from-shortcut",
+              "description": "Set by a desktop shortcut, so Mexboard knows the shortcut works"
+            },
+            {
+              "name": "activation-token",
+              "takesValue": true,
+              "description": "The desktop's token that lets the window take focus. Mexboard adds it itself on Wayland."
             },
             {
               "name": "no-default-features",

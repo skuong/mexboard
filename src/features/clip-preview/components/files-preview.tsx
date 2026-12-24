@@ -3,7 +3,7 @@ import { Files, FolderOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PasteClipButton } from '@/features/clip-preview/components/clip-actions';
 import { CopiedFileRow } from '@/features/clip-preview/components/copied-file-row';
-import { Fact } from '@/features/clip-preview/components/fact';
+import { CountFact, Fact } from '@/features/clip-preview/components/fact';
 import { PreviewFrame } from '@/features/clip-preview/components/preview-frame';
 import { useCopiedFileDetails } from '@/features/clip-preview/hooks/use-copied-file-details';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
@@ -25,7 +25,7 @@ export function FilesPreview() {
 			title={files.length === 1 ? '1 copied file' : `${files.length} copied files`}
 			facts={
 				<>
-					<Fact value={files.length} label={files.length === 1 ? 'file' : 'files'} />
+					<CountFact count={files.length} noun="file" />
 					{totalSize > 0 && <Fact value={formatFileSize(totalSize)} label="in all" />}
 				</>
 			}

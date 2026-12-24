@@ -51,7 +51,9 @@ export const commands = {
 	 */
 	pasteTextToOtherApp: (text: string) => typedError<null, string>(__TAURI_INVOKE("paste_text_to_other_app", { text })),
 	reinitializeClipboard: () => typedError<null, string>(__TAURI_INVOKE("reinitialize_clipboard")),
-	setMonitoring: (enabled: boolean) => __TAURI_INVOKE<void>("set_monitoring", { enabled }),
+	getSavingStatus: () => __TAURI_INVOKE<SavingStatus>("get_saving_status"),
+	/**  Pauses or resumes saving new copies. */
+	changeSaving: (change: SavingChange) => __TAURI_INVOKE<void>("change_saving", { change }),
 	/**  The agent steps Settings lists, newest first. */
 	getAgentActivity: () => __TAURI_INVOKE<AgentStep[]>("get_agent_activity"),
 	clearAgentActivity: () => __TAURI_INVOKE<void>("clear_agent_activity"),
@@ -101,10 +103,29 @@ export const commands = {
 	pasteGifToOtherApp: (gif: Gif) => typedError<null, string>(__TAURI_INVOKE("paste_gif_to_other_app", { gif })),
 	/**  Registers `accelerator` as the system-wide shortcut for `action`. */
 	setGlobalShortcut: (action: GlobalShortcutAction, accelerator: string) => typedError<null, string>(__TAURI_INVOKE("set_global_shortcut", { action, accelerator })),
+	/**  Whether the system-wide shortcut for `action` works, and who owns it. */
+	getGlobalShortcutStatus: (action: GlobalShortcutAction) => __TAURI_INVOKE<GlobalShortcutStatus>("get_global_shortcut_status", { action }),
+	/**  Starts or ends the check, from the first-run setup. */
+	setShortcutPressCheck: (isChecking: boolean) => __TAURI_INVOKE<void>("set_shortcut_press_check", { isChecking }),
+	/**
+	 *  Adds a shortcut for `action` to the desktop's own keyboard settings, with
+	 *  these keys, such as `Meta+V`. With `take_keys`, a desktop shortcut that
+	 *  also uses them gives them up, which the user must have agreed to.
+	 */
+	addDesktopShortcut: (action: GlobalShortcutAction, accelerator: string, takeKeys: boolean) => typedError<null, AddShortcutError>(__TAURI_INVOKE("add_desktop_shortcut", { action, accelerator, takeKeys })),
+	/**  Takes the shortcut for `action` out of the desktop's keyboard settings. */
+	removeDesktopShortcut: (action: GlobalShortcutAction) => typedError<null, string>(__TAURI_INVOKE("remove_desktop_shortcut", { action })),
+	/**
+	 *  Asks for both shortcuts through the desktop's shortcuts portal, which
+	 *  shows its own dialog.
+	 */
+	bindPortalShortcuts: () => typedError<null, string>(__TAURI_INVOKE("bind_portal_shortcuts")),
+	/**  Opens the desktop's own page for changing the portal's shortcuts. */
+	configurePortalShortcuts: () => typedError<null, string>(__TAURI_INVOKE("configure_portal_shortcuts")),
 	getPastePermission: () => __TAURI_INVOKE<PastePermission>("get_paste_permission"),
 	/**  Asks for the permission and opens the settings page where it's granted. */
 	openPastePermissionSettings: () => typedError<null, string>(__TAURI_INVOKE("open_paste_permission_settings")),
-	getSessionToken: () => __TAURI_INVOKE<string | null>("get_session_token"),
+	getSessionToken: () => typedError<string | null, string>(__TAURI_INVOKE("get_session_token")),
 	saveSessionToken: (token: string) => typedError<null, string>(__TAURI_INVOKE("save_session_token", { token })),
 	deleteSessionToken: () => typedError<null, string>(__TAURI_INVOKE("delete_session_token")),
 	isWebsocketConnected: () => typedError<boolean, string>(__TAURI_INVOKE("is_websocket_connected")),
@@ -307,6 +328,16 @@ export const commands = {
 };
 
 /* Types */
+/**  Why a shortcut couldn't be added to the desktop's settings. */
+export type AddShortcutError = {
+	message: string,
+	/**
+	 *  The desktop shortcut that uses the keys has other keys too, so it can
+	 *  give these up if the user agrees.
+	 */
+	canTakeKeys: boolean,
+};
+
 /**  One step an agent took. It names the step, never the clip or its text. */
 export type AgentStep = {
 	/**  Such as `Claude Code (mxb mcp 0.1.0)`. */
@@ -433,6 +464,17 @@ export type Delivery = {
 	deviceId: string,
 	outcome: FileOfferOutcome,
 };
+
+/**  How a desktop shortcut gets set up on this desktop. */
+export type DesktopShortcutSetup = 
+/**  Mexboard adds it to COSMIC's keyboard settings, after the user asks. */
+"cosmic" | 
+/**  The desktop's shortcuts portal asks the user, in its own dialog. */
+"portal" | 
+/**  Mexboard adds it to GNOME's custom shortcuts (GNOME 47 and older). */
+"gnomeSettings" | 
+/**  The user adds it in the desktop's settings, with the command Mexboard shows. */
+"byHand";
 
 export type DownloadFolder = {
 	/**  The folder the user chose, or their Downloads folder. */
@@ -630,6 +672,22 @@ export type GlobalShortcutAction =
 /**  Pastes the next older history item, starting from the newest. */
 "pasteHistoryInOrder";
 
+export type GlobalShortcutStatus = {
+	owner: ShortcutOwner,
+	/**  How the desktop's shortcut gets set up, when the desktop is the owner. */
+	desktopSetup: DesktopShortcutSetup | null,
+	/**  The keys, when Mexboard registers them or can read them from the desktop. */
+	keys: string | null,
+	/**  The keys in the desktop's own words, when the shortcuts portal gave them. */
+	keysDescription: string | null,
+	/**  Whether the system took the keys. Always false when the desktop owns them. */
+	isRegistered: boolean,
+	/**  The command the desktop's shortcut should run, when it is the owner. */
+	desktopCommand: string | null,
+	/**  The day, as YYYY-MM-DD, the shortcut last reached Mexboard. */
+	lastUsedOn: string | null,
+};
+
 export type IncomingStatus = 
 /**  Waiting for the user to download or decline it. */
 "offered" | "downloading" | "received" | "failed" | 
@@ -784,6 +842,7 @@ export type PastePermission =
 export type PresentParams = {
 	drawing: string,
 	slide: string | null,
+	rehearse: boolean,
 };
 
 /**  Where the preview pane shows. */
@@ -837,6 +896,16 @@ export type RenderedDrawing = {
 	height: number,
 };
 
+/**  What the Settings row, the tray, `mexboard pause` and `mxb` can ask for. */
+export type SavingChange = { kind: "resume" } | { kind: "pauseFor"; minutes: number } | { kind: "pauseUntilResumed" } | { kind: "skipNextCopy" };
+
+/**  Whether new copies go into the history right now. */
+export type SavingStatus = { kind: "saving" } | 
+/**  Saving starts again on its own at `until_ms`, in milliseconds since the epoch. */
+{ kind: "pausedUntil"; untilMs: number | null } | { kind: "pausedUntilResumed" } | 
+/**  Saving, except for the next new copy. */
+{ kind: "skippingNextCopy" };
+
 export type SharePerson = {
 	id: string,
 	email: string,
@@ -861,6 +930,13 @@ export type ShareRole = "owner" |
 /**  Open and present. */
 "view";
 
+/**  Who turns the keys into a Mexboard action. */
+export type ShortcutOwner = 
+/**  Mexboard registers the keys with the system itself. */
+"mexboard" | 
+/**  The desktop's keyboard settings run a Mexboard command (Wayland). */
+"desktop";
+
 export type SlideChange = "created" | "updated" | "unchanged";
 
 /**  Only the fields given change. */
@@ -868,7 +944,7 @@ export type SlideChanges = SlideChanges_Serialize | SlideChanges_Deserialize;
 
 /**  Only the fields given change. */
 export type SlideChanges_Deserialize = {
-	/**  The slide's name in the slides panel. */
+	/**  The slide's name in the slide rail. */
 	name?: string | null,
 	notes?: string | null,
 	transition?: SlideTransition | null,
@@ -881,7 +957,7 @@ export type SlideChanges_Deserialize = {
 
 /**  Only the fields given change. */
 export type SlideChanges_Serialize = {
-	/**  The slide's name in the slides panel. */
+	/**  The slide's name in the slide rail. */
 	name?: string | null,
 	notes?: string | null,
 	transition?: SlideTransition | null,

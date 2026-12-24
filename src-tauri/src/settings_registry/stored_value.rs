@@ -1,8 +1,6 @@
 //! Where each setting lives: the settings file the window also reads, or,
 //! for pausing the history, only in memory.
 
-use std::sync::atomic::Ordering;
-
 use mexboard_protocol::{ErrorCode, ResponseError};
 use serde_json::Value;
 use tauri::{AppHandle, Manager};
@@ -10,8 +8,9 @@ use tauri_plugin_store::StoreExt;
 
 use super::definitions::SettingKey;
 use super::tabs;
-use crate::clipboard::monitoring::MonitorState;
-use crate::shortcuts::{self, CONFLICT_HINT};
+use crate::clipboard::monitoring::{change_saving, MonitorState, SavingChange};
+use crate::commands::is_wayland_session;
+use crate::shortcuts::{self, CONFLICT_HINT, WAYLAND_HINT};
 
 /// The field in the settings file, shared with the frontend's stores.
 fn file_field(key: SettingKey) -> Option<&'static str> {
@@ -20,6 +19,8 @@ fn file_field(key: SettingKey) -> Option<&'static str> {
         SettingKey::ShownTabs => Some("tabs"),
         SettingKey::ConnectSyncAutomatically => Some("syncConnectAutomatically"),
         SettingKey::AutoDownloadSmallFiles => Some("fileTransfersAutoDownloadSmall"),
+        SettingKey::Theme => Some("theme"),
+        SettingKey::SkipMarkedPasswords => Some("skipMarkedPasswords"),
         SettingKey::ToggleWindowShortcut | SettingKey::PasteInOrderShortcut => {
             key.shortcut_action().map(|action| action.settings_field())
         }
@@ -29,11 +30,7 @@ fn file_field(key: SettingKey) -> Option<&'static str> {
 
 pub fn read(app: &AppHandle, key: SettingKey) -> Value {
     if key == SettingKey::SavingNewCopies {
-        let is_monitoring = app
-            .state::<MonitorState>()
-            .is_monitoring
-            .load(Ordering::Relaxed);
-        return Value::Bool(is_monitoring);
+        return Value::Bool(app.state::<MonitorState>().is_saving());
     }
     let saved =
         file_field(key).and_then(|field| app.store(crate::settings::file_name()).ok()?.get(field));
@@ -48,19 +45,26 @@ pub fn read(app: &AppHandle, key: SettingKey) -> Value {
 /// first, and isn't saved if the system refuses it.
 pub fn write(app: &AppHandle, key: SettingKey, value: Value) -> Result<(), ResponseError> {
     if key == SettingKey::SavingNewCopies {
-        let is_monitoring = value.as_bool().unwrap_or(true);
-        app.state::<MonitorState>()
-            .is_monitoring
-            .store(is_monitoring, Ordering::Relaxed);
+        let change = if value.as_bool().unwrap_or(true) {
+            SavingChange::Resume
+        } else {
+            SavingChange::PauseUntilResumed
+        };
+        change_saving(app, change);
         return Ok(());
     }
     if let (Some(action), Some(accelerator)) = (key.shortcut_action(), value.as_str()) {
         shortcuts::apply(app, action, accelerator).map_err(|error| {
+            let hint = if is_wayland_session() {
+                WAYLAND_HINT
+            } else {
+                CONFLICT_HINT
+            };
             ResponseError::new(
                 ErrorCode::ShortcutUnavailable,
                 format!("{accelerator} can't be used: {error}."),
             )
-            .with_hint(CONFLICT_HINT)
+            .with_hint(hint)
         })?;
     }
     let saved = match key {

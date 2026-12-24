@@ -2,9 +2,11 @@ import { ArrowLeft, type LucideIcon, X } from 'lucide-react';
 import type { PropsWithChildren, ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { ClipActions } from '@/features/clip-preview/components/clip-actions';
+import { usePreviewLayout } from '@/features/clip-preview/hooks/use-preview-layout';
 import { usePreviewPaneStore } from '@/features/clip-preview/stores/preview-pane-store';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
-import { formatRelativeDate } from '@/utils/formatting';
+import { clipTimestampToDate } from '@/features/clipboard/utils/clip-timestamp';
+import { formatTime } from '@/utils/formatting';
 
 type PreviewFrameProps = PropsWithChildren<{
 	icon: LucideIcon;
@@ -27,10 +29,7 @@ export function PreviewFrame({
 	children,
 }: PreviewFrameProps) {
 	const item = useClipboardItem();
-	const copiedWhen = formatRelativeDate(item.created_at);
-	const origin = item.source_app
-		? `From ${item.source_app} · ${copiedWhen}`
-		: `Copied ${copiedWhen}`;
+	const origin = describeOrigin(item.source_app, clipTimestampToDate(item.created_at));
 
 	return (
 		<section aria-label="Clip preview" className="flex h-full min-w-0 flex-col">
@@ -59,8 +58,17 @@ export function PreviewFrame({
 	);
 }
 
+/** "From Firefox · 2 minutes ago", or as much of it as is known. */
+function describeOrigin(sourceApp: string | null, copiedAt: Date | null): string {
+	const copiedWhen = copiedAt ? formatTime(copiedAt) : null;
+	if (sourceApp && copiedWhen) return `From ${sourceApp} · ${copiedWhen}`;
+	if (sourceApp) return `From ${sourceApp}`;
+	return copiedWhen ? `Copied ${copiedWhen}` : 'Copied';
+}
+
 function BackToListButton() {
-	const { layout, close } = usePreviewPaneStore();
+	const close = usePreviewPaneStore((state) => state.close);
+	const layout = usePreviewLayout();
 	if (layout !== 'over') return null;
 	return (
 		<Button
@@ -75,7 +83,8 @@ function BackToListButton() {
 }
 
 function ClosePreviewButton() {
-	const { layout, close } = usePreviewPaneStore();
+	const close = usePreviewPaneStore((state) => state.close);
+	const layout = usePreviewLayout();
 	if (layout !== 'beside') return null;
 	return (
 		<Button variant="ghost" size="icon-sm" aria-label="Close preview" onClick={() => void close()}>

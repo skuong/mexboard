@@ -1,0 +1,5 @@
+/* The bar above the canvas shortens its buttons by the width Excalidraw leaves it,
+   which a docked sidebar narrows. */
+.excalidraw .layer-ui__wrapper {
+	container: canvas / inline-size;
+}

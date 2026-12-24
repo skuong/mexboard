@@ -1,6 +1,6 @@
 import { Braces, Code, Type, WrapText } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Fact } from '@/features/clip-preview/components/fact';
+import { CountFact } from '@/features/clip-preview/components/fact';
 import { PreviewFrame } from '@/features/clip-preview/components/preview-frame';
 import { PreviewToggle } from '@/features/clip-preview/components/preview-toggle';
 import { indentedJson, textFacts } from '@/features/clip-preview/utils/text-facts';
@@ -39,9 +39,9 @@ export function TextPreview() {
 			}
 			facts={
 				<>
-					<Fact value={facts.characters} label="characters" />
-					<Fact value={facts.words} label="words" />
-					<Fact value={facts.lines} label="lines" />
+					<CountFact count={facts.characters} noun="character" />
+					<CountFact count={facts.words} noun="word" />
+					<CountFact count={facts.lines} noun="line" />
 				</>
 			}
 		>

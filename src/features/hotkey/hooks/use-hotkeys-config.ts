@@ -49,7 +49,10 @@ export function useHotkeysConfig() {
 
 	const mutation = useMutation({
 		mutationFn: saveHotkey,
-		onSettled: () => queryClient.invalidateQueries({ queryKey: [QUERY_KEY.HOTKEYS] }),
+		onSettled: () => {
+			void queryClient.invalidateQueries({ queryKey: [QUERY_KEY.HOTKEYS] });
+			void queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GLOBAL_SHORTCUT_STATUS] });
+		},
 	});
 	const { mutate } = mutation;
 

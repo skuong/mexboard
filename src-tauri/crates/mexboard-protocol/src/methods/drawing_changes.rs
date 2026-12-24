@@ -102,7 +102,7 @@ pub struct UpdateSlideParams {
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct SlideChanges {
-    /// The slide's name in the slides panel.
+    /// The slide's name in the slide rail.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

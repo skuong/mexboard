@@ -12,6 +12,9 @@ pub struct PresentArgs {
     /// The slide to start from: its number, its outline key, or its name
     #[arg(long)]
     pub slide: Option<String>,
+    /// Rehearse alone in the presenter view, timing each slide, from the first slide
+    #[arg(long, conflicts_with = "slide")]
+    pub rehearse: bool,
 }
 
 pub fn open(drawing: &str, context: &Context) -> CliResult<()> {
@@ -19,6 +22,7 @@ pub fn open(drawing: &str, context: &Context) -> CliResult<()> {
         drawing: drawing.to_string(),
         present: false,
         slide: None,
+        rehearse: false,
     };
     let opened = context.connect()?.call::<OpenDrawing>(&params)?;
     context
@@ -32,12 +36,18 @@ pub fn present(args: &PresentArgs, context: &Context) -> CliResult<()> {
         drawing: args.drawing.clone(),
         present: true,
         slide: args.slide.clone(),
+        rehearse: args.rehearse,
     };
     let opened = context
         .connect_with_timeout(DRAWING_TIMEOUT_SECONDS)?
         .call::<OpenDrawing>(&params)?;
+    let started = if opened.rehearsing {
+        "Rehearsing"
+    } else {
+        "Presenting"
+    };
     context
         .output
-        .note(&format!("Presenting {}. Press Esc to end.", opened.drawing));
+        .note(&format!("{started} {}. Press Esc to end.", opened.drawing));
     Ok(())
 }
