@@ -12,7 +12,7 @@ use url::Url;
 
 use crate::clipboard::monitoring::{change_saving, SavingChange};
 use crate::shortcuts::{presses, GlobalShortcutAction};
-use shortcut_args::{activation_token, is_from_shortcut};
+use shortcut_args::{activation_token, counts_as_shortcut_press};
 
 pub const DEEP_LINK_SCHEME: &str = "mexboard";
 
@@ -44,11 +44,11 @@ pub fn handle_cli_args(app: &AppHandle, args: Option<Vec<String>>, cwd: &Path) {
     let Some(subcommand) = matches.subcommand.as_deref() else {
         return;
     };
-    let from_shortcut = is_from_shortcut(subcommand);
+    let is_shortcut_press = counts_as_shortcut_press(subcommand, is_first_launch);
     match subcommand.name.as_str() {
         "show" => {
             crate::window::show_main(app, activation_token(subcommand));
-            if from_shortcut {
+            if is_shortcut_press {
                 presses::record(app, GlobalShortcutAction::ToggleWindowVisibility);
             }
         }
@@ -56,7 +56,7 @@ pub fn handle_cli_args(app: &AppHandle, args: Option<Vec<String>>, cwd: &Path) {
         // it started Mexboard, the history isn't loaded yet and nothing should
         // be pasted.
         "paste-next" => {
-            if from_shortcut {
+            if is_shortcut_press {
                 presses::record(app, GlobalShortcutAction::PasteHistoryInOrder);
             }
             if is_first_launch {
