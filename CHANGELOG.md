@@ -1,3 +1,17 @@
+## [1.43.1](https://github.com/skuong/mexboard/compare/v1.43.0...v1.43.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **paste:** stop Ctrl+Alt+V from leaving Ctrl stuck on COSMIC ([dd921ac](https://github.com/skuong/mexboard/commit/dd921ac7756ea136d203dd4092e8fe2437ca8173))
+* **search:** / focuses the Drawing tab's search box too ([530ba30](https://github.com/skuong/mexboard/commit/530ba3029effdab507ca66e2a853cb53a57fdb99))
+
+
+### Performance Improvements
+
+* **gif:** keep the last results, faded, while a new search loads ([6ab6aef](https://github.com/skuong/mexboard/commit/6ab6aef0d613e7f53bfa4c75d5cfeb4286f26662))
+* **gif:** render two extra rows and load the next page from what's visible ([76cd402](https://github.com/skuong/mexboard/commit/76cd40242351b56c5ec107f176309e354bc93968))
+
 ## [1.43.1-beta.1](https://github.com/skuong/mexboard/compare/v1.43.0...v1.43.1-beta.1) (2026-12-25)
 
 
