@@ -1,4 +1,6 @@
 import { Button } from '@/components/ui/button';
+import { DrawingKeysPage } from '@/features/drawing-shortcuts/change-keys/drawing-keys-page';
+import { DrawingKeysSettingsGroup } from '@/features/drawing-shortcuts/change-keys/drawing-keys-settings-group';
 import { useRefreshShortcutStatusOnPress } from '@/features/hotkey/hooks/use-global-shortcut-status';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import {
@@ -11,6 +13,7 @@ import { GlobalShortcutRow } from '@/features/preferences/components/global-shor
 import { HotkeyRow } from '@/features/preferences/components/hotkey-row';
 import { PasteSetupNotes } from '@/features/preferences/components/paste-setup-notes';
 import { SettingsGroup } from '@/features/preferences/components/settings-group';
+import { useSettingsViewStore } from '@/features/preferences/stores/settings-view-store';
 
 const GROUPS: { group: HotkeyGroup; title: string; footer: string }[] = [
 	{
@@ -30,7 +33,9 @@ function ShortcutRow({ action }: { action: HotkeyAction }) {
 
 export function ShortcutsSettings() {
 	const { resetAll } = useHotkeysConfig();
+	const shortcutsPage = useSettingsViewStore((state) => state.shortcutsPage);
 	useRefreshShortcutStatusOnPress();
+	if (shortcutsPage === 'drawing') return <DrawingKeysPage />;
 
 	return (
 		<>
@@ -45,6 +50,8 @@ export function ShortcutsSettings() {
 			<Button variant="outline" size="sm" onClick={resetAll} className="self-start cursor-pointer">
 				Reset all shortcuts
 			</Button>
+
+			<DrawingKeysSettingsGroup />
 
 			<PasteSetupNotes />
 		</>

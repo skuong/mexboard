@@ -26,6 +26,7 @@ const SECTION_CONTENT_CLASS_NAME = 'flex min-h-0 flex-1 flex-col gap-5 overflow-
 export function SettingsPage() {
 	const section = useSettingsViewStore((state) => state.section);
 	const openSection = useSettingsViewStore((state) => state.openSection);
+	const shortcutsPage = useSettingsViewStore((state) => state.shortcutsPage);
 	useCloseSettingsOnEscape();
 
 	return (
@@ -71,7 +72,8 @@ export function SettingsPage() {
 				>
 					<CloudSettings />
 				</TabsContent>
-				<TabsContent value="shortcuts" className={SECTION_CONTENT_CLASS_NAME}>
+				{/* The key starts each of its pages at the top, not where the last one was scrolled to. */}
+				<TabsContent key={shortcutsPage} value="shortcuts" className={SECTION_CONTENT_CLASS_NAME}>
 					<ShortcutsSettings />
 				</TabsContent>
 				<TabsContent value="about" className={SECTION_CONTENT_CLASS_NAME}>
