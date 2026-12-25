@@ -5,6 +5,7 @@ import { useActiveGif } from '@/features/klipy/hooks/use-active-gif';
 import { GAP, useGifColumns } from '@/features/klipy/hooks/use-gif-columns';
 import { SHORTCUT_COUNT } from '@/features/klipy/hooks/use-gif-shortcuts';
 import { useIsWindowFocused } from '@/hooks/use-is-window-focused';
+import { cn } from '@/utils/cn';
 
 /** Start loading the next page once this few GIFs are left below the visible area. */
 const LOAD_MORE_WITHIN = 9;
@@ -13,6 +14,8 @@ type GifGridProps = {
 	gifs: Gif[];
 	hasNextPage: boolean;
 	isFetchingNextPage: boolean;
+	/** The last search's GIFs, shown faded until the new search's arrive. */
+	isShowingPreviousResults: boolean;
 	onLoadMore: () => void;
 	onPick: (gif: Gif) => void;
 	pastingSlug: string | null;
@@ -28,6 +31,7 @@ export function GifGrid({
 	gifs,
 	hasNextPage,
 	isFetchingNextPage,
+	isShowingPreviousResults,
 	onLoadMore,
 	onPick,
 	pastingSlug,
@@ -48,7 +52,14 @@ export function GifGrid({
 	}, [lastVisibleIndex, gifs.length, hasNextPage, isFetchingNextPage, onLoadMore]);
 
 	return (
-		<div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-4 pb-2">
+		<div
+			ref={scrollRef}
+			aria-busy={isShowingPreviousResults}
+			className={cn(
+				'min-h-0 flex-1 overflow-y-auto px-4 pb-2 transition-opacity',
+				isShowingPreviousResults && 'opacity-50',
+			)}
+		>
 			<div className="relative w-full" style={{ height: virtualizer.getTotalSize() }}>
 				{virtualItems.map((item) => {
 					const gif = gifs[item.index];

@@ -26,5 +26,5 @@ export function useGifShortcuts(gifs: Gif[], onPick: (gif: Gif) => void) {
 		})),
 	);
 
-	return { showShortcutNumbers: isModHeld };
+	return { showShortcutNumbers: isModHeld && gifs.length > 0 };
 }
