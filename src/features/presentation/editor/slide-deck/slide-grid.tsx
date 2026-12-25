@@ -1,7 +1,7 @@
 import { DragDropProvider } from '@dnd-kit/react';
+import { useHotkey } from '@tanstack/react-hotkeys';
 import { Plus, X } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { revealTransition } from '@/lib/motion-tokens';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
@@ -26,11 +26,7 @@ export function SlideGrid({ readOnly }: { readOnly: boolean }) {
 		if (api) goToSlide(api, frameId);
 	};
 
-	useEffect(() => {
-		const closeOnEscape = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
-		window.addEventListener('keydown', closeOnEscape);
-		return () => window.removeEventListener('keydown', closeOnEscape);
-	}, [setOpen]);
+	useHotkey('Escape', close);
 
 	return (
 		<motion.div

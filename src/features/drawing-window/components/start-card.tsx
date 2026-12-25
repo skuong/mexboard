@@ -1,5 +1,7 @@
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { motion } from 'motion/react';
-import { useEffect, useId, useState } from 'react';
+import { useId, useState } from 'react';
 import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,6 +13,12 @@ import { applyStartChoice, type StartChoice } from '../lib/start-choices';
 import { useDrawingWindowStore } from '../stores/drawing-window-store';
 import { StartChoiceGrid } from './start-choice-grid';
 
+type StartRequest = {
+	choice: StartChoice;
+	editor: ExcalidrawImperativeAPI;
+	saveAs: (name: string) => Promise<string | null>;
+};
+
 const isTaken = async (fileName: string) => {
 	const exists = await commands.drawingExists(fileName);
 	return exists.status === 'ok' && exists.data;
@@ -21,24 +29,32 @@ export function StartCard() {
 	const api = usePresentationEditorStore((state) => state.api);
 	const nameDrawing = useDrawingWindowStore((state) => state.actions?.nameDrawing);
 	const close = () => useDrawingWindowStore.getState().setStartCardOpen(false);
-	const [name, setName] = useState('');
-	const [problem, setProblem] = useState<string | null>(null);
-	const [busy, setBusy] = useState(false);
+	const { data: freeName = '' } = useQuery({
+		queryKey: ['drawings', 'first-free-name'],
+		queryFn: () => firstFreeName('Untitled drawing', isTaken),
+		gcTime: 0,
+	});
+	/** What you typed; until you type, the first name no drawing has yet. */
+	const [typedName, setTypedName] = useState<string | null>(null);
+	const name = typedName ?? freeName;
 	const nameInputId = useId();
 
-	useEffect(() => {
-		void firstFreeName('Untitled drawing', isTaken).then(setName);
-	}, []);
-
-	const start = async (choice: StartChoice) => {
-		if (!api || !nameDrawing || busy) return;
-		setBusy(true);
-		const nameProblem = await newFileNameProblem(name);
-		if (!nameProblem) await applyStartChoice(api, choice);
-		const saveProblem = nameProblem ?? (await nameDrawing(name));
-		setBusy(false);
-		if (saveProblem) setProblem(saveProblem);
-		else close();
+	/** Resolves to what stopped the drawing from starting under that name, or null once it has. */
+	const starting = useMutation({
+		mutationFn: async ({ choice, editor, saveAs }: StartRequest) => {
+			const nameProblem = await newFileNameProblem(name);
+			if (nameProblem) return nameProblem;
+			await applyStartChoice(editor, choice);
+			return saveAs(name);
+		},
+		onSuccess: (problem) => {
+			if (problem === null) close();
+		},
+	});
+	const problem = starting.data ?? null;
+	const start = (choice: StartChoice) => {
+		if (api && nameDrawing && !starting.isPending)
+			starting.mutate({ choice, editor: api, saveAs: nameDrawing });
 	};
 
 	return (
@@ -62,13 +78,13 @@ export function StartCard() {
 				value={name}
 				aria-invalid={problem !== null}
 				onChange={(event) => {
-					setName(event.target.value);
-					setProblem(null);
+					setTypedName(event.target.value);
+					starting.reset();
 				}}
-				onKeyDown={(event) => event.key === 'Enter' && void start('blank')}
+				onKeyDown={(event) => event.key === 'Enter' && start('blank')}
 			/>
 			{problem && <p className="mt-1.5 text-sm text-destructive">{problem}</p>}
-			<StartChoiceGrid disabled={busy} onPick={(choice) => void start(choice)} />
+			<StartChoiceGrid disabled={starting.isPending} onPick={start} />
 			<div className="mt-4 flex items-center justify-between gap-3">
 				<p className="text-xs text-muted-foreground">Once named, it saves to Drawings as you go.</p>
 				<Button variant="ghost" size="sm" onClick={close}>
