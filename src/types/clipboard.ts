@@ -23,27 +23,6 @@ export type ClipboardItem = {
 	file_mime: string | null;
 };
 
-export type ContentFilter = 'image' | 'url';
-
-export type DateRange = 'all' | 'today' | 'week' | 'month';
-
-export type ClipboardFilters = {
-	favorite: boolean;
-	contentTypes: Set<ContentFilter>;
-	dateRange: DateRange;
-};
-
-export const EMPTY_FILTERS: ClipboardFilters = {
-	favorite: false,
-	contentTypes: new Set(),
-	dateRange: 'all',
-};
-
-export const CONTENT_FILTER_LABELS: Record<ContentFilter, string> = {
-	image: 'Images',
-	url: 'URLs',
-};
-
 export type ClipboardError = {
 	id: string;
 	message: string;
