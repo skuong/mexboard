@@ -1,11 +1,12 @@
 /** Marks the clipboard search box, which passes the list's keys through to the list. */
 export const CLIPBOARD_SEARCH_ATTRIBUTE = 'data-clipboard-search';
 
-/** Something else owns the keyboard: an open dialog, or a shortcut being recorded. */
+/** Something else owns the keyboard: an open dialog or menu, or a shortcut being recorded. */
 export function isKeyboardTakenElsewhere(): boolean {
 	return (
-		document.querySelector('[role="dialog"], [role="alertdialog"], [data-recording-hotkey]') !==
-		null
+		document.querySelector(
+			'[role="dialog"], [role="alertdialog"], [role="menu"], [data-recording-hotkey]',
+		) !== null
 	);
 }
 
@@ -27,4 +28,10 @@ export function isClipboardListKey(event: KeyboardEvent): boolean {
 	if (event.defaultPrevented || event.isComposing || isKeyboardTakenElsewhere()) return false;
 	const target = event.target instanceof Element ? event.target : null;
 	return !isTextField(target) || isInClipboardSearch(target);
+}
+
+/** Whether the user reached a button with the Tab key, so Enter belongs to that button. */
+export function isButtonFocusedByKeyboard(): boolean {
+	const { activeElement } = document;
+	return activeElement instanceof HTMLButtonElement && activeElement.matches(':focus-visible');
 }
