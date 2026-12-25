@@ -95,3 +95,14 @@ fn searches_the_favorites_only() {
     assert_eq!(total, 1);
     assert_eq!(items[0].id, pinned);
 }
+
+#[test]
+fn ignores_the_invisible_spaces_in_khmer_text() {
+    let database = Database::in_memory().unwrap();
+    let with_spaces = insert(&database, "រាជធានី\u{200b}ភ្នំ\u{200b}ពេញ");
+    let without_spaces = insert(&database, "រាជធានីភ្នំពេញ");
+
+    let both = [without_spaces, with_spaces];
+    assert_eq!(matching_ids(&database, "ភ្នំពេញ"), both);
+    assert_eq!(matching_ids(&database, "ភ្នំ\u{200b}ពេញ"), both);
+}

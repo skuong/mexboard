@@ -4,9 +4,9 @@ mod words;
 
 use super::super::{Database, Result};
 use crate::clipboard::PartialSelectClipboards;
-use drizzle::core::expr::{alias, and, coalesce, count, eq, gt, instr, lower};
+use drizzle::core::expr::{alias, and, coalesce, count, eq, gt, instr, lower, replace};
 use drizzle::sqlite::prelude::*;
-use words::search_words;
+use words::{search_words, ZERO_WIDTH_SPACE};
 
 /// Which items a search looks through.
 #[derive(PartialEq)]
@@ -21,7 +21,8 @@ impl Database {
     ///
     /// Matching ignores case for English letters only, because SQLite's
     /// `LOWER` leaves other letters as they are. Images have no text, so they
-    /// never match. A blank query matches nothing.
+    /// never match. A blank query matches nothing. The invisible spaces in
+    /// Khmer text make no difference.
     pub fn search(
         &self,
         query: &str,
@@ -55,8 +56,11 @@ impl Database {
 
         let drizzle = self.lock()?;
         let clipboards = &drizzle.schema.clipboards;
-        let lowercase_text = || lower(coalesce(clipboards.content, ""));
-        let contains = |word: &str| gt(instr(lowercase_text(), word.to_string()), 0);
+        let searchable_text = || {
+            let text = coalesce(clipboards.content, "");
+            lower(replace(text, ZERO_WIDTH_SPACE, ""))
+        };
+        let contains = |word: &str| gt(instr(searchable_text(), word.to_string()), 0);
         let mut matches = other_words
             .iter()
             .fold(contains(first_word), |all, word| and(all, contains(word)));
