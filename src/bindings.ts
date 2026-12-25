@@ -304,11 +304,18 @@ export const commands = {
 	forgetDrawingPublication: (fileName: string) => typedError<null, string>(__TAURI_INVOKE("forget_drawing_publication", { fileName })),
 	/**  Saves a library deck as "Copy of <title>" and returns the new drawing's file name. */
 	copyLibraryDeck: (server: SyncServer, deckId: string) => typedError<string, string>(__TAURI_INVOKE("copy_library_deck", { server, deckId })),
+	/**  One page of the history: the newest clip, then the pinned ones, then the rest. */
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
-	/**  One page of the history items whose text contains every word of `query`. */
-	searchClipboardItems: (query: string, limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("search_clipboard_items", { query, limit, offset })),
+	/**  One page of the pinned clips, newest first. */
+	getPinnedClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_pinned_clipboard_items", { limit, offset })),
+	/**
+	 *  One page of the clips whose text contains every word of `query`, newest
+	 *  first. With `pinned_only`, only the pinned ones.
+	 */
+	searchClipboardItems: (query: string, pinnedOnly: boolean, limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("search_clipboard_items", { query, pinnedOnly, limit, offset })),
 	/**  Moves a clipboard item to the top of the history. */
 	bumpClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("bump_clipboard_item", { id })),
+	/**  Deletes the history, keeping the pinned clips. */
 	clearClipboard: () => typedError<null, string>(__TAURI_INVOKE("clear_clipboard")),
 	deleteClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("delete_clipboard_item", { id })),
 	/**

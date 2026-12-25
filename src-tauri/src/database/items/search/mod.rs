@@ -4,9 +4,16 @@ mod words;
 
 use super::super::{Database, Result};
 use crate::clipboard::PartialSelectClipboards;
-use drizzle::core::expr::{alias, and, coalesce, count, gt, instr, lower};
+use drizzle::core::expr::{alias, and, coalesce, count, eq, gt, instr, lower};
 use drizzle::sqlite::prelude::*;
 use words::search_words;
+
+/// Which items a search looks through.
+#[derive(PartialEq)]
+enum SearchScope {
+    History,
+    Favorites,
+}
 
 impl Database {
     /// One page of the items whose text contains every word of `query`,
@@ -21,6 +28,26 @@ impl Database {
         limit: u8,
         offset: u32,
     ) -> Result<(Vec<PartialSelectClipboards>, u32)> {
+        self.search_in(SearchScope::History, query, limit, offset)
+    }
+
+    /// Like [`Database::search`], looking through the favorites only.
+    pub fn search_favorites(
+        &self,
+        query: &str,
+        limit: u8,
+        offset: u32,
+    ) -> Result<(Vec<PartialSelectClipboards>, u32)> {
+        self.search_in(SearchScope::Favorites, query, limit, offset)
+    }
+
+    fn search_in(
+        &self,
+        scope: SearchScope,
+        query: &str,
+        limit: u8,
+        offset: u32,
+    ) -> Result<(Vec<PartialSelectClipboards>, u32)> {
         let words = search_words(query);
         let Some((first_word, other_words)) = words.split_first() else {
             return Ok((Vec::new(), 0));
@@ -30,15 +57,18 @@ impl Database {
         let clipboards = &drizzle.schema.clipboards;
         let lowercase_text = || lower(coalesce(clipboards.content, ""));
         let contains = |word: &str| gt(instr(lowercase_text(), word.to_string()), 0);
-        let matches_every_word = other_words
+        let mut matches = other_words
             .iter()
             .fold(contains(first_word), |all, word| and(all, contains(word)));
+        if scope == SearchScope::Favorites {
+            matches = and(matches, eq(clipboards.is_favorite, true));
+        }
 
         let items: Vec<PartialSelectClipboards> = drizzle
             .db
             .select(PartialSelectClipboards::Select)
             .from(*clipboards)
-            .r#where(matches_every_word.clone())
+            .r#where(matches.clone())
             .order_by(desc(clipboards.sort_order))
             .limit(usize::from(limit))
             .offset(offset as usize)
@@ -48,7 +78,7 @@ impl Database {
             .db
             .select((alias(count(clipboards.id), "total"),))
             .from(*clipboards)
-            .r#where(matches_every_word)
+            .r#where(matches)
             .get()?;
 
         Ok((items, total))

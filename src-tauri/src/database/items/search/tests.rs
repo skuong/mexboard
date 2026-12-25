@@ -80,3 +80,18 @@ fn matches_letters_outside_english_exactly() {
     assert_eq!(matching_ids(&database, "ពិភព"), [khmer]);
     assert_eq!(matching_ids(&database, "Élève"), [french]);
 }
+
+#[test]
+fn searches_the_favorites_only() {
+    let database = Database::in_memory().unwrap();
+    let pinned = insert(&database, "bank account");
+    insert(&database, "bank holiday");
+    let other_pin = insert(&database, "home address");
+    database.toggle_is_favorite(pinned).unwrap();
+    database.toggle_is_favorite(other_pin).unwrap();
+
+    let (items, total) = database.search_favorites("bank", 50, 0).unwrap();
+
+    assert_eq!(total, 1);
+    assert_eq!(items[0].id, pinned);
+}

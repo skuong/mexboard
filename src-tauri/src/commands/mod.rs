@@ -136,6 +136,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             copy_library_deck,
             // Start: Database
             get_all_clipboard_items,
+            get_pinned_clipboard_items,
             search_clipboard_items,
             bump_clipboard_item,
             clear_clipboard,

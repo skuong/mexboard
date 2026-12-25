@@ -1,5 +1,5 @@
 use super::copied_files::COPIED_FILES_MIME;
-use super::Clipboard;
+use super::{Clipboard, ClipboardsResponse, PartialSelectClipboards};
 
 const MAX_LIST_PREVIEW_CHARS: usize = 2_000;
 
@@ -13,6 +13,20 @@ impl Clipboard {
             keep_first_chars(content, MAX_LIST_PREVIEW_CHARS);
         }
         self
+    }
+}
+
+impl ClipboardsResponse {
+    /// A page of clips for the list, with long text shortened.
+    pub fn from_page((rows, total): (Vec<PartialSelectClipboards>, u32)) -> Self {
+        Self {
+            items: rows
+                .into_iter()
+                .map(Clipboard::from)
+                .map(Clipboard::shortened_for_list)
+                .collect(),
+            total,
+        }
     }
 }
 
