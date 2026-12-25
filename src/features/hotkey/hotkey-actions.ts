@@ -47,6 +47,13 @@ export const HOTKEY_META = {
 		description:
 			'Shows the selected clip in full beside the list. Space does the same in the list.',
 	},
+	togglePin: {
+		label: 'Pin or unpin clip',
+		defaultKey: 'P',
+		group: 'window',
+		description: 'The selected clip, or the top one when none is selected.',
+	},
+	togglePinnedOnly: { label: 'Show only pinned clips', defaultKey: 'Shift+P', group: 'window' },
 	openClipboardTab: { label: 'Open Clipboard', defaultKey: 'C', group: 'openTab' },
 	openEmojiTab: { label: 'Open Emoji', defaultKey: 'E', group: 'openTab' },
 	openGifTab: { label: 'Open GIFs', defaultKey: 'G', group: 'openTab' },
