@@ -10,7 +10,7 @@ import { DrawingNameDialog } from './drawing-name-dialog';
 const STATUS_LABEL: Record<SaveStatus, string> = {
 	unnamed: 'Not saved yet',
 	saved: 'Saved',
-	edited: 'Edited',
+	edited: 'Unsaved changes',
 	saving: 'Saving…',
 	failed: "Couldn't save",
 };

@@ -22,6 +22,11 @@ export const commands = {
 	 */
 	saveDrawing: (fileName: string, content: string, thumbnail: string | null) => typedError<null, string>(__TAURI_INVOKE("save_drawing", { fileName, content, thumbnail })),
 	/**
+	 *  Saves what is on the canvas and leaves the drawing's preview as it was, so
+	 *  the Draw window can save often without redrawing the preview each time.
+	 */
+	saveDrawingContent: (fileName: string, content: string) => typedError<null, string>(__TAURI_INVOKE("save_drawing_content", { fileName, content })),
+	/**
 	 *  Renames a drawing and returns its new file name. Fails if another drawing
 	 *  already uses the new name.
 	 */
@@ -65,8 +70,13 @@ export const commands = {
 	reportOpenDrawing: (fileName: string | null) => __TAURI_INVOKE<void>("report_open_drawing", { fileName }),
 	isWaylandSession: () => __TAURI_INVOKE<boolean>("is_wayland_session"),
 	isCosmicDataControlEnabled: () => __TAURI_INVOKE<boolean>("is_cosmic_data_control_enabled"),
-	/**  Restarts Mexboard, e.g. so an installed update takes effect. */
+	/**
+	 *  Restarts Mexboard, e.g. so an installed update takes effect. An open Draw
+	 *  window asks about unsaved work first.
+	 */
 	restartApp: () => __TAURI_INVOKE<void>("restart_app"),
+	/**  Stops Mexboard now, without asking about unsaved work. */
+	leaveApp: (exit: AppExit) => __TAURI_INVOKE<void>("leave_app", { exit }),
 	/**
 	 *  The OS theme, `"dark"` or `"light"`, read fresh from the desktop. Returns
 	 *  `null` where the window theme API already works (macOS, Windows) or when
@@ -354,6 +364,9 @@ export type AgentStep = {
 	/**  When, in RFC 3339, such as `2026-12-19T02:07:00Z`. */
 	at: string,
 };
+
+/**  How Mexboard stops running. */
+export type AppExit = "quit" | "restart";
 
 export type AppliedOutline = {
 	drawing: string,

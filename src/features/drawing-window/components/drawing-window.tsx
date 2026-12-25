@@ -8,9 +8,11 @@ import { useOpenDrawingSession } from '@/features/agent-drawing/hooks/use-open-d
 import { useDrawingLibrary } from '@/features/drawing-library/hooks/use-drawing-library';
 import { LIBRARY_RETURN_URL } from '@/features/drawing-library/lib/library-links';
 import { useImagePasteFromSystemClipboard } from '@/features/drawing-paste/hooks/use-image-paste-from-system-clipboard';
+import { useStoredSetting } from '@/features/preferences/hooks/use-stored-setting';
 import { PresentationSidebar } from '@/features/presentation/editor/components/presentation-sidebar';
 import { PresentationTopRight } from '@/features/presentation/editor/components/presentation-top-right';
 import { usePresentationEditor } from '@/features/presentation/editor/hooks/use-presentation-editor';
+import { drawingTitle } from '@/features/presentation/editor/lib/drawing-title';
 import {
 	SlideOverlaysOnCanvas,
 	SlideRailBesideCanvas,
@@ -20,11 +22,14 @@ import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-de
 import { useAutosave } from '../hooks/use-autosave';
 import { useDrawingDocument } from '../hooks/use-drawing-document';
 import { useDrawingWindowActions } from '../hooks/use-drawing-window-actions';
+import { useEditedStatus } from '../hooks/use-edited-status';
 import { useFileEvents } from '../hooks/use-file-events';
 import { useInitialDrawing } from '../hooks/use-initial-drawing';
 import { useLeaveGuard } from '../hooks/use-leave-guard';
+import { usePreviewOnBlur } from '../hooks/use-preview-on-blur';
 import { useSaveShortcut } from '../hooks/use-save-shortcut';
 import { DRAWING_UI_OPTIONS } from '../lib/drawing-ui-options';
+import { saveDrawingsAutomaticallySetting } from '../settings/save-drawings-automatically-setting';
 import { useDrawingWindowStore } from '../stores/drawing-window-store';
 import { DrawingStatusChip } from './drawing-status-chip';
 import { MexboardMainMenu } from './mexboard-main-menu';
@@ -41,19 +46,23 @@ export function DrawingWindow() {
 	const { resolvedTheme } = useTheme();
 	const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
 	const [naming, setNaming] = useState(false);
+	const fileName = usePresentationEditorStore((state) => state.drawingFileName);
 	const viewingSharedDeck = useSharedDeckViewStore((state) => state.openedDeck !== null);
 	useDrawingLibrary(api);
 	usePresentationEditor(api);
 	useImagePasteFromSystemClipboard();
 
 	const drawing = useDrawingDocument(api);
-	const { error, setError, isDirty, saveAs, saveUnderCurrentName } = drawing;
-	const leaveGuard = useLeaveGuard(drawing);
+	const { error, setError, isDirty, saveAs, saveQuickly } = drawing;
+	const { value: savesAutomatically = saveDrawingsAutomaticallySetting.defaultValue } =
+		useStoredSetting(saveDrawingsAutomaticallySetting);
+	const leaveGuard = useLeaveGuard({ drawing, savesAutomatically });
 	const askForName = useCallback(() => setNaming(true), []);
 	const save = useCallback(() => {
-		if (usePresentationEditorStore.getState().drawingFileName) void saveUnderCurrentName();
+		if (viewingSharedDeck) return;
+		if (usePresentationEditorStore.getState().drawingFileName) void saveQuickly();
 		else askForName();
-	}, [askForName, saveUnderCurrentName]);
+	}, [askForName, saveQuickly, viewingSharedDeck]);
 	const showDeletedNotice = useCallback(
 		() => setError('This drawing was deleted. Name it to keep a copy.'),
 		[setError],
@@ -61,9 +70,11 @@ export function DrawingWindow() {
 
 	useInitialDrawing(api, drawing);
 	useOpenDrawingSession({ hasUnsavedChanges: isDirty, saveAs });
-	useAutosave({ api, hasUnsavedChanges: isDirty, saveUnderCurrentName });
+	useEditedStatus(api, drawing);
+	useAutosave({ api, drawing, enabled: savesAutomatically });
+	usePreviewOnBlur(drawing);
 	useFileEvents(showDeletedNotice);
-	useDrawingWindowActions({ drawing, leaveGuard, askForName });
+	useDrawingWindowActions({ drawing, leaveGuard, save, askForName });
 	useSaveShortcut(save);
 
 	const saveBeforeLeaving = () => {
@@ -97,6 +108,7 @@ export function DrawingWindow() {
 			<StartCardLayer />
 			<SaveBeforeLeavingDialog
 				open={leaveGuard.savePromptOpen}
+				drawingName={fileName && drawingTitle(fileName)}
 				error={error}
 				onDiscard={() => void leaveGuard.leave()}
 				onStay={leaveGuard.stay}

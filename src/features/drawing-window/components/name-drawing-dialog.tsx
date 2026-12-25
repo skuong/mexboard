@@ -10,7 +10,7 @@ type NameDrawingDialogProps = {
 	onClose: () => void;
 };
 
-/** Names an unnamed drawing and saves it, so it saves itself from then on. */
+/** Names an unnamed drawing and saves it. */
 export function NameDrawingDialog({ leaveGuard, onClose }: NameDrawingDialogProps) {
 	const nameDrawing = useDrawingWindowStore((state) => state.actions?.nameDrawing);
 	const [initialName] = useState(timestampDrawingName);
@@ -30,7 +30,7 @@ export function NameDrawingDialog({ leaveGuard, onClose }: NameDrawingDialogProp
 	return (
 		<DrawingNameDialog
 			title="Name drawing"
-			description="Once it has a name, it saves to Drawings as you go."
+			description="The drawing is saved under this name in Drawings."
 			initialName={initialName}
 			confirmLabel="Save"
 			onConfirm={confirm}

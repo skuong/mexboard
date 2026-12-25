@@ -21,13 +21,14 @@ pub enum SettingKey {
     AutoDownloadSmallFiles,
     Theme,
     SkipMarkedPasswords,
+    SaveDrawingsAutomatically,
 }
 
 /// The choices for the theme. `system` follows the desktop's light or dark.
 pub const THEME_CHOICES: [&str; 3] = ["system", "light", "dark"];
 
 impl SettingKey {
-    pub const ALL: [Self; 9] = [
+    pub const ALL: [Self; 10] = [
         Self::ClipsPerPage,
         Self::SavingNewCopies,
         Self::ShownTabs,
@@ -37,6 +38,7 @@ impl SettingKey {
         Self::AutoDownloadSmallFiles,
         Self::Theme,
         Self::SkipMarkedPasswords,
+        Self::SaveDrawingsAutomatically,
     ];
 
     /// The name clients use, such as `clipboard.perPage`.
@@ -51,6 +53,7 @@ impl SettingKey {
             Self::AutoDownloadSmallFiles => "files.autoDownloadSmall",
             Self::Theme => "appearance.theme",
             Self::SkipMarkedPasswords => "clipboard.skipPasswords",
+            Self::SaveDrawingsAutomatically => "drawings.saveAutomatically",
         }
     }
 
@@ -73,6 +76,7 @@ impl SettingKey {
             Self::SkipMarkedPasswords => {
                 "Leave out copies that password managers mark as passwords"
             }
+            Self::SaveDrawingsAutomatically => "Save named drawings a moment after each change",
         }
     }
 
@@ -85,7 +89,8 @@ impl SettingKey {
             Self::SavingNewCopies
             | Self::ConnectSyncAutomatically
             | Self::AutoDownloadSmallFiles
-            | Self::SkipMarkedPasswords => SettingType::Boolean,
+            | Self::SkipMarkedPasswords
+            | Self::SaveDrawingsAutomatically => SettingType::Boolean,
         }
     }
 
@@ -105,6 +110,7 @@ impl SettingKey {
             | Self::SkipMarkedPasswords => {
                 json!(true)
             }
+            Self::SaveDrawingsAutomatically => json!(false),
         }
     }
 
@@ -138,7 +144,8 @@ impl SettingKey {
             | Self::PasteInOrderShortcut
             | Self::ConnectSyncAutomatically
             | Self::AutoDownloadSmallFiles
-            | Self::Theme => true,
+            | Self::Theme
+            | Self::SaveDrawingsAutomatically => true,
             Self::SkipMarkedPasswords => false,
         }
     }

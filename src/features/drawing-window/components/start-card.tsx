@@ -86,7 +86,7 @@ export function StartCard() {
 			{problem && <p className="mt-1.5 text-sm text-destructive">{problem}</p>}
 			<StartChoiceGrid disabled={starting.isPending} onPick={start} />
 			<div className="mt-4 flex items-center justify-between gap-3">
-				<p className="text-xs text-muted-foreground">Once named, it saves to Drawings as you go.</p>
+				<p className="text-xs text-muted-foreground">Named drawings are kept in Drawings.</p>
 				<Button variant="ghost" size="sm" onClick={close}>
 					Skip
 				</Button>

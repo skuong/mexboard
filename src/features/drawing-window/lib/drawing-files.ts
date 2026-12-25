@@ -17,8 +17,8 @@ export async function newFileNameProblem(name: string): Promise<string | null> {
 }
 
 /**
- * Writes the canvas to a drawing file and returns the elements it wrote, so
- * edits made while saving still count as unsaved.
+ * Writes the canvas to a drawing file with a fresh preview, and returns the
+ * elements it wrote, so edits made while saving still count as unsaved.
  */
 export async function writeDrawing(api: ExcalidrawImperativeAPI, fileName: string) {
 	const elements = api.getSceneElementsIncludingDeleted();
@@ -27,6 +27,18 @@ export async function writeDrawing(api: ExcalidrawImperativeAPI, fileName: strin
 	const content = serializeAsJSON(elements, appState, files, 'local');
 	const thumbnail = await createThumbnail(elements, appState, files);
 	const result = await commands.saveDrawing(fileName, content, thumbnail);
+	if (result.status === 'error') throw new Error(result.error);
+	return elements;
+}
+
+/**
+ * Like writeDrawing, but leaves the old preview. Drawing a preview holds up the
+ * window, by over half a second once there are a thousand strokes or so.
+ */
+export async function writeDrawingContent(api: ExcalidrawImperativeAPI, fileName: string) {
+	const elements = api.getSceneElementsIncludingDeleted();
+	const content = serializeAsJSON(elements, api.getAppState(), api.getFiles(), 'local');
+	const result = await commands.saveDrawingContent(fileName, content);
 	if (result.status === 'error') throw new Error(result.error);
 	return elements;
 }
