@@ -8,6 +8,7 @@ import { useOpenDrawingSession } from '@/features/agent-drawing/hooks/use-open-d
 import { useDrawingLibrary } from '@/features/drawing-library/hooks/use-drawing-library';
 import { LIBRARY_RETURN_URL } from '@/features/drawing-library/lib/library-links';
 import { useImagePasteFromSystemClipboard } from '@/features/drawing-paste/hooks/use-image-paste-from-system-clipboard';
+import { ChangeKeysDialog } from '@/features/drawing-shortcuts/change-keys/change-keys-dialog';
 import { DrawingKeyMap } from '@/features/drawing-shortcuts/drawing/drawing-key-map';
 import { KeysButton } from '@/features/drawing-shortcuts/drawing/keys-button';
 import { ToolbarKeys } from '@/features/drawing-shortcuts/drawing/toolbar-keys';
@@ -115,6 +116,7 @@ export function DrawingWindow() {
 				</div>
 			</div>
 			<DrawingKeyMap />
+			<ChangeKeysDialog />
 			<StartCardLayer />
 			<SaveBeforeLeavingDialog
 				open={leaveGuard.savePromptOpen}

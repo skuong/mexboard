@@ -1,7 +1,8 @@
 import { MainMenu } from '@excalidraw/excalidraw';
 import { useFormatForDisplay } from '@tanstack/react-hotkeys';
-import { Copy, FilePlus2, PenLine, Save } from 'lucide-react';
+import { Copy, FilePlus2, Keyboard, PenLine, Save } from 'lucide-react';
 import { useState } from 'react';
+import { useShortcutViewStore } from '@/features/drawing-shortcuts/settings/shortcut-view-store';
 import { drawingTitle } from '@/features/presentation/editor/lib/drawing-title';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
 import { renameDrawing, saveCopy } from '../lib/drawing-files';
@@ -19,6 +20,7 @@ export function MexboardMainMenu() {
 	const api = usePresentationEditorStore((state) => state.api);
 	const fileName = usePresentationEditorStore((state) => state.drawingFileName);
 	const actions = useDrawingWindowStore((state) => state.actions);
+	const openChangeKeys = useShortcutViewStore((state) => state.setChangeKeysOpen);
 	const formatForDisplay = useFormatForDisplay();
 	const [openDialog, setOpenDialog] = useState<OpenDialog>(null);
 	const title = drawingTitle(fileName);
@@ -51,6 +53,9 @@ export function MexboardMainMenu() {
 				</MainMenu.Item>
 				<MainMenu.DefaultItems.SaveAsImage />
 				<MainMenu.DefaultItems.SearchMenu />
+				<MainMenu.Item icon={<Keyboard className="size-4" />} onSelect={() => openChangeKeys(true)}>
+					Change keys…
+				</MainMenu.Item>
 				<MainMenu.DefaultItems.Help />
 				<MainMenu.Separator />
 				<MainMenu.DefaultItems.ChangeCanvasBackground />
