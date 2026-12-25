@@ -21,6 +21,7 @@ fn file_field(key: SettingKey) -> Option<&'static str> {
         SettingKey::AutoDownloadSmallFiles => Some("fileTransfersAutoDownloadSmall"),
         SettingKey::Theme => Some("theme"),
         SettingKey::SkipMarkedPasswords => Some("skipMarkedPasswords"),
+        SettingKey::SaveDrawingsAutomatically => Some("saveDrawingsAutomatically"),
         SettingKey::ToggleWindowShortcut | SettingKey::PasteInOrderShortcut => {
             key.shortcut_action().map(|action| action.settings_field())
         }

@@ -8,6 +8,8 @@ export type DrawingWindowActions = {
 	newDrawing: () => void;
 	/** Names a new drawing and saves it. Returns why it couldn't, or null. */
 	nameDrawing: (name: string) => Promise<string | null>;
+	/** Saves a named drawing, or asks for a name for an unnamed one. */
+	save: () => void;
 	/** Asks for a name for an unnamed drawing, then saves it. */
 	askForName: () => void;
 };

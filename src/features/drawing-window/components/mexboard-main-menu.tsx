@@ -1,5 +1,6 @@
 import { MainMenu } from '@excalidraw/excalidraw';
-import { Copy, FilePlus2, PenLine } from 'lucide-react';
+import { useFormatForDisplay } from '@tanstack/react-hotkeys';
+import { Copy, FilePlus2, PenLine, Save } from 'lucide-react';
 import { useState } from 'react';
 import { drawingTitle } from '@/features/presentation/editor/lib/drawing-title';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
@@ -18,6 +19,7 @@ export function MexboardMainMenu() {
 	const api = usePresentationEditorStore((state) => state.api);
 	const fileName = usePresentationEditorStore((state) => state.drawingFileName);
 	const actions = useDrawingWindowStore((state) => state.actions);
+	const formatForDisplay = useFormatForDisplay();
 	const [openDialog, setOpenDialog] = useState<OpenDialog>(null);
 	const title = drawingTitle(fileName);
 
@@ -31,10 +33,18 @@ export function MexboardMainMenu() {
 					New drawing
 				</MainMenu.Item>
 				<MainMenu.Item
-					icon={<PenLine className="size-4" />}
-					onSelect={() => (fileName ? setOpenDialog('rename') : actions?.askForName())}
+					icon={<Save className="size-4" />}
+					shortcut={formatForDisplay('Mod+S')}
+					onSelect={() => actions?.save()}
 				>
-					{fileName ? 'Rename…' : 'Name and save…'}
+					Save
+				</MainMenu.Item>
+				<MainMenu.Item
+					icon={<PenLine className="size-4" />}
+					onSelect={() => setOpenDialog('rename')}
+					disabled={!fileName}
+				>
+					Rename…
 				</MainMenu.Item>
 				<MainMenu.Item icon={<Copy className="size-4" />} onSelect={() => setOpenDialog('copy')}>
 					Save a copy…

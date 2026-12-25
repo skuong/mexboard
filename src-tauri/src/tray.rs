@@ -1,4 +1,5 @@
 use crate::clipboard::monitoring::{change_saving, MonitorState, SavingChange, SavingStatus};
+use crate::window::{request_app_exit, AppExit};
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::TrayIconBuilder;
 use tauri::{AppHandle, Manager, Runtime, Wry};
@@ -45,9 +46,7 @@ pub fn setup(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>> {
                 }
             }
             PAUSE_ITEM_ID => toggle_pause(app),
-            "quit" => {
-                app.exit(0);
-            }
+            "quit" => request_app_exit(app, AppExit::Quit),
             _ => {}
         })
         .build(app)?;

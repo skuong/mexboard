@@ -134,10 +134,25 @@ pub fn drawing_exists(app: AppHandle, file_name: String) -> Result<bool, String>
     Ok(drawings_dir(&app)?.join(file_name).is_file())
 }
 
+/// Saves what is on the canvas and leaves the drawing's preview as it was, so
+/// the Draw window can save often without redrawing the preview each time.
 #[tauri::command]
 #[specta::specta]
+pub fn save_drawing_content(
+    app: AppHandle,
+    file_name: String,
+    content: String,
+) -> Result<(), String> {
+    let file_name = safe_file_name(&file_name)?;
+    write_atomically(&drawings_dir(&app)?.join(&file_name), content.as_bytes())?;
+    let _ = app.emit("drawings::changed", ());
+    Ok(())
+}
+
 /// Saves a drawing. `thumbnail` is a base64-encoded PNG preview; `None`
 /// (e.g. an empty canvas) removes any old preview.
+#[tauri::command]
+#[specta::specta]
 pub fn save_drawing(
     app: AppHandle,
     file_name: String,
