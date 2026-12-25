@@ -1,19 +1,9 @@
-import { useEffect } from 'react';
+import { useHotkey } from '@tanstack/react-hotkeys';
 
 /**
- * Ctrl+S (or Cmd+S) saves the drawing.
- * It listens before Excalidraw does, whose own Ctrl+S would save outside Mexboard.
+ * Ctrl+S (or Cmd+S) saves the drawing, also while typing. It's taken before
+ * Excalidraw sees it, whose own Ctrl+S would save outside Mexboard.
  */
 export function useSaveShortcut(save: () => void) {
-	useEffect(() => {
-		const handleKeyDown = (event: KeyboardEvent) => {
-			if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.key.toLowerCase() !== 's')
-				return;
-			event.preventDefault();
-			event.stopPropagation();
-			save();
-		};
-		window.addEventListener('keydown', handleKeyDown, { capture: true });
-		return () => window.removeEventListener('keydown', handleKeyDown, { capture: true });
-	}, [save]);
+	useHotkey('Mod+S', save, { capture: true, ignoreInputs: false });
 }
