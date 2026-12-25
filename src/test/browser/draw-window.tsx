@@ -69,6 +69,16 @@ export function pressableCanvas() {
 	return canvas;
 }
 
+/**
+ * Whether the middle of the element is on screen with nothing laid over it. A
+ * disabled button lets presses through to its parent, so that counts as well.
+ */
+export function isUncovered(element: Element) {
+	const box = element.getBoundingClientRect();
+	const onTop = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+	return onTop !== null && (element.contains(onTop) || onTop.contains(element));
+}
+
 export const slideRail = () => page.getByRole('complementary', { name: 'Slides' });
 export const slidesPanelToggle = () => page.getByTitle('Slides and animations');
 export const slidesPanel = () => page.getByText('Presentation', { exact: true });

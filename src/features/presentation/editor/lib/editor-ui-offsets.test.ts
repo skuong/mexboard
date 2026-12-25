@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { canvasOffsetsFrom } from './editor-ui-offsets';
 
 describe('canvasOffsetsFrom', () => {
-	it('keeps content clear of the toolbar, the docked sidebar and the left menu', () => {
+	it('keeps content clear of the bar above the canvas, the docked sidebar and the left menu', () => {
 		expect(
 			canvasOffsetsFrom({
 				canvasWidth: 1280,
-				toolbarBottom: 60,
+				topBarBottom: 60,
 				sidebarLeft: 976,
 				leftMenuRight: 56,
 			}),
@@ -17,7 +17,7 @@ describe('canvasOffsetsFrom', () => {
 		expect(
 			canvasOffsetsFrom({
 				canvasWidth: 1280,
-				toolbarBottom: undefined,
+				topBarBottom: undefined,
 				sidebarLeft: undefined,
 				leftMenuRight: undefined,
 			}),
