@@ -1,3 +1,4 @@
+import { usePresentingShortcuts } from '@/features/drawing-shortcuts/presenting/use-presenting-shortcuts';
 import { usePhoneRemote } from '../../remote/hooks/use-phone-remote';
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
 import { usePresentationKeys } from '../hooks/use-presentation-keys';
@@ -13,6 +14,7 @@ export function PresentationScreen({ role }: { role: PresentationRole }) {
 	usePresentationScene();
 	useSessionSync();
 	usePresentationKeys();
+	usePresentingShortcuts(role);
 	usePhoneRemote(role === 'audience');
 	const show = usePresentationSessionStore((state) => state.show);
 

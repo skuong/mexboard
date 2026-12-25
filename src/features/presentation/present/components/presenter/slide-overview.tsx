@@ -1,6 +1,6 @@
+import { useHotkey } from '@tanstack/react-hotkeys';
 import { X } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { revealTransition } from '@/lib/motion-tokens';
 import { cn } from '@/lib/utils';
@@ -8,22 +8,16 @@ import { Stage } from '../../../player/components/stage';
 import type { PreparedShow } from '../../../player/lib/prepare-show';
 import { usePresentationSessionStore } from '../../../stores/presentation-session-store';
 import { presentationActions } from '../../lib/presentation-actions';
-
-type SlideOverviewProps = { show: PreparedShow; onClose: () => void };
+import { usePresenterToolStore } from '../../stores/presenter-tool-store';
 
 /** Every slide at once, for the presenter to jump to any of them. The room keeps its slide until one is picked. */
-export function SlideOverview({ show, onClose }: SlideOverviewProps) {
+export function SlideOverview({ show }: { show: PreparedShow }) {
+	const setOverviewOpen = usePresenterToolStore((state) => state.setOverviewOpen);
+	const close = () => setOverviewOpen(false);
 	const currentIndex = usePresentationSessionStore((state) => state.shared.position.slideIndex);
 
-	useEffect(() => {
-		const closeOnEscape = (event: KeyboardEvent) => {
-			if (event.key !== 'Escape') return;
-			event.stopPropagation();
-			onClose();
-		};
-		window.addEventListener('keydown', closeOnEscape, { capture: true });
-		return () => window.removeEventListener('keydown', closeOnEscape, { capture: true });
-	}, [onClose]);
+	// Taken before the presentation's own Escape, which would end the show.
+	useHotkey('Escape', close, { capture: true });
 
 	return (
 		<motion.div
@@ -37,7 +31,7 @@ export function SlideOverview({ show, onClose }: SlideOverviewProps) {
 		>
 			<header className="flex items-center justify-between">
 				<h2 className="text-lg font-semibold">All slides</h2>
-				<Button variant="outline" size="sm" onClick={onClose}>
+				<Button variant="outline" size="sm" onClick={close}>
 					<X data-icon="inline-start" />
 					Close
 				</Button>
@@ -49,7 +43,7 @@ export function SlideOverview({ show, onClose }: SlideOverviewProps) {
 							type="button"
 							onClick={() => {
 								presentationActions.goToSlide(slideIndex);
-								onClose();
+								close();
 							}}
 							className={cn(
 								'flex w-full flex-col gap-1.5 rounded-xl p-1.5 text-left text-sm hover:bg-muted',

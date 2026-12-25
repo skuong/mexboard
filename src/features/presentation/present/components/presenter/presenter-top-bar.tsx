@@ -5,10 +5,8 @@ import { PresenterClock } from './presenter-clock';
 import { PresenterTools } from './presenter-tools';
 import { ReadyLight } from './ready-light';
 
-type PresenterTopBarProps = { show: PreparedShow; onShowAllSlides: () => void };
-
 /** Where the talk is, whether the next click is ready, the time, and the tools. */
-export function PresenterTopBar({ show, onShowAllSlides }: PresenterTopBarProps) {
+export function PresenterTopBar({ show }: { show: PreparedShow }) {
 	const { position, ended } = usePresentationSessionStore((state) => state.shared);
 	const ready = useReadyLight(show.slides);
 	const rehearsing = usePresentationSessionStore((state) => state.snapshot?.rehearsing === true);
@@ -54,7 +52,7 @@ export function PresenterTopBar({ show, onShowAllSlides }: PresenterTopBarProps)
 			</div>
 			<PresenterClock slideShare={(position.slideIndex + 1) / Math.max(show.slides.length, 1)} />
 			<div className="flex justify-end">
-				<PresenterTools onShowAllSlides={onShowAllSlides} />
+				<PresenterTools />
 			</div>
 		</header>
 	);
