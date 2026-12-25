@@ -1,13 +1,13 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
-import { useCallback, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { PresentingKeyMap } from '@/features/drawing-shortcuts/presenting/presenting-key-map';
 import { Stage } from '../../player/components/stage';
 import type { PreparedShow } from '../../player/lib/prepare-show';
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
-import { usePresenterKeys } from '../hooks/use-presenter-keys';
 import { useRehearsalTimings } from '../hooks/use-rehearsal-timings';
 import { presentationActions } from '../lib/presentation-actions';
+import { usePresenterToolStore } from '../stores/presenter-tool-store';
 import { NextUp } from './presenter/next-up';
 import { PresenterEnd } from './presenter/presenter-end';
 import { PresenterTopBar } from './presenter/presenter-top-bar';
@@ -18,17 +18,14 @@ import { SlideStrip } from './slide-strip';
 /** What only the presenter sees: the slide, what comes next, notes, the time and the tools. */
 export function PresenterView({ show }: { show: PreparedShow }) {
 	const { position, ended } = usePresentationSessionStore((state) => state.shared);
-	const [overviewOpen, setOverviewOpen] = useState(false);
-	const showAllSlides = useCallback(() => setOverviewOpen(true), []);
-	const closeOverview = useCallback(() => setOverviewOpen(false), []);
-	usePresenterKeys(showAllSlides);
+	const overviewOpen = usePresenterToolStore((state) => state.overviewOpen);
 	const rehearsing = usePresentationSessionStore((state) => state.snapshot?.rehearsing === true);
 	const rehearsalTimings = useRehearsalTimings(rehearsing);
 	const slide = show.slides[position.slideIndex];
 
 	return (
 		<div className="relative flex h-screen flex-col gap-4 bg-background p-5 text-foreground">
-			<PresenterTopBar show={show} onShowAllSlides={showAllSlides} />
+			<PresenterTopBar show={show} />
 			<main className="grid min-h-0 flex-1 grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-4">
 				{ended ? (
 					<PresenterEnd show={show} rehearsalTimings={rehearsing ? rehearsalTimings : null} />
@@ -63,9 +60,8 @@ export function PresenterView({ show }: { show: PreparedShow }) {
 					<SlideStrip show={show} />
 				</div>
 			</footer>
-			<AnimatePresence>
-				{overviewOpen && <SlideOverview show={show} onClose={closeOverview} />}
-			</AnimatePresence>
+			<PresentingKeyMap />
+			<AnimatePresence>{overviewOpen && <SlideOverview show={show} />}</AnimatePresence>
 		</div>
 	);
 }
