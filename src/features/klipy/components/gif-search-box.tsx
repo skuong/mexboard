@@ -1,8 +1,7 @@
-import { useHotkey } from '@tanstack/react-hotkeys';
 import { Search } from 'lucide-react';
 import { type ComponentProps, useRef } from 'react';
 import { Input } from '@/components/ui/input';
-import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
+import { useFocusSearchShortcut } from '@/features/hotkey/hooks/use-focus-search-shortcut';
 import { useGifSearchQueryStore } from '@/features/klipy/stores/gif-search-query-store';
 import { useDebouncedSearch } from '@/hooks/use-debounced-search';
 import { useSearchBoxEscape } from '@/hooks/use-search-box-escape';
@@ -13,7 +12,6 @@ const SEARCH_DELAY_MS = 300;
 export function GifSearchBox({ className }: ComponentProps<'div'>) {
 	const searchInputRef = useRef<HTMLInputElement>(null);
 	const setSearchQuery = useGifSearchQueryStore((state) => state.setSearchQuery);
-	const { hotkeys } = useHotkeysConfig();
 
 	const { typedQuery, changeQuery, clearSearch } = useDebouncedSearch({
 		setSearchQuery,
@@ -22,7 +20,7 @@ export function GifSearchBox({ className }: ComponentProps<'div'>) {
 		initialQuery: useGifSearchQueryStore.getState().searchQuery,
 	});
 
-	useHotkey(hotkeys.search, () => searchInputRef.current?.focus(), { ignoreInputs: true });
+	useFocusSearchShortcut(searchInputRef);
 	useSearchBoxEscape({ searchInputRef, hasText: typedQuery !== '', clearSearch });
 
 	return (

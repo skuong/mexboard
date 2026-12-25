@@ -1,6 +1,7 @@
 import { Search } from 'lucide-react';
 import { useRef } from 'react';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
+import { useFocusSearchShortcut } from '@/features/hotkey/hooks/use-focus-search-shortcut';
 import { useSearchBoxEscape } from '@/hooks/use-search-box-escape';
 
 type DrawingSearchBoxProps = {
@@ -10,6 +11,7 @@ type DrawingSearchBoxProps = {
 
 export function DrawingSearchBox({ searchQuery, onSearchQueryChange }: DrawingSearchBoxProps) {
 	const searchInputRef = useRef<HTMLInputElement>(null);
+	useFocusSearchShortcut(searchInputRef);
 	useSearchBoxEscape({
 		searchInputRef,
 		hasText: searchQuery !== '',
