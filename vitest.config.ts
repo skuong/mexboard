@@ -1,13 +1,46 @@
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
+import { bundledScript } from './vite-plugins/bundled-script';
+import { emojibaseData } from './vite-plugins/emojibase-data';
+import { excalidrawFonts } from './vite-plugins/excalidraw-fonts';
+
+const alias = { '@': new URL('./src', import.meta.url).pathname };
+const BROWSER_TESTS = 'src/**/*.browser.test.tsx';
 
 export default defineConfig({
-	resolve: {
-		alias: {
-			'@': new URL('./src', import.meta.url).pathname,
-		},
-	},
+	resolve: { alias },
 	test: {
-		environment: 'node',
-		include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
+		projects: [
+			{
+				resolve: { alias },
+				test: {
+					name: 'unit',
+					environment: 'node',
+					include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
+					exclude: [BROWSER_TESTS],
+				},
+			},
+			{
+				// The app's own plugins, so the Draw window builds here as it does in the app.
+				plugins: [react(), tailwindcss(), bundledScript(alias), excalidrawFonts(), emojibaseData()],
+				resolve: { alias },
+				test: {
+					name: 'browser',
+					include: [BROWSER_TESTS],
+					testTimeout: 30_000,
+					browser: {
+						enabled: true,
+						headless: true,
+						// A machine without Playwright's own Chromium can point at another one.
+						provider: playwright({
+							launchOptions: { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH },
+						}),
+						instances: [{ browser: 'chromium' }],
+					},
+				},
+			},
+		],
 	},
 });
