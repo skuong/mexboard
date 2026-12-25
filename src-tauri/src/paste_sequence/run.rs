@@ -4,6 +4,10 @@ use std::time::{Duration, Instant};
 /// A run starts over when the shortcut hasn't been pressed for this long.
 pub const IDLE_RESET: Duration = Duration::from_secs(10);
 
+/// Clips the user lined up wait this long for the next press, because finding
+/// and clicking the next field of a form takes a while.
+pub const LINED_UP_RESET: Duration = Duration::from_secs(5 * 60);
+
 /// A press that arrives this soon after Mexboard sent its own paste keys is
 /// taken as an echo of those keys and dropped, so a desktop that mixes held
 /// modifiers into the paste keys can't set off the shortcut in a loop.
@@ -45,42 +49,65 @@ pub struct RunState {
 }
 
 struct Run {
-    /// History ids, newest first, as they were when the run started.
+    /// History ids in the order they get pasted: newest first, as they were
+    /// when the run started, or as the user lined them up.
     ids: Vec<u32>,
     next: usize,
-    last_press: Instant,
+    was_lined_up: bool,
+    /// When the shortcut was last pressed, or when the clips were lined up.
+    last_active: Instant,
+}
+
+impl Run {
+    fn is_live(&self, now: Instant) -> bool {
+        let has_clips_waiting = self.was_lined_up && self.next < self.ids.len();
+        let idle_limit = if has_clips_waiting {
+            LINED_UP_RESET
+        } else {
+            IDLE_RESET
+        };
+        now.saturating_duration_since(self.last_active) <= idle_limit
+    }
 }
 
 impl RunState {
     /// The id to paste for a press at `now`. Starts a new run from
     /// `load_ids` (newest first) when none is going or the last press was
-    /// more than [`IDLE_RESET`] ago. `None` means the run has pasted every
+    /// too long ago (see [`Run::is_live`]). `None` means the run has pasted every
     /// item.
     pub fn next_id<E>(
         &mut self,
         now: Instant,
         load_ids: impl FnOnce() -> Result<Vec<u32>, E>,
     ) -> Result<Option<u32>, E> {
-        let is_live = self
-            .run
-            .as_ref()
-            .is_some_and(|run| now.saturating_duration_since(run.last_press) <= IDLE_RESET);
-        if !is_live {
+        if !self.run.as_ref().is_some_and(|run| run.is_live(now)) {
             self.own_writes.clear();
             self.run = Some(Run {
                 ids: load_ids()?,
                 next: 0,
-                last_press: now,
+                was_lined_up: false,
+                last_active: now,
             });
         }
 
         let run = self.run.as_mut().expect("a run was just made");
-        run.last_press = now;
+        run.last_active = now;
         let id = run.ids.get(run.next).copied();
         if id.is_some() {
             run.next += 1;
         }
         Ok(id)
+    }
+
+    /// Replaces any run with one over `ids`, which the user lined up at `now`.
+    pub fn line_up(&mut self, ids: Vec<u32>, now: Instant) {
+        self.reset();
+        self.run = Some(Run {
+            ids,
+            next: 0,
+            was_lined_up: true,
+            last_active: now,
+        });
     }
 
     /// Call before writing an item to the clipboard, so the monitor knows
@@ -251,6 +278,39 @@ mod tests {
         if let Some(earlier) = sent.checked_sub(Duration::from_millis(50)) {
             assert!(!state.is_echo(earlier));
         }
+    }
+
+    #[test]
+    fn lined_up_clips_replace_the_run_and_wait_longer() {
+        let mut state = RunState::default();
+        let start = Instant::now();
+        assert_eq!(state.next_id(start, ids(&[9, 8, 7])), Ok(Some(9)));
+        state.line_up(vec![2, 5], start);
+        let first_field = start + Duration::from_secs(60);
+        assert_eq!(state.next_id(first_field, ids(&[9, 8, 7])), Ok(Some(2)));
+        let second_field = first_field + LINED_UP_RESET;
+        assert_eq!(state.next_id(second_field, ids(&[9, 8, 7])), Ok(Some(5)));
+    }
+
+    #[test]
+    fn the_history_follows_once_the_lined_up_clips_are_pasted() {
+        let mut state = RunState::default();
+        let start = Instant::now();
+        state.line_up(vec![2], start);
+        assert_eq!(state.next_id(start, ids(&[9])), Ok(Some(2)));
+        // An extra press right away pastes nothing by mistake.
+        assert_eq!(state.next_id(start, ids(&[9])), Ok(None));
+        let later = start + IDLE_RESET + Duration::from_millis(1);
+        assert_eq!(state.next_id(later, ids(&[9])), Ok(Some(9)));
+    }
+
+    #[test]
+    fn lined_up_clips_are_forgotten_in_the_end() {
+        let mut state = RunState::default();
+        let start = Instant::now();
+        state.line_up(vec![2, 5], start);
+        let much_later = start + LINED_UP_RESET + Duration::from_millis(1);
+        assert_eq!(state.next_id(much_later, ids(&[9])), Ok(Some(9)));
     }
 
     #[test]
