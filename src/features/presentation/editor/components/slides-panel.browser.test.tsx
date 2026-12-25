@@ -46,7 +46,7 @@ describe.each([
 	});
 
 	it('leaves Share, Export, Present, Library and its toggle uncovered', async () => {
-		const screen = await openNewDrawing(windowSize);
+		const { screen } = await openNewDrawing(windowSize);
 		await press(slidesPanelToggle());
 		await expect.element(slidesPanel()).toBeVisible();
 
@@ -61,7 +61,7 @@ describe.each([
 	});
 
 	it('closes from its close button', async () => {
-		const screen = await openNewDrawing(windowSize);
+		const { screen } = await openNewDrawing(windowSize);
 		await press(slidesPanelToggle());
 
 		await press(screen.getByRole('button', { name: 'Close' }).first());
