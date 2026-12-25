@@ -28,4 +28,6 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Run unit and browser tests
+        env:
+          VITE_TAURI_APP_SCHEME: ${{ vars.VITE_TAURI_APP_SCHEME || 'mexboard' }}
         run: pnpm test
