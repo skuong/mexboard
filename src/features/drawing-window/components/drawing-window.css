@@ -3,3 +3,21 @@
 .excalidraw .layer-ui__wrapper {
 	container: canvas / inline-size;
 }
+
+/* Too narrow for the menu, the tools and the buttons on one row, as in a narrow window
+   with the slides panel open, the buttons move to a second row on the right, so the
+   panel never covers them, and the tool hint moves below that row. */
+@container canvas (max-width: 63rem) {
+	.excalidraw .App-menu_top {
+		grid-template-columns: auto 1fr;
+		row-gap: 0.5rem;
+	}
+
+	.excalidraw .App-menu_top > .layer-ui__wrapper__top-right {
+		grid-column: 1 / -1;
+	}
+
+	.excalidraw .App-menu_top .HintViewer {
+		margin-top: calc(var(--default-button-size) + 1rem);
+	}
+}

@@ -3,7 +3,7 @@ export type CanvasOffsets = { top: number; right: number; bottom: number; left: 
 
 type PanelEdges = {
 	canvasWidth: number;
-	toolbarBottom: number | undefined;
+	topBarBottom: number | undefined;
 	sidebarLeft: number | undefined;
 	leftMenuRight: number | undefined;
 };
@@ -18,7 +18,7 @@ const PANEL_GAP = 16;
  */
 export function canvasOffsetsFrom(edges: PanelEdges): CanvasOffsets {
 	return {
-		top: (edges.toolbarBottom ?? 0) + PANEL_GAP,
+		top: (edges.topBarBottom ?? 0) + PANEL_GAP,
 		right: Math.max(edges.canvasWidth - (edges.sidebarLeft ?? edges.canvasWidth) + PANEL_GAP, 0),
 		bottom: PANEL_GAP,
 		left: Math.max(edges.leftMenuRight ?? 0, 0) + PANEL_GAP,
@@ -26,8 +26,9 @@ export function canvasOffsetsFrom(edges: PanelEdges): CanvasOffsets {
 }
 
 /**
- * Measures Excalidraw's toolbar, left menu and docked sidebar, from the
- * canvas's own corner, since the slide rail can sit left of the canvas.
+ * Measures Excalidraw's bar above the canvas, left menu and docked sidebar,
+ * from the canvas's own corner, since the slide rail can sit left of the canvas.
+ * The bar can take two rows when the canvas is narrow, so all of it is measured.
  */
 export function measureCanvasOffsets(canvasWidth: number): CanvasOffsets {
 	const canvas = document.querySelector('.excalidraw')?.getBoundingClientRect();
@@ -38,7 +39,7 @@ export function measureCanvasOffsets(canvasWidth: number): CanvasOffsets {
 	const fromTop = (y: number | undefined) => (y === undefined ? undefined : y - (canvas?.top ?? 0));
 	return canvasOffsetsFrom({
 		canvasWidth,
-		toolbarBottom: fromTop(rectOf('.App-toolbar')?.bottom),
+		topBarBottom: fromTop(rectOf('.App-menu_top')?.bottom),
 		sidebarLeft: fromLeft(rectOf('.sidebar')?.left),
 		leftMenuRight: fromLeft(rectOf('.App-menu__left')?.right),
 	});
