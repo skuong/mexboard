@@ -195,7 +195,7 @@ importers:
         version: 1.1.6(react@19.2.3)
       '@polar-sh/better-auth':
         specifier: ^1.8.3
-        version: 1.8.3(@polar-sh/sdk@0.46.4)(@stripe/react-stripe-js@4.0.2(@stripe/stripe-js@7.9.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(@stripe/stripe-js@7.9.0)(@types/react-dom@19.2.3(@types/react@19.2.7))(@types/react@19.2.7)(better-auth@1.6.9(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@5.1.2(@types/node@25.9.1)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))))(react-dom@19.2.3(react@19.2.3))(react-is@19.2.5)(react@19.2.3)(redux@5.0.1)(zod@4.3.6)
+        version: 1.8.3(@polar-sh/sdk@0.46.4)(@stripe/react-stripe-js@4.0.2(@stripe/stripe-js@7.9.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(@stripe/stripe-js@7.9.0)(@types/react-dom@19.2.3(@types/react@19.2.7))(@types/react@19.2.7)(better-auth@1.6.9(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@5.1.2))(react-dom@19.2.3(react@19.2.3))(react-is@19.2.5)(react@19.2.3)(redux@5.0.1)(zod@4.3.6)
       '@tailwindcss/vite':
         specifier: ^4.1.18
         version: 4.1.18(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
@@ -264,7 +264,7 @@ importers:
         version: 1.14.0(debug@4.4.3(supports-color@7.2.0))
       better-auth:
         specifier: ^1.6.9
-        version: 1.6.9(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@5.1.2(@types/node@25.9.1)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2)))
+        version: 1.6.9(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@5.1.2)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -377,9 +377,15 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^4.6.0
         version: 4.7.0(supports-color@7.2.0)(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
+      '@vitest/browser-playwright':
+        specifier: 5.1.2
+        version: 5.1.2(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(playwright@1.66.1)(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))(vitest@5.1.2)
       esbuild:
         specifier: ^0.27.2
         version: 0.27.2
+      playwright:
+        specifier: 1.66.1
+        version: 1.66.1
       semantic-release:
         specifier: ^23.0.0
         version: 23.1.1(supports-color@7.2.0)(typescript@5.8.3)
@@ -391,7 +397,10 @@ importers:
         version: 7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@25.9.1)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
+        version: 5.1.2(@types/node@25.9.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
+      vitest-browser-react:
+        specifier: 2.3.0
+        version: 2.3.0(@types/react-dom@19.2.3(@types/react@19.2.7))(@types/react@19.2.7)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@5.1.2)
 
 packages:
 
@@ -783,6 +792,9 @@ packages:
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [win32]
+
+  '@blazediff/core@1.10.0':
+    resolution: {integrity: sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ==}
 
   '@braintree/sanitize-url@6.0.2':
     resolution: {integrity: sha512-Tbsj02wXCbqGmzdnXNk0SOF19ChhRU70BsroIi4Pm6Ehp56in6vch94mfbdQ17DozxkL3BAVjbZ4Qc1a0HFRAg==}
@@ -1326,6 +1338,9 @@ packages:
     peerDependencies:
       react: ^18 || ^19
       react-dom: ^18 || ^19
+
+  '@polka/url@1.0.0-next.29':
+    resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
   '@preact/signals-core@1.14.0':
     resolution: {integrity: sha512-AowtCcCU/33lFlh1zRFf/u+12rfrhtNakj7UpaGEsmMwUKpKWMVvcktOGcwBBNiB4lWrZWc01LhiyyzVklJyaQ==}
@@ -3038,6 +3053,17 @@ packages:
     peerDependencies:
       vite: ^4.2.0 || ^5.0.0 || ^6.0.0 || ^7.0.0
 
+  '@vitest/browser-playwright@5.1.2':
+    resolution: {integrity: sha512-fwkxsv+FGONg0liOTRJ0zEvxf0phquLCshOM3Ufg3o/zAvb/5bN3GPT0Y/pcx6V3+skbDF7FZu++yaOChFQIjA==}
+    peerDependencies:
+      playwright: '*'
+      vitest: 5.1.2
+
+  '@vitest/browser@5.1.2':
+    resolution: {integrity: sha512-UvTlIB4osaz0vknd6wLEs8EOC2HVQ2XdzN8FFzXQTHfOpzEjWYMHtSYQpLstJkipMrr+XoqJyys44J9TgFNiXA==}
+    peerDependencies:
+      vitest: 5.1.2
+
   '@vitest/mocker@5.1.2':
     resolution: {integrity: sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==}
     peerDependencies:
@@ -3049,8 +3075,19 @@ packages:
       vite:
         optional: true
 
+  '@vitest/pretty-format@5.1.2':
+    resolution: {integrity: sha512-aaeiHM63x1qrqbna6ojDhSc4IVZ7oTLPlpeqkkt2YwHTMo/uM6FhcCJiCeW75yFgn9i6yrUcIdZSRFv0YjqxTg==}
+
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
+
+  '@vitest/ui@5.1.2':
+    resolution: {integrity: sha512-BLWlcNBuk8vb8RyJYU3ccizWsCRjB5vcuIKMSLK46ClZOR0d1z6PyyfmJ6bJHgWdJSDHTUjCIncni0Tlp2bkhw==}
+    peerDependencies:
+      vitest: 5.1.2
+
+  '@vitest/utils@5.1.2':
+    resolution: {integrity: sha512-SledZ6XVTrtJlEs3ecDbuFWddjmc4QFCs1biOOaLjZGn6EHRwZuTJxgRN8KjHEb6a79XRIEdH9BtbFFXVelQKQ==}
 
   JSONStream@1.3.5:
     resolution: {integrity: sha512-E+iruNOY8VV9s4JEbe1aNEm6MiszPRr/UfcHMz0TQh1BXSxHK+ASV1R6W4HpjBhSeS+54PIsAMCBmwD06LLsqQ==}
@@ -4030,6 +4067,9 @@ packages:
     resolution: {integrity: sha512-2kCCtc+JvcZ86IGAz3Z2Y0A1baIz9fL31pH/0S1IqZr9Iwnjq8izfPtrCyQKO6TLMPELLsQMre7VDqeIKCsHkA==}
     engines: {node: '>=18'}
 
+  flatted@3.6.1:
+    resolution: {integrity: sha512-y+dSAAo8rcx1/R6Z3XbZkNN2bou7nx+EhemVqSpklBZdLCxJbtCG4WnuGXrDanpFht8umbN0+4BLlf8wtDoLhg==}
+
   follow-redirects@1.15.11:
     resolution: {integrity: sha512-deG2P0JfjrTxl50XGCDyfI97ZGVCxIpfKYmfyrQ54n5FO/0gfIES8C/Psl6kWVDolizcaaxZJnTS0QSMxvnsBQ==}
     engines: {node: '>=4.0'}
@@ -4851,6 +4891,10 @@ packages:
       react-dom:
         optional: true
 
+  mrmime@2.0.1:
+    resolution: {integrity: sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ==}
+    engines: {node: '>=10'}
+
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
@@ -5241,6 +5285,16 @@ packages:
     resolution: {integrity: sha512-C+VUP+8jis7EsQZIhDYmS5qlNtjv2yP4SNtjXK9AP1ZcTRlnSfuumaTnRfYZnYgUUYVIKqL0fRvmUGDV2fmp6g==}
     engines: {node: '>=4'}
 
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   png-chunk-text@1.0.0:
     resolution: {integrity: sha512-DEROKU3SkkLGWNMzru3xPVgxyd48UGuMSZvioErCure6yhOc/pRH2ZV+SEn7nmaf7WNf3NdIpH+UTrRdKyq9Lw==}
 
@@ -5249,6 +5303,10 @@ packages:
 
   png-chunks-extract@1.0.0:
     resolution: {integrity: sha512-ZiVwF5EJ0DNZyzAqld8BP1qyJBaGOFaq9zl579qfbkcmOwWLLO4I9L8i2O4j3HkI6/35i0nKG2n+dZplxiT89Q==}
+
+  pngjs@7.0.0:
+    resolution: {integrity: sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==}
+    engines: {node: '>=14.19.0'}
 
   points-on-curve@0.2.0:
     resolution: {integrity: sha512-0mYKnYYe9ZcqMCWhUjItv/oHjvgEsfKvnUTg8sAtnHr3GVy7rGkXCb6d5cSyqrWqL4k81b9CPg3urd+T7aop3A==}
@@ -5685,6 +5743,10 @@ packages:
     resolution: {integrity: sha512-iuh+gPf28RkltuJC7W5MRi6XAjTDCAPC/prJUpQoG4vIP3MJZ+GTydVnodXA7pwvTKb2cA0m9OFZW/cdWy/I/w==}
     engines: {node: '>=6'}
 
+  sirv@3.0.2:
+    resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
+    engines: {node: '>=18'}
+
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
 
@@ -5892,6 +5954,10 @@ packages:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
 
+  tinyrainbow@3.2.1:
+    resolution: {integrity: sha512-r3yUlyWK2Y942xGPwo7OOb0Qsb6/XtFfcyZxbCbvHjhg5BsyjbWwaWIrubnOprzT22aJQo5JgC4ChRlg6AscgA==}
+    engines: {node: '>=14.0.0'}
+
   tldts-core@7.0.27:
     resolution: {integrity: sha512-YQ7uPjgWUibIK6DW5lrKujGwUKhLevU4hcGbP5O6TcIUb+oTjJYJVWPS4nZsIHrEEEG6myk/oqAJUEQmpZrHsg==}
 
@@ -5906,6 +5972,10 @@ packages:
   toidentifier@1.0.1:
     resolution: {integrity: sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==}
     engines: {node: '>=0.6'}
+
+  totalist@3.0.1:
+    resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
+    engines: {node: '>=6'}
 
   tough-cookie@6.0.1:
     resolution: {integrity: sha512-LktZQb3IeoUWB9lqR5EWTHgW/VTITCXg4D21M+lvybRVdylLrRMnqaIONLVb5mav8vM19m44HIcGq4qASeu2Qw==}
@@ -6142,6 +6212,20 @@ packages:
       yaml:
         optional: true
 
+  vitest-browser-react@2.3.0:
+    resolution: {integrity: sha512-S5vdGHHA93j2Z6dbmIJI1wtxT3AXPTRlmC1Meo+ekG011yNnEutMAnHrwyj8qFlGhgBYA8ENGK6+o1Q+vnFz6A==}
+    peerDependencies:
+      '@types/react': ^18.0.0 || ^19.0.0
+      '@types/react-dom': ^18.0.0 || ^19.0.0
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
+      vitest: ^4.0.0 || ^5.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+
   vitest@5.1.2:
     resolution: {integrity: sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw==}
     engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
@@ -6247,6 +6331,18 @@ packages:
 
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
+
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
 
   wsl-utils@0.3.1:
     resolution: {integrity: sha512-g/eziiSUNBSsdDJtCLB8bdYEUMj4jR7AGeUo96p/3dTafgjHhpF4RiCFPiRILwjQoDXx5MqkBr4fwWtR3Ky4Wg==}
@@ -6765,6 +6861,8 @@ snapshots:
 
   '@biomejs/cli-win32-x64@2.4.16':
     optional: true
+
+  '@blazediff/core@1.10.0': {}
 
   '@braintree/sanitize-url@6.0.2': {}
 
@@ -7286,11 +7384,11 @@ snapshots:
       '@pnpm/network.ca-file': 1.0.2
       config-chain: 1.1.13
 
-  '@polar-sh/better-auth@1.8.3(@polar-sh/sdk@0.46.4)(@stripe/react-stripe-js@4.0.2(@stripe/stripe-js@7.9.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(@stripe/stripe-js@7.9.0)(@types/react-dom@19.2.3(@types/react@19.2.7))(@types/react@19.2.7)(better-auth@1.6.9(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@5.1.2(@types/node@25.9.1)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))))(react-dom@19.2.3(react@19.2.3))(react-is@19.2.5)(react@19.2.3)(redux@5.0.1)(zod@4.3.6)':
+  '@polar-sh/better-auth@1.8.3(@polar-sh/sdk@0.46.4)(@stripe/react-stripe-js@4.0.2(@stripe/stripe-js@7.9.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(@stripe/stripe-js@7.9.0)(@types/react-dom@19.2.3(@types/react@19.2.7))(@types/react@19.2.7)(better-auth@1.6.9(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@5.1.2))(react-dom@19.2.3(react@19.2.3))(react-is@19.2.5)(react@19.2.3)(redux@5.0.1)(zod@4.3.6)':
     dependencies:
       '@polar-sh/checkout': 0.2.0(@stripe/react-stripe-js@4.0.2(@stripe/stripe-js@7.9.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(@stripe/stripe-js@7.9.0)(@types/react-dom@19.2.3(@types/react@19.2.7))(@types/react@19.2.7)(react-dom@19.2.3(react@19.2.3))(react-is@19.2.5)(react@19.2.3)(redux@5.0.1)
       '@polar-sh/sdk': 0.46.4
-      better-auth: 1.6.9(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@5.1.2(@types/node@25.9.1)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2)))
+      better-auth: 1.6.9(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@5.1.2)
       zod: 4.3.6
     transitivePeerDependencies:
       - '@stripe/react-stripe-js'
@@ -7369,6 +7467,8 @@ snapshots:
       - '@types/react-dom'
       - react-is
       - redux
+
+  '@polka/url@1.0.0-next.29': {}
 
   '@preact/signals-core@1.14.0': {}
 
@@ -9151,6 +9251,37 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@vitest/browser-playwright@5.1.2(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(playwright@1.66.1)(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))(vitest@5.1.2)':
+    dependencies:
+      '@vitest/browser': 5.1.2(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))(vitest@5.1.2)
+      '@vitest/mocker': 5.1.2(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
+      playwright: 1.66.1
+      tinyrainbow: 3.2.1
+      vitest: 5.1.2(@types/node@25.9.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
+    transitivePeerDependencies:
+      - bufferutil
+      - msw
+      - utf-8-validate
+      - vite
+
+  '@vitest/browser@5.1.2(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))(vitest@5.1.2)':
+    dependencies:
+      '@blazediff/core': 1.10.0
+      '@vitest/mocker': 5.1.2(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
+      '@vitest/ui': 5.1.2(vitest@5.1.2)
+      '@vitest/utils': 5.1.2
+      magic-string: 1.4.5
+      pngjs: 7.0.0
+      sirv: 3.0.2
+      tinyrainbow: 3.2.1
+      vitest: 5.1.2(@types/node@25.9.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
+      ws: 8.23.4
+    transitivePeerDependencies:
+      - bufferutil
+      - msw
+      - utf-8-validate
+      - vite
+
   '@vitest/mocker@5.1.2(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
@@ -9161,7 +9292,27 @@ snapshots:
       msw: 2.12.14(@types/node@25.9.1)(typescript@5.8.3)
       vite: 7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2)
 
+  '@vitest/pretty-format@5.1.2':
+    dependencies:
+      tinyrainbow: 3.2.1
+
   '@vitest/spy@5.1.2': {}
+
+  '@vitest/ui@5.1.2(vitest@5.1.2)':
+    dependencies:
+      '@vitest/utils': 5.1.2
+      fflate: 0.8.4
+      flatted: 3.6.1
+      pathe: 2.0.3
+      sirv: 3.0.2
+      tinyrainbow: 3.2.1
+      vitest: 5.1.2(@types/node@25.9.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
+
+  '@vitest/utils@5.1.2':
+    dependencies:
+      '@vitest/pretty-format': 5.1.2
+      convert-source-map: 2.0.0
+      tinyrainbow: 3.2.1
 
   JSONStream@1.3.5:
     dependencies:
@@ -9267,7 +9418,7 @@ snapshots:
 
   before-after-hook@3.0.2: {}
 
-  better-auth@1.6.9(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@5.1.2(@types/node@25.9.1)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))):
+  better-auth@1.6.9(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@5.1.2):
     dependencies:
       '@better-auth/core': 1.6.9(@better-auth/utils@0.4.0)(@better-fetch/fetch@1.1.21)(better-call@1.3.5(zod@4.3.6))(jose@6.2.2)(kysely@0.28.16)(nanostores@1.3.0)
       '@better-auth/drizzle-adapter': 1.6.9(@better-auth/core@1.6.9(@better-auth/utils@0.4.0)(@better-fetch/fetch@1.1.21)(better-call@1.3.5(zod@4.3.6))(jose@6.2.2)(kysely@0.28.16)(nanostores@1.3.0))(@better-auth/utils@0.4.0)
@@ -9289,7 +9440,7 @@ snapshots:
     optionalDependencies:
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)
-      vitest: 5.1.2(@types/node@25.9.1)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
+      vitest: 5.1.2(@types/node@25.9.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
     transitivePeerDependencies:
       - '@cloudflare/workers-types'
       - '@opentelemetry/api'
@@ -10168,6 +10319,8 @@ snapshots:
       semver-regex: 4.0.5
       super-regex: 1.1.0
 
+  flatted@3.6.1: {}
+
   follow-redirects@1.15.11(debug@4.4.3(supports-color@7.2.0)):
     optionalDependencies:
       debug: 4.4.3(supports-color@7.2.0)
@@ -10848,6 +11001,8 @@ snapshots:
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)
 
+  mrmime@2.0.1: {}
+
   ms@2.1.3: {}
 
   msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3):
@@ -11134,6 +11289,12 @@ snapshots:
       find-up: 2.1.0
       load-json-file: 4.0.0
 
+  playwright-core@1.66.1: {}
+
+  playwright@1.66.1:
+    dependencies:
+      playwright-core: 1.66.1
+
   png-chunk-text@1.0.0: {}
 
   png-chunks-encode@1.0.0:
@@ -11144,6 +11305,8 @@ snapshots:
   png-chunks-extract@1.0.0:
     dependencies:
       crc-32: 0.3.0
+
+  pngjs@7.0.0: {}
 
   points-on-curve@0.2.0: {}
 
@@ -11733,6 +11896,12 @@ snapshots:
       figures: 2.0.0
       pkg-conf: 2.1.0
 
+  sirv@3.0.2:
+    dependencies:
+      '@polka/url': 1.0.0-next.29
+      mrmime: 2.0.1
+      totalist: 3.0.1
+
   sisteransi@1.0.5: {}
 
   skin-tone@2.0.0:
@@ -11917,6 +12086,8 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
+  tinyrainbow@3.2.1: {}
+
   tldts-core@7.0.27: {}
 
   tldts@7.0.27:
@@ -11928,6 +12099,8 @@ snapshots:
       is-number: 7.0.0
 
   toidentifier@1.0.1: {}
+
+  totalist@3.0.1: {}
 
   tough-cookie@6.0.1:
     dependencies:
@@ -12095,7 +12268,16 @@ snapshots:
       jiti: 2.7.0
       lightningcss: 1.30.2
 
-  vitest@5.1.2(@types/node@25.9.1)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2)):
+  vitest-browser-react@2.3.0(@types/react-dom@19.2.3(@types/react@19.2.7))(@types/react@19.2.7)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@5.1.2):
+    dependencies:
+      react: 19.2.3
+      react-dom: 19.2.3(react@19.2.3)
+      vitest: 5.1.2(@types/node@25.9.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
+    optionalDependencies:
+      '@types/react': 19.2.7
+      '@types/react-dom': 19.2.3(@types/react@19.2.7)
+
+  vitest@5.1.2(@types/node@25.9.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.1.2(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))
@@ -12113,6 +12295,8 @@ snapshots:
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 25.9.1
+      '@vitest/browser-playwright': 5.1.2(msw@2.12.14(@types/node@25.9.1)(typescript@5.8.3))(playwright@1.66.1)(vite@7.3.0(@types/node@25.9.1)(jiti@2.7.0)(lightningcss@1.30.2))(vitest@5.1.2)
+      '@vitest/ui': 5.1.2(vitest@5.1.2)
     transitivePeerDependencies:
       - msw
 
@@ -12168,6 +12352,8 @@ snapshots:
       strip-ansi: 6.0.1
 
   wrappy@1.0.2: {}
+
+  ws@8.23.4: {}
 
   wsl-utils@0.3.1:
     dependencies:
