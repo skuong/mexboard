@@ -3649,7 +3649,7 @@ dependencies = [
 
 [[package]]
 name = "mexboard"
-version = "1.43.0"
+version = "1.43.1-beta.1"
 dependencies = [
  "apple-native-keyring-store",
  "arboard",
@@ -3707,12 +3707,14 @@ dependencies = [
  "url",
  "wayland-client",
  "wayland-protocols",
+ "wayland-protocols-misc",
  "wayland-protocols-wlr",
  "windows-native-keyring-store",
  "windows-sys 0.60.2",
  "wl-clipboard-rs",
  "x-wing",
  "x11rb",
+ "xkbcommon",
  "zbus",
  "zbus-secret-service-keyring-store",
  "zeroize",

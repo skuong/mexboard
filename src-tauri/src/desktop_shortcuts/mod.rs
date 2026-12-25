@@ -26,6 +26,8 @@ use serde::Serialize;
 #[cfg(target_os = "linux")]
 use tauri::AppHandle;
 
+#[cfg(target_os = "linux")]
+pub use cosmic::is_cosmic_session;
 pub use setup::{add, keys, keys_description, remove, setup, start};
 
 /// How a desktop shortcut gets set up on this desktop.

@@ -1,4 +1,3 @@
-import { useHotkey } from '@tanstack/react-hotkeys';
 import type { Emoji } from 'frimousse';
 import { CornerDownLeft } from 'lucide-react';
 import { useCallback, useEffect, useRef } from 'react';
@@ -18,7 +17,7 @@ import { useEmojiDataResolver } from '@/features/emoji/hooks/use-emoji-data-reso
 import { pickerViewportOf } from '@/features/emoji/lib/emoji-picker-viewport';
 import { useEmojiSearchQueryStore } from '@/features/emoji/stores/emoji-search-query-store';
 import { useEmojiStore } from '@/features/emoji/stores/emoji-store';
-import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
+import { useFocusSearchShortcut } from '@/features/hotkey/hooks/use-focus-search-shortcut';
 import { useSearchBoxEscape } from '@/hooks/use-search-box-escape';
 
 const COLUMNS = 8;
@@ -26,8 +25,7 @@ const COLUMNS = 8;
 /** The Emoji tab: search, arrow keys and Enter, or a click, paste an emoji into the app in front. */
 export function EmojiTabPicker() {
 	const searchInputRef = useRef<HTMLInputElement>(null);
-	const { hotkeys } = useHotkeysConfig();
-	useHotkey(hotkeys.search, () => searchInputRef.current?.focus(), { ignoreInputs: true });
+	useFocusSearchShortcut(searchInputRef);
 
 	const { searchQuery, setSearchQuery } = useEmojiSearchQueryStore();
 	const clearSearch = useCallback(() => setSearchQuery(''), [setSearchQuery]);

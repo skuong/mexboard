@@ -1,10 +1,13 @@
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { commands, type GifPage } from '@/bindings';
 import { isKlipyError } from '@/features/klipy/utils/gif-error-message';
 import { nextGifPage, uniqueBySlug } from '@/features/klipy/utils/gif-pages';
 
-/** Trending GIFs while `searchQuery` is empty, search results otherwise. */
+/**
+ * Trending GIFs while `searchQuery` is empty, search results otherwise. A new
+ * search keeps showing the last results until its own arrive.
+ */
 export function useGifFeed(searchQuery: string) {
 	const query = searchQuery.trim();
 
@@ -19,6 +22,7 @@ export function useGifFeed(searchQuery: string) {
 		},
 		initialPageParam: 1,
 		getNextPageParam: nextGifPage,
+		placeholderData: keepPreviousData,
 		// Trending doesn't change by the minute; don't refetch every page each time the window opens.
 		staleTime: 5 * 60_000,
 		refetchOnWindowFocus: false,
@@ -29,13 +33,16 @@ export function useGifFeed(searchQuery: string) {
 	});
 
 	const gifs = useMemo(() => uniqueBySlug(feed.data?.pages ?? []), [feed.data]);
+	const isShowingPreviousResults = feed.isPlaceholderData;
 
 	return {
 		gifs,
 		isSearching: query.length > 0,
 		isLoading: feed.isLoading,
+		isShowingPreviousResults,
 		error: feed.error,
-		hasNextPage: feed.hasNextPage,
+		// The previous search's pages aren't this search's to continue.
+		hasNextPage: feed.hasNextPage && !isShowingPreviousResults,
 		isFetchingNextPage: feed.isFetchingNextPage,
 		fetchNextPage: feed.fetchNextPage,
 	};

@@ -1,4 +1,3 @@
-import { useHotkey } from '@tanstack/react-hotkeys';
 import { useDebouncer } from '@tanstack/react-pacer';
 import { type ComponentProps, useCallback, useRef } from 'react';
 import { ClipboardFilterMenu } from '@/components/clipboard-filter-menu';
@@ -6,15 +5,14 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { useClearSearchWhenWindowHides } from '@/features/clipboard/hooks/use-clear-search-when-window-hides';
 import { useClipboardSearchKeys } from '@/features/clipboard/hooks/use-clipboard-search-keys';
 import { useClipboardSearchQueryStore } from '@/features/clipboard/stores/clipboard-search-query-store';
-import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
+import { useFocusSearchShortcut } from '@/features/hotkey/hooks/use-focus-search-shortcut';
 import { cn } from '@/utils/cn';
 
 const SEARCH_DELAY_MS = 150;
 
 export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 	const searchInputRef = useRef<HTMLInputElement>(null);
-	const { hotkeys } = useHotkeysConfig();
-	useHotkey(hotkeys.search, () => searchInputRef.current?.focus(), { ignoreInputs: true });
+	useFocusSearchShortcut(searchInputRef);
 
 	const { typedQuery, setTypedQuery, setSearchQuery, clearSearch } = useClipboardSearchQueryStore();
 	const searchQueryDebouncer = useDebouncer(setSearchQuery, { wait: SEARCH_DELAY_MS });
