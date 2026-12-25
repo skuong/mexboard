@@ -19,11 +19,14 @@ export const WIDE_WINDOW = { width: 1600, height: 960 } as const;
 const PRESS_MS = 150;
 
 /** Opens the Draw window on a new, unnamed drawing and skips its start card. */
-export async function openNewDrawing(size: { width: number; height: number }) {
+export async function openNewDrawing(
+	size: { width: number; height: number },
+	savedSettings: Record<string, unknown> = {},
+) {
 	await page.viewport(size.width, size.height);
 	usePresentationEditorStore.setState(usePresentationEditorStore.getInitialState(), true);
 	useDrawingWindowStore.setState(useDrawingWindowStore.getInitialState(), true);
-	installFakeTauri();
+	const fakeTauri = installFakeTauri(savedSettings);
 	const screen = await render(
 		<QueryClientProvider client={new QueryClient()}>
 			<ThemeProvider attribute="class" forcedTheme="dark">
@@ -35,7 +38,7 @@ export async function openNewDrawing(size: { width: number; height: number }) {
 	);
 	await userEvent.click(screen.getByRole('button', { name: 'Skip' }));
 	await expect.poll(() => usePresentationEditorStore.getState().api).not.toBeNull();
-	return screen;
+	return { screen, ...fakeTauri };
 }
 
 const line = (x: number, y: number, width: number, height: number) =>

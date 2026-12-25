@@ -16,7 +16,7 @@ describe.each([
 	['a wide window', WIDE_WINDOW],
 ])('the slide rail in %s', (_, windowSize) => {
 	it('adds the first slide to an unsaved drawing that already has strokes', async () => {
-		const screen = await openNewDrawing(windowSize);
+		const { screen } = await openNewDrawing(windowSize);
 		drawStrokes();
 		await press(slidesPanelToggle());
 		await expect.element(slideRail().getByText('Slides 0')).toBeVisible();

@@ -1,53 +1,51 @@
-import { exportToSvg } from '@excalidraw/excalidraw';
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
-import { useEffect, useState } from 'react';
+import { type RefObject, useEffect, useState } from 'react';
 import type { DeckSlide } from '../../model/deck';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
+import { drawSlideThumbnail } from '../lib/draw-slide-thumbnail';
+import { isMidGesture } from '../lib/scene-sync-pace';
 
-const REDRAW_DELAY_MS = 300;
+const FIRST_DRAW_DELAY_MS = 300;
 
-/** A small picture of the slide as markup, redrawn shortly after the slide changes. */
-export function useSlideThumbnail(slide: DeckSlide): string | null {
+/** Drawing a full slide takes long enough to hold up the pen, so it waits for a rest. */
+const REDRAW_DELAY_MS = 1000;
+
+/** The slide as an image address, as sharp as the image it's for, redrawn once drawing rests. */
+export function useSlideThumbnail(
+	slide: DeckSlide,
+	imageRef: RefObject<HTMLImageElement | null>,
+): string | undefined {
 	const slideVersion = usePresentationEditorStore((state) => versionOfSlide(state.elements, slide));
 	const files = usePresentationEditorStore((state) => state.files);
-	const theme = usePresentationEditorStore((state) => state.theme);
-	const background = usePresentationEditorStore((state) => state.viewBackgroundColor);
-	const [markup, setMarkup] = useState<string | null>(null);
+	const viewBackgroundColor = usePresentationEditorStore((state) => state.viewBackgroundColor);
+	const [thumbnail, setThumbnail] = useState<string>();
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: slideVersion stands for the slide's elements.
 	useEffect(() => {
 		let cancelled = false;
-		const timer = window.setTimeout(async () => {
-			const { elements } = usePresentationEditorStore.getState();
-			const frame = elements.find((element) => element.id === slide.frameId);
-			if (frame?.type !== 'frame') return;
-			// Only this slide's elements: each frame in the export adds a clip path
-			// named by its id, and the same ids in other thumbnails would clash.
-			const svg = await exportToSvg({
-				elements: elements.filter(
-					(element) => element.id === frame.id || element.frameId === frame.id,
-				),
-				files,
-				exportingFrame: frame,
-				exportPadding: 0,
-				skipInliningFonts: true,
-				appState: {
-					exportBackground: true,
-					viewBackgroundColor: background,
-					exportWithDarkMode: theme === 'dark',
-				},
-			});
-			svg.setAttribute('width', '100%');
-			svg.setAttribute('height', '100%');
-			if (!cancelled) setMarkup(svg.outerHTML);
-		}, REDRAW_DELAY_MS);
+		let timer: number | undefined;
+
+		const draw = async () => {
+			const { api, elements } = usePresentationEditorStore.getState();
+			if (!imageRef.current) return;
+			if (api && isMidGesture(api.getAppState())) {
+				timer = window.setTimeout(draw, REDRAW_DELAY_MS);
+				return;
+			}
+			const width = Math.max(1, Math.round(imageRef.current.clientWidth * devicePixelRatio));
+			const scene = { elements, files, viewBackgroundColor };
+			const drawn = await drawSlideThumbnail(scene, slide.frameId, width);
+			if (drawn && !cancelled) setThumbnail(drawn.toDataURL());
+		};
+
+		timer = window.setTimeout(draw, thumbnail ? REDRAW_DELAY_MS : FIRST_DRAW_DELAY_MS);
 		return () => {
 			cancelled = true;
 			window.clearTimeout(timer);
 		};
-	}, [slideVersion, files, theme, background]);
+	}, [slideVersion, files, viewBackgroundColor]);
 
-	return markup;
+	return thumbnail;
 }
 
 /**

@@ -13,14 +13,17 @@ export function pretendToRunOnLinux() {
  * Stands in for Mexboard's Rust side in a browser test: the Draw window's
  * label, its settings store and its drawings folder, all in memory.
  */
-export function installFakeTauri() {
-	const settings = new Map<string, unknown>();
+export function installFakeTauri(savedSettings: IpcArgs = {}) {
+	const settings = new Map(Object.entries(savedSettings));
+	const calls: string[] = [];
 	const savedDrawings = new Map<string, string>();
+	const previews = new Map<string, unknown>();
 	mockWindows('draw');
 	pretendToRunOnLinux();
 	mockIPC(
 		(command, payload) => {
 			const args = (payload ?? {}) as IpcArgs;
+			calls.push(command);
 			switch (command) {
 				case 'plugin:store|load':
 					return 1;
@@ -37,6 +40,10 @@ export function installFakeTauri() {
 					return savedDrawings.get(String(args.fileName)) ?? null;
 				case 'save_drawing':
 					savedDrawings.set(String(args.fileName), String(args.content));
+					previews.set(String(args.fileName), args.thumbnail);
+					return null;
+				case 'save_drawing_content':
+					savedDrawings.set(String(args.fileName), String(args.content));
 					return null;
 				case 'plugin:window|available_monitors':
 					return [];
@@ -46,4 +53,5 @@ export function installFakeTauri() {
 		},
 		{ shouldMockEvents: true },
 	);
+	return { savedDrawings, previews, calls };
 }
