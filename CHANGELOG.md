@@ -1,3 +1,18 @@
+# [1.44.0-beta.1](https://github.com/skuong/mexboard/compare/v1.43.2-beta.1...v1.44.0-beta.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **search:** find Khmer text whatever invisible spaces it has ([4d1c3a7](https://github.com/skuong/mexboard/commit/4d1c3a7237aafe99ba75e05e02f4cf4cc331d3d8))
+
+
+### Features
+
+* **clipboard:** keep pinned clips when clearing the history ([5745adb](https://github.com/skuong/mexboard/commit/5745adbb61711bf2a9b909e60bbcec478b537d61))
+* **clipboard:** list pinned clips under the newest one ([ae034a3](https://github.com/skuong/mexboard/commit/ae034a31cf0b4b68ac365a8fa2130ace521849dc))
+* **clipboard:** make the pinned filter work ([d9f0273](https://github.com/skuong/mexboard/commit/d9f02737fb4c7261200adf791fa11a92e3bb331d))
+* **clipboard:** pin a clip from its card, its menu or with P ([1e38391](https://github.com/skuong/mexboard/commit/1e38391a5c360ba3ceb3329669c2484b5e144569))
+
 ## [1.43.2-beta.1](https://github.com/skuong/mexboard/compare/v1.43.1...v1.43.2-beta.1) (2026-12-25)
 
 
