@@ -4,6 +4,7 @@ mod delete;
 mod delete_orphaned_images;
 mod find_id_by_hash;
 mod get_all;
+mod get_all_pinned_first;
 mod get_clipboard_by_id;
 mod get_favorites;
 mod get_image_by_id;

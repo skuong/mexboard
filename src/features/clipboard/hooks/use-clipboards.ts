@@ -1,21 +1,21 @@
 import { type InfiniteData, keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import type { ClipboardsResponse } from '@/bindings';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
-import { fetchClipboardPage } from '@/features/clipboard/utils/fetch-clipboard-page';
+import {
+	type ClipboardListFilter,
+	fetchClipboardPage,
+} from '@/features/clipboard/utils/fetch-clipboard-page';
 
-/**
- * Pages of the clipboard history, `limit` items at a time. With a non-empty
- * `searchQuery` (already normalized), only the items that match it.
- */
-export function useClipboards(limit: number, searchQuery: string) {
+/** Pages of the clips that pass the filter, `limit` clips at a time. */
+export function useClipboards(limit: number, { searchQuery, isPinnedOnly }: ClipboardListFilter) {
 	return useInfiniteQuery<
 		ClipboardsResponse,
 		string,
 		InfiniteData<ClipboardsResponse, number>,
-		string[],
+		readonly unknown[],
 		number
 	>({
-		queryKey: [QUERY_KEY.CLIPBOARDS, limit.toString(), searchQuery],
+		queryKey: [QUERY_KEY.CLIPBOARDS, limit, { searchQuery, isPinnedOnly }],
 		initialPageParam: 0,
 		refetchOnWindowFocus: false,
 		// Keep the previous results on screen while the next search runs.
@@ -24,7 +24,7 @@ export function useClipboards(limit: number, searchQuery: string) {
 			return allPages.length * limit < lastPage.total ? allPages.length : undefined;
 		},
 		queryFn: ({ pageParam }) =>
-			fetchClipboardPage({ limit, offset: pageParam * limit, searchQuery }),
+			fetchClipboardPage({ limit, offset: pageParam * limit, searchQuery, isPinnedOnly }),
 		enabled: !!limit,
 	});
 }
