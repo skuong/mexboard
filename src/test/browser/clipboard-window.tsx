@@ -8,10 +8,13 @@ import {
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import '@/main.css';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { usePickedClipsStore } from '@/features/clip-picking/stores/picked-clips-store';
 import { ClipboardTab } from '@/features/clipboard/components/clipboard-tab';
 import { useClipboardSearchQueryStore } from '@/features/clipboard/stores/clipboard-search-query-store';
 import { usePinnedFilterStore } from '@/features/clipboard/stores/pinned-filter-store';
 import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
+import { BottomBar } from '@/features/tab/components/bottom-bar';
 import { type FakeClip, installFakeClipboardHistory } from './fake-clipboard-history';
 
 /** The size Mexboard's main window opens at. */
@@ -23,6 +26,7 @@ export async function openClipboardTab(clips: FakeClip[]) {
 	useClipboardSearchQueryStore.setState(useClipboardSearchQueryStore.getInitialState(), true);
 	usePinnedFilterStore.setState(usePinnedFilterStore.getInitialState(), true);
 	useSelectedClipboardItemStore.setState(useSelectedClipboardItemStore.getInitialState(), true);
+	usePickedClipsStore.setState(usePickedClipsStore.getInitialState(), true);
 	const history = installFakeClipboardHistory(clips);
 	const router = createRouter({
 		routeTree: createRootRoute({ component: ClipboardWindow }),
@@ -38,9 +42,12 @@ export async function openClipboardTab(clips: FakeClip[]) {
 
 function ClipboardWindow() {
 	return (
-		<div className="flex h-screen flex-col bg-background pt-3 text-foreground">
-			<ClipboardTab />
-		</div>
+		<Tabs value="clipboard" className="h-screen bg-background pt-3 text-foreground">
+			<TabsContent value="clipboard" className="flex min-h-0 flex-col overflow-hidden">
+				<ClipboardTab />
+			</TabsContent>
+			<BottomBar tabs={['clipboard', 'emoji']} activeTab="clipboard" />
+		</Tabs>
 	);
 }
 

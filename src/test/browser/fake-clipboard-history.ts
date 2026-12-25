@@ -3,14 +3,17 @@ import { pretendToRunOnLinux } from './fake-tauri';
 
 export type FakeClip = { id: number; content: string; is_favorite: boolean };
 
+type PasteTogetherArgs = { ids: number[]; separator: string };
 type PageArgs = { query: string; pinnedOnly: boolean; limit: number; offset: number };
 
 /**
  * Stands in for the Rust side of the clipboard list. `clips` are the saved
- * ones, newest first, and tests read `pastedIds` to see what was pasted.
+ * ones, newest first, and tests read the rest to see what was pasted.
  */
 export function installFakeClipboardHistory(clips: FakeClip[]) {
 	const pastedIds: number[] = [];
+	const pastedTogether: PasteTogetherArgs[] = [];
+	const linedUpIds: number[] = [];
 	const pinned = () => clips.filter((clip) => clip.is_favorite);
 	const [newestId] = clips.map((clip) => clip.id);
 	const pinnedFirst = () => [
@@ -27,7 +30,7 @@ export function installFakeClipboardHistory(clips: FakeClip[]) {
 	pretendToRunOnLinux();
 	mockIPC(
 		(command, payload) => {
-			const args = payload as PageArgs & { id: number };
+			const args = payload as PageArgs & PasteTogetherArgs & { id: number };
 			switch (command) {
 				case 'get_all_clipboard_items':
 					return page(pinnedFirst(), args);
@@ -49,6 +52,12 @@ export function installFakeClipboardHistory(clips: FakeClip[]) {
 				case 'paste_clipboard_to_other_app':
 					pastedIds.push(args.id);
 					return null;
+				case 'paste_clips_to_other_app':
+					pastedTogether.push({ ids: args.ids, separator: args.separator });
+					return null;
+				case 'line_up_clips_to_paste':
+					linedUpIds.push(...args.ids);
+					return null;
 				case 'plugin:store|load':
 					return 1;
 				case 'plugin:store|get':
@@ -60,5 +69,5 @@ export function installFakeClipboardHistory(clips: FakeClip[]) {
 		{ shouldMockEvents: true },
 	);
 
-	return { pastedIds };
+	return { pastedIds, pastedTogether, linedUpIds };
 }
