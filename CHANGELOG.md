@@ -1,3 +1,12 @@
+## [1.43.2-beta.1](https://github.com/skuong/mexboard/compare/v1.43.1...v1.43.2-beta.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **drawing:** keep the bar's buttons in view beside the open slides panel ([b1bacda](https://github.com/skuong/mexboard/commit/b1bacdabebdd39140fbb102523f7cce53579673a))
+* **presentation:** New slide adds a slide on a narrow window ([cf13a66](https://github.com/skuong/mexboard/commit/cf13a66a82bc4468eb4389619f2741b7d3fee63a))
+* **presentation:** New slide adds a slide on a narrow window ([3e44f5c](https://github.com/skuong/mexboard/commit/3e44f5c0455f085a0e29a3dd8120992450871dfe))
+
 ## [1.43.1](https://github.com/skuong/mexboard/compare/v1.43.0...v1.43.1) (2026-12-25)
 
 
