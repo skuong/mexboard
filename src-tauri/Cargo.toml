@@ -86,6 +86,10 @@ wl-clipboard-rs = "0.9"
 wayland-protocols-wlr = { version = "0.3", features = ["client"] }
 # Shared memory and polling for the surface that reads held keys (held_modifiers).
 rustix = { version = "1", features = ["event", "fs"] }
+# Ctrl+V through COSMIC's virtual keyboard, with its keys looked up in the
+# seat's keymap (utils/simulate_ctrl_v).
+wayland-protocols-misc = { version = "0.3", features = ["client"] }
+xkbcommon = { version = "0.9", default-features = false, features = ["wayland"] }
 # The GlobalShortcuts portal, for shortcuts on GNOME 48+ and KDE (desktop_shortcuts).
 # Not its "tokio" feature: that moves every zbus user onto a tokio runtime of its
 # own, and the keyring's blocking calls then panic inside async commands.
