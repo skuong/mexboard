@@ -39,12 +39,13 @@ export function GifGrid({
 	const isWindowFocused = useIsWindowFocused();
 
 	const virtualItems = isWindowFocused && columnWidth > 0 ? virtualizer.getVirtualItems() : [];
-	const lastRenderedIndex = virtualItems[virtualItems.length - 1]?.index ?? -1;
+	// The visible range, not the rendered one: overscan alone shouldn't load the next page.
+	const lastVisibleIndex = virtualItems.length > 0 ? (virtualizer.range?.endIndex ?? -1) : -1;
 
 	useEffect(() => {
-		const isNearEnd = lastRenderedIndex >= gifs.length - LOAD_MORE_WITHIN;
+		const isNearEnd = lastVisibleIndex >= gifs.length - LOAD_MORE_WITHIN;
 		if (isNearEnd && hasNextPage && !isFetchingNextPage) onLoadMore();
-	}, [lastRenderedIndex, gifs.length, hasNextPage, isFetchingNextPage, onLoadMore]);
+	}, [lastVisibleIndex, gifs.length, hasNextPage, isFetchingNextPage, onLoadMore]);
 
 	return (
 		<div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-4 pb-2">
