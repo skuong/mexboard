@@ -9,7 +9,7 @@ import {
 import { useClipboardListQuery } from '@/features/clipboard/hooks/use-clipboard-list-query';
 
 export function NoMatchedClipboard() {
-	const { searchQuery } = useClipboardListQuery();
+	const { searchQuery, isPinnedOnly } = useClipboardListQuery();
 
 	return (
 		<Empty>
@@ -21,8 +21,8 @@ export function NoMatchedClipboard() {
 				<EmptyTitle>No Matches</EmptyTitle>
 
 				<EmptyDescription>
-					Nothing in your history contains every word of “{searchQuery}”. Press Escape to see
-					everything.
+					{isPinnedOnly ? 'No pinned clip' : 'Nothing in your history'} contains every word of “
+					{searchQuery}”. Press Escape to clear the search.
 				</EmptyDescription>
 			</EmptyHeader>
 		</Empty>

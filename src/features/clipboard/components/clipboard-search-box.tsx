@@ -1,10 +1,11 @@
 import { useDebouncer } from '@tanstack/react-pacer';
 import { type ComponentProps, useCallback, useRef } from 'react';
-import { ClipboardFilterMenu } from '@/components/clipboard-filter-menu';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
+import { PinnedFilterToggle } from '@/features/clipboard/components/pinned-filter-toggle';
 import { useClearSearchWhenWindowHides } from '@/features/clipboard/hooks/use-clear-search-when-window-hides';
 import { useClipboardSearchKeys } from '@/features/clipboard/hooks/use-clipboard-search-keys';
 import { useClipboardSearchQueryStore } from '@/features/clipboard/stores/clipboard-search-query-store';
+import { usePinnedFilterStore } from '@/features/clipboard/stores/pinned-filter-store';
 import { useFocusSearchShortcut } from '@/features/hotkey/hooks/use-focus-search-shortcut';
 import { cn } from '@/utils/cn';
 
@@ -27,7 +28,12 @@ export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 		searchQueryDebouncer.cancel();
 		clearSearch();
 	}, [searchQueryDebouncer, clearSearch]);
-	useClearSearchWhenWindowHides(clearSearchNow);
+	const setPinnedOnly = usePinnedFilterStore((state) => state.setPinnedOnly);
+	const showWholeHistory = useCallback(() => {
+		clearSearchNow();
+		setPinnedOnly(false);
+	}, [clearSearchNow, setPinnedOnly]);
+	useClearSearchWhenWindowHides(showWholeHistory);
 
 	useClipboardSearchKeys({ searchInputRef, typedQuery, clearSearch: clearSearchNow });
 
@@ -45,7 +51,7 @@ export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 				/>
 
 				<InputGroupAddon align="inline-end">
-					<ClipboardFilterMenu />
+					<PinnedFilterToggle />
 				</InputGroupAddon>
 			</InputGroup>
 		</div>
