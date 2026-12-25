@@ -10,7 +10,7 @@ type SelectedClipboardItemState = {
 	clearSelection: () => void;
 	setListedIds: (ids: number[]) => void;
 	stepSelection: (step: SelectionStep) => void;
-	/** The clip that Enter pastes: the selected one, or the top one when none is selected. */
+	/** The clip that Enter pastes: the selected one, or the top one when no listed clip is selected. */
 	getSelectedOrFirstId: () => number | null;
 };
 
@@ -27,6 +27,7 @@ export const useSelectedClipboardItemStore = create<SelectedClipboardItemState>(
 	},
 	getSelectedOrFirstId: () => {
 		const { listedIds, selectedId } = get();
-		return selectedId ?? listedIds[0] ?? null;
+		const isSelectionListed = selectedId !== null && listedIds.includes(selectedId);
+		return isSelectionListed ? selectedId : (listedIds[0] ?? null);
 	},
 }));
