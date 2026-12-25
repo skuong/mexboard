@@ -2,6 +2,13 @@ import { mockIPC, mockWindows } from '@tauri-apps/api/mocks';
 
 type IpcArgs = Record<string, unknown>;
 
+/** What the Tauri OS plugin reads when code asks which platform it runs on. */
+export function pretendToRunOnLinux() {
+	Object.assign(window, {
+		__TAURI_OS_PLUGIN_INTERNALS__: { platform: 'linux', os_type: 'linux', family: 'unix' },
+	});
+}
+
 /**
  * Stands in for Mexboard's Rust side in a browser test: the Draw window's
  * label, its settings store and its drawings folder, all in memory.
@@ -10,9 +17,7 @@ export function installFakeTauri() {
 	const settings = new Map<string, unknown>();
 	const savedDrawings = new Map<string, string>();
 	mockWindows('draw');
-	Object.assign(window, {
-		__TAURI_OS_PLUGIN_INTERNALS__: { platform: 'linux', os_type: 'linux', family: 'unix' },
-	});
+	pretendToRunOnLinux();
 	mockIPC(
 		(command, payload) => {
 			const args = (payload ?? {}) as IpcArgs;

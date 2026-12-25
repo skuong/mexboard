@@ -30,6 +30,11 @@ export default defineConfig({
 					name: 'browser',
 					include: [BROWSER_TESTS],
 					testTimeout: 30_000,
+					// The app reads these when it starts. Same values as .env.example.
+					env: {
+						VITE_SETTINGS_FILE_NAME: 'settings.json',
+						VITE_CLIPBOARD_PER_PAGE_LIMIT_OPTIONS: '15,20,50',
+					},
 					browser: {
 						enabled: true,
 						headless: true,
