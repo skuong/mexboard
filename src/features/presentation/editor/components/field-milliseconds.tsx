@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useId, useState } from 'react';
 import { Label } from '@/components/ui/label';
 
 const MAX_MS = 10000;
@@ -12,14 +12,15 @@ type FieldMillisecondsProps = {
 /** A labelled number field in seconds that saves milliseconds when it loses focus. */
 export function FieldMilliseconds({ label, valueMs, onChange }: FieldMillisecondsProps) {
 	const id = useId();
-	const [draft, setDraft] = useState(formatSeconds(valueMs));
-	useEffect(() => setDraft(formatSeconds(valueMs)), [valueMs]);
+	/** What you are typing, until the field loses focus; otherwise the saved value shows. */
+	const [draft, setDraft] = useState<string | null>(null);
 
 	const commit = () => {
+		if (draft === null) return;
+		setDraft(null);
 		const seconds = Number.parseFloat(draft);
-		if (Number.isNaN(seconds)) return setDraft(formatSeconds(valueMs));
+		if (Number.isNaN(seconds)) return;
 		const nextMs = Math.round(Math.min(Math.max(seconds * 1000, 0), MAX_MS));
-		setDraft(formatSeconds(nextMs));
 		if (nextMs !== valueMs) onChange(nextMs);
 	};
 
@@ -32,7 +33,7 @@ export function FieldMilliseconds({ label, valueMs, onChange }: FieldMillisecond
 				<input
 					id={id}
 					inputMode="decimal"
-					value={draft}
+					value={draft ?? formatSeconds(valueMs)}
 					onChange={(event) => setDraft(event.target.value)}
 					onBlur={commit}
 					onKeyDown={(event) => event.key === 'Enter' && commit()}
