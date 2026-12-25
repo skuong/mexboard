@@ -1,11 +1,13 @@
 //! "Paste history in order": each press of the shortcut pastes the next
-//! older history item, starting from the newest.
+//! older history item, starting from the newest, or the next of the clips
+//! the user lined up in Mexboard's window.
 //!
 //! A run starts over when something new is copied, when the shortcut hasn't
 //! been pressed for [`run::IDLE_RESET`], or when the user pastes or copies
 //! from Mexboard's window. Mexboard can't see the user pressing the normal
 //! Ctrl+V in another app, so that doesn't end a run.
 
+pub(crate) mod commands;
 mod paste_next;
 mod run;
 
@@ -32,6 +34,17 @@ impl PasteSequence {
     /// Ends any run. The next press starts from the newest item.
     pub fn reset(&self) {
         self.state().reset();
+    }
+
+    /// Starts a run over the clips the user picked, in the order they picked them.
+    pub fn line_up(&self, ids: Vec<u32>) {
+        self.state().line_up(ids, Instant::now());
+    }
+
+    /// Call before Mexboard puts `hash`'s content on the clipboard itself, so
+    /// the monitor leaves it out of the history.
+    pub fn mark_written(&self, hash: [u8; 32]) {
+        self.state().mark_written(hash);
     }
 
     /// Tells the run what the clipboard monitor just read. When this returns
