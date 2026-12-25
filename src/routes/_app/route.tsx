@@ -17,11 +17,11 @@ import { useSettingsChangedByMxb } from '@/features/preferences/hooks/use-settin
 import { LibraryCopyDialog } from '@/features/slide-library/components/library-copy-dialog';
 import { useAutoConnectSync } from '@/features/sync/hooks/use-auto-connect-sync';
 import { SyncEncryptionDialogs } from '@/features/sync-encryption/components/sync-encryption-dialogs';
+import { BottomBar } from '@/features/tab/components/bottom-bar';
 import { DrawingTabsContent } from '@/features/tab/components/drawing-tabs-content';
 import { EmojiTabsContent } from '@/features/tab/components/emoji-tabs-content';
 import { GifTabsContent } from '@/features/tab/components/gif-tabs-content';
 import { IconsTabsContent } from '@/features/tab/components/icons-tabs-content';
-import { TabStrip } from '@/features/tab/components/tab-strip';
 import { useTabs } from '@/features/tab/hooks/use-tabs';
 import { cn } from '@/utils/cn';
 
@@ -72,7 +72,7 @@ function RouteComponent() {
 
 				<GifTabsContent />
 
-				<TabStrip tabs={shownTabs} />
+				<BottomBar tabs={shownTabs} activeTab={activeTab} />
 			</Tabs>
 
 			<ClipPreviewPane />

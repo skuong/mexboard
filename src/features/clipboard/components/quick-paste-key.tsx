@@ -1,5 +1,6 @@
 import { useFormatForDisplay, useHotkeyHint } from '@tanstack/react-hotkeys';
 import { Kbd } from '@/components/ui/kbd';
+import { useIsPickingClips } from '@/features/clip-picking/stores/picked-clips-store';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 import {
 	QUICK_PASTE_COUNT,
@@ -16,6 +17,7 @@ export function QuickPasteKey() {
 	const item = useClipboardItem();
 	const position = useSelectedClipboardItemStore((state) => state.listedIds.indexOf(item.id) + 1);
 	const isSelected = useSelectedClipboardItemStore((state) => state.selectedId === item.id);
+	const isPicking = useIsPickingClips();
 	const hasShortcut = position > 0 && position <= QUICK_PASTE_COUNT;
 	const hotkey = hasShortcut ? quickPasteHotkey(position) : null;
 	const isHintShowing = useHotkeyHint(hotkey);
@@ -26,8 +28,8 @@ export function QuickPasteKey() {
 		<Kbd
 			className={cn(
 				'absolute top-2.5 right-1.5 bg-background/90 shadow-sm',
-				item.is_favorite && 'right-10',
-				isSelected && 'right-18',
+				!isPicking && item.is_favorite && 'right-10',
+				!isPicking && isSelected && 'right-18',
 			)}
 		>
 			{formatForDisplay(hotkey)}

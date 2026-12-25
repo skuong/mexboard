@@ -47,6 +47,13 @@ export const HOTKEY_META = {
 		description:
 			'Shows the selected clip in full beside the list. Space does the same in the list.',
 	},
+	togglePick: {
+		label: 'Select several clips',
+		defaultKey: 'X',
+		group: 'window',
+		description:
+			'Adds or removes the clip you are on. Shift+Enter does the same, also in the search box.',
+	},
 	togglePin: {
 		label: 'Pin or unpin clip',
 		defaultKey: 'P',
