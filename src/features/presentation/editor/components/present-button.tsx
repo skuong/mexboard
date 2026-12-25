@@ -8,9 +8,9 @@ import {
 	DropdownMenuShortcut,
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useKeyLabels } from '@/features/drawing-shortcuts/settings/use-key-labels';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { useCurrentSlide } from '../hooks/use-current-slide';
-import { usePresentShortcuts } from '../hooks/use-present-shortcuts';
 import { startPresentation, startRehearsal } from '../lib/start-presentation';
 import { TopBarLabel } from './top-bar-label';
 
@@ -22,7 +22,7 @@ export function PresentButton() {
 	);
 	const currentSlide = useCurrentSlide();
 	const canStartHere = currentSlide !== null && !currentSlide.settings.hidden;
-	usePresentShortcuts();
+	const { keyLabel, withKey } = useKeyLabels();
 	if (!api) return null;
 
 	return (
@@ -31,7 +31,9 @@ export function PresentButton() {
 				size="sm"
 				className="rounded-r-none"
 				disabled={!hasSlides}
-				title={hasSlides ? 'Present from the first slide (F5)' : 'Add a frame to present'}
+				title={
+					hasSlides ? withKey('Present from the first slide', 'present') : 'Add a frame to present'
+				}
 				onClick={() => void startPresentation(api)}
 			>
 				<Play data-icon="inline-start" />
@@ -54,7 +56,7 @@ export function PresentButton() {
 					<DropdownMenuItem onClick={() => void startPresentation(api)}>
 						<Play />
 						From the start
-						<DropdownMenuShortcut>F5</DropdownMenuShortcut>
+						<DropdownMenuShortcut>{keyLabel('present')}</DropdownMenuShortcut>
 					</DropdownMenuItem>
 					<DropdownMenuItem
 						disabled={!canStartHere}
@@ -62,13 +64,13 @@ export function PresentButton() {
 					>
 						<Play />
 						<span className="truncate">From “{currentSlide?.name ?? 'this slide'}”</span>
-						<DropdownMenuShortcut>Shift+F5</DropdownMenuShortcut>
+						<DropdownMenuShortcut>{keyLabel('presentHere')}</DropdownMenuShortcut>
 					</DropdownMenuItem>
 					<DropdownMenuSeparator />
 					<DropdownMenuItem onClick={() => void startRehearsal(api)}>
 						<Timer />
 						Rehearse with a timer
-						<DropdownMenuShortcut>Alt+F5</DropdownMenuShortcut>
+						<DropdownMenuShortcut>{keyLabel('rehearse')}</DropdownMenuShortcut>
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>

@@ -8,6 +8,10 @@ import { useOpenDrawingSession } from '@/features/agent-drawing/hooks/use-open-d
 import { useDrawingLibrary } from '@/features/drawing-library/hooks/use-drawing-library';
 import { LIBRARY_RETURN_URL } from '@/features/drawing-library/lib/library-links';
 import { useImagePasteFromSystemClipboard } from '@/features/drawing-paste/hooks/use-image-paste-from-system-clipboard';
+import { DrawingKeyMap } from '@/features/drawing-shortcuts/drawing/drawing-key-map';
+import { KeysButton } from '@/features/drawing-shortcuts/drawing/keys-button';
+import { ToolbarKeys } from '@/features/drawing-shortcuts/drawing/toolbar-keys';
+import { useDrawingShortcuts } from '@/features/drawing-shortcuts/drawing/use-drawing-shortcuts';
 import { useStoredSetting } from '@/features/preferences/hooks/use-stored-setting';
 import { PresentationSidebar } from '@/features/presentation/editor/components/presentation-sidebar';
 import { PresentationTopRight } from '@/features/presentation/editor/components/presentation-top-right';
@@ -76,6 +80,7 @@ export function DrawingWindow() {
 	useFileEvents(showDeletedNotice);
 	useDrawingWindowActions({ drawing, leaveGuard, save, askForName });
 	useSaveShortcut(save);
+	useDrawingShortcuts();
 
 	const saveBeforeLeaving = () => {
 		if (usePresentationEditorStore.getState().drawingFileName)
@@ -85,26 +90,31 @@ export function DrawingWindow() {
 	};
 
 	return (
-		<div className="flex h-screen w-screen overflow-hidden">
-			<SlideRailBesideCanvas />
-			<div className="relative min-w-0 flex-1">
-				<Excalidraw
-					theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
-					excalidrawAPI={setApi}
-					viewModeEnabled={viewingSharedDeck}
-					libraryReturnUrl={LIBRARY_RETURN_URL}
-					renderTopRightUI={renderPresentationTopRight}
-					UIOptions={DRAWING_UI_OPTIONS}
-					onPointerDown={closeStartCard}
-				>
-					<MexboardMainMenu />
-					<Footer>
-						<DrawingStatusChip />
-					</Footer>
-					<PresentationSidebar />
-				</Excalidraw>
-				<SlideOverlaysOnCanvas />
+		<div className="flex h-screen w-screen flex-col overflow-hidden">
+			<ToolbarKeys />
+			<div className="flex min-h-0 flex-1">
+				<SlideRailBesideCanvas />
+				<div className="relative min-w-0 flex-1">
+					<Excalidraw
+						theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
+						excalidrawAPI={setApi}
+						viewModeEnabled={viewingSharedDeck}
+						libraryReturnUrl={LIBRARY_RETURN_URL}
+						renderTopRightUI={renderPresentationTopRight}
+						UIOptions={DRAWING_UI_OPTIONS}
+						onPointerDown={closeStartCard}
+					>
+						<MexboardMainMenu />
+						<Footer>
+							<DrawingStatusChip />
+							<KeysButton />
+						</Footer>
+						<PresentationSidebar />
+					</Excalidraw>
+					<SlideOverlaysOnCanvas />
+				</div>
 			</div>
+			<DrawingKeyMap />
 			<StartCardLayer />
 			<SaveBeforeLeavingDialog
 				open={leaveGuard.savePromptOpen}
