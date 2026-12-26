@@ -12,18 +12,23 @@ const STATUS_SUMMARY: Record<IncomingTransfer['status'], string> = {
 	withdrawn: 'The sender took these back',
 };
 
+function describeStatus({ error, status, isDirect }: IncomingTransfer): string {
+	if (error) return error;
+	if (isDirect && status === 'downloading') return 'Receiving on your network';
+	return STATUS_SUMMARY[status];
+}
+
 /** Files another device sent to this computer. */
 export function IncomingTransferCard({ transfer }: { transfer: IncomingTransfer }) {
 	const deviceName = useDeviceName();
 	const from = `From ${deviceName(transfer.fromDeviceId)}`;
 	const size = formatFileSize(transfer.totalBytes ?? 0);
-	const status = transfer.error ?? STATUS_SUMMARY[transfer.status];
 	const canDismiss = ['received', 'failed', 'withdrawn'].includes(transfer.status);
 
 	return (
 		<TransferCard
 			files={transfer.files}
-			summary={`${from} · ${size} · ${status}`}
+			summary={`${from} · ${size} · ${describeStatus(transfer)}`}
 			onDismiss={canDismiss ? () => void commands.dismissFileTransfer(transfer.id) : undefined}
 		>
 			<IncomingTransferActions transfer={transfer} />

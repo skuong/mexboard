@@ -6,6 +6,7 @@ import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { skipMarkedPasswordsSetting } from '@/features/clipboard/settings/skip-marked-passwords-setting';
 import { useClipboardPerPageLimitStore } from '@/features/clipboard/stores/use-clipboard-per-page-limit-store';
 import { saveDrawingsAutomaticallySetting } from '@/features/drawing-window/settings/save-drawings-automatically-setting';
+import { receiveFilesDirectlySetting } from '@/features/file-transfers/settings/receive-files-directly-setting';
 import { useAutoDownloadSettingStore } from '@/features/file-transfers/stores/auto-download-setting-store';
 import { announceStoredSettingChange } from '@/features/preferences/lib/stored-setting';
 import { useAutoConnectSettingStore } from '@/features/sync/stores/auto-connect-setting-store';
@@ -40,6 +41,9 @@ export function useSettingsChangedByMxb() {
 					return;
 				case 'files.autoDownloadSmall':
 					void useAutoDownloadSettingStore.getState().load();
+					return;
+				case 'files.receiveDirectly':
+					void announceStoredSettingChange(receiveFilesDirectlySetting.fileKey);
 					return;
 				case 'appearance.theme':
 					// Every window shows the theme, so tell them all.

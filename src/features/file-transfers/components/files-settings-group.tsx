@@ -1,11 +1,11 @@
 import { Download } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { FileManagerMenuSettingRow } from '@/features/file-transfers/components/file-manager-menu-setting-row';
+import { ReceiveDirectlySettingRow } from '@/features/file-transfers/components/receive-directly-setting-row';
 import { useAutoDownloadSettingStore } from '@/features/file-transfers/stores/auto-download-setting-store';
 import { SettingsGroup } from '@/features/preferences/components/settings-group';
 import { SettingsRow } from '@/features/preferences/components/settings-row';
 
-/** Settings > Cloud > Files: automatic downloads and the file manager menu. Where files go is under General. */
 export function FilesSettingsGroup() {
 	const { downloadsSmallFiles, setDownloadsSmallFiles } = useAutoDownloadSettingStore();
 
@@ -23,6 +23,7 @@ export function FilesSettingsGroup() {
 					className="cursor-pointer"
 				/>
 			</SettingsRow>
+			<ReceiveDirectlySettingRow />
 			<FileManagerMenuSettingRow />
 		</SettingsGroup>
 	);
