@@ -9,7 +9,6 @@ import { useRemoveDesktopShortcut } from '@/features/hotkey/hooks/use-remove-des
 import { DESKTOP_SHORTCUT_PAGES } from '@/features/hotkey/lib/desktop-shortcut-pages';
 import { CopyableCommand } from '@/features/preferences/components/copyable-command';
 
-/** How to set up or change a desktop's shortcut, the way that desktop allows. */
 export function DesktopShortcutControls({
 	action,
 	status,

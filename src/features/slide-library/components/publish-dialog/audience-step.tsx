@@ -6,7 +6,6 @@ import { usePublishDialogStore } from '../../stores/publish-dialog-store';
 import { AudienceSwitch } from './audience-switch';
 import { VisibilityChoice } from './visibility-choice';
 
-/** Step 2: who can find the deck, and what people can do with it. */
 export function AudienceStep() {
 	const visibility = usePublishDialogStore((state) => state.form.visibility);
 	const allowCopy = usePublishDialogStore((state) => state.form.allowCopy);

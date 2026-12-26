@@ -6,7 +6,6 @@ import { runCommand } from '@/lib/run-command';
 export const drawingShareQueryKey = (fileName: string | null) =>
 	['drawing-share', fileName] as const;
 
-/** The drawing's share as the Share dialog shows it, or null when it isn't shared. */
 export function useDrawingShare(fileName: string | null) {
 	const server = useSyncServer();
 	return useQuery({

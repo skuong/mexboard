@@ -7,7 +7,6 @@ import { CoverPicker } from './cover-picker';
 import { PublicNameFields } from './public-name-fields';
 import { TagField } from './tag-field';
 
-/** Step 1: the cover, title, description and tags people see in the library. */
 export function DetailsStep() {
 	const title = usePublishDialogStore((state) => state.form.title);
 	const description = usePublishDialogStore((state) => state.form.description);

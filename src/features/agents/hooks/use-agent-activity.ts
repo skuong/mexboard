@@ -3,10 +3,8 @@ import { commands } from '@/bindings';
 import { useWindowEvent } from '@/hooks/use-window-event';
 
 const AGENT_ACTIVITY_QUERY_KEY = ['agent-activity'];
-/** Sent by the app each time an agent takes a step. */
 const ACTIVITY_CHANGED_EVENT = 'agents::activity-changed';
 
-/** The steps agents took since Mexboard started, newest first. */
 export function useAgentActivity() {
 	const queryClient = useQueryClient();
 	const query = useQuery({

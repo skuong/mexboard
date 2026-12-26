@@ -17,7 +17,6 @@ type SettingsViewState = {
 	openShortcutsPage: (page: ShortcutsPage) => void;
 };
 
-/** Which part of Settings is showing. It is kept, so Settings reopens where the user left it. */
 export const useSettingsViewStore = create<SettingsViewState>()((set) => ({
 	section: 'general',
 	cloudPage: 'overview',

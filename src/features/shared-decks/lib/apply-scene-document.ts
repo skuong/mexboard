@@ -1,7 +1,6 @@
 import { CaptureUpdateAction, restore } from '@excalidraw/excalidraw';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 
-/** Replaces the canvas with an `.excalidraw` document, keeping the app's theme. */
 export function applySceneDocument(api: ExcalidrawImperativeAPI, document: string) {
 	const data = restore(JSON.parse(document), null, null);
 	api.resetScene();

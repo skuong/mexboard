@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import type { ShareRole } from '@/bindings';
 
-/** A deck someone shared, open read-only in the drawing window. */
 export type OpenedSharedDeckInfo = {
 	deckId: string;
 	title: string;

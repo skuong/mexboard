@@ -21,7 +21,6 @@ export type PublishForm = {
 };
 
 type PublishDialogState = {
-	/** The drawing being published, or null while the dialog is closed. */
 	fileName: string | null;
 	/** The drawing as it was when the dialog opened. */
 	scene: ExportScene | null;
@@ -46,7 +45,6 @@ export const EMPTY_PUBLISH_FORM: PublishForm = {
 	acceptedLibraryRules: false,
 };
 
-/** The three-step Publish to slide library dialog. */
 export const usePublishDialogStore = create<PublishDialogState>()((set) => ({
 	fileName: null,
 	scene: null,

@@ -11,7 +11,6 @@ type ShareAction<Input> = (
 	input: Input,
 ) => Promise<DrawingShare | null>;
 
-/** A change to the share that updates the dialog with what the server sent back. */
 function useShareAction<Input>(fileName: string, action: ShareAction<Input>) {
 	const server = useSyncServer();
 	const queryClient = useQueryClient();
@@ -24,7 +23,6 @@ function useShareAction<Input>(fileName: string, action: ShareAction<Input>) {
 	});
 }
 
-/** What the owner can do in the Share dialog besides inviting people. */
 export function useShareActions(fileName: string) {
 	return {
 		sendUpdate: useShareAction<void>(fileName, (server, file) =>

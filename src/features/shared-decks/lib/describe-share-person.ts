@@ -1,6 +1,5 @@
 import type { SharePerson } from '@/bindings';
 
-/** The short line under a person's email in the Share dialog. */
 export function describeSharePerson(person: SharePerson): string {
 	if (person.role === 'owner') return 'Owner';
 	switch (person.state) {

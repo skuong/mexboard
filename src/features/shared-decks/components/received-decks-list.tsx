@@ -5,7 +5,6 @@ import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server'
 import { useReceivedDecks } from '../hooks/use-received-decks';
 import { ReceivedDeckCard } from './received-deck-card';
 
-/** The Drawing tab's Shared with me list. */
 export function ReceivedDecksList() {
 	const server = useSyncServer();
 	const { data: received, isLoading, error, refetch } = useReceivedDecks();

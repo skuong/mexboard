@@ -5,7 +5,6 @@ import { copiedFilePaths, fileNameOf } from '@/features/file-transfers/lib/copie
 
 const SHOWN_FILES = 3;
 
-/** A clip of files copied in a file manager: how many, and the first few names. */
 export function CopiedFilesContent() {
 	const paths = copiedFilePaths(useClipboardItem());
 	const hiddenCount = paths.length - SHOWN_FILES;

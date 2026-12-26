@@ -3,7 +3,6 @@ import { usePublicProfile } from '../../hooks/use-public-profile';
 import { slideCountLabel } from '../../lib/slide-count-label';
 import { usePublishDialogStore } from '../../stores/publish-dialog-store';
 
-/** The deck's card as people will see it in the library. */
 export function LibraryCardPreview() {
 	const slides = usePublishDialogStore((state) => state.scene?.slides ?? []);
 	const form = usePublishDialogStore((state) => state.form);

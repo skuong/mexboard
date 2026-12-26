@@ -12,7 +12,6 @@ const STEP_NAMES: Record<PublishStep, string> = {
 	check: 'Check',
 };
 
-/** The three steps in a row, with the current one marked and earlier ones ticked. */
 export function PublishStepRail() {
 	const currentIndex = usePublishDialogStore((state) => PUBLISH_STEPS.indexOf(state.step));
 

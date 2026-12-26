@@ -2,7 +2,6 @@ import { SlideThumbnail } from '@/features/presentation/editor/components/slide-
 import { cn } from '@/lib/utils';
 import { usePublishDialogStore } from '../../stores/publish-dialog-store';
 
-/** The cover shown large, and every slide below it to pick another. */
 export function CoverPicker() {
 	const slides = usePublishDialogStore((state) => state.scene?.slides ?? []);
 	const coverSlideIndex = usePublishDialogStore((state) => state.form.coverSlideIndex);

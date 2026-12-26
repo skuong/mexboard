@@ -8,7 +8,6 @@ import { getHotkeyMeta, type HotkeyAction } from '@/features/hotkey/hotkey-actio
 import { findHotkeyConflict } from '@/features/hotkey/lib/find-hotkey-conflict';
 import { cn } from '@/lib/utils';
 
-/** One shortcut in Settings. Click its keys, then press new ones; Escape cancels. */
 export function HotkeyRow({ action }: { action: HotkeyAction }) {
 	const { label, defaultKey, description } = getHotkeyMeta(action);
 	const { hotkeys, setHotkey, resetHotkey, error, clearError } = useHotkeysConfig();

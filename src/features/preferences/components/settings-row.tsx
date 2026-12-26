@@ -6,7 +6,6 @@ type SettingsRowContentProps = {
 	icon?: LucideIcon;
 	label: ReactNode;
 	description?: ReactNode;
-	/** Destructive rows, such as clearing history, show their label in red. */
 	isDestructive?: boolean;
 };
 
@@ -36,7 +35,6 @@ function SettingsRowContent({
 
 const ROW_CLASS_NAME = 'flex min-h-12 w-full items-center gap-3 px-3 py-2.5';
 
-/** A row with a label on the left and a control, such as a switch, on the right. */
 export function SettingsRow({
 	children,
 	className,
@@ -50,7 +48,6 @@ export function SettingsRow({
 	);
 }
 
-/** A row the user presses, to open a page or run an action. */
 export function SettingsButtonRow({
 	onClick,
 	value,
@@ -59,7 +56,6 @@ export function SettingsButtonRow({
 	...content
 }: SettingsRowContentProps & {
 	onClick: () => void;
-	/** The current value, shown before the chevron, such as "On". */
 	value?: ReactNode;
 	showChevron?: boolean;
 	disabled?: boolean;

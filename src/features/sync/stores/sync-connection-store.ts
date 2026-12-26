@@ -7,11 +7,9 @@ type SyncConnectionState = {
 	isConnecting: boolean;
 	connect: (sessionToken: string) => Promise<void>;
 	disconnect: () => Promise<void>;
-	/** Reads the connection state again from the Rust side. */
 	refresh: () => Promise<void>;
 };
 
-/** Whether this app is connected to the sync server, shared by every screen. */
 export const useSyncConnectionStore = create<SyncConnectionState>()((set, get) => ({
 	isConnected: false,
 	isConnecting: false,

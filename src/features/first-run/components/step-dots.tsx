@@ -1,6 +1,5 @@
 import { cn } from '@/lib/utils';
 
-/** Which step of the setup is showing, as dots. */
 export function StepDots({ current, total }: { current: number; total: number }) {
 	return (
 		<div className="flex items-center gap-1.5">

@@ -3,13 +3,11 @@ import { cn } from '@/lib/utils';
 
 type SettingsGroupProps = {
 	title?: string;
-	/** A short note under the group, such as what its rows do. */
 	footer?: ReactNode;
 	className?: string;
 	children: ReactNode;
 };
 
-/** A titled card of settings rows with thin lines between them, like the mobile app's. */
 export function SettingsGroup({ title, footer, className, children }: SettingsGroupProps) {
 	return (
 		<section className={cn('flex flex-col gap-1.5', className)}>

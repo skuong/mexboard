@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { MagicLinkSignInForm } from '@/features/auth/components/magic-link-sign-in-form';
 
-/** Settings > Cloud while signed out: an email box, then a "check your email" note. */
 export function CloudSignIn() {
 	const [sentToEmail, setSentToEmail] = useState<string | null>(null);
 

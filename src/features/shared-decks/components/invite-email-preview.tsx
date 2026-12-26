@@ -10,7 +10,6 @@ import { showSlidesInInvitesSetting } from '../settings/show-slides-in-invites-s
 
 const SWITCH_ID = 'show-slides-in-invite';
 
-/** What the invite email will show, and the switch that keeps the slides out of it. */
 export function InviteEmailPreview() {
 	const title = drawingName(useShareDialogFileName());
 	const slides = usePresentationEditorStore((state) => state.slides);

@@ -12,7 +12,6 @@ import { drawingName } from '@/features/drawing-files/lib/drawing-name';
 import { useReceivedDeckActions } from '../hooks/use-received-deck-actions';
 import { roleLabel } from '../lib/share-roles';
 
-/** One deck someone shared: open it, copy it when allowed, or leave it. */
 export function ReceivedDeckCard({ deck }: { deck: ReceivedDeck }) {
 	const { open, saveCopy, leave } = useReceivedDeckActions(deck.deckId);
 	const title = deck.title ?? 'Waiting for the key';

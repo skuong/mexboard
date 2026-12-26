@@ -20,7 +20,6 @@ async function markFinished() {
 	await store.save();
 }
 
-/** Whether to show the first-run setup, and how to end it. */
 export function useFirstRun() {
 	const queryClient = useQueryClient();
 	const { data: finished } = useQuery({ queryKey: QUERY_KEY, queryFn: isFinished });

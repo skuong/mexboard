@@ -15,7 +15,6 @@ export const receivedDecksQuery = (server: SyncServer | null) =>
 		},
 	});
 
-/** Decks other people shared with this account. */
 export function useReceivedDecks() {
 	return useQuery({ ...receivedDecksQuery(useSyncServer()), refetchOnWindowFocus: true });
 }

@@ -2,7 +2,6 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { useReceivedDecks } from '../hooks/use-received-decks';
 import { type DrawingListView, useDrawingListViewStore } from '../stores/drawing-list-view-store';
 
-/** Switches the Drawing tab between this account's drawings and shared ones. */
 export function DrawingListToggle() {
 	const view = useDrawingListViewStore((state) => state.view);
 	const setView = useDrawingListViewStore((state) => state.setView);

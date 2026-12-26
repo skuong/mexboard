@@ -5,7 +5,6 @@ import { useClipboard } from '@/hooks/use-clipboard';
 
 const COPIED_FEEDBACK_MS = 1500;
 
-/** A command to paste into another app's settings, with a button that copies it. */
 export function CopyableCommand({ command }: { command: string }) {
 	const { writeTextToSystemClipboard } = useClipboard();
 	const [isCopied, setIsCopied] = useState(false);

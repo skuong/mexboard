@@ -9,7 +9,6 @@ type VisibilityChoiceProps = {
 	onChoose: () => void;
 };
 
-/** One of the two cards for who can find the deck. */
 export function VisibilityChoice({
 	icon,
 	title,

@@ -18,7 +18,6 @@ const PAUSE_CHOICES: { label: string; change: SavingChange }[] = [
 	{ label: 'Until I turn it back on', change: { kind: 'pauseUntilResumed' } },
 ];
 
-/** Pauses saving new copies for a while, or skips just the next one. */
 export function PauseSavingRow() {
 	const { status, changeSaving } = useSavingStatus();
 	const isSaving = status?.kind === 'saving';

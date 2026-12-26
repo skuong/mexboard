@@ -9,12 +9,10 @@ const CODE_LENGTH = 6;
 const digitsOf = (text: string) => text.replace(/\D/g, '').slice(0, CODE_LENGTH);
 
 type ConfirmEmailFormProps = {
-	/** Why this is asked, in one sentence. */
 	reason: string;
 	onConfirmed: () => void;
 };
 
-/** Emails a code to the account's address, then takes the code. */
 export function ConfirmEmailForm({ reason, onConfirmed }: ConfirmEmailFormProps) {
 	const [code, setCode] = useState('');
 	const { sendCode, confirmCode } = useEmailProof(onConfirmed);
