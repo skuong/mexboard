@@ -19,8 +19,31 @@ pub fn chosen_folder(app: &AppHandle) -> Option<PathBuf> {
     saved.is_absolute().then_some(saved)
 }
 
-/// Saves the user's pick. `None` goes back to the Downloads folder.
-pub fn save_chosen_folder(app: &AppHandle, folder: Option<&Path>) -> Result<(), String> {
+pub fn choose_folder(app: &AppHandle, folder: &Path) -> Result<(), String> {
+    if !can_save_in(folder) {
+        return Err(format!(
+            "Mexboard can't save files in {}. Choose a folder you can write to.",
+            folder.display()
+        ));
+    }
+    save_chosen_folder(app, Some(folder))
+}
+
+/// Goes back to saving in the Downloads folder.
+pub fn forget_chosen_folder(app: &AppHandle) -> Result<(), String> {
+    save_chosen_folder(app, None)
+}
+
+/// Writes and removes an empty file, since a folder's permissions alone don't
+/// tell whether this user can save in it.
+fn can_save_in(folder: &Path) -> bool {
+    let probe = folder.join(format!(".mexboard-write-check-{}", std::process::id()));
+    let wrote = std::fs::write(&probe, b"").is_ok();
+    let _ = std::fs::remove_file(&probe);
+    wrote
+}
+
+fn save_chosen_folder(app: &AppHandle, folder: Option<&Path>) -> Result<(), String> {
     let store = app
         .store(settings::file_name())
         .map_err(|error| format!("Mexboard couldn't open its settings: {error}"))?;

@@ -1,6 +1,8 @@
 //! Reads a value given for a setting as that setting's type. Text is
 //! accepted for every type, since that's what a shell passes.
 
+use std::path::Path;
+
 use mexboard_protocol::methods::settings::SettingType;
 use mexboard_protocol::{ErrorCode, ResponseError};
 use serde_json::{json, Value};
@@ -17,6 +19,7 @@ pub fn parse(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
         SettingType::Shortcut => parse_shortcut(key, raw),
         SettingType::Tabs => parse_tabs(key, raw),
         SettingType::Choice => parse_choice(key, raw),
+        SettingType::Folder => parse_folder(key, raw),
     }
 }
 
@@ -119,6 +122,14 @@ fn parse_choice(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
     }
 }
 
+fn parse_folder(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
+    match raw.as_str() {
+        Some(folder) if Path::new(folder).is_absolute() => Ok(json!(folder)),
+        _ => Err(invalid(key, "isn't a folder's whole path")
+            .with_hint("Give the whole path, from the start of the disk.")),
+    }
+}
+
 fn invalid(key: SettingKey, problem: &str) -> ResponseError {
     ResponseError::new(
         ErrorCode::InvalidSettingValue,
@@ -156,6 +167,25 @@ mod tests {
         );
         assert!(parse(SettingKey::Theme, &json!("blue")).is_err());
         assert!(parse(SettingKey::Theme, &json!(true)).is_err());
+    }
+
+    #[test]
+    fn accepts_the_separator_names_that_mxb_clip_paste_takes() {
+        assert_eq!(
+            parse(SettingKey::PastedClipsSeparator, &json!("blank-line")).unwrap(),
+            json!("blank-line")
+        );
+        assert!(parse(SettingKey::PastedClipsSeparator, &json!("tab")).is_err());
+    }
+
+    #[test]
+    fn accepts_a_folder_only_with_its_whole_path() {
+        let folder = std::env::temp_dir();
+        assert_eq!(
+            parse(SettingKey::DownloadFolder, &json!(folder)).unwrap(),
+            json!(folder)
+        );
+        assert!(parse(SettingKey::DownloadFolder, &json!("Videos")).is_err());
     }
 
     #[test]

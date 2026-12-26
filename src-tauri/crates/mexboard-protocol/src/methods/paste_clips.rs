@@ -24,7 +24,6 @@ pub struct PasteClipsParams {
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
-#[cfg_attr(feature = "clap", derive(clap::ValueEnum))]
 #[serde(rename_all = "camelCase")]
 pub enum ClipSeparator {
     #[default]
@@ -35,6 +34,24 @@ pub enum ClipSeparator {
 }
 
 impl ClipSeparator {
+    pub const ALL: [Self; 4] = [Self::NewLine, Self::BlankLine, Self::Space, Self::Comma];
+
+    /// The name people type, such as `blank-line`.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::NewLine => "new-line",
+            Self::BlankLine => "blank-line",
+            Self::Space => "space",
+            Self::Comma => "comma",
+        }
+    }
+
+    pub fn from_name(name: &str) -> Option<Self> {
+        Self::ALL
+            .into_iter()
+            .find(|separator| separator.name() == name)
+    }
+
     pub fn text(self) -> &'static str {
         match self {
             Self::NewLine => "\n",

@@ -3833,7 +3833,6 @@ dependencies = [
 name = "mexboard-protocol"
 version = "0.1.0"
 dependencies = [
- "clap",
  "schemars 1.2.0",
  "serde",
  "serde_json",

@@ -12,7 +12,7 @@ name = "mxb"
 path = "src/main.rs"
 
 [dependencies]
-mexboard-protocol = { path = "../mexboard-protocol", features = ["clap", "schema"] }
+mexboard-protocol = { path = "../mexboard-protocol", features = ["schema"] }
 clap = { version = "4", features = ["derive", "env", "wrap_help"] }
 clap_complete = "4"
 serde = { version = "1", features = ["derive"] }

@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { commands, type DownloadFolder } from '@/bindings';
 import { runCommand } from '@/lib/run-command';
 
-const DOWNLOAD_FOLDER_QUERY_KEY = ['download-folder'];
+export const DOWNLOAD_FOLDER_QUERY_KEY = ['download-folder'];
 
 type FolderChange = 'choose-folder' | 'back-to-downloads';
 

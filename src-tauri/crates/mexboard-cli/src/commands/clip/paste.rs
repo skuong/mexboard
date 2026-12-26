@@ -1,3 +1,4 @@
+use clap::builder::{PossibleValuesParser, TypedValueParser};
 use clap::Args;
 use mexboard_protocol::methods::clip::ClipRef;
 use mexboard_protocol::methods::clip_actions::{ClipParams, PasteClip};
@@ -18,8 +19,13 @@ pub struct PasteArgs {
     pub clips: Vec<ClipRef>,
     /// What goes between texts. Uses your last choice in Mexboard's window
     /// when left out
-    #[arg(short, long, value_enum)]
+    #[arg(short, long, value_parser = separator_name())]
     pub separator: Option<ClipSeparator>,
+}
+
+fn separator_name() -> impl TypedValueParser<Value = ClipSeparator> {
+    PossibleValuesParser::new(ClipSeparator::ALL.map(ClipSeparator::name))
+        .try_map(|name| ClipSeparator::from_name(&name).ok_or("unknown separator"))
 }
 
 pub fn run(args: &PasteArgs, context: &Context) -> CliResult<()> {
