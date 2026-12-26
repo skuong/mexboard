@@ -18,6 +18,7 @@ export function useSlideThumbnail(
 	const slideVersion = usePresentationEditorStore((state) => versionOfSlide(state.elements, slide));
 	const files = usePresentationEditorStore((state) => state.files);
 	const viewBackgroundColor = usePresentationEditorStore((state) => state.viewBackgroundColor);
+	const theme = usePresentationEditorStore((state) => state.theme);
 	const [thumbnail, setThumbnail] = useState<string>();
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: slideVersion stands for the slide's elements.
@@ -33,7 +34,7 @@ export function useSlideThumbnail(
 				return;
 			}
 			const width = Math.max(1, Math.round(imageRef.current.clientWidth * devicePixelRatio));
-			const scene = { elements, files, viewBackgroundColor };
+			const scene = { elements, files, viewBackgroundColor, theme };
 			const drawn = await drawSlideThumbnail(scene, slide.frameId, width);
 			if (drawn && !cancelled) setThumbnail(drawn.toDataURL());
 		};
@@ -43,7 +44,7 @@ export function useSlideThumbnail(
 			cancelled = true;
 			window.clearTimeout(timer);
 		};
-	}, [slideVersion, files, viewBackgroundColor]);
+	}, [slideVersion, files, viewBackgroundColor, theme]);
 
 	return thumbnail;
 }

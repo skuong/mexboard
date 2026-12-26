@@ -1,6 +1,8 @@
 import { exportToBlob, exportToSvg } from '@excalidraw/excalidraw';
 import type { ExcalidrawFrameLikeElement } from '@excalidraw/excalidraw/element/types';
+import { filesForDarkTheme } from '@/features/drawing-image-colors/lib/files-for-dark-theme';
 import { isFrameElement } from '../../model/deck';
+import { DARK_THEME_FILTER } from '../../player/lib/dark-theme-filter';
 import type { ExportBackground } from '../model/export-options';
 import type { ExportPage } from '../model/export-pages';
 import { pageElements } from '../model/page-elements';
@@ -10,12 +12,20 @@ import type { ExportScene } from './export-scene';
 const PICTURE_LONG_SIDE = 2560;
 
 /** Draws a page as SVG, for the export preview. */
-export function renderPageSvg(
+export async function renderPageSvg(
 	scene: ExportScene,
 	page: ExportPage,
 	background: ExportBackground,
 ): Promise<SVGSVGElement> {
-	return exportToSvg({ ...pageExport(scene, page, background), skipInliningFonts: true });
+	const drawing = { ...pageExport(scene, page, background), skipInliningFonts: true };
+	if (!drawing.appState.exportWithDarkMode) return exportToSvg(drawing);
+	const svg = await exportToSvg({
+		...drawing,
+		files: await filesForDarkTheme(drawing.elements, drawing.files),
+		appState: { ...drawing.appState, exportWithDarkMode: false },
+	});
+	svg.style.filter = DARK_THEME_FILTER;
+	return svg;
 }
 
 /** Draws a page as a PNG picture, sharp enough to export unless a smaller size is asked for. */
