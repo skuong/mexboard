@@ -12,6 +12,7 @@ pub(crate) use commands::drawings::*;
 pub(crate) use commands::open_draw_window::*;
 pub(crate) use commands::presentation_exports::*;
 pub(crate) use commands::preview_space::*;
+pub(crate) use commands::refresh_hidden_window::*;
 pub(crate) use leave_app::*;
 pub(crate) use library_window::{close_library_window, open_draw_window_link};
 pub(crate) use main_window::{setup, KeepShowingForDialog};
