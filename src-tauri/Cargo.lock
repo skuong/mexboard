@@ -3826,6 +3826,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+ "windows-registry",
 ]
 
 [[package]]
