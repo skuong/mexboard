@@ -1,5 +1,6 @@
 //! Talking to the running app over its control socket.
 
+mod app_binary;
 mod client;
 mod errors;
 mod start_app;
