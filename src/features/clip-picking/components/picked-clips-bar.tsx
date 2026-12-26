@@ -4,7 +4,6 @@ import { ClipSeparatorMenu } from '@/features/clip-picking/components/clip-separ
 import { usePastePickedClips } from '@/features/clip-picking/hooks/use-paste-picked-clips';
 import { usePickedClipsStore } from '@/features/clip-picking/stores/picked-clips-store';
 
-/** How many clips are picked and what to do with them. Lies over the tab bar while picking. */
 export function PickedClipsBar() {
 	const pickedCount = usePickedClipsStore((state) => state.pickedIds.length);
 	const clearPicks = usePickedClipsStore((state) => state.clearPicks);

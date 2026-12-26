@@ -10,7 +10,6 @@ type LoadedLinkCardProps = {
 	onAlwaysLoadChange: (alwaysLoads: boolean) => void;
 };
 
-/** A loaded preview: picture, title and source, with where it came from. */
 export function LoadedLinkCard({
 	preview,
 	link,

@@ -11,12 +11,10 @@ const BACKDROP_CLASSES = {
 type ThesvgVariantImageProps = {
 	slug: string;
 	variant: string;
-	/** Size and shape of the backdrop. */
 	className?: string;
 	imageClassName?: string;
 };
 
-/** One logo version exactly as it will be pasted, on a background it reads well on. */
 export function ThesvgVariantImage({
 	slug,
 	variant,

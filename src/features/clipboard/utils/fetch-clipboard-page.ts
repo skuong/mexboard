@@ -9,7 +9,6 @@ export type ClipboardListFilter = {
 
 type ClipboardPageRequest = ClipboardListFilter & { limit: number; offset: number };
 
-/** One page of the history, the pinned clips, or the search results when there is a query. */
 export function fetchClipboardPage(request: ClipboardPageRequest): Promise<ClipboardsResponse> {
 	return runCommand(requestPage(request));
 }

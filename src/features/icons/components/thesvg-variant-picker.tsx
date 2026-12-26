@@ -9,7 +9,6 @@ type ThesvgVariantPickerProps = {
 	onChange: (variant: string) => void;
 };
 
-/** The logo's versions (default, mono, wordmark…) as thumbnails to pick from. */
 export function ThesvgVariantPicker({ icon, value, onChange }: ThesvgVariantPickerProps) {
 	if (icon.variants.length < 2) return null;
 

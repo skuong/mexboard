@@ -8,14 +8,12 @@ export type TabDefinition = {
 	label: string;
 	description: string;
 	Icon: LucideIcon;
-	/** The shortcut that opens this tab. */
 	hotkeyAction: HotkeyAction;
 };
 
 /** The tab that is always shown, so the window never has nothing to open. */
 export const ALWAYS_ON_TAB: TabValue = 'clipboard';
 
-/** Every tab Mexboard can show, in the order a new user sees them. */
 export const TAB_CATALOG: readonly TabDefinition[] = [
 	{
 		value: 'clipboard',

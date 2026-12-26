@@ -11,7 +11,6 @@ import { fileNameOf } from '@/features/file-transfers/lib/copied-files';
 import { formatFileSize } from '@/features/file-transfers/lib/format-file-size';
 import { imageProtocolUrl } from '@/utils/image-protocol-url';
 
-/** Each copied file, read from disk now: where it is, its size, and whether it is still there. */
 export function FilesPreview() {
 	const item = useClipboardItem();
 	const { data: files = [] } = useCopiedFileDetails(item.id);

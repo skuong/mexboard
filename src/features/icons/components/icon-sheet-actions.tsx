@@ -7,7 +7,6 @@ import { cn } from '@/utils/cn';
 
 const COPIED_FEEDBACK_MS = 1200;
 
-/** The sheet's main action. Enter does the same. */
 export function PasteButton({ onPaste }: { onPaste: () => void }) {
 	return (
 		<Button size="lg" className="relative w-full cursor-pointer font-semibold" onClick={onPaste}>
@@ -22,7 +21,6 @@ export function PasteButton({ onPaste }: { onPaste: () => void }) {
 
 type CopyButtonsProps = {
 	formats: readonly CopyFormat[];
-	/** Called after a format was put on the clipboard. */
 	onCopied: () => void;
 };
 

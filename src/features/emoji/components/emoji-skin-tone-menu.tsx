@@ -18,7 +18,7 @@ const SKIN_TONE_NAMES: Record<SkinTone, string> = {
 	dark: 'Dark',
 };
 
-/** One skin tone for every emoji that has them. Must sit inside the emoji picker. */
+/** Must sit inside the emoji picker. */
 export function EmojiSkinToneMenu() {
 	const skinTone = useEmojiStore((state) => state.skinTone);
 	const setSkinTone = useEmojiStore((state) => state.setSkinTone);

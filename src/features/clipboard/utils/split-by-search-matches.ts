@@ -20,7 +20,6 @@ function toWordPattern(word: string): RegExp {
 	return new RegExp(letters.join(`${ZERO_WIDTH_SPACE}*`), 'g');
 }
 
-/** Start and end of every place where one of the words appears, merged where they overlap. */
 function findMatchRanges(text: string, words: string[]): [number, number][] {
 	const ranges: [number, number][] = [];
 	for (const word of words) {
@@ -42,7 +41,6 @@ function findMatchRanges(text: string, words: string[]): [number, number][] {
 	return merged;
 }
 
-/** Splits `text` into the parts that match a word of `searchQuery` and the parts between them. */
 export function splitBySearchMatches(text: string, searchQuery: string): TextPart[] {
 	const words = lowercaseEnglishLetters(normalizeSearchQuery(searchQuery))
 		.split(' ')

@@ -7,7 +7,6 @@ import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item'
 import { cn } from '@/utils/cn';
 import { imageProtocolUrl } from '@/utils/image-protocol-url';
 
-/** The image's whole stored picture, fitted to the pane or at its actual size. */
 export function ImagePreview() {
 	const item = useClipboardItem();
 	const [isActualSize, setIsActualSize] = useState(false);

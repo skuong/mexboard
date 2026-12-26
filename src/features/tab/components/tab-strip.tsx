@@ -4,7 +4,6 @@ import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { OpenSettingsButton } from '@/features/preferences/components/open-settings-button';
 import { getTabDefinition, type TabValue } from '@/features/tab/lib/tab-catalog';
 
-/** The bar at the bottom of the window: one icon per shown tab, then the Settings button. */
 export function TabStrip({ tabs }: { tabs: TabValue[] }) {
 	const { hotkeys } = useHotkeysConfig();
 	const formatForDisplay = useFormatForDisplay();

@@ -5,7 +5,6 @@ import {
 } from '@/features/icons/lucide/lucide-icon-style';
 import { useIconPreferencesStore } from '@/features/icons/stores/icon-preferences-store';
 
-/** Size and stroke width for pasting and copying, shared with the grid's style menu. */
 export function LucideStyleSteps() {
 	const lucideStyle = useIconPreferencesStore((state) => state.lucideStyle);
 	const setLucideStyle = useIconPreferencesStore((state) => state.setLucideStyle);

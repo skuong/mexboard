@@ -3,7 +3,6 @@ import { NoMatchedClipboard } from '@/features/clipboard/components/no-matched-c
 import { NoPinnedClips } from '@/features/clipboard/components/no-pinned-clips';
 import { useClipboardListQuery } from '@/features/clipboard/hooks/use-clipboard-list-query';
 
-/** Says why the clipboard list is empty. */
 export function EmptyState() {
 	return (
 		<div className="flex h-full w-full items-center justify-center">

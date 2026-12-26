@@ -6,10 +6,8 @@ import { isPickingClips } from '@/features/clip-picking/stores/picked-clips-stor
 import { useIsClipboardListActive } from '@/features/clipboard/hooks/use-is-clipboard-list-active';
 import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
 
-/** How many of the top clips have a quick paste shortcut: Ctrl+1 to Ctrl+9. */
 export const QUICK_PASTE_COUNT = 9;
 
-/** The shortcut that pastes the clip at `position` (1 is the top clip). Cmd on macOS. */
 export function quickPasteHotkey(position: number): HotkeyChord {
 	return `Mod+${position}` as HotkeyChord;
 }

@@ -1,7 +1,6 @@
 import { detectPlatform, type HotkeyChord, useHotkeys, useKeyHold } from '@tanstack/react-hotkeys';
 import type { Gif } from '@/bindings';
 
-/** Ctrl+1 to Ctrl+9 paste the first nine GIFs. */
 export const SHORTCUT_COUNT = 9;
 
 /** The key that `Mod` stands for: Command on macOS, Control elsewhere. */

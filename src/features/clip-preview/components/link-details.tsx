@@ -2,7 +2,6 @@ import type { LinkAnalysis } from '@/features/clip-preview/utils/link-analysis';
 
 type LinkDetailsProps = { link: LinkAnalysis; showsSecrets: boolean };
 
-/** The link split into its site, path and values, with secret-looking values hidden. */
 export function LinkDetails({ link, showsSecrets }: LinkDetailsProps) {
 	return (
 		<dl className="grid grid-cols-[6rem_1fr] gap-x-3 gap-y-2 text-sm">

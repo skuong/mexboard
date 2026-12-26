@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { ContentPreview } from '@/features/clip-preview/components/content-preview';
 import { PreviewFrame } from '@/features/clip-preview/components/preview-frame';
 
-/** A clip marked secret shows dots until the user chooses to reveal it. */
 export function SecretPreview() {
 	const [isRevealed, setIsRevealed] = useState(false);
 	if (isRevealed) return <ContentPreview />;

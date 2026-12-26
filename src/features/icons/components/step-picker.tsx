@@ -7,7 +7,6 @@ type StepPickerProps = {
 	onChange: (value: number) => void;
 };
 
-/** A row of numbered choices, such as icon sizes, labelled on the left. */
 export function StepPicker({ label, options, value, onChange }: StepPickerProps) {
 	return (
 		<div className="grid grid-cols-[3.25rem_1fr] items-center">

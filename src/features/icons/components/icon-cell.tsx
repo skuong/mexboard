@@ -9,16 +9,13 @@ type IconCellProps = {
 	provider: IconProviderId;
 	/** The Lucide component name or theSVG slug the sheet opens. */
 	iconName: string;
-	/** Shown in the tooltip and read by screen readers. */
 	label: string;
 	/** Right-click menu items, a shortcut for copying without the sheet. */
 	menuItems: ReactNode;
-	/** The icon preview. */
 	children: ReactNode;
 	className?: string;
 };
 
-/** One tile in the icon grid: click to open its sheet, right-click to copy straight away. */
 export function IconCell({
 	provider,
 	iconName,

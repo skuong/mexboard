@@ -22,7 +22,6 @@ export function scrollToCategory(viewport: HTMLElement, position: number) {
 	viewport.scrollTo({ top: viewport.scrollTop + distanceFromViewportTop(viewport, section) });
 }
 
-/** The position of the group showing at the top of the list. */
 export function categoryPositionAtTop(viewport: HTMLElement): number {
 	const sections = categorySectionsOf(viewport);
 	const firstBelowTop = sections.findIndex(

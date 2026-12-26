@@ -3,9 +3,7 @@ import { cn } from '@/utils/cn';
 
 type IconSectionHeadingProps = {
 	title: string;
-	/** Quiet text after the title, such as a count. */
 	detail?: string;
-	/** A control at the right end, such as the style or license menu. */
 	action?: ReactNode;
 	className?: string;
 };

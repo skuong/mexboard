@@ -6,7 +6,6 @@ import {
 	fetchClipboardPage,
 } from '@/features/clipboard/utils/fetch-clipboard-page';
 
-/** Pages of the clips that pass the filter, `limit` clips at a time. */
 export function useClipboards(limit: number, { searchQuery, isPinnedOnly }: ClipboardListFilter) {
 	return useInfiniteQuery<
 		ClipboardsResponse,
@@ -18,7 +17,6 @@ export function useClipboards(limit: number, { searchQuery, isPinnedOnly }: Clip
 		queryKey: [QUERY_KEY.CLIPBOARDS, limit, { searchQuery, isPinnedOnly }],
 		initialPageParam: 0,
 		refetchOnWindowFocus: false,
-		// Keep the previous results on screen while the next search runs.
 		placeholderData: keepPreviousData,
 		getNextPageParam: (lastPage, allPages) => {
 			return allPages.length * limit < lastPage.total ? allPages.length : undefined;

@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 
 type ClipboardSearchQueryState = {
-	/** Exactly what is in the search box, updated on every keystroke. */
 	typedQuery: string;
 	/** The query the list searches with. Follows `typedQuery` after a short pause. */
 	searchQuery: string;

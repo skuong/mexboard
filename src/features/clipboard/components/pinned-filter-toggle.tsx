@@ -2,7 +2,6 @@ import { Toggle } from '@/components/ui/toggle';
 import { PinIcon } from '@/features/clipboard/components/pin-icon';
 import { usePinnedFilterStore } from '@/features/clipboard/stores/pinned-filter-store';
 
-/** The pin in the search box: shows only the pinned clips, and searches only those. */
 export function PinnedFilterToggle() {
 	const { isPinnedOnly, setPinnedOnly } = usePinnedFilterStore();
 

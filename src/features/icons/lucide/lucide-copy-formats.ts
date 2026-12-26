@@ -7,7 +7,6 @@ import {
 } from '@/features/icons/lucide/lucide-snippets';
 import type { CopyFormat } from '@/features/icons/utils/copy-format';
 
-/** The ways a Lucide icon can be copied, in the order the sheet and menu show them. */
 export function getLucideCopyFormats(
 	icon: LucideCatalogIcon,
 	style: LucideIconStyle,
