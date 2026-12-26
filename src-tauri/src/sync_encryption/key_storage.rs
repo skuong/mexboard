@@ -15,7 +15,6 @@ impl From<KeyringError> for SyncEncryptionError {
     }
 }
 
-/// The stored key, or None when this device has none.
 pub async fn load_sync_key() -> Result<Option<SyncKey>, SyncEncryptionError> {
     let Some(text) = keyring::read(KeyringItem::SyncKey).await? else {
         return Ok(None);

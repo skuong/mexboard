@@ -1,10 +1,7 @@
-//! Sealing the deck key to the people a deck is shared with.
-
 use super::api_types::{DeckMember, LookedUpPerson, MemberChange, SealedDeckKey, ShareRole};
 use super::deck_key::DeckKey;
 use super::sharing_key::public_key_id;
 
-/// The deck key sealed to one public key, or nothing when there is no key yet.
 pub fn seal_to(
     deck_key: &DeckKey,
     deck_id: &str,
@@ -24,7 +21,6 @@ pub fn seal_to(
     })
 }
 
-/// Changes that add newly looked-up people with a role.
 pub fn changes_for_new_people(
     deck_key: &DeckKey,
     deck_id: &str,
@@ -73,7 +69,6 @@ pub fn changes_for_new_deck_key(
         .collect()
 }
 
-/// Keeps the member's role and seals the deck key to their current sharing key.
 fn change_for_member(
     deck_key: &DeckKey,
     deck_id: &str,

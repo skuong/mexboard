@@ -63,7 +63,6 @@ pub fn forget_drawing(app: &AppHandle, file_name: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Keeps a renamed drawing's public deck.
 pub fn rename_drawing(app: &AppHandle, from: &str, to: &str) -> Result<(), String> {
     let mut publications = read_all(app)?;
     if let Some(publication) = publications.remove(from) {

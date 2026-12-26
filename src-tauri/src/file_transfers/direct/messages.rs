@@ -41,7 +41,6 @@ pub struct DescribedTransfer {
     pub files: Vec<SealedFileSize>,
 }
 
-/// The phone wants to send files to this computer.
 #[derive(Debug, Deserialize)]
 pub struct DirectAsk {
     #[serde(flatten)]
@@ -49,7 +48,6 @@ pub struct DirectAsk {
     pub transfer: DescribedTransfer,
 }
 
-/// The phone can't fetch the files this computer offered.
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DirectDecline {
@@ -86,7 +84,6 @@ pub enum DirectDecision {
     Decline,
 }
 
-/// This computer has files for the phone to fetch.
 #[derive(Debug, Serialize)]
 #[serde(tag = "kind", rename = "direct-files-offer")]
 pub struct DirectOffer {

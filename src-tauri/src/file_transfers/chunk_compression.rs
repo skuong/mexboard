@@ -5,7 +5,6 @@
 
 use serde::{Deserialize, Serialize};
 
-/// How a file's chunks are encoded, as the sealed manifest names it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum FileEncoding {

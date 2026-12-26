@@ -6,7 +6,6 @@ use crate::sync_encryption::pairing_code::pairing_code;
 use crate::sync_encryption::server_api::{KeyRequest, SyncServer};
 use crate::sync_encryption::state::SyncEncryptionState;
 
-/// A new device asking for the key, as this device shows it for approval.
 #[derive(Clone, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyRequestPrompt {

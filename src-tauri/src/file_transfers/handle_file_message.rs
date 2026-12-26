@@ -1,5 +1,3 @@
-//! File messages from the sync connection.
-
 use serde::Deserialize;
 use std::sync::atomic::Ordering;
 use tauri::{AppHandle, Manager};

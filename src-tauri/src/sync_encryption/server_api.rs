@@ -14,7 +14,6 @@ static HTTP: LazyLock<reqwest::Client> = LazyLock::new(|| {
         .expect("a client with only a timeout set always builds")
 });
 
-/// Where the sync server is and how to sign in to it, passed in by the app.
 #[derive(Clone, Deserialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct SyncServer {
@@ -45,7 +44,6 @@ pub struct KeyRequest {
 }
 
 impl SyncServer {
-    /// Sends a request and returns the status with the parsed body, if any.
     pub async fn call<T: DeserializeOwned>(
         &self,
         method: Method,

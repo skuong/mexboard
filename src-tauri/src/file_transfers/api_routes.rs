@@ -1,5 +1,3 @@
-//! The server's file transfer routes, one method each.
-
 use reqwest::Method;
 use serde::Deserialize;
 use serde_json::json;
@@ -47,7 +45,6 @@ impl FileTransferApi {
         Self::send(request).await.map(drop)
     }
 
-    /// Offers the uploaded files to the chosen devices.
     pub async fn complete(&self, transfer_id: &str) -> Result<(), FileTransferApiError> {
         let path = format!("/{transfer_id}/complete");
         self.send_json(Method::POST, &path, json!({}))

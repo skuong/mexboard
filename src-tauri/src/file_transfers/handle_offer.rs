@@ -1,5 +1,3 @@
-//! What happens when another device offers this computer files.
-
 use tauri::{AppHandle, Manager};
 
 use super::auto_download_setting::downloads_small_files;
@@ -53,7 +51,6 @@ fn report_if_already_saved(app: &AppHandle, id: &str) {
     });
 }
 
-/// Fetches offers that arrived while this computer was away.
 pub async fn fetch_waiting_offers(app: &AppHandle) -> Result<(), String> {
     let api = app
         .state::<FileTransfersState>()

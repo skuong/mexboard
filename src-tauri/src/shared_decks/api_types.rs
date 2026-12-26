@@ -6,7 +6,6 @@ use serde::{Deserialize, Serialize};
 use super::sharing_key::SharingKeyPair;
 use crate::sync_encryption::SyncKey;
 
-/// What someone may do with a shared deck.
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, specta::Type, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum ShareRole {
@@ -45,7 +44,6 @@ impl SharingKeyUpload {
     }
 }
 
-/// One looked-up email.
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LookedUpPerson {
@@ -77,7 +75,6 @@ pub struct DeckSummary {
     pub updated_at: f64,
 }
 
-/// Someone a deck is shared with, as the owner sees them.
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DeckMember {
@@ -107,7 +104,6 @@ pub struct SealedDeckKey {
     pub sealed_for_key_id: Option<String>,
 }
 
-/// A person to add or update.
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MemberChange {
@@ -138,7 +134,6 @@ pub enum NotEmailedReason {
     MailFailed,
 }
 
-/// The server's reply to adding people with an invite.
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct InviteOutcome {
@@ -146,7 +141,6 @@ pub struct InviteOutcome {
     pub reason: Option<NotEmailedReason>,
 }
 
-/// The decks an account shares or was given.
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DeckList {

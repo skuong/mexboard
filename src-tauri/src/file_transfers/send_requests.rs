@@ -31,13 +31,11 @@ impl SendRequests {
         }
     }
 
-    /// The waiting files, which are then no longer waiting.
     pub fn take(&self) -> Vec<String> {
         std::mem::take(&mut *self.waiting_paths())
     }
 }
 
-/// Queues the files, shows the window and asks it to open the Send dialog.
 pub fn request_send<R: Runtime>(app: &AppHandle<R>, paths: Vec<String>) {
     if paths.is_empty() {
         return;

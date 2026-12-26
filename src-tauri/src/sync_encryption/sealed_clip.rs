@@ -8,7 +8,6 @@ use super::{SyncEncryptionError, SyncKey};
 pub const MAX_CLIP_BYTES: usize = 640 * 1024;
 const PURPOSE: &str = "clip";
 
-/// Seals clip text as `v1.<key id>.<nonce + ciphertext + tag>`.
 pub fn seal_clip(key: &SyncKey, text: &str) -> Result<String, SyncEncryptionError> {
     check_length(text)?;
     Ok(seal_text(key, PURPOSE, text))
@@ -25,7 +24,6 @@ pub(super) fn seal_clip_with_nonce(
     Ok(seal_text_with_nonce(key, PURPOSE, text, nonce))
 }
 
-/// Opens a sealed clip. Fails if it names another key, or was changed.
 pub fn open_clip(key: &SyncKey, sealed: &str) -> Result<String, SyncEncryptionError> {
     open_text(key, PURPOSE, sealed)
 }

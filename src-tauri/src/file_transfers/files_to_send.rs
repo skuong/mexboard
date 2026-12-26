@@ -1,5 +1,3 @@
-//! Checks the files the user picked before anything is sealed or uploaded.
-
 use std::path::PathBuf;
 
 use super::chunk_compression::FileEncoding;

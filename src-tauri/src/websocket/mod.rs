@@ -30,7 +30,6 @@ pub struct WebSocketState {
 }
 
 impl WebSocketState {
-    /// Stops the reader task and drops the connection.
     async fn close(&self) {
         if let Some(reader) = self.reader.lock().await.take() {
             reader.abort();
@@ -38,7 +37,6 @@ impl WebSocketState {
         *self.writer.lock().await = None;
     }
 
-    /// Sends one frame to the sync server, or fails when not connected.
     pub(crate) async fn send_frame(&self, frame: String) -> Result<(), String> {
         use futures_util::SinkExt;
         let mut writer = self.writer.lock().await;
@@ -49,7 +47,6 @@ impl WebSocketState {
             .map_err(|error| error.to_string())
     }
 
-    /// Whether sync is connected right now.
     pub async fn is_connected(&self) -> bool {
         self.writer.lock().await.is_some()
     }

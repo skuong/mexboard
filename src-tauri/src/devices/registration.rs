@@ -2,7 +2,6 @@ use serde_json::{json, Value};
 
 use crate::sync_encryption::state::{AccountEncryption, SyncEncryptionState};
 
-/// Which sync key this computer holds, as reported to the server.
 #[derive(Debug, PartialEq)]
 enum HeldSyncKey {
     /// The account's encryption isn't known yet, so the key may not be loaded.

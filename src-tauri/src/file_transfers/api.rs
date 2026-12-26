@@ -31,7 +31,6 @@ struct RefusalBody {
     reason: Option<String>,
 }
 
-/// Who is asking: the signed-in session, and which device this computer is.
 #[derive(Clone)]
 pub struct FileTransferApi {
     pub server: SyncServer,

@@ -1,5 +1,3 @@
-//! Calls that upload and download deck versions, and change who has a deck.
-
 use reqwest::Method;
 use serde_json::Value;
 
@@ -82,7 +80,6 @@ impl SharedDecksApi<'_> {
         Self::json(with_json(self.request(Method::PUT, &path), &body)).await
     }
 
-    /// Saves the deck key sealed to the owner's own sharing key.
     pub async fn save_own_sealed_key(
         &self,
         deck_id: &str,

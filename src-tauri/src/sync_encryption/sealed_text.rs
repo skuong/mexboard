@@ -10,7 +10,6 @@ use super::{base64url, SyncEncryptionError, SyncKey};
 pub(super) const NONCE_LENGTH: usize = 24;
 const TAG_LENGTH: usize = 16;
 
-/// Seals text for one purpose, such as "clip" or "relay".
 pub fn seal_text(key: &SyncKey, purpose: &str, text: &str) -> String {
     let mut nonce = [0u8; NONCE_LENGTH];
     OsRng.fill_bytes(&mut nonce);

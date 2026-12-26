@@ -1,5 +1,3 @@
-//! The system's folder picker, shown over the main window.
-
 use std::path::PathBuf;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_dialog::DialogExt;
@@ -7,7 +5,7 @@ use tokio::sync::oneshot;
 
 use crate::window::KeepShowingForDialog;
 
-/// Asks the user for a folder, opening in `start_in`. `None` if they cancel.
+/// Opens in `start_in`. `None` if the user cancels.
 pub async fn pick_folder(app: &AppHandle, start_in: Option<PathBuf>) -> Option<PathBuf> {
     let main_window = app.get_webview_window("main");
     // The picker takes focus, which would otherwise hide the window behind it.

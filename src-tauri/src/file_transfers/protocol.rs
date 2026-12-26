@@ -3,7 +3,6 @@
 
 use serde::{Deserialize, Serialize};
 
-/// What the server knows about one file of a transfer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SealedFileSize {
@@ -27,7 +26,6 @@ pub struct FileOffer {
     pub expires_at: i64,
 }
 
-/// How a device finished with an offer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, specta::Type)]
 #[serde(rename_all = "kebab-case")]
 pub enum FileOfferOutcome {

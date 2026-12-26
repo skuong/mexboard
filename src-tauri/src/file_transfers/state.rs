@@ -68,7 +68,7 @@ impl FileTransfersState {
         lock(&self.outgoing).insert(0, entry);
     }
 
-    /// Adds an offer unless it's already listed. Returns whether it was added.
+    /// Returns false when it's already listed.
     pub fn add_incoming(&self, entry: IncomingEntry) -> bool {
         let mut incoming = lock(&self.incoming);
         if incoming.iter().any(|known| known.view.id == entry.view.id) {
@@ -78,7 +78,6 @@ impl FileTransfersState {
         true
     }
 
-    /// Changes an outgoing transfer, returning what `change` returns.
     pub fn update_outgoing<R>(
         &self,
         id: &str,
@@ -107,7 +106,6 @@ impl FileTransfersState {
         });
     }
 
-    /// Takes a finished transfer off the list, in either direction.
     pub fn remove(&self, id: &str) {
         lock(&self.outgoing).retain(|entry| entry.view.id != id);
         lock(&self.incoming).retain(|entry| entry.view.id != id);

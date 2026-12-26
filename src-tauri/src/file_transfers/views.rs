@@ -4,7 +4,7 @@ use serde::Serialize;
 
 use super::protocol::FileOfferOutcome;
 
-/// One file of a transfer. Sizes are in bytes.
+/// Sizes are in bytes.
 #[derive(Clone, Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct TransferFile {
@@ -41,7 +41,6 @@ pub struct Delivery {
     pub outcome: FileOfferOutcome,
 }
 
-/// Files this computer is sending.
 #[derive(Clone, Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct OutgoingTransfer {
@@ -59,7 +58,6 @@ pub struct OutgoingTransfer {
     pub started_at: f64,
 }
 
-/// Files another device sent to this computer.
 #[derive(Clone, Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct IncomingTransfer {

@@ -1,5 +1,3 @@
-//! Commands the publish dialog uses to remember which public deck a drawing is.
-
 use serde::Serialize;
 use tauri::{command, AppHandle};
 
@@ -9,7 +7,6 @@ use super::local_publications::{
 use crate::shared_decks::local_shares::content_hash;
 use crate::window::commands::drawings::{drawings_dir, safe_file_name};
 
-/// A drawing's public deck, and whether the drawing changed since it was published.
 #[derive(Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct DrawingPublication {

@@ -10,7 +10,6 @@ use crate::sync_encryption::{base64url, SyncEncryptionError};
 const NONCE_LENGTH: usize = 24;
 const TAG_LENGTH: usize = 16;
 
-/// Where a chunk sits in a deck version.
 #[derive(Clone, Copy, Debug)]
 pub struct ChunkPosition<'a> {
     pub deck_id: &'a str,
@@ -31,7 +30,7 @@ impl ChunkPosition<'_> {
     }
 }
 
-/// Seals one chunk as `nonce + ciphertext + tag`.
+/// Returns `nonce + ciphertext + tag`.
 pub fn seal_chunk(key: &DeckKey, position: ChunkPosition, plaintext: &[u8]) -> Vec<u8> {
     seal_bytes(key, &position.associated_data(), plaintext)
 }

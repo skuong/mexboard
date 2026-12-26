@@ -3,13 +3,12 @@
 
 use super::chunk_compression::FileEncoding;
 
-/// How much of a file goes in one sealed chunk, before sealing.
+/// Before sealing.
 pub const FILE_CHUNK_SIZE: u64 = 4 * 1024 * 1024;
 
 /// Each sealed chunk adds a 24-byte nonce and a 16-byte tag.
 pub const SEALED_CHUNK_OVERHEAD: u64 = 24 + 16;
 
-/// The largest file that can be sent: 250 MB.
 pub const MAX_FILE_SIZE: u64 = 250 * 1000 * 1000;
 
 pub const MAX_FILES_PER_TRANSFER: usize = 20;

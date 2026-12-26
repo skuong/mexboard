@@ -1,5 +1,3 @@
-//! Where Mexboard saves what it downloads, and the setting that picks it.
-
 pub mod commands;
 mod download_folder;
 mod folder_picker;

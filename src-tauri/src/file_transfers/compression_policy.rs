@@ -32,8 +32,6 @@ pub fn choose_encoding(path: &Path, size: u64) -> Option<FileEncoding> {
     (size >= MIN_COMPRESSED_FILE_SIZE && !is_already_compressed).then_some(FileEncoding::Zstd)
 }
 
-/// Encodes one file's chunks in order. The first chunk decides whether the
-/// rest are worth trying to compress.
 pub struct ChunkEncoder {
     encoding: Option<FileEncoding>,
     keeps_compressing: bool,

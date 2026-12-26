@@ -43,7 +43,6 @@ impl DeckKey {
         seal_to_public_key(public_key, &purpose(&associated_data), &self.0)
     }
 
-    /// Opens a deck key sealed to our sharing key for this deck.
     pub fn open(
         pair: &SharingKeyPair,
         deck_id: &str,

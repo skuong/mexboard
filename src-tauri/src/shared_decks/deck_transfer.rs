@@ -45,7 +45,6 @@ pub async fn upload_version(
     Ok(version)
 }
 
-/// Downloads and opens the deck's current version.
 pub async fn download_version(
     api: &SharedDecksApi<'_>,
     deck: &DeckSummary,
