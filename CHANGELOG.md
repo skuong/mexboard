@@ -1,3 +1,19 @@
+# [1.44.0-beta.3](https://github.com/skuong/mexboard/compare/v1.44.0-beta.2...v1.44.0-beta.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* **log:** keep a log in released builds ([1b4f772](https://github.com/skuong/mexboard/commit/1b4f7723753d197a529d4905597a39383b424761))
+* **mxb:** find the app when mxb is a link ([d1b12bb](https://github.com/skuong/mexboard/commit/d1b12bb1a892f54d997a4cc41a4f7d27e1b5cdaa))
+* **mxb:** keep Mexboard open when the script that started it stops ([f74daef](https://github.com/skuong/mexboard/commit/f74daef2b8139482c94c878b029e568fea05036e))
+* **mxb:** show the release mxb came from ([6ed2c2b](https://github.com/skuong/mexboard/commit/6ed2c2b56719cb1835555a4f10403c3c66854daf))
+
+
+### Features
+
+* **file-transfers:** take files straight from the phone on the same network ([4aa059f](https://github.com/skuong/mexboard/commit/4aa059f8c85903d1ad1ca36adaf75aa0c6ac7898))
+* **settings:** choose whether files come directly ([1498a7d](https://github.com/skuong/mexboard/commit/1498a7d182c4a201b9898f2d3b031a33e454f63e))
+
 # [1.44.0-beta.2](https://github.com/skuong/mexboard/compare/v1.44.0-beta.1...v1.44.0-beta.2) (2026-12-26)
 
 
