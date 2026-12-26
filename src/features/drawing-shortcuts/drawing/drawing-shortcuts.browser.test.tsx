@@ -131,8 +131,7 @@ describe('typing in the Draw window with the left-hand keys', () => {
 		await press(slidesPanelToggle());
 		await press(slideRail().getByRole('button', { name: 'New slide' }));
 		await keyboard('d');
-		await press(page.getByRole('tab', { name: 'Notes' }));
-		const notes = page.elementLocator(document.querySelector('[contenteditable=true]') as Element);
+		const notes = page.getByRole('textbox', { name: /^Notes for/ });
 		await userEvent.click(notes);
 		await keyboard('sad zebra ex');
 		await expect.element(notes).toHaveTextContent('sad zebra ex');

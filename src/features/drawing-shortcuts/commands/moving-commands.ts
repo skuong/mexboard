@@ -50,7 +50,7 @@ const slides = commandGroup('drawing', 'Slides', {
 		leftHand: 'Space+[KeyA]',
 	},
 	animatePanel: {
-		label: 'Animate and Notes panel',
+		label: 'Animations and notes panel',
 		keyLabel: 'Panel',
 		standard: null,
 		leftHand: 'Space+[KeyQ]',

@@ -33,7 +33,7 @@ export function SlideBar() {
 		>
 			<TransitionPicker slide={slide} />
 			<Separator />
-			<BarButton onClick={() => openPresentationPanel('animate', slide.frameId)}>
+			<BarButton onClick={() => openPresentationPanel('animations', slide.frameId)}>
 				<MousePointerClick className="size-3.5" />
 				{clicks === 0 ? 'No clicks' : clicks === 1 ? '1 click' : `${clicks} clicks`}
 			</BarButton>
