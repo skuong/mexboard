@@ -11,6 +11,7 @@ pub mod drawing_changes;
 pub mod drawing_rename;
 pub mod drawing_render;
 pub mod drawing_view;
+pub mod saving;
 pub mod settings;
 
 use serde::de::DeserializeOwned;

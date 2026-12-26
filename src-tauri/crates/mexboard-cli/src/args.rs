@@ -5,6 +5,7 @@ use crate::commands::agent::AgentCommand;
 use crate::commands::clip::ClipCommand;
 use crate::commands::drawing::{DrawingCommand, PresentArgs};
 use crate::commands::mcp_install::InstallArgs;
+use crate::commands::saving::PauseArgs;
 use crate::commands::settings::SettingsCommand;
 use crate::commands::slides::SlidesCommand;
 #[cfg(windows)]
@@ -87,6 +88,12 @@ pub enum Command {
     Show,
     /// Paste the next older clip into the focused app
     PasteNext,
+    /// Stop saving new copies until `mxb resume`, or for --minutes
+    Pause(PauseArgs),
+    /// Save new copies again after `mxb pause`
+    Resume,
+    /// Leave the next copy out of the history, such as a password
+    SkipNext,
     /// Let AI agents use Mexboard: runs the MCP server on stdin and stdout
     Mcp(McpArgs),
     /// Help for AI agents

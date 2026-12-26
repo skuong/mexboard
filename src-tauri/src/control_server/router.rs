@@ -7,6 +7,7 @@ use mexboard_protocol::methods::clip_actions::{
     AddClip, ClearClips, CopyClip, DeleteClip, PasteClip, SetFavorite,
 };
 use mexboard_protocol::methods::doctor::RunDoctor;
+use mexboard_protocol::methods::saving::ChangeSaving;
 use mexboard_protocol::methods::settings::{GetSetting, ListSettings, ResetSetting, SetSetting};
 use mexboard_protocol::{ErrorCode, Method, ResponseError};
 use serde_json::Value;
@@ -27,6 +28,10 @@ pub async fn dispatch(
         Status::NAME => reply::<Status>(status::status(app).await?),
         ShowWindow::NAME => reply::<ShowWindow>(app_actions::show_window(app)),
         PasteNext::NAME => reply::<PasteNext>(app_actions::paste_next(app)),
+        ChangeSaving::NAME => reply::<ChangeSaving>(app_actions::change_saving(
+            app,
+            parse::<ChangeSaving>(params)?,
+        )),
         ListClips::NAME => reply::<ListClips>(clip_read::list(app, parse::<ListClips>(params)?)?),
         GetClip::NAME => reply::<GetClip>(clip_read::get(app, caller, parse::<GetClip>(params)?)?),
         AddClip::NAME => reply::<AddClip>(clip_write::add(app, parse::<AddClip>(params)?).await?),

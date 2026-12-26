@@ -1,11 +1,10 @@
 mod change_saving;
 mod record_contents;
 mod saved_pause;
-mod saving_status;
 
 pub use change_saving::{change_saving, restore_saved_pause};
+pub use mexboard_protocol::methods::saving::{SavingChange, SavingStatus};
 pub use record_contents::record_and_share_text;
-pub use saving_status::{SavingChange, SavingStatus};
 
 use crate::clipboard::change_signal::ClipboardChangeSignal;
 use change_saving::set_status;

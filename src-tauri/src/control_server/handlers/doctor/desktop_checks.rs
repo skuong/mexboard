@@ -46,7 +46,7 @@ pub fn saving_new_copies(app: &AppHandle) -> Check {
             CheckStatus::Warn,
             "The history is paused.",
         )
-        .with_fix("Run `mxb settings set clipboard.monitoring true`.")
+        .with_fix("Run `mxb resume`.")
     }
 }
 

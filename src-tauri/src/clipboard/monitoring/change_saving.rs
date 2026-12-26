@@ -1,5 +1,4 @@
-use super::saving_status::{SavingChange, SavingStatus};
-use super::{saved_pause, MonitorState};
+use super::{saved_pause, MonitorState, SavingChange, SavingStatus};
 use tauri::{AppHandle, Emitter, Manager, Runtime};
 
 /// Sent to every window with the new `SavingStatus`.
