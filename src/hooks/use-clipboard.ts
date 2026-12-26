@@ -1,10 +1,10 @@
 import { useCallback } from 'react';
 import { commands } from '@/bindings';
+import { runCommand } from '@/lib/run-command';
 
 export const useClipboard = () => {
 	const writeTextToSystemClipboard = useCallback(async (text: string) => {
-		const result = await commands.writeClipboard(text);
-		if (result.status === 'error') throw result.error;
+		await runCommand(commands.writeClipboard(text));
 	}, []);
 
 	return { writeTextToSystemClipboard };
