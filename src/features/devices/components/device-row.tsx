@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import type { SyncKeyState, UserDevice } from '@/features/devices/lib/fetch-user-devices';
 import { formatLastSeen } from '@/features/devices/lib/format-last-seen';
 import { PLATFORM_ICON } from '@/features/devices/lib/platform-icon';
@@ -12,7 +13,12 @@ const KEY_STATE_LABEL: Record<SyncKeyState, string | null> = {
 	unknown: null,
 };
 
-export function DeviceRow({ device }: { device: UserDevice & { isThisDevice: boolean } }) {
+type DeviceRowProps = {
+	device: UserDevice & { isThisDevice: boolean };
+	onRemove: () => void;
+};
+
+export function DeviceRow({ device, onRemove }: DeviceRowProps) {
 	const isEncryptionOn = useSyncEncryptionStore((state) => state.status.state === 'on');
 	const connection = device.isConnected ? 'Connected' : formatLastSeen(device.lastSeenAt);
 	const keyState = isEncryptionOn ? KEY_STATE_LABEL[device.syncKeyState] : null;
@@ -23,7 +29,19 @@ export function DeviceRow({ device }: { device: UserDevice & { isThisDevice: boo
 			label={device.name}
 			description={keyState ? `${connection} · ${keyState}` : connection}
 		>
-			{device.isThisDevice && <Badge variant="secondary">This computer</Badge>}
+			{device.isThisDevice ? (
+				<Badge variant="secondary">This computer</Badge>
+			) : (
+				<Button
+					variant="outline"
+					size="sm"
+					className="cursor-pointer"
+					aria-label={`Remove ${device.name}`}
+					onClick={onRemove}
+				>
+					Remove
+				</Button>
+			)}
 		</SettingsRow>
 	);
 }

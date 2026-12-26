@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
 	Dialog,
@@ -18,6 +18,8 @@ type ConfirmDialogProps = {
 	confirmLabel: string;
 	/** Runs the change. A thrown error is shown in the dialog, which stays open. */
 	onConfirm: () => Promise<void>;
+	/** Choices that go with the change, shown under the description. */
+	children?: ReactNode;
 };
 
 /** Asks before a change that can't be undone, such as resetting the key or clearing history. */
@@ -28,6 +30,7 @@ export function ConfirmDialog({
 	description,
 	confirmLabel,
 	onConfirm,
+	children,
 }: ConfirmDialogProps) {
 	const [isWorking, setIsWorking] = useState(false);
 	const [problem, setProblem] = useState<string | null>(null);
@@ -52,6 +55,7 @@ export function ConfirmDialog({
 					<DialogTitle>{title}</DialogTitle>
 					<DialogDescription>{description}</DialogDescription>
 				</DialogHeader>
+				{children}
 				{problem && <p className="text-sm text-destructive">{problem}</p>}
 				<DialogFooter>
 					<Button variant="outline" onClick={onClose}>
