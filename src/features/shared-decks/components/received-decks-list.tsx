@@ -1,4 +1,5 @@
 import { Lock, Users } from 'lucide-react';
+import { ListMessage } from '@/components/list-message';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 import { useReceivedDecks } from '../hooks/use-received-decks';
 import { ReceivedDeckCard } from './received-deck-card';
@@ -35,15 +36,5 @@ export function ReceivedDecksList() {
 				allowed.
 			</p>
 		</>
-	);
-}
-
-function ListMessage({ children, tone }: { children: React.ReactNode; tone?: 'error' }) {
-	return (
-		<div
-			className={`py-8 text-center text-sm ${tone === 'error' ? 'text-destructive' : 'text-muted-foreground'}`}
-		>
-			{children}
-		</div>
 	);
 }
