@@ -44,6 +44,9 @@ jobs:
         # The extra config bundles the mxb command line beside the app.
         run: pnpm tauri build --config src-tauri/tauri.bundle-mxb.conf.json --bundles app dmg
 
+      - name: Check mxb in each installer
+        run: node scripts/check-bundled-mxb.js "${{ inputs.version }}"
+
       # The updater installs the signed .app.tar.gz, not the dmg. Tauri names it
       # without version or arch, so give it the dmg's name to keep release
       # assets unique and let the manifest script read the arch from it.
