@@ -32,8 +32,13 @@ impl Default for WindowStates {
 }
 
 impl WindowStates {
-    pub(super) fn set_main_ready(&self) {
-        self.0.send_modify(|state| state.main_ready = true);
+    pub(super) fn set_main_ready(&self, is_ready: bool) {
+        self.0.send_modify(|state| state.main_ready = is_ready);
+    }
+
+    #[cfg(test)]
+    pub(super) fn is_main_ready(&self) -> bool {
+        self.0.borrow().main_ready
     }
 
     pub(super) fn set_open_drawing(&self, file_name: Option<String>) {
