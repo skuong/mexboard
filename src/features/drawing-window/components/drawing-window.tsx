@@ -5,6 +5,7 @@ import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { useTheme } from 'next-themes';
 import { useCallback, useState } from 'react';
 import { useOpenDrawingSession } from '@/features/agent-drawing/hooks/use-open-drawing-session';
+import { keepImageColorsOnCanvas } from '@/features/drawing-image-colors/lib/keep-image-colors-on-canvas';
 import { useDrawingLibrary } from '@/features/drawing-library/hooks/use-drawing-library';
 import { LIBRARY_RETURN_URL } from '@/features/drawing-library/lib/library-links';
 import { useImagePasteFromSystemClipboard } from '@/features/drawing-paste/hooks/use-image-paste-from-system-clipboard';
@@ -41,6 +42,8 @@ import { MexboardMainMenu } from './mexboard-main-menu';
 import { NameDrawingDialog } from './name-drawing-dialog';
 import { SaveBeforeLeavingDialog } from './save-before-leaving-dialog';
 import { StartCardLayer } from './start-card-layer';
+
+keepImageColorsOnCanvas();
 
 // Defined once so Excalidraw doesn't redraw its toolbar on every render.
 const renderPresentationTopRight = () => <PresentationTopRight />;
