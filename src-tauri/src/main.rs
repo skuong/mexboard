@@ -15,6 +15,8 @@ mod downloads;
 mod drawing_jobs;
 mod file_manager_menus;
 mod file_transfers;
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+mod freed_memory;
 mod icons;
 mod keyring;
 mod klipy;
@@ -47,6 +49,9 @@ use websocket::WebSocketState;
 fn main() {
     #[cfg(target_os = "linux")]
     cli::activation_token::pass_on_as_argument();
+
+    #[cfg(all(target_os = "linux", target_env = "gnu"))]
+    freed_memory::give_large_blocks_back_when_freed();
 
     dotenvy::from_path(".env").ok();
 
