@@ -45,6 +45,8 @@ pub enum ServerMessage {
         from_device_id: String,
         payload: String,
     },
+    /// Something changed in the decks this account shares or was given.
+    SharedDecksChanged,
 }
 
 pub fn clip_frame(content: &str, encrypted: bool) -> String {
