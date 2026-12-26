@@ -25,7 +25,6 @@ pub fn handle_cli_args(app: &AppHandle, args: Option<Vec<String>>, cwd: &Path) {
         log::info!("Skipping CLI parsing for deep link args");
         return;
     }
-    log::info!("CLI args: {args:?}");
     let is_first_launch = args.is_none();
 
     let arguments = match args {
@@ -35,8 +34,9 @@ pub fn handle_cli_args(app: &AppHandle, args: Option<Vec<String>>, cwd: &Path) {
 
     let matches = match arguments {
         Ok(matches) => matches,
-        Err(error) => {
-            log::error!("Failed to parse CLI matches: {error:?}");
+        Err(tauri_plugin_cli::Error::ParseCli(error)) => {
+            let reason_without_arguments = error.kind();
+            log::error!("Couldn't read the command: {reason_without_arguments:?}");
             return;
         }
     };
@@ -44,6 +44,7 @@ pub fn handle_cli_args(app: &AppHandle, args: Option<Vec<String>>, cwd: &Path) {
     let Some(subcommand) = matches.subcommand.as_deref() else {
         return;
     };
+    log::info!("Running `mexboard {}`", subcommand.name);
     let is_shortcut_press = counts_as_shortcut_press(subcommand, is_first_launch);
     match subcommand.name.as_str() {
         "show" => {
