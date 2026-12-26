@@ -9,7 +9,6 @@ import { AudienceView } from './audience-view';
 import { PresentationStatus } from './presentation-status';
 import { PresenterView } from './presenter-view';
 
-/** A presentation window: the room's full-screen view, or the presenter's. */
 export function PresentationScreen({ role }: { role: PresentationRole }) {
 	usePresentationScene();
 	useSessionSync();

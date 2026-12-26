@@ -10,7 +10,7 @@ import { usePresentationSessionStore } from '../../../stores/presentation-sessio
 import { presentationActions } from '../../lib/presentation-actions';
 import { usePresenterToolStore } from '../../stores/presenter-tool-store';
 
-/** Every slide at once, for the presenter to jump to any of them. The room keeps its slide until one is picked. */
+/** The room keeps its slide until the presenter picks one. */
 export function SlideOverview({ show }: { show: PreparedShow }) {
 	const setOverviewOpen = usePresenterToolStore((state) => state.setOverviewOpen);
 	const close = () => setOverviewOpen(false);

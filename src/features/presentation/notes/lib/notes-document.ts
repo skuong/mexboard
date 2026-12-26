@@ -22,7 +22,6 @@ export function readNotesDocument(settings: StoredNotes): JSONContent {
 	return plainTextToNotes(notes);
 }
 
-/** The settings to save for edited notes: the document and its plain text. */
 export function notesSettings(doc: JSONContent): StoredNotes {
 	return { notes: notesPlainText(doc), richNotes: doc };
 }

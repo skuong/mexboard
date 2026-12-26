@@ -16,7 +16,6 @@ type PresenterEndProps = {
 	rehearsalTimings: RehearsalTimings | null;
 };
 
-/** After the last click: the room sees a quiet end screen, and the presenter sees how it went. */
 export function PresenterEnd({ show, rehearsalTimings }: PresenterEndProps) {
 	const timer = usePresentationSessionStore((state) => state.shared.timer);
 	const targetMinutes = usePresenterTargetStore((state) => state.targetMinutes);

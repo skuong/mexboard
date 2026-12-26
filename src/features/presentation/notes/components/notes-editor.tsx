@@ -12,12 +12,10 @@ type NotesEditorProps = {
 	/** The notes when the editor opens; later changes to it are not picked up. */
 	initialContent: JSONContent;
 	placeholder: string;
-	/** Labels the editable area, such as "Notes for Intro". */
 	label: string;
 	onChange: (doc: JSONContent) => void;
 };
 
-/** A card to write speaker notes in, with the formatting buttons along its bottom. */
 export function NotesEditor({ initialContent, placeholder, label, onChange }: NotesEditorProps) {
 	const areaRef = useRef<HTMLDivElement>(null);
 	useKeysStayInEditor(areaRef);

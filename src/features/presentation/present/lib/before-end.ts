@@ -1,13 +1,8 @@
-/** The longest the windows wait for these tasks before closing anyway. */
 const WAIT_LIMIT_MS = 1000;
 
 const tasks = new Set<() => Promise<unknown>>();
 
-/**
- * Adds a task to run before this window closes at the end of the
- * presentation, such as telling the phone remote. Returns a function that
- * takes it away again.
- */
+/** For work such as telling the phone remote. Returns a function that takes the task away again. */
 export function beforePresentationEnds(task: () => Promise<unknown>) {
 	tasks.add(task);
 	return () => {

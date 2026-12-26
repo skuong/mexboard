@@ -15,7 +15,6 @@ import { SlideOverview } from './presenter/slide-overview';
 import { PresenterNotes } from './presenter-notes';
 import { SlideStrip } from './slide-strip';
 
-/** What only the presenter sees: the slide, what comes next, notes, the time and the tools. */
 export function PresenterView({ show }: { show: PreparedShow }) {
 	const { position, ended } = usePresentationSessionStore((state) => state.shared);
 	const overviewOpen = usePresenterToolStore((state) => state.overviewOpen);

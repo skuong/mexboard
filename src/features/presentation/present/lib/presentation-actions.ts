@@ -32,15 +32,12 @@ export const presentationActions = {
 	previous: () => changeShared((shared) => movedBack(shared, slides())),
 	goToSlide: (slideIndex: number) =>
 		changeShared((shared) => movedToSlide(shared, slides(), slideIndex)),
-	/** Starts the deck again from its first slide, with the timer back at zero. */
 	restart: () =>
 		changeShared((shared) => ({
 			...movedToSlide(shared, slides(), 0),
 			timer: resetTimer(shared.timer, Date.now()),
 		})),
-	/** Draws over the current slide for everyone, or clears the drawing with an empty list. */
 	setInk: (ink: InkStroke[]) => changeShared((shared) => ({ ...shared, ink })),
-	/** Zooms everyone's view into part of the slide, or back out with null. */
 	setZoom: (zoom: SceneRect | null) => changeShared((shared) => ({ ...shared, zoom })),
 	toggleBlackout: () => changeShared((shared) => ({ ...shared, blackout: !shared.blackout })),
 	toggleLaser: () => changeShared((shared) => ({ ...shared, laserOn: !shared.laserOn })),
@@ -61,7 +58,6 @@ export const presentationActions = {
 	/** Sends this window's state to the others, such as to a window that just opened. */
 	shareState: () => changeShared((shared) => shared),
 	openPresenter: () => void openPresenterWindow(),
-	/** Closes every presentation window and returns to the drawing. */
 	end: async () => {
 		await emit(PresentationEvent.end);
 		await runBeforeEndTasks();

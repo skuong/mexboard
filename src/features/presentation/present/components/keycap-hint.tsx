@@ -1,6 +1,5 @@
 import { useKeyLabels } from '@/features/drawing-shortcuts/settings/use-key-labels';
 
-/** The keys that work in the room's window, shown as keycaps for the first few seconds. */
 export function KeycapHint({ shown }: { shown: boolean }) {
 	const { keyLabel } = useKeyLabels();
 	const hints = [

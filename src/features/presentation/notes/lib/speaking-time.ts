@@ -1,4 +1,3 @@
-/** A comfortable pace for a talk, in words a minute. */
 const WORDS_PER_MINUTE = 150;
 
 const wordSegmenter = new Intl.Segmenter(undefined, { granularity: 'word' });
@@ -10,7 +9,6 @@ export function countWords(text: string): number {
 	return count;
 }
 
-/** How long the notes take to say, such as "about 15 s" or "about 2 min". */
 export function speakingTimeLabel(words: number): string {
 	const seconds = Math.max(1, Math.round((words / WORDS_PER_MINUTE) * 60));
 	if (seconds < 60) return `about ${seconds} s`;

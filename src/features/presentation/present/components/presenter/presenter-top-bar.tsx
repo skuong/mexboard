@@ -5,7 +5,6 @@ import { PresenterClock } from './presenter-clock';
 import { PresenterTools } from './presenter-tools';
 import { ReadyLight } from './ready-light';
 
-/** Where the talk is, whether the next click is ready, the time, and the tools. */
 export function PresenterTopBar({ show }: { show: PreparedShow }) {
 	const { position, ended } = usePresentationSessionStore((state) => state.shared);
 	const ready = useReadyLight(show.slides);

@@ -37,7 +37,6 @@ export type PresentationSnapshot = {
 
 export type SceneRequest = { from: string };
 
-/** What every presentation window shows in step. */
 export type SharedPresentationState = {
 	position: DeckPosition;
 	blackout: boolean;
@@ -51,7 +50,6 @@ export type SharedPresentationState = {
 	ended: boolean;
 };
 
-/** One line drawn with the pen, as points in scene coordinates. */
 export type InkStroke = { points: [number, number][] };
 
 export type StateMessage = { from: string; state: SharedPresentationState };

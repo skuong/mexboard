@@ -8,7 +8,6 @@ import { KeycapHint } from './keycap-hint';
 
 const HINT_MS = 3500;
 
-/** What the room sees: the slide, full screen. A click moves on, a right click goes back. */
 export function AudienceView({ show }: { show: PreparedShow }) {
 	const position = usePresentationSessionStore((state) => state.shared.position);
 	const blackout = usePresentationSessionStore((state) => state.shared.blackout);

@@ -12,7 +12,6 @@ import {
 
 const ANSWER_TIMEOUT_MS = 5000;
 
-/** Asks the drawing window for the drawing and draws it for the stage. */
 export function usePresentationScene() {
 	useEffect(() => {
 		const appWindow = getCurrentWindow();
