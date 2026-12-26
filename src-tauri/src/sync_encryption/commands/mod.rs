@@ -1,5 +1,3 @@
-//! Tauri commands for end-to-end encryption, called by the settings screens.
-
 pub mod answer_key_requests;
 pub mod ask_for_sync_key;
 pub mod check_sync_key_request;

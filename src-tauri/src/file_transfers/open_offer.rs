@@ -1,5 +1,3 @@
-//! Turns an offer from the server into a transfer this computer can download.
-
 use std::sync::{atomic::AtomicBool, Arc};
 
 use super::limits::{count_chunks, largest_sealed_size_of, sealed_size_of};

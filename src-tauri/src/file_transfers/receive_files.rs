@@ -1,5 +1,3 @@
-//! Downloads an offered transfer into the received files folder.
-
 use std::sync::atomic::Ordering;
 use tauri::{AppHandle, Manager};
 

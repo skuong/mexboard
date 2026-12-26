@@ -2,13 +2,11 @@ use serde::Serialize;
 
 use super::state::{AccountEncryption, SyncEncryptionState};
 
-/// What the app shows about encryption.
 #[derive(Clone, Debug, Serialize, specta::Type, PartialEq, Eq)]
 #[serde(tag = "state", rename_all = "kebab-case")]
 pub enum SyncEncryptionStatus {
     /// Not known yet: the app hasn't reached the server.
     Unknown,
-    /// The user turned encryption off on this device.
     Off,
     /// The server says encryption is off, but not because of a choice made
     /// on this device. Nothing is sent until the user turns it off here too.
@@ -19,7 +17,6 @@ pub enum SyncEncryptionStatus {
         #[serde(rename = "securityCode")]
         security_code: String,
     },
-    /// The account is encrypted but this device has no key yet.
     NeedsApproval,
     /// Another device approved this one. Its key is used once the user checks
     /// that `securityCode` matches a device that already had the key.

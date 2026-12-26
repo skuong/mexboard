@@ -7,7 +7,6 @@ use crate::sync_encryption::pairing_code::pairing_code;
 use crate::sync_encryption::server_api::SyncServer;
 use crate::sync_encryption::state::{PendingKeyRequest, SyncEncryptionState};
 
-/// What this device shows while it waits for another device to approve it.
 #[derive(Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct WaitingForApproval {

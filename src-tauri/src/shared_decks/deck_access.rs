@@ -1,5 +1,3 @@
-//! Opening the deck key and title of a deck this account is a member of.
-
 use super::api_types::DeckSummary;
 use super::deck_cipher::open_title;
 use super::deck_key::DeckKey;

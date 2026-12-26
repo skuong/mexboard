@@ -19,7 +19,6 @@ pub async fn send_text_via_websocket(
     state.send_frame(frame).await
 }
 
-/// The frame to send for a clip, or why nothing can be sent yet.
 fn outgoing_frame(encryption: &SyncEncryptionState, message: &str) -> Result<String, String> {
     if let Some(key) = encryption.usable_key() {
         let sealed = seal_clip(&key, message).map_err(|error| error.to_string())?;

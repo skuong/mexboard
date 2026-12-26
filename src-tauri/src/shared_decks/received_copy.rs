@@ -1,5 +1,3 @@
-//! Saving a shared deck as a new drawing of this account's own.
-
 use tauri::AppHandle;
 
 use crate::window::commands::drawings::{drawings_dir, safe_file_name, write_atomically};
@@ -21,7 +19,6 @@ pub fn save_as_new_drawing(app: &AppHandle, title: &str, content: &str) -> Resul
     Ok(file_name)
 }
 
-/// The title without characters a file name can't hold.
 fn safe_title(title: &str) -> String {
     let cleaned: String = title
         .chars()

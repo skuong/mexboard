@@ -1,5 +1,3 @@
-//! Starting to share a drawing that wasn't shared before.
-
 use tauri::AppHandle;
 
 use super::deck_key::DeckKey;

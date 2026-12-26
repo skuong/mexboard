@@ -27,7 +27,7 @@ pub fn download_folder(app: AppHandle) -> Result<DownloadFolder, String> {
     describe(&app)
 }
 
-/// Opens the folder picker and saves the pick. `None` if the user cancels.
+/// `None` if the user cancels.
 #[command]
 #[specta::specta]
 pub async fn choose_download_folder(app: AppHandle) -> Result<Option<DownloadFolder>, String> {
@@ -39,7 +39,6 @@ pub async fn choose_download_folder(app: AppHandle) -> Result<Option<DownloadFol
     describe(&app).map(Some)
 }
 
-/// Goes back to saving in the Downloads folder.
 #[command]
 #[specta::specta]
 pub fn reset_download_folder(app: AppHandle) -> Result<DownloadFolder, String> {

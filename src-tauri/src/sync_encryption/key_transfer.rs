@@ -14,7 +14,6 @@ const TRANSFER_KEY_INFO: &[u8] = b"mexboard/v1/key-transfer";
 const ASSOCIATED_DATA: &[u8] = b"mexboard/v1/key-transfer";
 const NONCE_LENGTH: usize = 24;
 
-/// The private half a new device keeps while it waits for approval.
 pub struct KeyRequestSecret {
     decapsulation_key: DecapsulationKey,
 }
@@ -32,12 +31,11 @@ impl KeyRequestSecret {
         }
     }
 
-    /// The public key to send in the key request, in base64url.
+    /// In base64url.
     pub fn public_key(&self) -> String {
         base64url::encode(&self.decapsulation_key.encapsulation_key().to_bytes())
     }
 
-    /// Opens the sealed key an approving device sent.
     pub fn open_sealed_key(&self, sealed_key: &str) -> Result<SyncKey, SyncEncryptionError> {
         let body = base64url::decode(
             sealed_key

@@ -1,5 +1,3 @@
-//! Tauri commands for sending and receiving files, called by the window.
-
 use std::sync::atomic::Ordering;
 use tauri::{command, AppHandle, Manager};
 
@@ -105,7 +103,6 @@ pub async fn cancel_file_transfer(app: AppHandle, id: String) -> Result<(), Stri
     Ok(())
 }
 
-/// Takes a finished transfer off the list. Saved files stay where they are.
 #[command]
 #[specta::specta]
 pub fn dismiss_file_transfer(app: AppHandle, id: String) {

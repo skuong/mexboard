@@ -16,7 +16,6 @@ pub struct SealedChunk {
     pub plaintext_length: u64,
 }
 
-/// Reads one file of a transfer and seals its chunks in order.
 pub struct FileSealer {
     transfer_id: String,
     file_index: usize,

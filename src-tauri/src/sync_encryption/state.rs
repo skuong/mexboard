@@ -15,7 +15,6 @@ pub enum AccountEncryption {
     },
 }
 
-/// This device's encryption state, shared as Tauri state.
 #[derive(Default)]
 pub struct SyncEncryptionState {
     local_key: Mutex<Option<SyncKey>>,
@@ -23,7 +22,6 @@ pub struct SyncEncryptionState {
     pending_request: Mutex<Option<PendingKeyRequest>>,
     /// A key another device sent, kept until the user checks its code.
     unconfirmed_key: Mutex<Option<SyncKey>>,
-    /// True once the user turned encryption off on this device.
     turned_off_here: Mutex<bool>,
 }
 

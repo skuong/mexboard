@@ -27,7 +27,6 @@ impl SyncKey {
         Self(bytes)
     }
 
-    /// Reads the form kept in the keyring.
     pub fn from_base64url(text: &str) -> Result<Self, SyncEncryptionError> {
         let bytes: [u8; SYNC_KEY_LENGTH] = base64url::decode(text)?
             .try_into()
@@ -50,7 +49,6 @@ impl SyncKey {
         base64url::encode(&id)
     }
 
-    /// The XChaCha20-Poly1305 key that seals clips.
     pub fn clip_cipher_key(&self) -> [u8; 32] {
         let mut key = [0u8; 32];
         self.derive(CLIP_KEY_INFO, &mut key);

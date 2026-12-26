@@ -1,5 +1,3 @@
-//! Commands that change who has a shared drawing, and how.
-
 use tauri::{command, AppHandle};
 
 use super::api_types::{DeckMember, MemberChange, ShareRole};
@@ -13,7 +11,6 @@ use super::sharing_context::SharingContext;
 use super::views::DrawingShare;
 use crate::sync_encryption::server_api::SyncServer;
 
-/// Changes one person between Can view and Can copy.
 #[command]
 #[specta::specta]
 pub async fn change_share_role(

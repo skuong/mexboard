@@ -1,5 +1,3 @@
-//! Seals files on this computer and sends them to the chosen devices.
-
 use std::sync::{atomic::AtomicBool, Arc};
 use tauri::{AppHandle, Manager};
 
@@ -17,8 +15,7 @@ use super::upload_files::{end_upload, upload_files, UploadStop};
 use super::views::{OutgoingStatus, OutgoingTransfer, TransferFile};
 use crate::sync_encryption::SyncEncryptionState;
 
-/// Starts sending files and returns the transfer's id. Sending goes on in the
-/// background, reported as it goes.
+/// Sending goes on in the background after this returns.
 pub async fn send_files(
     app: &AppHandle,
     paths: Vec<String>,

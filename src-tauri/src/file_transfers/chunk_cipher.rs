@@ -40,7 +40,7 @@ pub fn generate_file_key() -> FileKey {
     key
 }
 
-/// Seals one chunk as `nonce + ciphertext + tag`.
+/// Returns `nonce + ciphertext + tag`.
 pub fn seal_chunk(key: &FileKey, position: ChunkPosition, plaintext: &[u8]) -> Vec<u8> {
     let mut nonce = [0u8; NONCE_LENGTH];
     OsRng.fill_bytes(&mut nonce);
@@ -65,7 +65,6 @@ fn seal_chunk_with_nonce(
     [nonce.as_slice(), &ciphertext].concat()
 }
 
-/// Opens one chunk. Fails if it was changed or belongs somewhere else.
 pub fn open_chunk(
     key: &FileKey,
     position: ChunkPosition,

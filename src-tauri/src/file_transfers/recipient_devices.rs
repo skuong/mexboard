@@ -1,5 +1,3 @@
-//! What the devices a transfer goes to can do.
-
 use reqwest::Method;
 use serde::Deserialize;
 

@@ -12,7 +12,6 @@ use crate::settings;
 /// The field in the settings file. Only Rust reads and writes it.
 const STORE_KEY: &str = "downloadFolder";
 
-/// The folder the user picked in Settings, if they picked one.
 pub fn chosen_folder(app: &AppHandle) -> Option<PathBuf> {
     let store = app.store(settings::file_name()).ok()?;
     let saved = PathBuf::from(store.get(STORE_KEY)?.as_str()?);
@@ -29,7 +28,6 @@ pub fn choose_folder(app: &AppHandle, folder: &Path) -> Result<(), String> {
     save_chosen_folder(app, Some(folder))
 }
 
-/// Goes back to saving in the Downloads folder.
 pub fn forget_chosen_folder(app: &AppHandle) -> Result<(), String> {
     save_chosen_folder(app, None)
 }
@@ -58,14 +56,12 @@ fn save_chosen_folder(app: &AppHandle, folder: Option<&Path>) -> Result<(), Stri
         .map_err(|error| format!("Mexboard couldn't save its settings: {error}"))
 }
 
-/// The system's Downloads folder.
 pub fn downloads_folder(app: &AppHandle) -> Result<PathBuf, String> {
     app.path()
         .download_dir()
         .map_err(|_| "Mexboard couldn't find your Downloads folder.".to_string())
 }
 
-/// Where files sent from the user's other devices are saved.
 pub fn received_files_folder(app: &AppHandle) -> Result<PathBuf, String> {
     match chosen_folder(app) {
         Some(folder) => still_there(folder),
@@ -73,7 +69,6 @@ pub fn received_files_folder(app: &AppHandle) -> Result<PathBuf, String> {
     }
 }
 
-/// Where presentation exports are saved.
 pub fn exports_folder(app: &AppHandle) -> Result<PathBuf, String> {
     match chosen_folder(app) {
         Some(folder) => still_there(folder),

@@ -13,7 +13,6 @@ use crate::sync_encryption::{base64url, SyncEncryptionError, SyncKey};
 const NONCE_LENGTH: usize = 24;
 const MANIFEST_VERSION: u8 = 1;
 
-/// One file, as the sealed manifest describes it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ManifestFile {

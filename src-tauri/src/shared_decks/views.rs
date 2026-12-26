@@ -1,5 +1,3 @@
-//! What the sharing commands return to the app's screens.
-
 use serde::Serialize;
 
 use super::api_types::{DeckMember, DeckSummary, NotEmailedReason, ShareRole};
@@ -26,7 +24,6 @@ pub struct SharePerson {
     pub has_opened_current_version: bool,
 }
 
-/// A drawing's share as its owner sees it in the Share dialog.
 #[derive(Clone, Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct DrawingShare {
@@ -36,7 +33,6 @@ pub struct DrawingShare {
     pub people: Vec<SharePerson>,
 }
 
-/// What came of adding people in the Share dialog.
 #[derive(Clone, Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct InviteResult {
@@ -47,7 +43,6 @@ pub struct InviteResult {
     pub reason: Option<NotEmailedReason>,
 }
 
-/// The Shared with me list.
 #[derive(Clone, Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct ReceivedDecks {
@@ -57,7 +52,6 @@ pub struct ReceivedDecks {
     pub email_proven: bool,
 }
 
-/// A deck someone shared with this account, for the Shared with me list.
 #[derive(Clone, Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct ReceivedDeck {

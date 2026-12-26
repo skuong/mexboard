@@ -6,7 +6,7 @@ use super::RelayReplayGuard;
 use crate::file_transfers::direct::handle_relay_message;
 use crate::sync_encryption::state::SyncEncryptionState;
 
-/// A relay message as the app's windows get it, in the `relay::message` event.
+/// The payload of the `relay::message` event.
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ReceivedRelayMessage {

@@ -1,5 +1,3 @@
-//! Uploads each file chunk by chunk, then offers the files.
-
 use std::sync::atomic::AtomicBool;
 use tauri::{AppHandle, Manager};
 
@@ -64,7 +62,6 @@ async fn upload_file(
     Ok(())
 }
 
-/// Used when an upload can't go on.
 pub async fn end_upload(app: &AppHandle, api: &FileTransferApi, id: &str, stop: UploadStop) {
     // Take back what was uploaded, so it doesn't wait on the server.
     if let Err(cancel_error) = api.cancel(id).await {

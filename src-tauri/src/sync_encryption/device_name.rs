@@ -1,7 +1,6 @@
 //! The name other devices see when this computer asks for the sync key, so
 //! the approval prompt says which device is asking, such as "Pop!_OS 26.04".
 
-/// Names this computer by its system and version.
 pub fn this_device_name() -> String {
     system_name().unwrap_or_else(|| FALLBACK_NAME.to_string())
 }
@@ -35,7 +34,6 @@ fn system_name() -> Option<String> {
     }
 }
 
-/// Joins `NAME` and `VERSION_ID` from an os-release file.
 #[cfg(any(target_os = "linux", test))]
 fn name_from_os_release(release: &str) -> Option<String> {
     let name = os_release_value(release, "NAME")?;

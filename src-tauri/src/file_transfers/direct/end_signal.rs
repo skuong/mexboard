@@ -1,6 +1,5 @@
 use tokio::sync::watch;
 
-/// How a transfer ended, once it has.
 pub struct EndSignal<End>(watch::Sender<Option<End>>);
 
 impl<End: Clone> EndSignal<End> {

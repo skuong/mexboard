@@ -56,7 +56,6 @@ pub fn forget_drawing(app: &AppHandle, file_name: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Keeps a renamed drawing's share.
 pub fn rename_drawing(app: &AppHandle, from: &str, to: &str) -> Result<(), String> {
     let mut shares = read_all(app)?;
     if let Some(share) = shares.remove(from) {
@@ -66,7 +65,6 @@ pub fn rename_drawing(app: &AppHandle, from: &str, to: &str) -> Result<(), Strin
     Ok(())
 }
 
-/// A short fingerprint of a drawing's contents.
 pub fn content_hash(content: &[u8]) -> String {
     blake3::hash(content).to_hex().to_string()
 }

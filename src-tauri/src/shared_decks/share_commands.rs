@@ -1,5 +1,3 @@
-//! Commands the Share dialog calls for a drawing this account owns.
-
 use tauri::{command, AppHandle};
 
 use super::api_types::{ShareRole, SlidesShownInInvite};
@@ -77,7 +75,6 @@ pub async fn share_drawing(
     })
 }
 
-/// Uploads the drawing as saved now, so everyone gets the new version.
 #[command]
 #[specta::specta]
 pub async fn send_drawing_update(

@@ -1,5 +1,3 @@
-//! Commands for decks other people shared with this account.
-
 use tauri::{command, AppHandle, Emitter};
 
 use super::api_types::{DeckList, ShareRole};
@@ -43,7 +41,6 @@ pub async fn list_received_decks(
     })
 }
 
-/// Downloads and opens a deck someone shared, to view or present it.
 #[command]
 #[specta::specta]
 pub async fn open_received_deck(
