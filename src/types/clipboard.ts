@@ -23,19 +23,6 @@ export type ClipboardItem = {
 	file_mime: string | null;
 };
 
-export type ClipboardError = {
-	id: string;
-	message: string;
-	timestamp: Date;
-	retryable: boolean;
-};
-
-export type SystemInfo = {
-	isWayland: boolean;
-	isCosmicDataControlEnabled: boolean;
-};
-
-// Type for clipboard content read from backend
 export type ClipboardContent =
 	| { type: 'text'; text: string }
 	| { type: 'image'; base64Data: string; width: number; height: number }

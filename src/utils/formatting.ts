@@ -1,4 +1,4 @@
-import { format, formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
 
 export const formatTime = (date: Date): string => {
 	return formatDistanceToNow(date, { addSuffix: true });
@@ -6,8 +6,4 @@ export const formatTime = (date: Date): string => {
 
 export const formatRelativeDate = (iso: string): string => {
 	return formatDistanceToNow(new Date(iso), { addSuffix: true });
-};
-
-export const formatFullDate = (iso: string): string => {
-	return format(new Date(iso), 'EEE, MMM d yyyy, h:mm:ss a OOO');
 };
