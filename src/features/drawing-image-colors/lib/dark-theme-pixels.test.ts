@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { undoDarkTheme } from './undo-dark-theme';
+import { applyDarkTheme, undoDarkTheme } from './dark-theme-pixels';
 
 type Color = [red: number, green: number, blue: number];
 
@@ -10,7 +10,7 @@ function recolored(color: Color, alpha = 255) {
 }
 
 /** The CSS filter `invert(93%) hue-rotate(180deg)`, step by step. */
-function shownInDarkTheme([red, green, blue]: Uint8ClampedArray) {
+function shownInDarkTheme([red, green, blue]: ArrayLike<number> & Iterable<number>) {
 	const inverted = [red, green, blue].map((channel) => 0.93 * 255 - 0.86 * channel);
 	const luminance = 0.213 * inverted[0] + 0.715 * inverted[1] + 0.072 * inverted[2];
 	return inverted.map((channel) => Math.min(255, Math.max(0, 2 * luminance - channel)));
@@ -21,6 +21,19 @@ function expectColor(shown: number[], expected: Color) {
 		expect(Math.abs(channel - expected[index])).toBeLessThanOrEqual(1);
 	});
 }
+
+describe('applyDarkTheme', () => {
+	it.each<[string, Color]>([
+		['white', [255, 255, 255]],
+		['a light fill', [255, 201, 201]],
+		['a blue stroke', [25, 113, 194]],
+		['a yellow whose blue goes out of range', [241, 196, 15]],
+	])('changes %s as the CSS filter does', (_name, color) => {
+		const pixels = new Uint8ClampedArray([...color, 255]);
+		applyDarkTheme(pixels);
+		expectColor(shownInDarkTheme(color), [pixels[0], pixels[1], pixels[2]]);
+	});
+});
 
 describe('undoDarkTheme', () => {
 	it.each<[string, Color]>([

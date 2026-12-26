@@ -1,11 +1,11 @@
 import type { convertToExcalidrawElements } from '@excalidraw/excalidraw';
 import type { BinaryFileData } from '@excalidraw/excalidraw/types';
-import { undoDarkTheme } from '../lib/undo-dark-theme';
+import { undoDarkTheme } from '../lib/dark-theme-pixels';
 
 type ElementSkeleton = NonNullable<Parameters<typeof convertToExcalidrawElements>[0]>[number];
 type Box = { x: number; y: number; width: number; height: number };
 
-const IMAGE_COLOR = [18, 40, 90];
+export const IMAGE_COLOR = [41, 60, 90];
 
 /** The color an image of `IMAGE_COLOR` needs so that the dark theme's filter shows it right. */
 export function recoloredImageColor() {

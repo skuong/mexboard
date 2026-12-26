@@ -2,6 +2,7 @@ import { CaptureUpdateAction, convertToExcalidrawElements } from '@excalidraw/ex
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
 import { openNewDrawing, WIDE_WINDOW } from '@/test/browser/draw-window';
+import { removeCanvasFilters, restoreCanvasFilters } from '../testing/canvas-filters';
 import {
 	imageSkeleton,
 	middleColor,
@@ -9,18 +10,11 @@ import {
 	recoloredImageColor,
 } from '../testing/plain-image';
 
-const canvasPrototype = CanvasRenderingContext2D.prototype;
-const canvasFilter = Object.getOwnPropertyDescriptor(canvasPrototype, 'filter');
-
-function removeCanvasFilters() {
-	Reflect.deleteProperty(canvasPrototype, 'filter');
-}
-
 beforeEach(() => localStorage.setItem('theme', 'dark'));
 
 afterEach(() => {
 	localStorage.removeItem('theme');
-	if (canvasFilter) Object.defineProperty(canvasPrototype, 'filter', canvasFilter);
+	restoreCanvasFilters();
 });
 
 function placeImageOverTheCanvas() {
