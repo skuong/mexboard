@@ -1,6 +1,6 @@
 [package]
 name = "mexboard"
-version = "1.44.0-beta.2"
+version.workspace = true
 description = "Clipboard manager with symbols/emojis selection and customizable features"
 authors = ["Sokhuong"]
 edition = "2021"
@@ -10,6 +10,9 @@ license = "MIT"
 
 [workspace]
 members = ["crates/mexboard-protocol", "crates/mexboard-cli"]
+
+[workspace.package]
+version = "1.44.0-beta.2"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
