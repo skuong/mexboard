@@ -103,6 +103,45 @@ pub struct MemberChange {
     pub sealed: SealedDeckKey,
 }
 
+/// What an invite email shows of the slides. It leaves this computer unsealed,
+/// so it holds only what the sharer saw and agreed to in the Share dialog.
+#[derive(Clone, Debug, Deserialize, Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct SlidesShownInInvite {
+    pub title: String,
+    pub slide_count: u32,
+    /// A small PNG as base64, or null when the slide can't be made small enough.
+    pub first_slide: Option<String>,
+}
+
+/// Why some people were added without getting an email.
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, specta::Type, PartialEq, Eq)]
+#[serde(rename_all = "kebab-case")]
+pub enum NotEmailedReason {
+    /// The sharer hasn't confirmed their own email address yet.
+    UnconfirmedAddress,
+    DailyLimit,
+    MailFailed,
+}
+
+/// The server's reply to adding people with an invite.
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct InviteOutcome {
+    pub not_emailed: Vec<String>,
+    pub reason: Option<NotEmailedReason>,
+}
+
+/// The decks an account shares or was given.
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeckList {
+    pub decks: Vec<DeckSummary>,
+    /// False while the account still has to confirm its email address, which
+    /// it needs before it gets decks shared with that address.
+    pub email_proven: bool,
+}
+
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct VersionUpload {

@@ -30,7 +30,7 @@ export function ShareDialog() {
 						<DialogHeader>
 							<DialogTitle>Share “{drawingName(fileName)}”</DialogTitle>
 							<DialogDescription>
-								People you add get it in Mexboard, under Drawing.
+								People you add get an email, and open the slides in Mexboard.
 							</DialogDescription>
 						</DialogHeader>
 						<ShareInviteForm />

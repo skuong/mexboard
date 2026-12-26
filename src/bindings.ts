@@ -288,8 +288,16 @@ export const commands = {
 	hasUnsharedChanges: boolean,
 	people: SharePerson[],
 } | null, string>(__TAURI_INVOKE("get_drawing_share", { server, fileName })),
-	/**  Shares the drawing with these emails, starting a share when there is none. */
-	shareDrawing: (server: SyncServer, fileName: string, emails: string[], role: ShareRole) => typedError<DrawingShare, string>(__TAURI_INVOKE("share_drawing", { server, fileName, emails, role })),
+	/**
+	 *  Shares the drawing with these emails, starting a share when there is none,
+	 *  and has the server email the new people. `shown` is what the email may show.
+	 */
+	shareDrawing: (server: SyncServer, fileName: string, emails: string[], role: ShareRole, shown: {
+	title: string,
+	slideCount: number,
+	/**  A small PNG as base64, or null when the slide can't be made small enough. */
+	firstSlide: string | null,
+} | null) => typedError<InviteResult, string>(__TAURI_INVOKE("share_drawing", { server, fileName, emails, role, shown })),
 	/**  Uploads the drawing as saved now, so everyone gets the new version. */
 	sendDrawingUpdate: (server: SyncServer, fileName: string) => typedError<DrawingShare, string>(__TAURI_INVOKE("send_drawing_update", { server, fileName })),
 	/**  Stops sharing: the server deletes the deck, and nobody can download it again. */
@@ -304,9 +312,10 @@ export const commands = {
 	removeSharePerson: (server: SyncServer, fileName: string, memberId: string) => typedError<DrawingShare, string>(__TAURI_INVOKE("remove_share_person", { server, fileName, memberId })),
 	/**
 	 *  Decks shared with this account, newest first. Also hands the deck key of
-	 *  this account's own decks to anyone who can take it now.
+	 *  this account's own decks to anyone who can take it now, so the app calls it
+	 *  in the background too, whenever the server says something changed.
 	 */
-	listReceivedDecks: (server: SyncServer) => typedError<ReceivedDeck[], string>(__TAURI_INVOKE("list_received_decks", { server })),
+	listReceivedDecks: (server: SyncServer) => typedError<ReceivedDecks, string>(__TAURI_INVOKE("list_received_decks", { server })),
 	/**  Downloads and opens a deck someone shared, to view or present it. */
 	openReceivedDeck: (server: SyncServer, deckId: string) => typedError<OpenedSharedDeck, string>(__TAURI_INVOKE("open_received_deck", { server, deckId })),
 	/**  Saves an editable copy among this account's drawings, when the owner allows it. */
@@ -747,6 +756,15 @@ export type IncomingTransfer = {
 	expiresAt: number | null,
 };
 
+/**  What came of adding people in the Share dialog. */
+export type InviteResult = {
+	share: DrawingShare,
+	/**  People who were added, but got no email. */
+	notEmailed: string[],
+	/**  Why they got no email, or null when everyone did. */
+	reason: NotEmailedReason | null,
+};
+
 export type KeyRequestOutcome = "waiting" | "approved" | "denied" | 
 /**  Expired, or answered by a request this device no longer waits on. */
 "ended";
@@ -776,6 +794,11 @@ export type LinkPreview = {
 	/**  Where the link led after redirects. */
 	finalUrl: string,
 };
+
+/**  Why some people were added without getting an email. */
+export type NotEmailedReason = 
+/**  The sharer hasn't confirmed their own email address yet. */
+"unconfirmed-address" | "daily-limit" | "mail-failed";
 
 export type OpenedSharedDeck = {
 	deckId: string,
@@ -902,6 +925,16 @@ export type ReceivedDeck = {
 	updatedAt: number | null,
 };
 
+/**  The Shared with me list. */
+export type ReceivedDecks = {
+	decks: ReceivedDeck[],
+	/**
+	 *  False while the account still has to confirm its email address, which
+	 *  it needs before decks shared with that address show here.
+	 */
+	emailProven: boolean,
+};
+
 export type RenderDrawingParams = RenderDrawingParams_Serialize | RenderDrawingParams_Deserialize;
 
 export type RenderDrawingParams_Deserialize = {
@@ -1014,6 +1047,17 @@ export type SlideLayout =
 "bullets" | 
 /**  A title at the top and the diagram filling the rest. */
 "diagram";
+
+/**
+ *  What an invite email shows of the slides. It leaves this computer unsealed,
+ *  so it holds only what the sharer saw and agreed to in the Share dialog.
+ */
+export type SlidesShownInInvite = {
+	title: string,
+	slideCount: number,
+	/**  A small PNG as base64, or null when the slide can't be made small enough. */
+	firstSlide: string | null,
+};
 
 export type SlideTransition = "cut" | "fade" | "fly" | "zoom" | 
 /**  Moves shapes that appear on both slides to their new place. */
