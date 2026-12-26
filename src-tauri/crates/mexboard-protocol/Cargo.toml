@@ -11,10 +11,12 @@ publish = false
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 schemars = { version = "1", optional = true }
+clap = { version = "4", optional = true, features = ["derive"] }
 # Pinned to the app's version, which exports these types to TypeScript.
 specta = { version = "=2.0.0-rc.25", optional = true, features = ["derive"] }
 
 [features]
+clap = ["dep:clap"]
 # JSON Schemas for the types, such as the MCP server's tool outputs.
 schema = ["dep:schemars"]
 # TypeScript types for the app's windows, which do the Drawing work.

@@ -1,6 +1,6 @@
 use mexboard_protocol::methods::clip::ClipRef;
 use mexboard_protocol::methods::clip_actions::{
-    ClipParams, CopyClip, DeleteClip, PasteClip, SetFavorite, SetFavoriteParams,
+    ClipParams, CopyClip, DeleteClip, SetFavorite, SetFavoriteParams,
 };
 
 use super::summary::label;
@@ -15,11 +15,6 @@ pub fn copy(clip: ClipRef, context: &Context) -> CliResult<()> {
         &clip,
         &format!("Copied {}", label(&clip)),
     );
-    Ok(())
-}
-
-pub fn paste(clip: ClipRef, context: &Context) -> CliResult<()> {
-    context.connect()?.call::<PasteClip>(&ClipParams { clip })?;
     Ok(())
 }
 

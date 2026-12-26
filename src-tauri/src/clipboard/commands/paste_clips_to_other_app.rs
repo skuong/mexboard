@@ -3,6 +3,7 @@ use crate::clipboard::ClipboardManager;
 use crate::database::Database;
 use crate::paste_sequence::PasteSequence;
 use crate::utils::simulate_ctrl_v::{simulate_ctrl_v_after, FOCUS_DELAY};
+use mexboard_protocol::methods::paste_clips::ClipSeparator;
 use std::time::Duration;
 use tauri::{AppHandle, Manager};
 
@@ -17,7 +18,7 @@ const DELAY_BETWEEN_PASTES: Duration = Duration::from_millis(300);
 #[specta::specta]
 pub async fn paste_clips_to_other_app(
     ids: Vec<u32>,
-    separator: String,
+    separator: ClipSeparator,
     app_handle: AppHandle,
 ) -> Result<(), String> {
     let contents = load_clips(&app_handle.state::<Database>(), &ids);
@@ -32,7 +33,7 @@ pub async fn paste_clips_to_other_app(
         let _ = window.hide();
     }
     let mut delay = FOCUS_DELAY;
-    for content in join_neighboring_texts(contents, &separator) {
+    for content in join_neighboring_texts(contents, separator.text()) {
         // Marked before writing, so the monitor doesn't save it as a new copy.
         sequence.mark_written(content.hash());
         content

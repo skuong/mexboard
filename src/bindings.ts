@@ -14,7 +14,7 @@ export const commands = {
 	 *  underneath. Text becomes one paste with `separator` between the clips.
 	 *  Images and files can't be joined, so they are pasted one after another.
 	 */
-	pasteClipsToOtherApp: (ids: number[], separator: string) => typedError<null, string>(__TAURI_INVOKE("paste_clips_to_other_app", { ids, separator })),
+	pasteClipsToOtherApp: (ids: number[], separator: ClipSeparator) => typedError<null, string>(__TAURI_INVOKE("paste_clips_to_other_app", { ids, separator })),
 	/**
 	 *  Hides Mexboard and lines these clips up for the "paste history in order"
 	 *  shortcut, so each press pastes the next one, in this order.
@@ -428,6 +428,9 @@ export type BulletBuild =
 "allAtOnce" | 
 /**  Each bullet appears on its own click. */
 "eachBullet";
+
+/**  What goes between text clips that are pasted together. */
+export type ClipSeparator = "newLine" | "blankLine" | "space" | "comma";
 
 export type Clipboard = {
 	id: number,

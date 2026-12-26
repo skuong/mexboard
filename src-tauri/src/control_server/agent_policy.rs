@@ -3,6 +3,7 @@
 
 use mexboard_protocol::methods::app::{Hello, PasteNext};
 use mexboard_protocol::methods::clip_actions::{ClearClips, PasteClip};
+use mexboard_protocol::methods::paste_clips::PasteClips;
 use mexboard_protocol::methods::settings::{ResetSetting, SetSetting, SettingKeyParams};
 use mexboard_protocol::{ErrorCode, Method, ResponseError};
 use serde_json::Value;
@@ -14,7 +15,12 @@ use crate::settings_registry::definitions::SettingKey;
 
 /// Steps agents never take: clearing the history, and pasting into
 /// whatever app happens to be focused.
-const NOT_FOR_AGENTS: [&str; 3] = [ClearClips::NAME, PasteClip::NAME, PasteNext::NAME];
+const NOT_FOR_AGENTS: [&str; 4] = [
+    ClearClips::NAME,
+    PasteClip::NAME,
+    PasteClips::NAME,
+    PasteNext::NAME,
+];
 
 /// Refuses what an agent may not do, and records what it may.
 pub fn check(

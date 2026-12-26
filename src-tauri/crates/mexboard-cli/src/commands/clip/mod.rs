@@ -5,6 +5,7 @@ mod change;
 mod clear;
 mod get;
 mod list;
+mod paste;
 mod summary;
 
 use clap::{Args, Subcommand};
@@ -25,8 +26,8 @@ pub enum ClipCommand {
     Add(add::AddArgs),
     /// Copy an older clip back to the clipboard
     Copy(OneClip),
-    /// Copy a clip and paste it into the focused app
-    Paste(OneClip),
+    /// Paste one or more clips into the focused app, in the order given
+    Paste(paste::PasteArgs),
     /// Pin a clip as a favorite, so clearing the history keeps it
     Pin(OneClip),
     /// Unpin a favorite
@@ -52,7 +53,7 @@ pub fn run(command: ClipCommand, context: &Context) -> CliResult<()> {
         ClipCommand::Get(args) => get::run(&args, context),
         ClipCommand::Add(args) => add::add(&args, context),
         ClipCommand::Copy(one) => change::copy(one.clip, context),
-        ClipCommand::Paste(one) => change::paste(one.clip, context),
+        ClipCommand::Paste(args) => paste::run(&args, context),
         ClipCommand::Pin(one) => change::set_favorite(one.clip, true, context),
         ClipCommand::Unpin(one) => change::set_favorite(one.clip, false, context),
         ClipCommand::Delete(one) => change::delete(one.clip, context),
