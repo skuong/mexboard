@@ -8,6 +8,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { drawingName } from '@/features/drawing-files/lib/drawing-name';
 import { useReceivedDeckActions } from '../hooks/use-received-deck-actions';
 import { roleLabel } from '../lib/share-roles';
 
@@ -42,9 +43,7 @@ export function ReceivedDeckCard({ deck }: { deck: ReceivedDeck }) {
 							: `Unlocks when ${deck.ownerName}'s app is online`}
 					</span>
 					{saveCopy.data && (
-						<span className="text-xs font-normal">
-							Saved as {saveCopy.data.replace(/\.excalidraw$/i, '')}
-						</span>
+						<span className="text-xs font-normal">Saved as {drawingName(saveCopy.data)}</span>
 					)}
 					{error && <span className="text-xs font-normal text-destructive">{error}</span>}
 				</span>
