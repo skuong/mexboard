@@ -1,5 +1,5 @@
+import { cn } from 'cn';
 import { SlideThumbnail } from '@/features/presentation/editor/components/slide-thumbnail';
-import { cn } from '@/lib/utils';
 import { usePublishDialogStore } from '../../stores/publish-dialog-store';
 
 export function CoverPicker() {

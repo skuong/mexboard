@@ -1,6 +1,6 @@
+import { cn } from 'cn';
 import type { GlobalShortcutStatus } from '@/bindings';
 import { describeLastUsed } from '@/features/hotkey/lib/describe-last-used';
-import { cn } from '@/lib/utils';
 
 /**
  * Whether a desktop's shortcut works. A press reaching Mexboard is the only sign,

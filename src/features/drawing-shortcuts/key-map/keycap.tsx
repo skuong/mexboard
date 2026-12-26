@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 import type { Command } from '../commands/command';
 import { HOME_CODES } from '../keys/left-half-keys';
 

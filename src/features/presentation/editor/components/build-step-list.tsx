@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 import type { DeckSlide } from '../../model/deck';
 import { stepLabel } from '../../model/element-label';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';

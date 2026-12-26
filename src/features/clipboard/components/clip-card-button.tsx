@@ -1,5 +1,5 @@
+import { cn } from 'cn';
 import type { ComponentProps } from 'react';
-import { cn } from '@/utils/cn';
 
 type ClipCardButtonProps = Omit<ComponentProps<'button'>, 'aria-label' | 'title' | 'type'> & {
 	label: string;

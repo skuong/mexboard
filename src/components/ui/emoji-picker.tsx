@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import {
 	type EmojiPickerListCategoryHeaderProps,
 	type EmojiPickerListEmojiProps,
@@ -7,7 +8,6 @@ import {
 import { LoaderCircleIcon, SearchIcon } from 'lucide-react';
 import type * as React from 'react';
 import { InputGroup, InputGroupAddon } from '@/components/ui/input-group';
-import { cn } from '@/lib/utils';
 
 function EmojiPicker({
 	className,

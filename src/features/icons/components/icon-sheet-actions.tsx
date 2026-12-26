@@ -1,9 +1,9 @@
+import { cn } from 'cn';
 import { Check, ClipboardPaste, Copy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { CopyFormat } from '@/features/icons/utils/copy-format';
 import { copyToClipboard } from '@/features/icons/utils/icon-clipboard';
-import { cn } from '@/utils/cn';
 
 const COPIED_FEEDBACK_MS = 1200;
 

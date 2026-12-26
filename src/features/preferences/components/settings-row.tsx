@@ -1,6 +1,6 @@
+import { cn } from 'cn';
 import { ChevronRight, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { cn } from '@/lib/utils';
 
 type SettingsRowContentProps = {
 	icon?: LucideIcon;

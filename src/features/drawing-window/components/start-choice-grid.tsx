@@ -1,5 +1,5 @@
+import { cn } from 'cn';
 import { ClipboardPaste, GitFork, type LucideIcon, Presentation, Square } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import type { StartChoice } from '../lib/start-choices';
 
 const CHOICES = [

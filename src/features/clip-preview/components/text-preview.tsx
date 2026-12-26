@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import { Braces, Code, Type, WrapText } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CountFact } from '@/features/clip-preview/components/fact';
@@ -6,7 +7,6 @@ import { PreviewToggle } from '@/features/clip-preview/components/preview-toggle
 import { indentedJson, textFacts } from '@/features/clip-preview/utils/text-facts';
 import { SearchHighlightedText } from '@/features/clipboard/components/search-highlighted-text';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
-import { cn } from '@/utils/cn';
 
 /** More than this shows behind "Show all", so a pasted log can't freeze the window. */
 const FIRST_SHOWN_CHARACTERS = 100_000;

@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import '@/main.css';
+import { cn } from 'cn';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { initializeBetterAuth } from '@/features/auth/lib/initialize-better-auth';
 import { ClipPreviewPane } from '@/features/clip-preview/components/clip-preview-pane';
@@ -26,7 +27,6 @@ import { EmojiTabsContent } from '@/features/tab/components/emoji-tabs-content';
 import { GifTabsContent } from '@/features/tab/components/gif-tabs-content';
 import { IconsTabsContent } from '@/features/tab/components/icons-tabs-content';
 import { useTabs } from '@/features/tab/hooks/use-tabs';
-import { cn } from '@/utils/cn';
 
 export const Route = createFileRoute('/_app')({
 	component: RouteComponent,

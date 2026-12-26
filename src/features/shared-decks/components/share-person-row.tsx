@@ -1,5 +1,5 @@
+import { cn } from 'cn';
 import type { SharePerson } from '@/bindings';
-import { cn } from '@/lib/utils';
 import { useShareActions } from '../hooks/use-share-actions';
 import { useShareDialogFileName } from '../hooks/use-share-dialog-file-name';
 import { describeSharePerson } from '../lib/describe-share-person';

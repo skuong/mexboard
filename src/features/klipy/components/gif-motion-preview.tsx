@@ -1,5 +1,5 @@
+import { cn } from 'cn';
 import { useEffect, useRef, useState } from 'react';
-import { cn } from '@/utils/cn';
 
 /**
  * Plays a GIF's small MP4 over its still. Only the GIF being pointed at gets

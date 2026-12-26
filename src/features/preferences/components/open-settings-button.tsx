@@ -1,9 +1,9 @@
 import { useFormatForAria, useFormatForDisplay } from '@tanstack/react-hotkeys';
 import { Link } from '@tanstack/react-router';
+import { cn } from 'cn';
 import { Settings } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
-import { cn } from '@/lib/utils';
 
 export function OpenSettingsButton() {
 	const { hotkeys } = useHotkeysConfig();

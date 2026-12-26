@@ -1,7 +1,7 @@
+import { cn } from 'cn';
 import type { ThesvgIcon } from '@/bindings';
 import { ThesvgVariantImage } from '@/features/icons/components/thesvg-variant-image';
 import { getThesvgLicenseKind } from '@/features/icons/thesvg/thesvg-license';
-import { cn } from '@/utils/cn';
 
 const LICENSE_CHIPS = {
 	open: {

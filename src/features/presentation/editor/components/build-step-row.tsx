@@ -1,6 +1,6 @@
+import { cn } from 'cn';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import type { BuildStep } from '../../model/build-step';
 import type { DeckSlide } from '../../model/deck';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';

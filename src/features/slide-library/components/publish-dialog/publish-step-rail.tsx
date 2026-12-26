@@ -1,5 +1,5 @@
+import { cn } from 'cn';
 import { Check } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import {
 	PUBLISH_STEPS,
 	type PublishStep,

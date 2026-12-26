@@ -1,5 +1,5 @@
+import { cn } from 'cn';
 import type { ReactNode } from 'react';
-import { cn } from '@/lib/utils';
 import './effect-tiles.css';
 
 type TileButtonProps = { label: string; picked: boolean; onPick: () => void; children: ReactNode };

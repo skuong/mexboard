@@ -1,10 +1,10 @@
+import { cn } from 'cn';
 import { ImageIcon, Maximize2, ZoomIn } from 'lucide-react';
 import { useState } from 'react';
 import { Fact } from '@/features/clip-preview/components/fact';
 import { PreviewFrame } from '@/features/clip-preview/components/preview-frame';
 import { PreviewToggle } from '@/features/clip-preview/components/preview-toggle';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
-import { cn } from '@/utils/cn';
 import { imageProtocolUrl } from '@/utils/image-protocol-url';
 
 export function ImagePreview() {

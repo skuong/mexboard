@@ -1,6 +1,6 @@
+import { cn } from 'cn';
 import { useId } from 'react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import { PRESET_IDS, PRESETS } from '../keys/drawing-keys';
 import { useDrawingKeys } from '../settings/use-drawing-keys';
 

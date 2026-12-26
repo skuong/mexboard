@@ -1,7 +1,7 @@
+import { cn } from 'cn';
 import type { ThesvgIcon } from '@/bindings';
 import { ThesvgVariantImage } from '@/features/icons/components/thesvg-variant-image';
 import { describeVariant } from '@/features/icons/thesvg/thesvg-icon-url';
-import { cn } from '@/utils/cn';
 
 type ThesvgVariantPickerProps = {
 	icon: ThesvgIcon;

@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import { useEffect, useRef } from 'react';
 import type { Gif } from '@/bindings';
 import { GifCell } from '@/features/klipy/components/gif-cell';
@@ -5,7 +6,6 @@ import { useActiveGif } from '@/features/klipy/hooks/use-active-gif';
 import { GAP, useGifColumns } from '@/features/klipy/hooks/use-gif-columns';
 import { SHORTCUT_COUNT } from '@/features/klipy/hooks/use-gif-shortcuts';
 import { useIsWindowFocused } from '@/hooks/use-is-window-focused';
-import { cn } from '@/utils/cn';
 
 /** Start loading the next page once this few GIFs are left below the visible area. */
 const LOAD_MORE_WITHIN = 9;

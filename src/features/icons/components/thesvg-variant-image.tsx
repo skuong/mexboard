@@ -1,6 +1,6 @@
+import { cn } from 'cn';
 import { getVariantBackdrop } from '@/features/icons/thesvg/thesvg-backdrop';
 import { toSvgDataUri, useThesvgSvg } from '@/features/icons/thesvg/use-thesvg-svg';
-import { cn } from '@/utils/cn';
 
 const BACKDROP_CLASSES = {
 	dark: 'bg-neutral-900 ring-white/10',

@@ -1,4 +1,5 @@
 import { useFormatForDisplay, useHotkeyHint } from '@tanstack/react-hotkeys';
+import { cn } from 'cn';
 import { Kbd } from '@/components/ui/kbd';
 import { useIsPickingClips } from '@/features/clip-picking/stores/picked-clips-store';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
@@ -7,7 +8,6 @@ import {
 	quickPasteHotkey,
 } from '@/features/clipboard/hooks/use-quick-paste-shortcuts';
 import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
-import { cn } from '@/utils/cn';
 
 /**
  * The quick paste shortcut on one of the top nine clip cards, such as Ctrl 3.

@@ -1,5 +1,5 @@
+import { cn } from 'cn';
 import { useRef } from 'react';
-import { cn } from '@/lib/utils';
 import type { DeckSlide } from '../../model/deck';
 import { DARK_THEME_FILTER } from '../../player/lib/dark-theme-filter';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';

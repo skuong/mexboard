@@ -1,4 +1,5 @@
 import { useFormatForDisplay, useHotkeyRecorder } from '@tanstack/react-hotkeys';
+import { cn } from 'cn';
 import { RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
@@ -6,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { getHotkeyMeta, type HotkeyAction } from '@/features/hotkey/hotkey-actions';
 import { findHotkeyConflict } from '@/features/hotkey/lib/find-hotkey-conflict';
-import { cn } from '@/lib/utils';
 
 export function HotkeyRow({ action }: { action: HotkeyAction }) {
 	const { label, defaultKey, description } = getHotkeyMeta(action);

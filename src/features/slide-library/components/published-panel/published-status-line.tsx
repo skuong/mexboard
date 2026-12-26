@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 import { usePanelPublication } from '../../hooks/use-panel-publication';
 
 export function PublishedStatusLine() {
