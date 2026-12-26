@@ -1,5 +1,5 @@
-import { Pin } from 'lucide-react';
 import { Toggle } from '@/components/ui/toggle';
+import { PinIcon } from '@/features/clipboard/components/pin-icon';
 import { usePinnedFilterStore } from '@/features/clipboard/stores/pinned-filter-store';
 
 /** The pin in the search box: shows only the pinned clips, and searches only those. */
@@ -15,7 +15,7 @@ export function PinnedFilterToggle() {
 			onPressedChange={setPinnedOnly}
 			className="px-2 text-muted-foreground aria-pressed:text-foreground"
 		>
-			<Pin className={isPinnedOnly ? 'fill-current' : undefined} />
+			<PinIcon className={isPinnedOnly ? 'fill-current' : undefined} />
 		</Toggle>
 	);
 }

@@ -1,4 +1,3 @@
-import { Pin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
 	Empty,
@@ -8,6 +7,7 @@ import {
 	EmptyMedia,
 	EmptyTitle,
 } from '@/components/ui/empty';
+import { PinIcon } from '@/features/clipboard/components/pin-icon';
 import { usePinnedFilterStore } from '@/features/clipboard/stores/pinned-filter-store';
 
 export function NoPinnedClips() {
@@ -17,7 +17,7 @@ export function NoPinnedClips() {
 		<Empty>
 			<EmptyHeader>
 				<EmptyMedia variant="icon">
-					<Pin />
+					<PinIcon />
 				</EmptyMedia>
 
 				<EmptyTitle>No Pinned Clips</EmptyTitle>
