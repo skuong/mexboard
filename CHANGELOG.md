@@ -1,3 +1,13 @@
+# [1.44.0-beta.2](https://github.com/skuong/mexboard/compare/v1.44.0-beta.1...v1.44.0-beta.2) (2026-12-26)
+
+
+### Features
+
+* **draw:** add the standard and left-hand keys as a setting ([9632ca8](https://github.com/skuong/mexboard/commit/9632ca892180cfc46a5aa78ad33f281b6e206b9b))
+* **draw:** draw, zoom and change slides with the left hand ([252a8b7](https://github.com/skuong/mexboard/commit/252a8b75278860a8f440daa0858fd451319c870b))
+* **preferences:** change the drawing and presenting keys ([059b789](https://github.com/skuong/mexboard/commit/059b789d1f31452a7420e8b2bcca2c690608e50f))
+* **present:** present with keys that can be changed ([50348c8](https://github.com/skuong/mexboard/commit/50348c858579c29a18062d5d6408f73ca3ad1488))
+
 # [1.44.0-beta.1](https://github.com/skuong/mexboard/compare/v1.43.2-beta.1...v1.44.0-beta.1) (2026-12-25)
 
 
