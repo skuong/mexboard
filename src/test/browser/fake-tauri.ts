@@ -1,3 +1,4 @@
+import { emit } from '@tauri-apps/api/event';
 import { mockIPC, mockWindows } from '@tauri-apps/api/mocks';
 
 type IpcArgs = Record<string, unknown>;
@@ -44,6 +45,24 @@ export function installFakeTauri(savedSettings: IpcArgs = {}) {
 					return null;
 				case 'save_drawing_content':
 					savedDrawings.set(String(args.fileName), String(args.content));
+					return null;
+				case 'list_drawings':
+					return Array.from(savedDrawings.keys(), (fileName) => ({
+						fileName,
+						modifiedAt: '2026-12-20T10:00:00Z',
+					}));
+				case 'rename_drawing': {
+					const newFileName = `${args.newName}.excalidraw`;
+					if (savedDrawings.has(newFileName))
+						throw `A drawing named "${newFileName}" already exists`;
+					savedDrawings.set(newFileName, savedDrawings.get(String(args.fileName)) ?? '');
+					savedDrawings.delete(String(args.fileName));
+					void emit('drawings::changed');
+					return newFileName;
+				}
+				case 'delete_drawing':
+					savedDrawings.delete(String(args.fileName));
+					void emit('drawings::changed');
 					return null;
 				case 'plugin:window|available_monitors':
 					return [];
