@@ -1,6 +1,7 @@
 import { load } from '@tauri-apps/plugin-store';
 import { Fragment, useEffect, useMemo, useRef } from 'react';
 import { EmptyState } from '@/components/clipboard-empty-state';
+import { ClipboardItemSkeletonList } from '@/components/clipboard-item-skeleton';
 import { usePreviewPaneShortcuts } from '@/features/clip-preview/hooks/use-preview-pane-shortcuts';
 import { ClipSectionHeading } from '@/features/clipboard/components/clip-section-heading';
 import { InfiniteScrollSentinelListItem } from '@/features/clipboard/components/infinite-scroll-sentinel-list-item';
@@ -16,7 +17,8 @@ import { groupListedClips } from '@/features/clipboard/utils/group-listed-clips'
 
 export const ClipboardList = () => {
 	const { perPageLimit, setPerPageLimit } = useClipboardPerPageLimitStore();
-	const { data, hasNextPage, isSearching, searchQuery, isPinnedOnly } = useClipboardListQuery();
+	const { data, isPending, hasNextPage, isSearching, searchQuery, isPinnedOnly } =
+		useClipboardListQuery();
 	useRefreshHistoryOnChange();
 
 	const listRef = useRef<HTMLUListElement>(null);
@@ -40,6 +42,10 @@ export const ClipboardList = () => {
 
 		getPerPageLimitFromTauriStore();
 	}, [perPageLimit, setPerPageLimit]);
+
+	if (isPending) {
+		return <ClipboardItemSkeletonList />;
+	}
 
 	if (clipboards.length === 0) {
 		return <EmptyState />;
