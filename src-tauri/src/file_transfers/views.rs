@@ -51,6 +51,7 @@ pub struct OutgoingTransfer {
     pub total_bytes: f64,
     pub sent_bytes: f64,
     pub status: OutgoingStatus,
+    pub is_direct: bool,
     pub deliveries: Vec<Delivery>,
     /// Why it failed, in words the window can show.
     pub error: Option<String>,
