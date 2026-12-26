@@ -9,7 +9,7 @@ import { useCurrentSlide } from '../hooks/use-current-slide';
 import { useSlidePreviewStore } from '../preview/slide-preview-store';
 
 /**
- * While the Animate tab is open on a slide that arrives by Morph: a dashed
+ * While the Presentation panel is open on a slide that arrives by Morph: a dashed
  * outline where each carried shape sat on the slide before, and an arrow to
  * where it goes.
  */
@@ -18,16 +18,14 @@ export function MorphGhostLayer() {
 	const elements = usePresentationEditorStore((state) => state.elements);
 	const slides = usePresentationEditorStore((state) => state.slides);
 	const viewport = usePresentationEditorStore((state) => state.viewport);
-	const animateTabOpen = usePresentationEditorStore(
-		(state) => state.sidebarOpen && state.activeTab === 'animate',
-	);
+	const panelOpen = usePresentationEditorStore((state) => state.sidebarOpen);
 	const previewing = useSlidePreviewStore((state) => state.preview !== null);
 	const morphs = slide?.settings.transition === 'morph';
 	const ghosts = useMemo(
 		() => (slide && morphs ? morphGhosts(elements, slides, slide.frameId) : []),
 		[elements, slides, slide, morphs],
 	);
-	if (!animateTabOpen || previewing || ghosts.length === 0) return null;
+	if (!panelOpen || previewing || ghosts.length === 0) return null;
 	const onScreen = (rect: SceneRect) => toScreen(rect, viewport);
 
 	return (

@@ -7,11 +7,9 @@ export function BuildBadges() {
 	const slide = useCurrentSlide();
 	const elements = usePresentationEditorStore((state) => state.elements);
 	const viewport = usePresentationEditorStore((state) => state.viewport);
-	const visible = usePresentationEditorStore(
-		(state) => state.sidebarOpen && state.activeTab === 'animate',
-	);
+	const panelOpen = usePresentationEditorStore((state) => state.sidebarOpen);
 	const previewing = useSlidePreviewStore((state) => state.preview !== null);
-	if (!visible || !slide || previewing) return null;
+	if (!panelOpen || !slide || previewing) return null;
 
 	const byId = new Map(elements.map((element) => [element.id, element]));
 	const steps = slide.clicks.flatMap((click) => click.steps);

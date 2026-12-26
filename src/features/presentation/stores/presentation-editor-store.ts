@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import { buildDeck, type DeckSlide } from '../model/deck';
 import { isSameDeck } from '../model/same-deck';
 
-export type PresentationTab = 'animate' | 'notes';
+export type PresentationPanelPart = 'animations' | 'notes';
 
 export type EditorViewport = {
 	scrollX: number;
@@ -28,8 +28,9 @@ type PresentationEditorState = EditorScene & {
 	slides: DeckSlide[];
 	selectedElementIds: string[];
 	viewport: EditorViewport;
-	activeTab: PresentationTab;
 	sidebarOpen: boolean;
+	/** The part of the open panel to bring into view, until the panel has done so. */
+	panelPartToReveal: PresentationPanelPart | null;
 	/** The slide being worked on, which useCurrentSlideTracking keeps up to date. */
 	currentSlideId: string | null;
 	pickedSlideId: string | null;
@@ -42,8 +43,8 @@ type PresentationEditorState = EditorScene & {
 	setScene: (scene: EditorScene) => void;
 	setSelection: (ids: string[]) => void;
 	setViewport: (viewport: EditorViewport) => void;
-	setActiveTab: (tab: PresentationTab) => void;
 	setSidebarOpen: (open: boolean) => void;
+	setPanelPartToReveal: (part: PresentationPanelPart | null) => void;
 	setCurrentSlideId: (frameId: string | null) => void;
 	pickSlide: (frameId: string | null) => void;
 	setDrawingFileName: (fileName: string | null) => void;
@@ -59,8 +60,8 @@ export const usePresentationEditorStore = create<PresentationEditorState>()((set
 	slides: [],
 	selectedElementIds: [],
 	viewport: { scrollX: 0, scrollY: 0, zoom: 1, width: 0, height: 0 },
-	activeTab: 'animate',
 	sidebarOpen: false,
+	panelPartToReveal: null,
 	currentSlideId: null,
 	pickedSlideId: null,
 	pickedAt: 0,
@@ -74,8 +75,8 @@ export const usePresentationEditorStore = create<PresentationEditorState>()((set
 		}),
 	setSelection: (selectedElementIds) => set({ selectedElementIds }),
 	setViewport: (viewport) => set({ viewport }),
-	setActiveTab: (activeTab) => set({ activeTab }),
 	setSidebarOpen: (sidebarOpen) => set({ sidebarOpen }),
+	setPanelPartToReveal: (panelPartToReveal) => set({ panelPartToReveal }),
 	setCurrentSlideId: (currentSlideId) => set({ currentSlideId }),
 	pickSlide: (pickedSlideId) => set({ pickedSlideId, pickedAt: Date.now() }),
 	setDrawingFileName: (drawingFileName) => set({ drawingFileName }),
