@@ -1,6 +1,7 @@
 //! Starting Mexboard in the background when a command needs it.
 
-use std::process::{Command, Stdio};
+use std::path::Path;
+use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
 use mexboard_protocol::{ControlSocketAddress, ErrorCode};
@@ -16,23 +17,18 @@ const RETRY_EVERY: Duration = Duration::from_millis(100);
 /// it's listening.
 pub fn start_and_wait(address: &ControlSocketAddress, timeout: Duration) -> CliResult<Streams> {
     let app = app_binary::find();
-    Command::new(&app)
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .spawn()
-        .map_err(|error| {
-            CliError::new(
-                ErrorCode::AppNotRunning,
-                format!(
-                    "Mexboard isn't running, and mxb couldn't start {}: {error}",
-                    app.display()
-                ),
-            )
-            .with_hint(format!(
-                "Start Mexboard yourself, or set {APP_PATH_OVERRIDE_ENV} to its path."
-            ))
-        })?;
+    spawn_outliving_mxb(&app).map_err(|error| {
+        CliError::new(
+            ErrorCode::AppNotRunning,
+            format!(
+                "Mexboard isn't running, and mxb couldn't start {}: {error}",
+                app.display()
+            ),
+        )
+        .with_hint(format!(
+            "Start Mexboard yourself, or set {APP_PATH_OVERRIDE_ENV} to its path."
+        ))
+    })?;
 
     let started = Instant::now();
     while started.elapsed() < START_WAIT {
@@ -49,4 +45,15 @@ pub fn start_and_wait(address: &ControlSocketAddress, timeout: Duration) -> CliR
         ),
     )
     .with_hint("Run `mxb doctor`, or open Mexboard yourself and try again."))
+}
+
+fn spawn_outliving_mxb(app: &Path) -> std::io::Result<Child> {
+    let mut command = Command::new(app);
+    command
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null());
+    #[cfg(unix)]
+    std::os::unix::process::CommandExt::process_group(&mut command, 0);
+    command.spawn()
 }
