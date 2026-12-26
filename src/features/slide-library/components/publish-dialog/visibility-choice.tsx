@@ -22,7 +22,7 @@ export function VisibilityChoice({
 			aria-pressed={isChosen}
 			onClick={onChoose}
 			className={cn(
-				'flex items-start gap-3 rounded-xl border p-3 text-left transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:mt-0.5 [&_svg]:size-4 [&_svg]:shrink-0',
+				'flex items-start gap-3 rounded-xl border p-4 text-left transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:mt-0.5 [&_svg]:size-4 [&_svg]:shrink-0',
 				isChosen ? 'border-primary bg-primary/5' : 'hover:bg-muted/60',
 			)}
 		>
