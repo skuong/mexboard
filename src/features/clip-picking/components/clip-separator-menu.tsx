@@ -15,7 +15,7 @@ import {
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useClipSeparator } from '@/features/clip-picking/hooks/use-clip-separator';
-import { CLIP_SEPARATOR_NAMES, CLIP_SEPARATORS } from '@/features/clip-picking/lib/clip-separator';
+import { CLIP_SEPARATOR_LABELS, CLIP_SEPARATORS } from '@/features/clip-picking/lib/clip-separator';
 import { usePickedClipsStore } from '@/features/clip-picking/stores/picked-clips-store';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 
@@ -25,7 +25,7 @@ export function ClipSeparatorMenu() {
 	const { hotkeys } = useHotkeysConfig();
 	const formatForDisplay = useFormatForDisplay();
 
-	const { label } = CLIP_SEPARATORS[separator];
+	const label = CLIP_SEPARATOR_LABELS[separator];
 	const lineUpPicks = () =>
 		void commands.lineUpClipsToPaste(usePickedClipsStore.getState().pickedIds);
 
@@ -42,9 +42,9 @@ export function ClipSeparatorMenu() {
 				<DropdownMenuGroup>
 					<DropdownMenuLabel>Between the clips</DropdownMenuLabel>
 					<DropdownMenuRadioGroup value={separator} onValueChange={setSeparator}>
-						{CLIP_SEPARATOR_NAMES.map((name) => (
-							<DropdownMenuRadioItem key={name} value={name} closeOnClick>
-								{CLIP_SEPARATORS[name].label}
+						{CLIP_SEPARATORS.map((choice) => (
+							<DropdownMenuRadioItem key={choice} value={choice} closeOnClick>
+								{CLIP_SEPARATOR_LABELS[choice]}
 							</DropdownMenuRadioItem>
 						))}
 					</DropdownMenuRadioGroup>

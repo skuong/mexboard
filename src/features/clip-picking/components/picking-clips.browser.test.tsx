@@ -32,7 +32,7 @@ describe('picking several clips', () => {
 		await expect.element(page.getByText('2 selected')).toBeVisible();
 		await userEvent.click(pasteButton());
 
-		expect(history.pastedTogether).toEqual([{ ids: [3, 5], separator: '\n' }]);
+		expect(history.pastedTogether).toEqual([{ ids: [3, 5], separator: 'newLine' }]);
 		expect(history.pastedIds).toEqual([]);
 	});
 
@@ -41,7 +41,7 @@ describe('picking several clips', () => {
 		expect(pickedIds()).toEqual([5, 3]);
 
 		await userEvent.keyboard('{Enter}');
-		expect(history.pastedTogether).toEqual([{ ids: [5, 3], separator: '\n' }]);
+		expect(history.pastedTogether).toEqual([{ ids: [5, 3], separator: 'newLine' }]);
 
 		await userEvent.keyboard('{Escape}');
 		expect(pickedIds()).toEqual([]);
@@ -85,7 +85,7 @@ describe('picking several clips', () => {
 		await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
 
 		await userEvent.click(pasteButton());
-		expect(history.pastedTogether).toEqual([{ ids: [5, 4], separator: ', ' }]);
+		expect(history.pastedTogether).toEqual([{ ids: [5, 4], separator: 'comma' }]);
 	});
 
 	it('leaves the picks alone while the menu takes the keys', async () => {

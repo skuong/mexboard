@@ -7,6 +7,7 @@ use mexboard_protocol::methods::clip_actions::{
     AddClip, ClearClips, CopyClip, DeleteClip, PasteClip, SetFavorite,
 };
 use mexboard_protocol::methods::doctor::RunDoctor;
+use mexboard_protocol::methods::paste_clips::PasteClips;
 use mexboard_protocol::methods::saving::ChangeSaving;
 use mexboard_protocol::methods::settings::{GetSetting, ListSettings, ResetSetting, SetSetting};
 use mexboard_protocol::{ErrorCode, Method, ResponseError};
@@ -41,6 +42,9 @@ pub async fn dispatch(
         PasteClip::NAME => {
             reply::<PasteClip>(clip_write::paste(app, parse::<PasteClip>(params)?).await?)
         }
+        PasteClips::NAME => reply::<PasteClips>(
+            clip_write::paste_together(app, parse::<PasteClips>(params)?).await?,
+        ),
         SetFavorite::NAME => reply::<SetFavorite>(clip_write::set_favorite(
             app,
             parse::<SetFavorite>(params)?,

@@ -1,9 +1,10 @@
 import { mockIPC, mockWindows } from '@tauri-apps/api/mocks';
+import type { ClipSeparator } from '@/bindings';
 import { pretendToRunOnLinux } from './fake-tauri';
 
 export type FakeClip = { id: number; content: string; is_favorite: boolean };
 
-type PasteTogetherArgs = { ids: number[]; separator: string };
+type PasteTogetherArgs = { ids: number[]; separator: ClipSeparator };
 type PageArgs = { query: string; pinnedOnly: boolean; limit: number; offset: number };
 
 /**

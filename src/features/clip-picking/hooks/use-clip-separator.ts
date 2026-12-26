@@ -1,7 +1,5 @@
-import {
-	type ClipSeparator,
-	clipSeparatorSetting,
-} from '@/features/clip-picking/lib/clip-separator';
+import type { ClipSeparator } from '@/bindings';
+import { clipSeparatorSetting } from '@/features/clip-picking/lib/clip-separator';
 import { useStoredSetting } from '@/features/preferences/hooks/use-stored-setting';
 
 /** The separator the user last chose, kept between launches. */
