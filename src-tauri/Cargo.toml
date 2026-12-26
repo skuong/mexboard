@@ -12,7 +12,7 @@ license = "MIT"
 members = ["crates/mexboard-protocol", "crates/mexboard-cli"]
 
 [workspace.package]
-version = "1.44.0-beta.5"
+version = "1.44.0-beta.6"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
