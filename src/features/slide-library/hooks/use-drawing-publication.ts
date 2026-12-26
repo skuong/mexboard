@@ -15,6 +15,8 @@ export function useDrawingPublication(fileName: string | null) {
 	return useQuery({
 		queryKey: drawingPublicationKey(fileName),
 		enabled: fileName !== null && server !== null,
+		// Waits for the internet: a failed check would read as "not published".
+		networkMode: 'online',
 		queryFn: async () => {
 			if (!fileName || !server) return null;
 			const local = await runCommand(commands.getDrawingPublication(fileName));

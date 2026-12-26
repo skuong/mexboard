@@ -1,9 +1,10 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { onlineManager, QueryClientProvider } from '@tanstack/react-query';
+import { beforeEach, describe, expect, it, onTestFinished } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import '@/main.css';
 import { Tabs } from '@/components/ui/tabs';
+import { createQueryClient } from '@/lib/query-client';
 import { installFakeTauri } from '@/test/browser/fake-tauri';
 import { DrawingTabsContent } from './drawing-tabs-content';
 
@@ -18,21 +19,32 @@ async function chooseFromMenu(drawingName: string, action: 'Rename' | 'Delete') 
 	await expect.element(dialog()).toBeVisible();
 }
 
+async function openDrawingTab() {
+	const fakeTauri = installFakeTauri();
+	fakeTauri.savedDrawings.set('Roadmap.excalidraw', '{}');
+	fakeTauri.savedDrawings.set('Sketch.excalidraw', '{}');
+	await render(
+		<QueryClientProvider client={createQueryClient()}>
+			<Tabs value="draw" className="h-screen">
+				<DrawingTabsContent />
+			</Tabs>
+		</QueryClientProvider>,
+	);
+	return fakeTauri;
+}
+
+it('lists the saved drawings while offline', async () => {
+	onlineManager.setOnline(false);
+	onTestFinished(() => onlineManager.setOnline(true));
+	await openDrawingTab();
+	await expect.element(drawing('Roadmap')).toBeVisible();
+});
+
 describe('the Drawing tab', () => {
 	let calls: string[];
 
 	beforeEach(async () => {
-		const fakeTauri = installFakeTauri();
-		calls = fakeTauri.calls;
-		fakeTauri.savedDrawings.set('Roadmap.excalidraw', '{}');
-		fakeTauri.savedDrawings.set('Sketch.excalidraw', '{}');
-		await render(
-			<QueryClientProvider client={new QueryClient()}>
-				<Tabs value="draw" className="h-screen">
-					<DrawingTabsContent />
-				</Tabs>
-			</QueryClientProvider>,
-		);
+		calls = (await openDrawingTab()).calls;
 		await expect.element(drawing('Roadmap')).toBeVisible();
 	});
 
