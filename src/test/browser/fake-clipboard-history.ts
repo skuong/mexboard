@@ -9,9 +9,13 @@ type PageArgs = { query: string; pinnedOnly: boolean; limit: number; offset: num
 
 /**
  * Stands in for the Rust side of the clipboard list. `clips` are the saved
- * ones, newest first, and tests read the rest to see what was pasted.
+ * ones, newest first, and tests read the rest to see what was pasted. The
+ * whole history is answered once `waitForHistory` resolves.
  */
-export function installFakeClipboardHistory(clips: FakeClip[]) {
+export function installFakeClipboardHistory(
+	clips: FakeClip[],
+	waitForHistory = () => Promise.resolve(),
+) {
 	const pastedIds: number[] = [];
 	const pastedTogether: PasteTogetherArgs[] = [];
 	const linedUpIds: number[] = [];
@@ -34,7 +38,7 @@ export function installFakeClipboardHistory(clips: FakeClip[]) {
 			const args = payload as PageArgs & PasteTogetherArgs & { id: number };
 			switch (command) {
 				case 'get_all_clipboard_items':
-					return page(pinnedFirst(), args);
+					return waitForHistory().then(() => page(pinnedFirst(), args));
 				case 'get_pinned_clipboard_items':
 					return page(pinned(), args);
 				case 'search_clipboard_items': {

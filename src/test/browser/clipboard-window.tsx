@@ -20,13 +20,13 @@ import { type FakeClip, installFakeClipboardHistory } from './fake-clipboard-his
 const MAIN_WINDOW = { width: 400, height: 600 } as const;
 
 /** Opens the clipboard tab over these saved clips, listed newest first. */
-export async function openClipboardTab(clips: FakeClip[]) {
+export async function openClipboardTab(clips: FakeClip[], waitForHistory?: () => Promise<void>) {
 	await page.viewport(MAIN_WINDOW.width, MAIN_WINDOW.height);
 	useClipboardSearchQueryStore.setState(useClipboardSearchQueryStore.getInitialState(), true);
 	usePinnedFilterStore.setState(usePinnedFilterStore.getInitialState(), true);
 	useSelectedClipboardItemStore.setState(useSelectedClipboardItemStore.getInitialState(), true);
 	usePickedClipsStore.setState(usePickedClipsStore.getInitialState(), true);
-	const history = installFakeClipboardHistory(clips);
+	const history = installFakeClipboardHistory(clips, waitForHistory);
 	const router = createRouter({
 		routeTree: createRootRoute({ component: ClipboardWindow }),
 		history: createMemoryHistory({ initialEntries: ['/'] }),
