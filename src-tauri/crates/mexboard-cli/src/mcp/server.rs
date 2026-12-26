@@ -79,10 +79,7 @@ impl ServerHandler for MexboardServer {
             return Ok(bundled.into());
         }
         match resources::drawing_name(&request.uri) {
-            Some(drawing) => {
-                self.read_drawing(&request.uri, drawing, &context.peer)
-                    .await
-            }
+            Some(drawing) => self.read_drawing(&request.uri, drawing, &context).await,
             None => Err(ErrorData::resource_not_found(
                 format!("No resource {}", request.uri),
                 None,
