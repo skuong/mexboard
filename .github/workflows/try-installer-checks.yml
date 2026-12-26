@@ -1,0 +1,19 @@
+name: Try installer checks
+
+on:
+  push:
+    branches:
+      - try/installer-checks
+
+jobs:
+  windows:
+    uses: ./.github/workflows/build-windows.yml
+    with:
+      version: 1.44.0-beta.2
+    secrets: inherit
+
+  macos:
+    uses: ./.github/workflows/build-macos.yml
+    with:
+      version: 1.44.0-beta.2
+    secrets: inherit
