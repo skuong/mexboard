@@ -1,15 +1,15 @@
 use serde::Serialize;
 
 /// Whether Mexboard may press keys in other apps, which pasting needs.
+// macOS never reports the first one, and every other system reports only that.
+#[allow(dead_code)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub enum PastePermission {
     /// This system asks for no permission.
     NotNeeded,
-    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     Granted,
     /// macOS: Mexboard isn't allowed under Privacy & Security > Accessibility.
-    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     Missing,
 }
 
