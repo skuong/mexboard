@@ -1,6 +1,6 @@
 [package]
 name = "mexboard-cli"
-version = "0.1.0"
+version.workspace = true
 description = "mxb: use Mexboard from a terminal, a script or an AI agent"
 authors = ["Sokhuong"]
 edition = "2021"

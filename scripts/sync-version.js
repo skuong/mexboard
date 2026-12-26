@@ -17,6 +17,9 @@ const cargoTomlPath = join(rootDir, 'src-tauri', 'Cargo.toml');
 const cargoLockPath = join(rootDir, 'src-tauri', 'Cargo.lock');
 const tauriConfPath = join(rootDir, 'src-tauri', 'tauri.conf.json');
 
+/** The Rust packages that take their version from `[workspace.package]` in Cargo.toml. */
+const PACKAGES_WITH_APP_VERSION = ['mexboard', 'mexboard-cli'];
+
 const requestedVersion = process.argv[2] || process.env.RELEASE_VERSION;
 
 // Read current version from package.json
@@ -34,7 +37,7 @@ if (requestedVersion) {
 	console.log(`Updated package.json version to ${requestedVersion}`);
 }
 
-// Update Cargo.toml
+// Update the workspace version in Cargo.toml
 const cargoToml = readFileSync(cargoTomlPath, 'utf-8');
 const updatedCargoToml = cargoToml.replace(/^version = ".*"$/m, `version = "${newVersion}"`);
 writeFileSync(cargoTomlPath, updatedCargoToml, 'utf-8');
@@ -42,9 +45,13 @@ console.log(`Updated Cargo.toml version to ${newVersion}`);
 
 if (existsSync(cargoLockPath)) {
 	const cargoLock = readFileSync(cargoLockPath, 'utf-8');
-	const updatedCargoLock = cargoLock.replace(
-		/(\[\[package\]\]\nname = "mexboard"\nversion = ")[^"]+(")/,
-		`$1${newVersion}$2`,
+	const updatedCargoLock = PACKAGES_WITH_APP_VERSION.reduce(
+		(lock, name) =>
+			lock.replace(
+				new RegExp(`(\\[\\[package\\]\\]\\nname = "${name}"\\nversion = ")[^"]+(")`),
+				`$1${newVersion}$2`,
+			),
+		cargoLock,
 	);
 
 	writeFileSync(cargoLockPath, updatedCargoLock, 'utf-8');
