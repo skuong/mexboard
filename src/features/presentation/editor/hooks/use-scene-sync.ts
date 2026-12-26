@@ -3,13 +3,13 @@ import type { AppState, ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/t
 import { useEffect } from 'react';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { sceneVersionKey, viewportOf } from '../lib/scene-snapshot';
-import { isMidGesture, SCENE_SYNC_MID_GESTURE_MS } from '../lib/scene-sync-pace';
+import { isMidEdit, SCENE_SYNC_WHILE_EDITING_MS } from '../lib/scene-sync-pace';
 import { PRESENTATION_SIDEBAR_NAME } from '../lib/sidebar-name';
 
 /**
  * Copies what the presentation tools need from the canvas into the store,
  * at most once per frame, and only the parts that changed. The scene itself
- * goes less often while a stroke or drag is under way.
+ * goes less often while someone draws, drags or writes notes.
  */
 export function useSceneSync(api: ExcalidrawImperativeAPI | null) {
 	useEffect(() => {
@@ -30,8 +30,8 @@ export function useSceneSync(api: ExcalidrawImperativeAPI | null) {
 			const files = api.getFiles();
 			const sceneKey = sceneVersionKey(elements, appState, files);
 			if (sceneKey === lastSceneKey) return;
-			const waitMs = isMidGesture(appState)
-				? lastSceneSyncAt + SCENE_SYNC_MID_GESTURE_MS - Date.now()
+			const waitMs = isMidEdit(appState)
+				? lastSceneSyncAt + SCENE_SYNC_WHILE_EDITING_MS - Date.now()
 				: 0;
 			if (waitMs > 0) {
 				syncSceneLater(waitMs);
