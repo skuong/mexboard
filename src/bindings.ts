@@ -253,6 +253,24 @@ export const commands = {
 	fileManagerMenuIsOn: () => __TAURI_INVOKE<boolean>("file_manager_menu_is_on"),
 	/**  Adds "Send to device" to file managers' menus, or takes it out. */
 	setFileManagerMenu: (isOn: boolean) => typedError<null, string>(__TAURI_INVOKE("set_file_manager_menu", { isOn })),
+	/**  `None` when terminals find `mxb` without a link. */
+	mxbLinkStatus: () => __TAURI_INVOKE<"ready" | "notSetUp" | 
+/**  Something other than Mexboard put an `mxb` where the link goes. */
+"otherProgram" | 
+/**  Mexboard runs from a place that goes away, such as its opened download. */
+"appNotInstalled" | null>("mxb_link_status"),
+	/**  Asks for the Mac's password. The status stays as it was if the user cancels. */
+	addMxbLink: () => typedError<"ready" | "notSetUp" | 
+/**  Something other than Mexboard put an `mxb` where the link goes. */
+"otherProgram" | 
+/**  Mexboard runs from a place that goes away, such as its opened download. */
+"appNotInstalled" | null, string>(__TAURI_INVOKE("add_mxb_link")),
+	/**  Asks for the Mac's password. The status stays as it was if the user cancels. */
+	removeMxbLink: () => typedError<"ready" | "notSetUp" | 
+/**  Something other than Mexboard put an `mxb` where the link goes. */
+"otherProgram" | 
+/**  Mexboard runs from a place that goes away, such as its opened download. */
+"appNotInstalled" | null, string>(__TAURI_INVOKE("remove_mxb_link")),
 	downloadOfferedFiles: (id: string) => typedError<null, string>(__TAURI_INVOKE("download_offered_files", { id })),
 	/**
 	 *  "Not now": the sender is told, and the server deletes the files once no
@@ -795,6 +813,12 @@ export type LinkPreview = {
 	finalUrl: string,
 };
 
+export type MxbLinkStatus = "ready" | "notSetUp" | 
+/**  Something other than Mexboard put an `mxb` where the link goes. */
+"otherProgram" | 
+/**  Mexboard runs from a place that goes away, such as its opened download. */
+"appNotInstalled";
+
 /**  Why some people were added without getting an email. */
 export type NotEmailedReason = 
 /**  The sharer hasn't confirmed their own email address yet. */
@@ -1048,17 +1072,6 @@ export type SlideLayout =
 /**  A title at the top and the diagram filling the rest. */
 "diagram";
 
-/**
- *  What an invite email shows of the slides. It leaves this computer unsealed,
- *  so it holds only what the sharer saw and agreed to in the Share dialog.
- */
-export type SlidesShownInInvite = {
-	title: string,
-	slideCount: number,
-	/**  A small PNG as base64, or null when the slide can't be made small enough. */
-	firstSlide: string | null,
-};
-
 export type SlideTransition = "cut" | "fade" | "fly" | "zoom" | 
 /**  Moves shapes that appear on both slides to their new place. */
 "morph";
@@ -1115,6 +1128,17 @@ export type SlideView_Serialize = {
 	/**  Clicks it takes to show everything that animates in. */
 	clicks: number,
 	elementCount: number,
+};
+
+/**
+ *  What an invite email shows of the slides. It leaves this computer unsealed,
+ *  so it holds only what the sharer saw and agreed to in the Share dialog.
+ */
+export type SlidesShownInInvite = {
+	title: string,
+	slideCount: number,
+	/**  A small PNG as base64, or null when the slide can't be made small enough. */
+	firstSlide: string | null,
 };
 
 /**  What the app shows about encryption. */

@@ -21,6 +21,7 @@ mod klipy;
 mod link_preview;
 mod logging;
 mod media;
+mod mxb_link;
 mod paste_sequence;
 mod public_decks;
 mod relay;
