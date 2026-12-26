@@ -1,3 +1,4 @@
+import { FieldTitle } from '@/components/ui/field';
 import { SlideThumbnail } from '@/features/presentation/editor/components/slide-thumbnail';
 import { usePublicProfile } from '../../hooks/use-public-profile';
 import { slideCountLabel } from '../../lib/slide-count-label';
@@ -11,8 +12,8 @@ export function LibraryCardPreview() {
 	const cover = slides[form.coverSlideIndex] ?? slides[0];
 
 	return (
-		<div className="flex flex-col gap-2">
-			<span className="text-sm font-medium">In the library</span>
+		<div className="flex flex-col gap-3">
+			<FieldTitle>In the library</FieldTitle>
 			<div className="flex flex-col gap-2 rounded-xl border bg-card p-2 shadow-sm">
 				{cover && <SlideThumbnail slide={cover} className="w-full" />}
 				<div className="flex flex-col gap-0.5 px-1 pb-1">

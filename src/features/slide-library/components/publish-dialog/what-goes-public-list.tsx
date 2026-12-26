@@ -1,5 +1,6 @@
 import { cn } from 'cn';
 import { Check, X } from 'lucide-react';
+import { FieldTitle } from '@/components/ui/field';
 import { slideCountLabel } from '../../lib/slide-count-label';
 import { usePublishDialogStore } from '../../stores/publish-dialog-store';
 
@@ -21,8 +22,8 @@ export function WhatGoesPublicList() {
 	];
 
 	return (
-		<div className="flex flex-col gap-2">
-			<span className="text-sm font-medium">What goes public</span>
+		<div className="flex flex-col gap-3">
+			<FieldTitle>What goes public</FieldTitle>
 			<ul className="flex flex-col gap-1.5 text-sm">
 				{items.map((item) => (
 					<li
