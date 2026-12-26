@@ -23,7 +23,6 @@ export function isFrameElement(element: ExcalidrawElement): element is Excalidra
 	return element.type === 'frame' || element.type === 'magicframe';
 }
 
-/** Turns the scene into slides, one per frame, in deck order. Hidden slides are included. */
 export function buildDeck(elements: readonly ExcalidrawElement[]): DeckSlide[] {
 	const visible = elements.filter((element) => !element.isDeleted);
 	const byId = new Map(visible.map((element) => [element.id, element]));

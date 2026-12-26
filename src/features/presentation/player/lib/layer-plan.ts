@@ -9,9 +9,7 @@ import { type DeckSlide, effectiveBuildStep } from '../../model/deck';
 export type LayerPlan = {
 	key: string;
 	frameId: string;
-	/** The step that animates this run, or null for elements that never move. */
 	stepId: string | null;
-	/** The shape this run draws alone because it morphs, or null for any other run. */
 	morphId: string | null;
 	elementIds: string[];
 };

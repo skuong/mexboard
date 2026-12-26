@@ -4,7 +4,6 @@ import type { DeckPosition } from './deck-position';
 
 export type StepVisibility = 'hidden' | 'visible' | 'dimmed';
 
-/** Opacity of a step's shapes for each way it can look. */
 export const VISIBILITY_OPACITY: Record<StepVisibility, number> = {
 	hidden: 0,
 	visible: 1,
@@ -17,7 +16,6 @@ export const VISIBILITY_OPACITY: Record<StepVisibility, number> = {
  */
 export type StepState = { frameId: string; stepId: string; visibility: StepVisibility };
 
-/** Visibility of a step that appears on `appearsAt` when the slide is at `clickIndex`. */
 export function visibilityAtClick(
 	appearsAt: number,
 	exit: BuildExit,
@@ -56,7 +54,6 @@ function clickIndexForSlide(slide: DeckSlide, slideIndex: number, position: Deck
 	return position.clickIndex;
 }
 
-/** Steps on the slide that leave or dim when this click starts. */
 export function exitingStepIds(slide: DeckSlide, clickIndex: number): string[] {
 	const previous = slide.clicks[clickIndex - 1];
 	if (!previous) return [];

@@ -1,17 +1,14 @@
 import { useEffect, useState } from 'react';
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
 
-/** How long the dot stays after the pointer stops moving. */
 const FADE_AFTER_MS = 1500;
 /**
  * How long the dot takes to glide to a point from the phone remote: about the
  * time between two of its points, so it moves steadily instead of jumping.
  */
 const GLIDE_MS = 80;
-/** The dot's size on screen, whatever the slide's size in the scene. */
 const DOT_SIZE_PX = 18;
 
-/** The shared laser pointer, drawn in scene coordinates so every window shows it in place. */
 export function LaserDot() {
 	const laser = usePresentationSessionStore((state) => state.laser);
 	const laserOn = usePresentationSessionStore((state) => state.shared.laserOn);

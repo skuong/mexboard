@@ -1,6 +1,5 @@
 import type { SceneRect } from '../../model/deck';
 
-/** A layer on the stage and what a transition needs to know about it. */
 export type LayerBox = {
 	node: HTMLElement;
 	/** Where the layer sits, in scene coordinates. */
@@ -35,7 +34,6 @@ export function placeBox(node: HTMLElement, rect: SceneRect) {
 	});
 }
 
-/** Where `rect` lands when slide `from` is laid exactly over slide `to`. */
 export function mapRect(rect: SceneRect, from: SceneRect, to: SceneRect): SceneRect {
 	const scaleX = to.width / from.width;
 	const scaleY = to.height / from.height;

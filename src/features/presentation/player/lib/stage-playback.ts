@@ -16,7 +16,7 @@ export type StagePlayback = {
 	moveTo: (position: DeckPosition, animated: boolean) => void;
 };
 
-/** Plays a deck on a stage's world node. Shared by the app and exported web pages. */
+/** Shared by the app and exported web pages. */
 export function createStagePlayback(
 	getWorld: () => HTMLElement | null,
 	camera: StageCamera,

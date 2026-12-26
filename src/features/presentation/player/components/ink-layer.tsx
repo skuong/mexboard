@@ -1,6 +1,5 @@
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
 
-/** The presenter's pen lines, drawn in scene coordinates over the slide in every window. */
 export function InkLayer() {
 	const ink = usePresentationSessionStore((state) => state.shared.ink);
 	if (ink.length === 0) return null;

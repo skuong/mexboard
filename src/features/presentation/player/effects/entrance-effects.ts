@@ -6,7 +6,6 @@ export type EffectTiming = { durationMs: number; delayMs: number };
 const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const POP_EASE = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
 
-/** Keyframes for the effects that move a whole layer at once. */
 const LAYER_KEYFRAMES: Record<Exclude<BuildEffect, 'sketchIn'>, Keyframe[]> = {
 	fade: [{ opacity: 0 }, { opacity: 1 }],
 	rise: [
@@ -44,7 +43,6 @@ export function playEntrance(layer: HTMLElement, effect: BuildEffect, timing: Ef
 	});
 }
 
-/** Stops every animation on a layer and the shapes inside it, leaving its final state. */
 export function stopAnimations(layer: HTMLElement) {
 	for (const animation of layer.getAnimations({ subtree: true })) animation.cancel();
 }

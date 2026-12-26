@@ -2,10 +2,6 @@ import type { DeckSlide } from './deck';
 import type { DeckPosition } from './deck-position';
 import { clickDurationMs } from './slide-clicks';
 
-/**
- * How long the room watches things move after arriving at a position: the
- * slide's own arrival when it is new, then the click's steps.
- */
 export function playTimeMs(
 	slides: readonly DeckSlide[],
 	from: DeckPosition,

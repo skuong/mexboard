@@ -9,7 +9,6 @@ import type { StageCamera } from '../lib/stage-camera';
 
 type Point = { x: number; y: number };
 
-/** The pen draws lines for the room to see, and the zoom tool magnifies where it is pressed. */
 export function usePresenterTools(
 	camera: StageCamera,
 	slideRect: SceneRect | undefined,

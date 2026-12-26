@@ -1,7 +1,6 @@
 import type { JSONContent } from '@tiptap/core';
 import { z } from 'zod';
 
-/** Key under a frame's `customData` that holds its slide settings. */
 export const SLIDE_SETTINGS_KEY = 'mexboardSlide';
 
 export const SLIDE_TRANSITIONS = ['cut', 'fade', 'fly', 'zoom', 'morph'] as const;
@@ -10,7 +9,6 @@ export type SlideTransition = (typeof SLIDE_TRANSITIONS)[number];
 export type SlideSettings = {
 	/** Position in the deck; null until the slide is first reordered. */
 	order: number | null;
-	/** How this slide comes in from the slide before it. */
 	transition: SlideTransition;
 	transitionMs: number;
 	/** The notes as plain text, read by exports, the phone remote and older versions. */
@@ -51,7 +49,6 @@ export function readSlideSettings(frame: WithCustomData): SlideSettings {
 	return slideSettingsSchema.parse({ ...DEFAULT_SLIDE_SETTINGS, ...stored });
 }
 
-/** Returns the frame's `customData` with the given settings changed. */
 export function withSlideSettings(
 	frame: WithCustomData,
 	changes: Partial<SlideSettings>,

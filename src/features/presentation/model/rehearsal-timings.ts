@@ -1,7 +1,6 @@
 /** Time spent on each slide during a rehearsal, by slide index. */
 export type RehearsalTimings = Record<number, number>;
 
-/** Adds the time since the last change of slide to the slide that was showing. */
 export function withTimeOnSlide(
 	timings: RehearsalTimings,
 	slideIndex: number,

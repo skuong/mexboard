@@ -7,7 +7,6 @@ export type StageRefs = {
 	world: RefObject<HTMLDivElement | null>;
 };
 
-/** A camera for a stage rendered by React, fitted again whenever the stage changes size. */
 export function useCamera({ viewport, screen, world }: StageRefs): StageCamera {
 	const camera = useMemo(
 		() =>
