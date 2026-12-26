@@ -76,6 +76,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             is_cosmic_data_control_enabled,
             restart_app,
             leave_app,
+            refresh_hidden_window,
             get_system_theme,
             get_thesvg_icons,
             get_thesvg_icon_svg,

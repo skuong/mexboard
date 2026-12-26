@@ -91,6 +91,7 @@ tauri-plugin-single-instance = { version = "2.0.0", features = ["deep-link"] }
 dbus = "0.9"
 # The same GTK as Tauri's, to pass a Wayland activation token to the window.
 gtk = "0.18"
+webkit2gtk = { version = "2.0.2", features = ["v2_34"] }
 x11rb = { version = "0.13", features = ["xfixes"] }
 wayland-client = "0.31"
 wayland-protocols = { version = "0.32", features = ["client", "staging"] }

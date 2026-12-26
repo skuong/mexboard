@@ -10,6 +10,7 @@ import {
 	authBearerTokenStore,
 	useAuthBearerTokenStore,
 } from '@/features/auth/stores/auth-bearer-token-store';
+import { refreshWhileHidden } from '@/features/hidden-refresh/lib/refresh-while-hidden';
 import { createQueryClient } from '@/lib/query-client';
 import { routeTree } from './routeTree.gen';
 
@@ -24,6 +25,8 @@ focusManager.setEventListener((handleFocus) => {
 
 	return () => unlisten?.();
 });
+
+if (getCurrentWindow().label === 'main') refreshWhileHidden(queryClient);
 
 useAuthBearerTokenStore.subscribe((state, prev) => {
 	if (state.token !== prev.token) {

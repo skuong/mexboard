@@ -31,7 +31,11 @@ function FirstRunSteps({ onFinish }: { onFinish: () => void }) {
 	const goToNextStep = () => (isLastStep ? onFinish() : setStepIndex(stepIndex + 1));
 
 	return (
-		<div className="absolute inset-0 z-50 flex flex-col gap-5 overflow-y-auto bg-background px-5 pt-6 pb-4">
+		<div
+			role="dialog"
+			aria-label="Set up Mexboard"
+			className="absolute inset-0 z-50 flex flex-col gap-5 overflow-y-auto bg-background px-5 pt-6 pb-4"
+		>
 			<StepDots current={stepIndex} total={STEPS.length} />
 			<div className="flex-1">
 				<ShortcutStep key={step.action} action={step.action} />

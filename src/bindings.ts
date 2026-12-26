@@ -88,6 +88,7 @@ export const commands = {
 	restartApp: () => __TAURI_INVOKE<void>("restart_app"),
 	/**  Stops Mexboard now, without asking about unsaved work. */
 	leaveApp: (exit: AppExit) => __TAURI_INVOKE<void>("leave_app", { exit }),
+	refreshHiddenWindow: () => typedError<null, string>(__TAURI_INVOKE("refresh_hidden_window")),
 	/**
 	 *  The OS theme, `"dark"` or `"light"`, read fresh from the desktop. Returns
 	 *  `null` where the window theme API already works (macOS, Windows) or when
