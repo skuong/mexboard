@@ -44,7 +44,7 @@ export const FORMAT_CAPABILITIES: Record<ExportFormat, FormatCapabilities> = {
 	video: { available: false, hasPages: false, hasNotes: false, backgrounds: [] },
 };
 
-/** The options as a format uses them; a background the format can't use falls back to its first. */
+/** A background the format can't use falls back to the format's first one. */
 export function optionsForFormat(options: ExportOptions): ExportOptions {
 	const { backgrounds } = FORMAT_CAPABILITIES[options.format];
 	const background = backgrounds.includes(options.background)

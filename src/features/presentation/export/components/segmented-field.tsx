@@ -9,7 +9,6 @@ type SegmentedFieldProps<Value extends string> = {
 	onChange: (value: Value) => void;
 };
 
-/** A labelled row of buttons where exactly one is chosen. */
 export function SegmentedField<Value extends string>({
 	label,
 	value,

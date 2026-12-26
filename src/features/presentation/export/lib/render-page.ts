@@ -14,7 +14,6 @@ import type { ExportScene } from './export-scene';
 /** Longest side of an exported picture, in pixels: sharp on a 4K screen or in print. */
 const PICTURE_LONG_SIDE = 2560;
 
-/** Draws a page as SVG, for the export preview. */
 export async function renderPageSvg(
 	scene: ExportScene,
 	page: ExportPage,

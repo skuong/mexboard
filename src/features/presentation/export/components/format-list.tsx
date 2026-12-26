@@ -3,7 +3,6 @@ import { FORMAT_LABELS } from '../lib/format-labels';
 import { EXPORT_FORMATS, type ExportFormat, FORMAT_CAPABILITIES } from '../model/export-options';
 import { useExportDialogStore } from '../stores/export-dialog-store';
 
-/** The formats to export to, as a column of choices. */
 export function FormatList() {
 	const format = useExportDialogStore((state) => state.options.format);
 	const changeOptions = useExportDialogStore((state) => state.changeOptions);

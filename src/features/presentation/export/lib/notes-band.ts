@@ -1,4 +1,3 @@
-/** Text size of the notes, as a share of the page's width. */
 const TEXT_SIZE_SHARE = 1 / 64;
 const LINE_HEIGHT = 1.4;
 const BAND_COLOR = '#ffffff';
@@ -45,7 +44,6 @@ function canvasPng(canvas: HTMLCanvasElement): Promise<Blob> {
 	});
 }
 
-/** Breaks text into lines that fit a width, keeping the writer's own line breaks. */
 function wrapText(text: string, font: string, maxWidth: number): string[] {
 	const context = document.createElement('canvas').getContext('2d');
 	if (!context) return text.split('\n');

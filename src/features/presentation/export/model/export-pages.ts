@@ -2,7 +2,6 @@ import type { DeckSlide } from '../../model/deck';
 import { type DeckPosition, lastClickIndex } from '../../model/deck-position';
 import type { PageMode } from './export-options';
 
-/** One page of an export: a slide at one of its clicks. */
 export type ExportPage = {
 	slide: DeckSlide;
 	/** Where the deck stands on this page, among the slides that play. */

@@ -1,7 +1,6 @@
 import type { StageNodes } from '../../../player/lib/stage-camera';
 import type { WebPageLayer } from '../web-page-deck';
 
-/** Finds the stage the page was saved with and puts every picture of the deck in it. */
 export function buildStage(layers: readonly WebPageLayer[]): StageNodes {
 	const viewport = requireElement('stage');
 	const screen = requireElement('screen');

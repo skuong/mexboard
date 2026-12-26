@@ -5,7 +5,6 @@ import { FORMAT_CAPABILITIES, PAGE_MODES } from '../model/export-options';
 import { useExportDialogStore } from '../stores/export-dialog-store';
 import { SegmentedField } from './segmented-field';
 
-/** The options the chosen format uses; a format with none says what it does instead. */
 export function ExportOptionsForm() {
 	const options = useExportDialogStore((state) => state.options);
 	const changeOptions = useExportDialogStore((state) => state.changeOptions);

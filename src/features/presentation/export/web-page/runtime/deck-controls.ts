@@ -1,4 +1,3 @@
-/** What a key or click asks the deck to do. */
 export type DeckCommand = 'next' | 'previous' | 'first' | 'last' | 'fullScreen';
 
 const KEY_COMMANDS: Record<string, DeckCommand> = {

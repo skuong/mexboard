@@ -6,7 +6,6 @@ import {
 	optionsForFormat,
 } from '../model/export-options';
 
-/** Where an export stands, as the dialog's footer shows it. */
 export type ExportStatus =
 	| { kind: 'ready' }
 	| { kind: 'exporting' }

@@ -11,7 +11,6 @@ import { ExportOptionsForm } from './export-options-form';
 import { FormatList } from './format-list';
 import { PagePreview } from './page-preview';
 
-/** Exports the drawing's slides to a PDF, pictures, a web page or PowerPoint. */
 export function ExportDialog() {
 	const scene = useExportDialogStore((state) => state.scene);
 	const closeDialog = useExportDialogStore((state) => state.closeDialog);
