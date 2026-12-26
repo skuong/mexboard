@@ -2,6 +2,7 @@ import { Copy, Users } from 'lucide-react';
 import { useState } from 'react';
 import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
+import { drawingName } from '@/features/drawing-files/lib/drawing-name';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 import { runSharingCommand } from '../lib/run-sharing-command';
 import { roleLabel } from '../lib/share-roles';
@@ -40,7 +41,7 @@ export function SharedDeckBar() {
 					onClick={() => void saveCopy()}
 				>
 					<Copy data-icon="inline-start" />
-					{savedAs ? `Saved as ${savedAs.replace(/\.excalidraw$/i, '')}` : 'Save a copy'}
+					{savedAs ? `Saved as ${drawingName(savedAs)}` : 'Save a copy'}
 				</Button>
 			)}
 			{error && <span className="text-destructive">{error}</span>}
