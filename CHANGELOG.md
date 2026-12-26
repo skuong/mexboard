@@ -1,3 +1,11 @@
+# [1.44.0-beta.4](https://github.com/skuong/mexboard/compare/v1.44.0-beta.3...v1.44.0-beta.4) (2026-12-26)
+
+
+### Features
+
+* **installer:** let every Windows terminal find mxb ([b306e26](https://github.com/skuong/mexboard/commit/b306e26aa0a3019cb11eb89efdb3ad455ae7ad32))
+* **mxb:** add and remove mxb's folder in the Windows PATH ([3b1014c](https://github.com/skuong/mexboard/commit/3b1014cc15a8905bcfe622ec551ef6b345a40451))
+
 # [1.44.0-beta.3](https://github.com/skuong/mexboard/compare/v1.44.0-beta.2...v1.44.0-beta.3) (2026-12-26)
 
 
