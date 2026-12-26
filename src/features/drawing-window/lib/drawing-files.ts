@@ -2,6 +2,7 @@ import { serializeAsJSON } from '@excalidraw/excalidraw';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { commands } from '@/bindings';
 import { createThumbnail } from '@/features/drawing-files/lib/create-thumbnail';
+import { runCommand } from '@/lib/run-command';
 import { toDrawingFileName } from './drawing-file-name';
 
 export const NAME_NOT_ALLOWED = 'Use a name without / \\ : * ? " < > |.';
@@ -26,8 +27,7 @@ export async function writeDrawing(api: ExcalidrawImperativeAPI, fileName: strin
 	const files = api.getFiles();
 	const content = serializeAsJSON(elements, appState, files, 'local');
 	const thumbnail = await createThumbnail(elements, appState, files);
-	const result = await commands.saveDrawing(fileName, content, thumbnail);
-	if (result.status === 'error') throw new Error(result.error);
+	await runCommand(commands.saveDrawing(fileName, content, thumbnail));
 	return elements;
 }
 
@@ -38,8 +38,7 @@ export async function writeDrawing(api: ExcalidrawImperativeAPI, fileName: strin
 export async function writeDrawingContent(api: ExcalidrawImperativeAPI, fileName: string) {
 	const elements = api.getSceneElementsIncludingDeleted();
 	const content = serializeAsJSON(elements, api.getAppState(), api.getFiles(), 'local');
-	const result = await commands.saveDrawingContent(fileName, content);
-	if (result.status === 'error') throw new Error(result.error);
+	await runCommand(commands.saveDrawingContent(fileName, content));
 	return elements;
 }
 

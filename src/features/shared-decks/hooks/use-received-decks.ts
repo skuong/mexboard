@@ -1,7 +1,7 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { commands, type SyncServer } from '@/bindings';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
-import { runSharingCommand } from '../lib/run-sharing-command';
+import { runCommand } from '@/lib/run-command';
 
 export const RECEIVED_DECKS_QUERY_KEY = ['received-decks'] as const;
 
@@ -11,7 +11,7 @@ export const receivedDecksQuery = (server: SyncServer | null) =>
 		enabled: server !== null,
 		queryFn: () => {
 			if (!server) throw new Error('Sign in to see drawings shared with you.');
-			return runSharingCommand(commands.listReceivedDecks(server));
+			return runCommand(commands.listReceivedDecks(server));
 		},
 	});
 

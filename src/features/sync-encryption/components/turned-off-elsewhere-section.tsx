@@ -6,7 +6,7 @@ import { SettingsRow } from '@/features/preferences/components/settings-row';
 import { ConfirmDialog } from '@/features/sync-encryption/components/confirm-dialog';
 import { StatusBadge } from '@/features/sync-encryption/components/status-badge';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
-import { runEncryptionCommand } from '@/features/sync-encryption/lib/run-encryption-command';
+import { runCommand } from '@/lib/run-command';
 
 type PendingChange = 'turn-on' | 'turn-off' | null;
 
@@ -20,10 +20,10 @@ export function TurnedOffElsewhereSection() {
 	const [pendingChange, setPendingChange] = useState<PendingChange>(null);
 	const closeDialog = () => setPendingChange(null);
 	const turnOn = async () => {
-		if (server) await runEncryptionCommand(commands.resetSyncKey(server));
+		if (server) await runCommand(commands.resetSyncKey(server));
 	};
 	const turnOff = async () => {
-		if (server) await runEncryptionCommand(commands.turnOffSyncEncryption(server));
+		if (server) await runCommand(commands.turnOffSyncEncryption(server));
 	};
 
 	return (

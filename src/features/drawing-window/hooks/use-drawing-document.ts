@@ -8,6 +8,7 @@ import { applySceneDocument } from '@/features/shared-decks/lib/apply-scene-docu
 import { openSharedDeckInEditor } from '@/features/shared-decks/lib/open-shared-deck-in-editor';
 import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-deck-view-store';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
+import { runCommand } from '@/lib/run-command';
 import { errorMessage } from '../lib/drawing-files';
 import { useDrawingWindowStore } from '../stores/drawing-window-store';
 import { useDrawingSaving } from './use-drawing-saving';
@@ -25,9 +26,7 @@ export function useDrawingDocument(api: ExcalidrawImperativeAPI | null) {
 			useSharedDeckViewStore.getState().setOpenedDeck(null);
 			try {
 				if (fileName) {
-					const result = await commands.readDrawing(fileName);
-					if (result.status === 'error') throw new Error(result.error);
-					applySceneDocument(api, result.data);
+					applySceneDocument(api, await runCommand(commands.readDrawing(fileName)));
 				} else {
 					api.resetScene();
 				}

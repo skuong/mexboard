@@ -4,7 +4,7 @@ import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
 import { drawingName } from '@/features/drawing-files/lib/drawing-name';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
-import { runSharingCommand } from '../lib/run-sharing-command';
+import { runCommand } from '@/lib/run-command';
 import { roleLabel } from '../lib/share-roles';
 import { useSharedDeckViewStore } from '../stores/shared-deck-view-store';
 
@@ -20,7 +20,7 @@ export function SharedDeckBar() {
 		setError(null);
 		try {
 			if (!server) throw new Error('Sign in to save a copy.');
-			setSavedAs(await runSharingCommand(commands.saveReceivedDeckCopy(server, deck.deckId)));
+			setSavedAs(await runCommand(commands.saveReceivedDeckCopy(server, deck.deckId)));
 		} catch (failure) {
 			setError(failure instanceof Error ? failure.message : String(failure));
 		}

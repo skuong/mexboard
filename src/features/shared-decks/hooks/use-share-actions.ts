@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { commands, type DrawingShare, type SyncServer } from '@/bindings';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
-import { runSharingCommand } from '../lib/run-sharing-command';
+import { runCommand } from '@/lib/run-command';
 import type { GrantableRole } from '../lib/share-roles';
 import { drawingShareQueryKey } from './use-drawing-share';
 
@@ -28,18 +28,18 @@ function useShareAction<Input>(fileName: string, action: ShareAction<Input>) {
 export function useShareActions(fileName: string) {
 	return {
 		sendUpdate: useShareAction<void>(fileName, (server, file) =>
-			runSharingCommand(commands.sendDrawingUpdate(server, file)),
+			runCommand(commands.sendDrawingUpdate(server, file)),
 		),
 		changeRole: useShareAction(
 			fileName,
 			(server, file, input: { memberId: string; role: GrantableRole }) =>
-				runSharingCommand(commands.changeShareRole(server, file, input.memberId, input.role)),
+				runCommand(commands.changeShareRole(server, file, input.memberId, input.role)),
 		),
 		removePerson: useShareAction(fileName, (server, file, memberId: string) =>
-			runSharingCommand(commands.removeSharePerson(server, file, memberId)),
+			runCommand(commands.removeSharePerson(server, file, memberId)),
 		),
 		stopSharing: useShareAction<void>(fileName, async (server, file) => {
-			await runSharingCommand(commands.stopSharingDrawing(server, file));
+			await runCommand(commands.stopSharingDrawing(server, file));
 			return null;
 		}),
 	};
