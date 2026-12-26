@@ -1,3 +1,23 @@
+# [1.44.0-beta.6](https://github.com/skuong/mexboard/compare/v1.44.0-beta.5...v1.44.0-beta.6) (2026-12-26)
+
+
+### Bug Fixes
+
+* **memory:** give copied pictures' memory back to the system on Linux ([e5d9873](https://github.com/skuong/mexboard/commit/e5d9873e3fbd217916ceb713ca72ae1789ec3a5f))
+
+
+### Features
+
+* **agent-drawing:** hold drawing jobs while the main window reloads ([8dd79d2](https://github.com/skuong/mexboard/commit/8dd79d2278921af8d356cac88491f599ce592237))
+* **mxb:** link mxb into a Mac's terminals from the app ([6987d57](https://github.com/skuong/mexboard/commit/6987d5731f522494dc6cdaa2b70ae3345bd4c968))
+* **settings:** set up mxb on a Mac from a Command line row ([3479c2f](https://github.com/skuong/mexboard/commit/3479c2fcf8c07507401ea22d3d22d28f11656784))
+* **sync:** remember that sync was turned off when the page reloads ([c4f13b6](https://github.com/skuong/mexboard/commit/c4f13b6a5e81541fba203fa5a65b673a443b9f6e))
+
+
+### Performance Improvements
+
+* **window:** refresh the page after five minutes hidden to free its memory ([0340145](https://github.com/skuong/mexboard/commit/03401452dffbab957606694b564073e8f85e6ae1))
+
 # [1.44.0-beta.5](https://github.com/skuong/mexboard/compare/v1.44.0-beta.4...v1.44.0-beta.5) (2026-12-26)
 
 
