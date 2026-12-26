@@ -11,10 +11,6 @@ const SLIDE_WIDTH = 13.333;
 /** What shows around a slide whose shape differs from the first, as in the app's player. */
 const LETTERBOX_COLOR = '000000';
 
-/**
- * A PowerPoint file with each page as a picture, and each slide's speaker
- * notes in PowerPoint's own notes, where the presenter sees them.
- */
 export async function exportPowerPoint(
 	scene: ExportScene,
 	pages: readonly ExportPage[],

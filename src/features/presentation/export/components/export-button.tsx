@@ -6,7 +6,6 @@ import { editorExportScene } from '../lib/editor-export-scene';
 import { useExportDialogStore } from '../stores/export-dialog-store';
 import { ExportDialog } from './export-dialog';
 
-/** Opens the Export dialog with the drawing as it is now. */
 export function ExportButton({ disabled }: { disabled: boolean }) {
 	const openDialog = useExportDialogStore((state) => state.openDialog);
 

@@ -6,7 +6,6 @@ import { renderPagePng } from '../lib/render-page';
 import type { ExportOptions } from '../model/export-options';
 import type { ExportPage } from '../model/export-pages';
 
-/** A zip with a PNG picture of each page. */
 export async function exportImages(
 	scene: ExportScene,
 	pages: readonly ExportPage[],

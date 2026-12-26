@@ -1,7 +1,6 @@
 import type { PageMode } from '../model/export-options';
 import type { ExportPage } from '../model/export-pages';
 
-/** The drawing's name with an extension, such as "Roadmap.pdf". */
 export function exportFileName(title: string, extension: string): string {
 	return `${title.trim() || 'Presentation'}.${extension}`;
 }
