@@ -73,9 +73,41 @@ impl DrawingJobs {
             .unwrap_or_else(|error| error.into_inner())
     }
 
+    /// Holds new jobs back until the main window's page has loaded again.
+    /// Returns false, and holds nothing back, while a job is still running.
+    pub fn hold_until_main_window_reloads(&self) -> bool {
+        let waiting = self.lock_waiting();
+        if !waiting.is_empty() {
+            return false;
+        }
+        self.windows.set_main_ready(false);
+        true
+    }
+
     fn finish(&self, job_id: u32, outcome: DrawingJobOutcome) {
         if let Some(sender) = self.lock_waiting().remove(&job_id) {
             let _ = sender.send(outcome);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::DrawingJobs;
+    use tokio::sync::oneshot;
+
+    #[test]
+    fn keeps_the_main_window_ready_while_a_job_runs() {
+        let jobs = DrawingJobs::default();
+        jobs.windows.set_main_ready(true);
+        let (sender, _answer) = oneshot::channel();
+        jobs.lock_waiting().insert(1, sender);
+
+        assert!(!jobs.hold_until_main_window_reloads());
+        assert!(jobs.windows.is_main_ready());
+
+        jobs.lock_waiting().clear();
+        assert!(jobs.hold_until_main_window_reloads());
+        assert!(!jobs.windows.is_main_ready());
     }
 }

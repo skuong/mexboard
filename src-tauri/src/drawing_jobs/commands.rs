@@ -17,7 +17,7 @@ pub fn finish_drawing_job(jobs: State<'_, DrawingJobs>, job_id: u32, outcome: Dr
 #[specta::specta]
 pub fn report_drawing_jobs_ready(jobs: State<'_, DrawingJobs>, window: WebviewWindow) {
     if window.label() == "main" {
-        jobs.windows.set_main_ready();
+        jobs.windows.set_main_ready(true);
     }
 }
 
