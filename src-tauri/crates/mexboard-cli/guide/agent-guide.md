@@ -82,7 +82,7 @@ A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide
 ### Shortcuts or pasting don't work
 
 1. Call `run_doctor` and look at the `shortcuts.*`, `paste.permission` and `clipboard.read` checks.
-2. On Linux with Wayland, apps can't own shortcuts that work everywhere. Ask the person to add custom shortcuts in their desktop's keyboard settings that run `mexboard show` and `mexboard paste-next`.
+2. On Linux with Wayland, the desktop runs Mexboard's shortcuts. Ask the person to set them up in Mexboard, under Settings > Shortcuts. It adds them on most desktops, and shows the commands for custom shortcuts, such as `mexboard show --from-shortcut`, on the others.
 3. On COSMIC, if `clipboard.read` fails, the person sets `COSMIC_DATA_CONTROL_ENABLED=1` and logs in again.
 4. On macOS, pasting into other apps needs Accessibility permission, under System Settings > Privacy & Security > Accessibility.
 
