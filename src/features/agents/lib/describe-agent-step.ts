@@ -8,6 +8,7 @@ const STEP_DESCRIPTIONS: Record<string, string> = {
 	'clip.copy': 'Copied a clip back',
 	'clip.setFavorite': 'Pinned or unpinned a clip',
 	'clip.delete': 'Deleted a clip',
+	'saving.change': 'Paused or resumed saving',
 	'settings.list': 'Read the settings',
 	'settings.get': 'Read a setting',
 	'settings.set': 'Changed a setting',
