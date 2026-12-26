@@ -1,9 +1,12 @@
 //! The handshake, and what `mxb` asks the app to do with its window.
 
 use mexboard_protocol::methods::app::{HelloOutput, HelloParams};
+use mexboard_protocol::methods::saving::{SavingChange, SavingStatus};
 use mexboard_protocol::methods::Empty;
 use mexboard_protocol::PROTOCOL_VERSION;
 use tauri::{AppHandle, Manager};
+
+use crate::clipboard::monitoring::{self, MonitorState};
 
 pub fn hello(params: HelloParams) -> HelloOutput {
     log::debug!(
@@ -30,6 +33,11 @@ pub fn show_window(app: &AppHandle) -> Empty {
 pub fn paste_next(app: &AppHandle) -> Empty {
     crate::paste_sequence::press(app);
     Empty::default()
+}
+
+pub fn change_saving(app: &AppHandle, change: SavingChange) -> SavingStatus {
+    monitoring::change_saving(app, change);
+    app.state::<MonitorState>().status()
 }
 
 /// The Cargo version, such as `1.39.0-beta.2`. Tauri's own version drops the

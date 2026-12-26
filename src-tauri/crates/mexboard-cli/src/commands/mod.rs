@@ -8,6 +8,7 @@ mod logs;
 pub mod mcp_install;
 #[cfg(any(windows, test))]
 mod path_list;
+pub mod saving;
 pub mod settings;
 pub mod slides;
 mod status;
@@ -17,6 +18,7 @@ mod window;
 pub mod windows_path;
 
 use clap::CommandFactory;
+use mexboard_protocol::methods::saving::SavingChange;
 
 use crate::args::{CliArgs, Command, GlobalOptions, McpArgs, McpCommand};
 use crate::connection::{AppConnection, WhenNotRunning};
@@ -63,6 +65,9 @@ pub fn run(command: Command, options: &GlobalOptions, output: &Output) -> CliRes
         Command::Logs(args) => logs::run(&args, &context),
         Command::Show => window::show(&context),
         Command::PasteNext => window::paste_next(&context),
+        Command::Pause(args) => saving::pause(&args, &context),
+        Command::Resume => saving::change_saving(SavingChange::Resume, &context),
+        Command::SkipNext => saving::change_saving(SavingChange::SkipNextCopy, &context),
         Command::Mcp(McpArgs { command: None }) => crate::mcp::run(options),
         Command::Mcp(McpArgs {
             command: Some(McpCommand::Install(args)),

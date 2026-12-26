@@ -1,5 +1,6 @@
 use serde::{Deserialize, Serialize};
 
+use super::saving::SavingStatus;
 use super::{Empty, Method};
 
 /// The first call on every connection, so each side learns the other's version.
@@ -69,6 +70,9 @@ pub struct AppStatus {
     pub clip_count: u32,
     /// Whether new copies are being saved to the history.
     pub monitoring: bool,
+    /// The same with when a pause ends. Absent from older apps.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub saving: Option<SavingStatus>,
     /// Whether "Let agents use Mexboard" is on, so `mxb mcp` may be used.
     pub agents_allowed: bool,
     pub paths: AppPaths,

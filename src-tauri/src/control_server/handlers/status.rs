@@ -18,6 +18,7 @@ pub async fn status(app: &AppHandle) -> Result<AppStatus, ResponseError> {
         .state::<Database>()
         .get_all(1, 0)
         .map_err(from_database)?;
+    let saving = app.state::<MonitorState>().status();
     let sync_connected = app.state::<WebSocketState>().is_connected().await;
     Ok(AppStatus {
         app_version: app_version(),
@@ -29,7 +30,8 @@ pub async fn status(app: &AppHandle) -> Result<AppStatus, ResponseError> {
         sync_connected,
         encryption: encryption_summary(app),
         clip_count,
-        monitoring: app.state::<MonitorState>().is_saving(),
+        monitoring: saving.is_saving(),
+        saving: Some(saving),
         agents_allowed: crate::agent_access::is_allowed(app),
         paths: paths(app),
     })

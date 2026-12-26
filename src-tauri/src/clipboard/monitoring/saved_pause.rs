@@ -2,7 +2,7 @@
 //! doesn't quietly start saving again. "Until I turn it back on" isn't kept:
 //! a restart ends it, as it always has.
 
-use super::saving_status::SavingStatus;
+use super::SavingStatus;
 use serde_json::json;
 use tauri::{AppHandle, Runtime};
 use tauri_plugin_store::StoreExt;

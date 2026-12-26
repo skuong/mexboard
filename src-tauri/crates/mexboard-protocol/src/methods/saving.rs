@@ -1,8 +1,23 @@
-use serde::{Deserialize, Serialize};
+//! Pausing and resuming the history. The app's windows use the same types.
+
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use serde::{Deserialize, Serialize};
+
+use super::Method;
+
+pub struct ChangeSaving;
+
+impl Method for ChangeSaving {
+    const NAME: &'static str = "saving.change";
+    type Params = SavingChange;
+    type Output = SavingStatus;
+}
+
 /// Whether new copies go into the history right now.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, specta::Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum SavingStatus {
     Saving,
@@ -34,7 +49,9 @@ impl SavingStatus {
 }
 
 /// What the Settings row, the tray, `mexboard pause` and `mxb` can ask for.
-#[derive(Debug, Clone, Copy, Deserialize, specta::Type)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum SavingChange {
     Resume,

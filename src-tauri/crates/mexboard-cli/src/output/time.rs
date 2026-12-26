@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, TimeZone, Utc};
 
 /// "2m ago" for people at a terminal.
 pub fn relative(milliseconds: i64, now: DateTime<Utc>) -> String {
@@ -18,9 +18,23 @@ pub fn iso(milliseconds: i64) -> String {
         .unwrap_or_default()
 }
 
+/// "10:45 PM", or "Dec 27, 2026, 10:45 PM" on another day than `now`.
+pub fn clock<Zone: TimeZone>(time: DateTime<Zone>, now: DateTime<Zone>) -> String
+where
+    Zone::Offset: std::fmt::Display,
+{
+    let format = if time.date_naive() == now.date_naive() {
+        "%-I:%M %p"
+    } else {
+        "%b %-d, %Y, %-I:%M %p"
+    };
+    time.format(format).to_string()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use chrono::TimeDelta;
 
     #[test]
     fn says_how_long_ago() {
@@ -28,6 +42,16 @@ mod tests {
         assert_eq!(relative(10_000_000 - 30_000, now), "just now");
         assert_eq!(relative(10_000_000 - 120_000, now), "2m ago");
         assert_eq!(relative(10_000_000 - 7_200_000, now), "2h ago");
+    }
+
+    #[test]
+    fn gives_the_day_only_when_it_is_not_today() {
+        let now = Utc.with_ymd_and_hms(2026, 12, 26, 22, 30, 0).unwrap();
+        assert_eq!(clock(now + TimeDelta::minutes(15), now), "10:45 PM");
+        assert_eq!(
+            clock(now + TimeDelta::hours(2), now),
+            "Dec 27, 2026, 12:30 AM"
+        );
     }
 
     #[test]
