@@ -13,9 +13,9 @@ export function DetailsStep() {
 	const updateForm = usePublishDialogStore((state) => state.updateForm);
 
 	return (
-		<div className="grid gap-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+		<div className="grid gap-6 sm:h-full sm:grid-cols-2 sm:grid-rows-[minmax(0,1fr)]">
 			<CoverPicker />
-			<FieldGroup className="gap-4">
+			<FieldGroup className="gap-5">
 				<Field>
 					<FieldLabel htmlFor="publish-title">Title</FieldLabel>
 					<Input
