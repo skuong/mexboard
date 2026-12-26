@@ -16,6 +16,7 @@ mod member_keys;
 mod owned_drawing;
 pub mod received_commands;
 pub mod received_copy;
+pub mod reseal_sharing_key;
 pub mod share_commands;
 pub mod share_member_commands;
 mod sharing_context;
