@@ -14,8 +14,9 @@ export function OutgoingTransferCard({ transfer }: { transfer: OutgoingTransfer 
 	const dismiss = () => void commands.dismissFileTransfer(transfer.id);
 
 	if (transfer.status === 'uploading') {
+		const route = transfer.isDirect ? ' on your network' : '';
 		return (
-			<TransferCard files={transfer.files} summary={`Sending to ${recipients}`}>
+			<TransferCard files={transfer.files} summary={`Sending to ${recipients}${route}`}>
 				<TransferProgress doneBytes={transfer.sentBytes} totalBytes={transfer.totalBytes} />
 				<Button variant="outline" size="xs" className="self-end cursor-pointer" onClick={cancel}>
 					Cancel
