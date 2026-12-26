@@ -18,7 +18,6 @@ const BOTTOM_CONTROLS = 72;
 /** Half the bar's width, so it stays inside the canvas near its edges. */
 const HALF_BAR_WIDTH = 190;
 
-/** Under the current slide: the things changed most often, where the eyes already are. */
 export function SlideBar() {
 	const api = usePresentationEditorStore((state) => state.api);
 	const viewport = usePresentationEditorStore((state) => state.viewport);

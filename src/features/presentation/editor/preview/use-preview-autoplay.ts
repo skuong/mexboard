@@ -3,10 +3,8 @@ import { lastClickIndex } from '../../model/deck-position';
 import { stepPreview } from './preview-control';
 import { useSlidePreviewStore } from './slide-preview-store';
 
-/** How long each click shows before the next plays by itself. */
 const CLICK_INTERVAL_MS = 1400;
 
-/** Plays the previewed slide's clicks one after another, until its last click. */
 export function usePreviewAutoplay() {
 	const preview = useSlidePreviewStore((state) => state.preview);
 

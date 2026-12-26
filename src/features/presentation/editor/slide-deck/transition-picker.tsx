@@ -13,7 +13,6 @@ import { TRANSITION_LABELS } from '../lib/option-labels';
 import { updateSlideSettings } from '../lib/slide-edits';
 import { TransitionGlyph } from './transition-glyph';
 
-/** How the slide arrives, changed right under the slide. */
 export function TransitionPicker({ slide }: { slide: DeckSlide }) {
 	const api = usePresentationEditorStore((state) => state.api);
 	if (!api) return null;

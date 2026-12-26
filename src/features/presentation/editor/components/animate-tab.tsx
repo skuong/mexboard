@@ -7,7 +7,6 @@ import { BuildStepList } from './build-step-list';
 import { SelectionPanel } from './selection-panel';
 import { SlideTransitionForm } from './slide-transition-form';
 
-/** Animations of the current slide: the selected step, the build order and the transition. */
 export function AnimateTab() {
 	const slide = useCurrentSlide();
 	const api = usePresentationEditorStore((state) => state.api);

@@ -3,9 +3,8 @@ import { filesForDarkTheme } from '@/features/drawing-image-colors/lib/files-for
 import type { EditorScene } from '../../stores/presentation-editor-store';
 
 /**
- * Draws one slide `width` pixels wide in its light colors, or returns null when
- * the slide is gone. For the dark theme, its images are ready for the filter
- * that darkens the thumbnail.
+ * Always drawn in light colors: in the dark theme a CSS filter darkens the
+ * thumbnail, and the images are prepared for that filter.
  */
 export async function drawSlideThumbnail(
 	{ elements, files, viewBackgroundColor, theme }: EditorScene,

@@ -3,7 +3,6 @@ import { type BuildStep, readBuildStep, withBuildStep } from '../../model/build-
 import type { DeckSlide } from '../../model/deck';
 import { updateCustomData } from './update-custom-data';
 
-/** Gives the elements one shared animation, or removes theirs when `step` is null. */
 export function setElementsBuildStep(
 	api: ExcalidrawImperativeAPI,
 	elementIds: readonly string[],
@@ -17,7 +16,6 @@ export function setElementsBuildStep(
 	);
 }
 
-/** Saves the build order of a slide's steps as listed. */
 export function saveStepOrder(api: ExcalidrawImperativeAPI, slide: DeckSlide, stepIds: string[]) {
 	const orderById = new Map(stepIds.map((id, order) => [id, order]));
 	const slideElementIds = new Set(slide.elementIds);
@@ -34,7 +32,6 @@ export function saveStepOrder(api: ExcalidrawImperativeAPI, slide: DeckSlide, st
 	);
 }
 
-/** Changes a step on every element that plays it. */
 export function updateBuildStep(
 	api: ExcalidrawImperativeAPI,
 	stepId: string,
@@ -47,7 +44,6 @@ export function updateBuildStep(
 	);
 }
 
-/** Takes a step off every element that plays it, so they show from the start. */
 export function removeBuildStep(api: ExcalidrawImperativeAPI, stepId: string) {
 	updateCustomData(
 		api,

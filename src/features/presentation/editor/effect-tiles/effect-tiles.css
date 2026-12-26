@@ -11,7 +11,6 @@
 	animation-iteration-count: infinite;
 }
 
-/* Nothing plays for people who ask their system for less motion. */
 @media (prefers-reduced-motion: no-preference) {
 	.effect-sample {
 		animation-duration: 1.6s;

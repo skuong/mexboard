@@ -4,7 +4,6 @@ import './effect-tiles.css';
 
 type TileButtonProps = { label: string; picked: boolean; onPick: () => void; children: ReactNode };
 
-/** One choice in a grid of tiles, with a small sample of what it does above its name. */
 export function TileButton({ label, picked, onPick, children }: TileButtonProps) {
 	return (
 		<button

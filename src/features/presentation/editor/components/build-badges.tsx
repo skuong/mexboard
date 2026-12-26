@@ -4,10 +4,6 @@ import { usePresentationEditorStore } from '../../stores/presentation-editor-sto
 import { useCurrentSlide } from '../hooks/use-current-slide';
 import { useSlidePreviewStore } from '../preview/slide-preview-store';
 
-/**
- * Numbers over the current slide's animated shapes, showing their build order,
- * while the Animate tab is open and no preview plays.
- */
 export function BuildBadges() {
 	const slide = useCurrentSlide();
 	const elements = usePresentationEditorStore((state) => state.elements);
@@ -15,7 +11,6 @@ export function BuildBadges() {
 	const visible = usePresentationEditorStore(
 		(state) => state.sidebarOpen && state.activeTab === 'animate',
 	);
-	// The preview plays over the slide, so the numbers step aside meanwhile.
 	const previewing = useSlidePreviewStore((state) => state.preview !== null);
 	if (!visible || !slide || previewing) return null;
 

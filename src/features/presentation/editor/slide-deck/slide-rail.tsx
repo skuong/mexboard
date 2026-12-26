@@ -11,7 +11,6 @@ import { SlideRailItem } from './slide-rail-item';
 
 export const SLIDE_RAIL_WIDTH = 216;
 
-/** The deck down the left, in the order it plays, which can differ from where frames sit. */
 export function SlideRail({ readOnly }: { readOnly: boolean }) {
 	const slides = usePresentationEditorStore((state) => state.slides);
 	const openGrid = usePresentationEditorStore((state) => state.setSlideGridOpen);

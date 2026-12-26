@@ -4,10 +4,6 @@ import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 
 export type CaptureUpdate = (typeof CaptureUpdateAction)[keyof typeof CaptureUpdateAction];
 
-/**
- * Rewrites the `customData` of some elements as one change, so undo
- * takes it back in one step.
- */
 export function updateCustomData(
 	api: ExcalidrawImperativeAPI,
 	shouldUpdate: (element: ExcalidrawElement) => boolean,

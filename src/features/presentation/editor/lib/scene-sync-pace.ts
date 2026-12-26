@@ -7,7 +7,6 @@ import type { AppState } from '@excalidraw/excalidraw/types';
  */
 export const SCENE_SYNC_MID_GESTURE_MS = 150;
 
-/** Whether Excalidraw is in the middle of a stroke, drag, resize or rotation. */
 export function isMidGesture(appState: AppState): boolean {
 	return (
 		appState.newElement !== null ||

@@ -8,7 +8,6 @@ import { useSlidePreviewStore } from './slide-preview-store';
 import { usePreviewAutoplay } from './use-preview-autoplay';
 import { usePreviewKeys } from './use-preview-keys';
 
-/** The previewed slide, played exactly over its frame, with its controls below it. */
 export function SlidePreviewOverlay() {
 	const preview = useSlidePreviewStore((state) => state.preview);
 	const slides = usePresentationEditorStore((state) => state.slides);

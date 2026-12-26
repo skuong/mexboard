@@ -15,7 +15,6 @@ import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server'
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { TopBarLabel } from './top-bar-label';
 
-/** Share with other accounts, or publish to the public slide library on mexboard.com. */
 export function ShareMenu() {
 	const fileName = usePresentationEditorStore((state) => state.drawingFileName);
 	const isSignedIn = useSyncServer() !== null;

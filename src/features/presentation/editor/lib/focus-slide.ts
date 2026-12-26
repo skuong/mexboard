@@ -1,11 +1,9 @@
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { measureCanvasOffsets } from './editor-ui-offsets';
 
-/** Room kept clear at the bottom for the zoom, undo and help buttons. */
 const FOOTER_CONTROLS_HEIGHT = 56;
 /** A little space around the frame, so its name above it stays in view. */
 const FRAME_BREATHING_ROOM = 0.94;
-/** Small frames are shown no larger than twice their size. */
 const MAX_FOCUS_ZOOM = 2;
 
 /**

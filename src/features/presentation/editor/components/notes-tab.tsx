@@ -8,7 +8,6 @@ import { usePresentationEditorStore } from '../../stores/presentation-editor-sto
 import { useCurrentSlide } from '../hooks/use-current-slide';
 import { updateSlideSettings } from '../lib/slide-edits';
 
-/** Speaker notes for the current slide, shown only in the presenter window. */
 export function NotesTab() {
 	const slide = useCurrentSlide();
 	if (!slide) {
@@ -18,13 +17,11 @@ export function NotesTab() {
 			</p>
 		);
 	}
-	// A new key starts the editor afresh when another slide becomes current.
 	return <SlideNotesEditor key={slide.frameId} slide={slide} />;
 }
 
 function SlideNotesEditor({ slide }: { slide: DeckSlide }) {
 	const api = usePresentationEditorStore((state) => state.api);
-	// Read once: the editor keeps its own copy while it's open.
 	const [initialContent] = useState(() => readNotesDocument(slide.settings));
 
 	const save = (doc: JSONContent) => {

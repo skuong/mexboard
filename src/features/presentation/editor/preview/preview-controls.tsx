@@ -11,7 +11,6 @@ type PreviewControlsProps = {
 	style: CSSProperties;
 };
 
-/** Under the previewed slide: where the preview is, and how to step or stop it. */
 export function PreviewControls({ where, style }: PreviewControlsProps) {
 	const step = (direction: -1 | 1) => {
 		holdPreview();

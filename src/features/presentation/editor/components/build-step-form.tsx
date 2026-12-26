@@ -6,7 +6,6 @@ import { EXIT_LABELS, TRIGGER_LABELS } from '../lib/option-labels';
 import { FieldMilliseconds } from './field-milliseconds';
 import { FieldSelect } from './field-select';
 
-/** Every setting of one animation step. Each change is saved right away. */
 export function BuildStepForm({ step }: { step: BuildStep }) {
 	const api = usePresentationEditorStore((state) => state.api);
 	if (!api) return null;

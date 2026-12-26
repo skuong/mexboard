@@ -9,7 +9,6 @@ import { SlideRail } from './slide-rail';
 
 const useReadOnly = () => useSharedDeckViewStore((state) => state.openedDeck !== null);
 
-/** The slide rail beside the canvas, once the drawing has slides or the presentation panel is open. */
 export function SlideRailBesideCanvas() {
 	const hasSlides = usePresentationEditorStore((state) => state.slides.length > 0);
 	const panelOpen = usePresentationEditorStore((state) => state.sidebarOpen);
@@ -17,7 +16,6 @@ export function SlideRailBesideCanvas() {
 	return hasSlides || panelOpen ? <SlideRail readOnly={readOnly} /> : null;
 }
 
-/** The bar under the current slide, its preview and the grid of all slides, drawn over the canvas. */
 export function SlideOverlaysOnCanvas() {
 	const gridOpen = usePresentationEditorStore((state) => state.slideGridOpen);
 	const readOnly = useReadOnly();

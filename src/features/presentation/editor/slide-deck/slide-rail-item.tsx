@@ -18,7 +18,6 @@ type SlideRailItemProps = {
 	canReorder: boolean;
 };
 
-/** One slide in the rail. Drag it to move it in the deck; press it to go to it. */
 export function SlideRailItem({ slide, index, number, isCurrent, canReorder }: SlideRailItemProps) {
 	const api = usePresentationEditorStore((state) => state.api);
 	const { ref, isDragging } = useSortable({
