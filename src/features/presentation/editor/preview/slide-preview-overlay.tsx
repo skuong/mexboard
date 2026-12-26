@@ -26,7 +26,7 @@ export function SlidePreviewOverlay() {
 	const { show, position } = preview;
 	const slideIndex = show?.slides.findIndex((slide) => slide.frameId === preview.frameId) ?? -1;
 	const lastClick = show && slideIndex >= 0 ? lastClickIndex(show.slides[slideIndex]) : 0;
-	const where = !show
+	const progressLabel = !show
 		? 'Getting ready'
 		: position.slideIndex !== slideIndex || position.clickIndex === 0
 			? 'Slide arrives'
@@ -48,7 +48,7 @@ export function SlidePreviewOverlay() {
 			</div>
 			<AnimatePresence>
 				<PreviewControls
-					where={where}
+					progressLabel={progressLabel}
 					style={{
 						left: box.left + box.width / 2,
 						top: Math.min(box.top + box.height + 14, height - 72),

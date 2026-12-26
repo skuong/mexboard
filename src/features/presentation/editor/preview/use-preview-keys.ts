@@ -1,10 +1,9 @@
 import { useEffect } from 'react';
-import { holdPreview, stepPreview, stopPreview } from './preview-control';
+import { stepPreview, stopAutoplay, stopPreview } from './preview-control';
 
 const FORWARD_KEYS = new Set(['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter']);
 const BACK_KEYS = new Set(['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace']);
 
-/** The presenting keys step the preview, and Esc stops it. Excalidraw doesn't see them meanwhile. */
 export function usePreviewKeys(active: boolean) {
 	useEffect(() => {
 		if (!active) return;
@@ -14,9 +13,10 @@ export function usePreviewKeys(active: boolean) {
 			event.preventDefault();
 			event.stopPropagation();
 			if (event.key === 'Escape') return stopPreview();
-			holdPreview();
+			stopAutoplay();
 			stepPreview(forward ? 1 : -1);
 		};
+		// Captured before Excalidraw's own shortcuts get these keys.
 		window.addEventListener('keydown', handleKeyDown, { capture: true });
 		return () => window.removeEventListener('keydown', handleKeyDown, { capture: true });
 	}, [active]);

@@ -3,17 +3,16 @@ import { motion } from 'motion/react';
 import type { CSSProperties } from 'react';
 import { Button } from '@/components/ui/button';
 import { revealTransition } from '@/lib/motion-tokens';
-import { holdPreview, stepPreview, stopPreview } from './preview-control';
+import { stepPreview, stopAutoplay, stopPreview } from './preview-control';
 
 type PreviewControlsProps = {
-	/** Where in the slide the preview is, such as "Click 2 of 3". */
-	where: string;
+	progressLabel: string;
 	style: CSSProperties;
 };
 
-export function PreviewControls({ where, style }: PreviewControlsProps) {
+export function PreviewControls({ progressLabel, style }: PreviewControlsProps) {
 	const step = (direction: -1 | 1) => {
-		holdPreview();
+		stopAutoplay();
 		stepPreview(direction);
 	};
 
@@ -27,7 +26,7 @@ export function PreviewControls({ where, style }: PreviewControlsProps) {
 			transition={revealTransition}
 		>
 			<span className="size-2 animate-pulse rounded-full bg-red-500" aria-hidden />
-			<span className="mr-1">Previewing · {where}</span>
+			<span className="mr-1">Previewing · {progressLabel}</span>
 			<Button variant="ghost" size="icon-sm" aria-label="Back one click" onClick={() => step(-1)}>
 				<ChevronLeft />
 			</Button>
