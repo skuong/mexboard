@@ -1,7 +1,6 @@
 import { useHandleLibrary } from '@excalidraw/excalidraw';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
-import { getCurrentWindow } from '@tauri-apps/api/window';
-import { useEffect } from 'react';
+import { useWindowEvent } from '@/hooks/use-window-event';
 import { addLibraryFromSite } from '../lib/add-library-from-site';
 import { parseLibraryRequest } from '../lib/library-links';
 import { libraryStorage } from '../lib/library-storage';
@@ -13,22 +12,8 @@ import { libraryStorage } from '../lib/library-storage';
 export function useDrawingLibrary(excalidrawAPI: ExcalidrawImperativeAPI | null) {
 	useHandleLibrary({ excalidrawAPI, adapter: libraryStorage });
 
-	useEffect(() => {
-		if (!excalidrawAPI) return;
-		let disposed = false;
-		let unlisten: (() => void) | undefined;
-		void getCurrentWindow()
-			.listen<string>('drawing::add-library', (event) => {
-				const request = parseLibraryRequest(event.payload);
-				if (request) void addLibraryFromSite(excalidrawAPI, request);
-			})
-			.then((stopListening) => {
-				if (disposed) stopListening();
-				else unlisten = stopListening;
-			});
-		return () => {
-			disposed = true;
-			unlisten?.();
-		};
-	}, [excalidrawAPI]);
+	useWindowEvent<string>('drawing::add-library', (link) => {
+		const request = excalidrawAPI && parseLibraryRequest(link);
+		if (request) void addLibraryFromSite(excalidrawAPI, request);
+	});
 }

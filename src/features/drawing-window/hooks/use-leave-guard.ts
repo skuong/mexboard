@@ -1,6 +1,7 @@
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { type AppExit, commands } from '@/bindings';
+import { useWindowEvent } from '@/hooks/use-window-event';
 import type { DrawingDocument } from './use-drawing-document';
 
 /** Something that would replace or close the drawing the window shows. */
@@ -63,27 +64,25 @@ export function useLeaveGuard({ drawing, savesAutomatically }: LeaveGuardOptions
 	}, []);
 
 	useEffect(() => {
-		const appWindow = getCurrentWindow();
-		const subscriptions = [
-			appWindow.onCloseRequested((event) => {
-				if (!isDirty() && !isPreviewOutdated()) return;
-				event.preventDefault();
-				void requestDeparture({ type: 'close' });
-			}),
-			appWindow.listen<AppExit>('app::leaving', (event) => {
-				void requestDeparture({ type: 'leave-app', exit: event.payload });
-			}),
-			appWindow.listen<string | null>('drawing::open', (event) => {
-				void requestDeparture({ type: 'open', fileName: event.payload });
-			}),
-			appWindow.listen<string>('drawing::open-shared-deck', (event) => {
-				void requestDeparture({ type: 'open-shared-deck', deckId: event.payload });
-			}),
-		];
+		const listening = getCurrentWindow().onCloseRequested((event) => {
+			if (!isDirty() && !isPreviewOutdated()) return;
+			event.preventDefault();
+			void requestDeparture({ type: 'close' });
+		});
 		return () => {
-			for (const subscription of subscriptions) void subscription.then((unlisten) => unlisten());
+			void listening.then((stopListening) => stopListening());
 		};
 	}, [isDirty, isPreviewOutdated, requestDeparture]);
+
+	useWindowEvent<AppExit>('app::leaving', (exit) => {
+		void requestDeparture({ type: 'leave-app', exit });
+	});
+	useWindowEvent<string | null>('drawing::open', (fileName) => {
+		void requestDeparture({ type: 'open', fileName });
+	});
+	useWindowEvent<string>('drawing::open-shared-deck', (deckId) => {
+		void requestDeparture({ type: 'open-shared-deck', deckId });
+	});
 
 	return {
 		savePromptOpen,
