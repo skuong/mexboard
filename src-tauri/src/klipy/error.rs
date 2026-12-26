@@ -1,7 +1,7 @@
 use serde::Serialize;
 
-/// What can go wrong when talking to KLIPY. Sent to the frontend tagged by
-/// `kind`, so the GIF tab can show a message that fits.
+/// Sent to the frontend tagged by `kind`, so the GIF tab can show a message
+/// that fits.
 #[derive(Debug, thiserror::Error, Serialize, specta::Type)]
 #[serde(tag = "kind", content = "message", rename_all = "camelCase")]
 pub enum KlipyError {

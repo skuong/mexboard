@@ -3,8 +3,6 @@ use super::ClipboardImage;
 use crate::crypto;
 use crate::database::{structs::InsertImageDbParams, Database, Result};
 
-/// Saves a copied image to the history, or moves it to the top if it's
-/// already there.
 pub fn record_copied_image(image: ClipboardImage, database: &Database) -> Result<Recorded> {
     let hash = crypto::hash_bytes::hash(&image.rgba);
     if move_existing_to_top(hash, database)? {

@@ -2,7 +2,6 @@ use super::super::{Database, Result};
 use super::delete_orphaned_images::delete_orphaned_images;
 use drizzle::core::expr::{alias, count, eq};
 
-/// How many items a clear would delete and keep.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ClearCounts {
     pub deleted: u32,
@@ -10,7 +9,6 @@ pub struct ClearCounts {
 }
 
 impl Database {
-    /// What `clear_history` would do, without doing it.
     pub fn count_clear(&self, include_favorites: bool) -> Result<ClearCounts> {
         let drizzle = self.lock()?;
         let clipboards = &drizzle.schema.clipboards;
@@ -38,7 +36,6 @@ impl Database {
         })
     }
 
-    /// Deletes the history, keeping favorites unless `include_favorites`.
     pub fn clear_history(&self, include_favorites: bool) -> Result<ClearCounts> {
         let counts = self.count_clear(include_favorites)?;
         if include_favorites {

@@ -6,7 +6,6 @@ use serde::Serialize;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub enum PastePermission {
-    /// This system asks for no permission.
     NotNeeded,
     Granted,
     /// macOS: Mexboard isn't allowed under Privacy & Security > Accessibility.

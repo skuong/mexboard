@@ -23,7 +23,6 @@ pub struct Gif {
     pub blur_preview: Option<String>,
 }
 
-/// One page of trending or search results.
 #[derive(Debug, Clone, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct GifPage {

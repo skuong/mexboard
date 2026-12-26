@@ -3,7 +3,6 @@ use crate::schema::SelectClipboards;
 use drizzle::core::expr::eq;
 
 impl Database {
-    /// The full item, or `None` if it doesn't exist.
     pub fn get_clipboard_by_id(&self, id: u32) -> Result<Option<SelectClipboards>> {
         let drizzle = self.lock()?;
         let clipboards = &drizzle.schema.clipboards;

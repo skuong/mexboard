@@ -10,8 +10,7 @@ use std::io::Cursor;
 const PREVIEW_SIZE: u32 = 400;
 
 impl Database {
-    /// Adds an image to the top of the history and returns its id. Stores the
-    /// image and a small preview as WebP.
+    /// Stores the image and a small preview as WebP.
     pub fn insert_image(&self, params: InsertImageDbParams) -> Result<u32> {
         let InsertImageDbParams {
             hash,

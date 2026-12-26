@@ -5,16 +5,13 @@ use crate::database::{self, Database};
 use image::ImageFormat;
 use std::path::PathBuf;
 
-/// What a history item puts on the clipboard.
 pub enum HistoryContent {
     Text(String),
     Image(ClipboardImage),
-    /// Files copied in a file manager, put back as files.
     Files(Vec<PathBuf>),
 }
 
 impl HistoryContent {
-    /// Loads item `id` from the history, decoding a stored image.
     pub fn load(database: &Database, id: u32) -> Result<Self, String> {
         let item = database
             .get_clipboard_by_id(id)?

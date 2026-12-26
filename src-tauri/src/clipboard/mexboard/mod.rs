@@ -31,17 +31,14 @@ pub struct ClipboardManager {
 }
 
 impl ClipboardManager {
-    /// The text on the clipboard, or `None` when it holds no text.
     pub async fn read_text(&self) -> Result<Option<String>, String> {
         read_text::read_text(self).await
     }
 
-    /// The files on the clipboard, or `None` when it holds no files.
     pub async fn read_file_list(&self) -> Result<Option<Vec<std::path::PathBuf>>, String> {
         read_file_list::read_file_list(self).await
     }
 
-    /// The image on the clipboard, or `None` when it holds no image.
     pub async fn read_image(&self) -> Result<Option<ClipboardImage>, String> {
         read_image::read_image(self).await
     }
@@ -54,7 +51,6 @@ impl ClipboardManager {
         write_image::write_image(self, image).await
     }
 
-    /// Puts files on the clipboard so pasting inserts the files themselves.
     pub async fn write_files(&self, paths: &[std::path::PathBuf]) -> Result<(), String> {
         let offer = FileOffer {
             paths,
@@ -83,7 +79,6 @@ impl ClipboardManager {
         write_file::write_files(self, paths).await
     }
 
-    /// Drops the clipboard handle and opens a fresh one.
     pub fn reinitialize(&self) -> Result<(), String> {
         let mut clipboard_slot = self.clipboard_slot();
         *clipboard_slot = None;

@@ -2,7 +2,6 @@ use crate::clipboard::ClipboardsResponse;
 use crate::database::Database;
 use tauri::State;
 
-/// One page of the pinned clips, newest first.
 #[tauri::command]
 #[specta::specta]
 pub fn get_pinned_clipboard_items(

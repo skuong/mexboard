@@ -3,8 +3,6 @@ use drizzle::core::expr::eq;
 use drizzle::sqlite::prelude::*;
 
 impl Database {
-    /// Ids of up to `limit` items, newest first, leaving out items marked
-    /// secret.
     pub fn newest_ids_without_secrets(&self, limit: usize) -> Result<Vec<u32>> {
         let drizzle = self.lock()?;
         let clipboards = &drizzle.schema.clipboards;

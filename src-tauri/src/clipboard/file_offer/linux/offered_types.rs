@@ -1,7 +1,6 @@
 use crate::clipboard::file_offer::{FileOffer, WebCopy};
 use std::path::PathBuf;
 
-/// One form of the clipboard's contents.
 #[derive(Debug, PartialEq)]
 pub enum OfferedType {
     /// Data under one MIME type, such as `text/uri-list`.

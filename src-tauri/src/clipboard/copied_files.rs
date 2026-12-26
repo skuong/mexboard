@@ -5,7 +5,6 @@ use std::path::PathBuf;
 
 use crate::crypto;
 
-/// The `mime` of a history item that holds copied files.
 pub const COPIED_FILES_MIME: &str = "text/uri-list";
 
 /// The text kept in the history: one path per line.

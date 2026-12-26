@@ -56,7 +56,6 @@ pub struct Rendition {
     pub url: String,
     pub width: u32,
     pub height: u32,
-    /// The file's size in bytes.
     #[serde(default)]
     pub size: Option<u64>,
 }
@@ -66,7 +65,6 @@ pub struct Rendition {
 pub const FORMAT_FILTER: &str = "gif,jpg,mp4";
 
 impl Response {
-    /// The page's GIFs, or `None` if KLIPY reported a failure.
     pub fn into_page(self, requested_page: u32) -> Option<GifPage> {
         if !self.result {
             return None;

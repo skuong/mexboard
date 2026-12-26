@@ -24,19 +24,16 @@ pub const PASTE_FINISHED_EVENT: &str = "paste-history-in-order-finished";
 #[derive(Default)]
 pub struct PasteSequence {
     state: Mutex<RunState>,
-    /// Handles one press at a time, in the order they arrived.
     presses: tokio::sync::Mutex<()>,
     /// Why the last press pasted nothing, until a press pastes again.
     last_failure: Mutex<Option<String>>,
 }
 
 impl PasteSequence {
-    /// Ends any run. The next press starts from the newest item.
     pub fn reset(&self) {
         self.state().reset();
     }
 
-    /// Starts a run over the clips the user picked, in the order they picked them.
     pub fn line_up(&self, ids: Vec<u32>) {
         self.state().line_up(ids, Instant::now());
     }
@@ -68,7 +65,6 @@ fn lock_ignoring_poison<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-/// Handles one press of the shortcut, or one `mexboard paste-next`.
 pub fn press<R: Runtime>(app: &AppHandle<R>) {
     let arrived = Instant::now();
     let app = app.clone();

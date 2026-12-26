@@ -24,7 +24,6 @@ pub fn save<R: Runtime>(app: &AppHandle<R>, status: SavingStatus) {
     }
 }
 
-/// The pause that was running when Mexboard quit, if it hasn't ended yet.
 pub fn read<R: Runtime>(app: &AppHandle<R>) -> Option<SavingStatus> {
     let until_ms = app
         .store(crate::settings::file_name())

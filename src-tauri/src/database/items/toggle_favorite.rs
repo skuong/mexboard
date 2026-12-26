@@ -3,7 +3,7 @@ use crate::schema::UpdateClipboards;
 use drizzle::core::expr::eq;
 
 impl Database {
-    /// Flips an item's favorite flag and returns the new value.
+    /// Returns the new value.
     pub fn toggle_is_favorite(&self, id: u32) -> Result<bool> {
         let drizzle = self.lock()?;
         let clipboards = &drizzle.schema.clipboards;

@@ -17,7 +17,6 @@ pub type ContentHash = [u8; 32];
 
 const OWN_WRITES_KEPT: usize = 2;
 
-/// What the clipboard monitor should do with the content it just read.
 #[derive(Debug, PartialEq, Eq)]
 pub enum Observed {
     /// Mexboard put this content there during a run: leave the history order
@@ -42,9 +41,7 @@ pub struct RunState {
     /// write lands. Older ones count as new copies, so copying an item the
     /// run pasted earlier still ends the run.
     own_writes: VecDeque<ContentHash>,
-    /// The content the monitor saw at its last read.
     last_seen: Option<ContentHash>,
-    /// When Mexboard last sent paste keys for a run.
     last_paste_keys_at: Option<Instant>,
 }
 
@@ -120,7 +117,6 @@ impl RunState {
         }
     }
 
-    /// Call right before sending the paste keys.
     pub fn mark_paste_keys_sent(&mut self, now: Instant) {
         self.last_paste_keys_at = Some(now);
     }
@@ -132,7 +128,6 @@ impl RunState {
             .is_some_and(|sent| arrived >= sent && arrived.duration_since(sent) < ECHO_WINDOW)
     }
 
-    /// Tells the run what the monitor just read from the clipboard.
     pub fn observe(&mut self, hash: ContentHash) -> Observed {
         let is_new = self.last_seen != Some(hash);
         self.last_seen = Some(hash);
