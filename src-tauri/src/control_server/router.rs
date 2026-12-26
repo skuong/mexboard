@@ -9,6 +9,7 @@ use mexboard_protocol::methods::clip_actions::{
 use mexboard_protocol::methods::doctor::RunDoctor;
 use mexboard_protocol::methods::paste_clips::PasteClips;
 use mexboard_protocol::methods::saving::ChangeSaving;
+use mexboard_protocol::methods::send_files::OpenSendDialog;
 use mexboard_protocol::methods::settings::{GetSetting, ListSettings, ResetSetting, SetSetting};
 use mexboard_protocol::{ErrorCode, Method, ResponseError};
 use serde_json::Value;
@@ -16,7 +17,7 @@ use tauri::AppHandle;
 
 use super::caller::Caller;
 use super::drawing_router;
-use super::handlers::{app_actions, clip_read, clip_write, doctor, settings, status};
+use super::handlers::{app_actions, clip_read, clip_write, doctor, send_files, settings, status};
 
 pub async fn dispatch(
     app: &AppHandle,
@@ -55,6 +56,9 @@ pub async fn dispatch(
         ClearClips::NAME => {
             reply::<ClearClips>(clip_write::clear(app, parse::<ClearClips>(params)?)?)
         }
+        OpenSendDialog::NAME => reply::<OpenSendDialog>(
+            send_files::open_send_dialog(app, parse::<OpenSendDialog>(params)?).await?,
+        ),
         ListSettings::NAME => reply::<ListSettings>(settings::list(app)),
         GetSetting::NAME => reply::<GetSetting>(settings::get(app, parse::<GetSetting>(params)?)?),
         SetSetting::NAME => reply::<SetSetting>(settings::set(app, parse::<SetSetting>(params)?)?),
