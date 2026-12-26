@@ -37,7 +37,7 @@ Navigate to `Settings` > `Input devices` > `Keyboard` > `Keyboard shortcuts` > `
 - Shortcut: `Super + v` (make sure there's no conflict)
 
 ### Windows
-Run `C:\Users\[YOUR_USERNAME]\AppData\Local\Mexboard\mexboard.exe show` or `C:\Users\[YOUR_USERNAME]\AppData\Local\Mexboard\mexboard.exe show --tab=clipboards` in your Terminal or PowerShell to show clipboard list.
+Run `mexboard show` or `mexboard show --tab=clipboards` in a new Terminal or PowerShell window to show clipboard list.
 
 You can add the command to your system keymap. You can use [PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/).
 
