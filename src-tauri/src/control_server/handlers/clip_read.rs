@@ -26,13 +26,9 @@ pub fn list(app: &AppHandle, params: ListClipsParams) -> Result<ClipPage, Respon
         .map(str::trim)
         .filter(|query| !query.is_empty());
     let (items, total) = match (search, params.favorites_only) {
-        (Some(_), true) => {
-            return Err(ResponseError::new(
-                ErrorCode::InvalidRequest,
-                "Search and favorites can't be combined yet.",
-            )
-            .with_hint("Search all clips, or list only the favorites."))
-        }
+        (Some(query), true) => database
+            .search_favorites(query, limit, params.offset)
+            .map_err(from_database)?,
         (Some(query), false) => database
             .search(query, limit, params.offset)
             .map_err(from_database)?,

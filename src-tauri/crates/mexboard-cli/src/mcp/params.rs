@@ -12,7 +12,7 @@ pub struct ListClipsInput {
     pub offset: Option<u32>,
     /// Only clips whose text contains these words.
     pub search: Option<String>,
-    /// Only favorite clips. Can't be combined with search yet.
+    /// Only pinned clips.
     #[serde(default)]
     pub favorites_only: bool,
 }
@@ -47,7 +47,7 @@ pub struct AddClipInput {
 pub struct PinClipInput {
     /// A clip's id such as "42", or its place in the history such as "@1".
     pub clip: String,
-    /// True adds the clip to favorites, false removes it.
+    /// True pins the clip, false unpins it.
     pub pinned: bool,
 }
 

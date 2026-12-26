@@ -5,7 +5,7 @@ Mexboard is a clipboard manager for Linux, macOS and Windows that keeps everythi
 ## Before you start
 
 - Agents can use Mexboard only after the person turns on "Let agents use Mexboard" in Mexboard's Settings, under Agents. Until then every tool answers `AGENTS_TURNED_OFF`. Ask the person to turn it on. You can't turn it on yourself.
-- Call `get_status` first. It tells you the app version, whether sync is connected, the encryption state and how many clips there are.
+- Call `get_status` first. It tells you the app version, whether sync is connected, the encryption state, how many clips there are and whether saving is paused, in `saving`.
 - Every error starts with a code such as `CLIP_NOT_FOUND`, then what happened, what to do, and a link to the docs.
 
 ## What you can and can't do
@@ -21,6 +21,8 @@ Mexboard is a clipboard manager for Linux, macOS and Windows that keeps everythi
 ## Clips
 
 A clip is named by its id, such as `42`, or by its place in the history, such as `@1` for the newest clip and `@2` for the one before it. Ids stay the same, places move when something new is copied, so use ids once you have them.
+
+`list_clips` with `favoritesOnly` gives the pinned clips, and `search` works together with it. Pinned clips stay when the person clears the history.
 
 ## Settings
 
@@ -81,6 +83,6 @@ A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide
 
 ## Without MCP
 
-Agents that only run shell commands can use `mxb` with `--json`. Every command prints one JSON object whose first field, `schema`, names its shape. Exit codes: 0 done, 1 something failed, 2 wrong usage, 3 not found, 4 the app can't be reached, 5 a yes or a terminal is needed, 6 a conflict such as a taken shortcut, a taken drawing name or a drawing that changed. The plain CLI acts for the person, so ask before you change or delete anything with it.
+Agents that only run shell commands can use `mxb` with `--json`. Every command prints one JSON object whose first field, `schema`, names its shape. Exit codes: 0 done, 1 something failed, 2 wrong usage, 3 not found, 4 the app can't be reached, 5 a yes or a terminal is needed, 6 a conflict such as a taken shortcut, a taken drawing name or a drawing that changed. The plain CLI acts for the person, so ask before you change or delete anything with it. `mxb pause --minutes 15`, `mxb resume` and `mxb skip-next` stop and start saving, for example around a password.
 
 Docs: https://mexboard.com/docs
