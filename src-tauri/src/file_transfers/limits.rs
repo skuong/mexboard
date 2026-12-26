@@ -18,6 +18,10 @@ pub const MAX_FILES_PER_TRANSFER: usize = 20;
 /// when the user leaves that setting on.
 pub const AUTO_DOWNLOAD_MAX_SIZE: u64 = 25 * 1000 * 1000;
 
+pub fn fits_limits(file_sizes: impl ExactSizeIterator<Item = u64>) -> bool {
+    file_sizes.len() <= MAX_FILES_PER_TRANSFER && file_sizes.max() <= Some(MAX_FILE_SIZE)
+}
+
 /// How many chunks a file of this size is sealed in. An empty file still has one.
 pub fn count_chunks(size: u64) -> u64 {
     size.div_ceil(FILE_CHUNK_SIZE).max(1)
@@ -79,6 +83,13 @@ mod tests {
             sealed_size_of(FILE_CHUNK_SIZE + 1),
             FILE_CHUNK_SIZE + 1 + 2 * SEALED_CHUNK_OVERHEAD
         );
+    }
+
+    #[test]
+    fn a_transfer_has_a_few_files_of_a_limited_size() {
+        assert!(fits_limits([0, MAX_FILE_SIZE].into_iter()));
+        assert!(!fits_limits([MAX_FILE_SIZE + 1].into_iter()));
+        assert!(!fits_limits([1; MAX_FILES_PER_TRANSFER + 1].into_iter()));
     }
 
     #[test]

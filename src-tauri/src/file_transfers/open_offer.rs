@@ -69,6 +69,7 @@ pub fn open_offer(key: &SyncKey, offer: &FileOffer) -> Option<IncomingEntry> {
         total_bytes: manifest.files.iter().map(|file| file.size as f64).sum(),
         received_bytes: 0.0,
         status: IncomingStatus::Offered,
+        is_direct: false,
         saved_paths: vec![],
         error: None,
         sent_at: offer.created_at as f64,
