@@ -51,6 +51,9 @@ pub async fn handle_server_message(app: &AppHandle, frame: &str) {
             from_device_id,
             payload,
         } => receive_relay(app, from_device_id, &payload),
+        ServerMessage::SharedDecksChanged => {
+            let _ = app.emit("shared-decks::changed", ());
+        }
     }
 }
 
