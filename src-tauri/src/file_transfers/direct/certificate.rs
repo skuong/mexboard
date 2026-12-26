@@ -7,7 +7,7 @@ use tokio_rustls::TlsAcceptor;
 
 use crate::sync_encryption::base64url;
 
-type SetupError = Box<dyn std::error::Error + Send + Sync>;
+pub type SetupError = Box<dyn std::error::Error + Send + Sync>;
 
 const UNUSED_NAME: &str = "mexboard.local";
 

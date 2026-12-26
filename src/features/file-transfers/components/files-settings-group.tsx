@@ -1,7 +1,7 @@
 import { Download } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { FileManagerMenuSettingRow } from '@/features/file-transfers/components/file-manager-menu-setting-row';
-import { ReceiveDirectlySettingRow } from '@/features/file-transfers/components/receive-directly-setting-row';
+import { ShareDirectlySettingRow } from '@/features/file-transfers/components/share-directly-setting-row';
 import { useAutoDownloadSettingStore } from '@/features/file-transfers/stores/auto-download-setting-store';
 import { SettingsGroup } from '@/features/preferences/components/settings-group';
 import { SettingsRow } from '@/features/preferences/components/settings-row';
@@ -23,7 +23,7 @@ export function FilesSettingsGroup() {
 					className="cursor-pointer"
 				/>
 			</SettingsRow>
-			<ReceiveDirectlySettingRow />
+			<ShareDirectlySettingRow />
 			<FileManagerMenuSettingRow />
 		</SettingsGroup>
 	);

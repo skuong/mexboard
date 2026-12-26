@@ -3,16 +3,16 @@ use std::sync::Arc;
 
 use tauri::{AppHandle, Manager};
 
-use super::session::{SessionEnd, TransferCard};
+use super::session::{ReceivingCard, ReceivingEnd};
 use crate::file_transfers::publish::publish;
 use crate::file_transfers::state::{is_cancelled, FileTransfersState, IncomingEntry};
 use crate::file_transfers::views::IncomingStatus;
 use crate::sync_encryption::SyncEncryptionState;
 
-pub fn show_end(app: &AppHandle, id: &str, end: SessionEnd) {
+pub fn show_end(app: &AppHandle, id: &str, end: ReceivingEnd) {
     let state = app.state::<FileTransfersState>();
     match end {
-        SessionEnd::Saved(saved_paths) => {
+        ReceivingEnd::Saved(saved_paths) => {
             state.update_incoming(id, |entry| {
                 entry.view.status = IncomingStatus::Received;
                 entry.view.saved_paths = saved_paths
@@ -22,7 +22,7 @@ pub fn show_end(app: &AppHandle, id: &str, end: SessionEnd) {
             });
         }
         // The sender now uses the server, whose offer gets a card of its own.
-        SessionEnd::GivenUp => state.remove_unfinished_direct(id),
+        ReceivingEnd::GivenUp => state.remove_unfinished_direct(id),
     }
     publish(app);
 }
@@ -50,7 +50,7 @@ impl WindowCard {
     }
 }
 
-impl TransferCard for WindowCard {
+impl ReceivingCard for WindowCard {
     fn still_wants_files(&self) -> bool {
         !is_cancelled(&self.cancelled)
             && self.key_id_at_start.is_some()

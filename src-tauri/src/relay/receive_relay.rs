@@ -3,7 +3,7 @@ use tauri::{AppHandle, Emitter, Manager};
 
 use super::envelope::open_envelope;
 use super::RelayReplayGuard;
-use crate::file_transfers::direct::{answer_ask, DirectAsk};
+use crate::file_transfers::direct::handle_relay_message;
 use crate::sync_encryption::state::SyncEncryptionState;
 
 /// A relay message as the app's windows get it, in the `relay::message` event.
@@ -28,8 +28,8 @@ pub fn receive_relay(app: &AppHandle, from_device_id: String, payload: &str) {
     if !app.state::<RelayReplayGuard>().accept(&envelope, now) {
         return log::warn!("Dropped a relay message that was old or seen before");
     }
-    if let Some(ask) = DirectAsk::from_relay_body(&envelope.body) {
-        return answer_ask(app, &from_device_id, ask);
+    if handle_relay_message(app, &from_device_id, &envelope.body) {
+        return;
     }
     let message = ReceivedRelayMessage {
         from_device_id,
