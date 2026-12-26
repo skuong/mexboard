@@ -1,3 +1,16 @@
+# [1.44.0-beta.7](https://github.com/skuong/mexboard/compare/v1.44.0-beta.6...v1.44.0-beta.7) (2026-12-26)
+
+
+### Bug Fixes
+
+* **sharing:** keep shared slides after a key reset ([d076e8f](https://github.com/skuong/mexboard/commit/d076e8febf264e023f1836ceedb4f97c719a16fa))
+
+
+### Features
+
+* **devices:** remove a device in Settings, under Cloud ([5f57fbd](https://github.com/skuong/mexboard/commit/5f57fbde719c16b5a2e220edc2d7e8fbf4f5764b))
+* **devices:** sign out and say so when this computer is removed ([29108fc](https://github.com/skuong/mexboard/commit/29108fc5d56ad70b66c8a99bcbb8ba54089a6fce))
+
 # [1.44.0-beta.6](https://github.com/skuong/mexboard/compare/v1.44.0-beta.5...v1.44.0-beta.6) (2026-12-26)
 
 
