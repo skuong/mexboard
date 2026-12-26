@@ -27,6 +27,7 @@ use crate::file_transfers::commands::*;
 use crate::icons::thesvg::*;
 use crate::klipy::*;
 use crate::link_preview::*;
+use crate::mxb_link::commands::*;
 use crate::paste_sequence::commands::*;
 use crate::public_decks::library_copy::*;
 use crate::public_decks::publication_commands::*;
@@ -120,6 +121,9 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             take_send_requests,
             file_manager_menu_is_on,
             set_file_manager_menu,
+            mxb_link_status,
+            add_mxb_link,
+            remove_mxb_link,
             download_offered_files,
             decline_offered_files,
             cancel_file_transfer,
