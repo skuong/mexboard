@@ -5,7 +5,6 @@ import { TransferProgress } from '@/features/file-transfers/components/transfer-
 import { useDeviceName } from '@/features/file-transfers/hooks/use-receiving-devices';
 import { listDeviceNames } from '@/features/file-transfers/lib/describe-files';
 
-/** Files this computer is sending: progress, then who has them. */
 export function OutgoingTransferCard({ transfer }: { transfer: OutgoingTransfer }) {
 	const deviceName = useDeviceName();
 	const recipients = listDeviceNames(transfer.toDeviceIds.map(deviceName));

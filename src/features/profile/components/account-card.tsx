@@ -4,7 +4,6 @@ import { authClient } from '@/features/auth/lib/better-auth-client';
 import { useCustomerState } from '@/features/subscription/hooks/use-customer-state';
 import { describePlan, PLAN_LABEL } from '@/features/subscription/lib/describe-plan';
 
-/** Who is signed in, and on which plan. */
 export function AccountCard() {
 	const { data: session } = authClient.useSession();
 	const { data: customerState } = useCustomerState();

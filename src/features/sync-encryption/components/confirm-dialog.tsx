@@ -22,7 +22,6 @@ type ConfirmDialogProps = {
 	children?: ReactNode;
 };
 
-/** Asks before a change that can't be undone, such as resetting the key or clearing history. */
 export function ConfirmDialog({
 	isOpen,
 	onClose,

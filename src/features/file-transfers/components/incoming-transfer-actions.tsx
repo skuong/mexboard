@@ -4,7 +4,6 @@ import { commands, type IncomingTransfer } from '@/bindings';
 import { Button } from '@/components/ui/button';
 import { TransferProgress } from '@/features/file-transfers/components/transfer-progress';
 
-/** The buttons under a received transfer, which change as it moves along. */
 export function IncomingTransferActions({ transfer }: { transfer: IncomingTransfer }) {
 	const [problem, setProblem] = useState<string | null>(null);
 	const run = async (

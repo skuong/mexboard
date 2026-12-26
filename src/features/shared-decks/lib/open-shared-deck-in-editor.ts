@@ -4,7 +4,6 @@ import { runCommand } from '@/lib/run-command';
 import { useSharedDeckViewStore } from '../stores/shared-deck-view-store';
 import { applySceneDocument } from './apply-scene-document';
 
-/** Downloads a deck someone shared and shows it read-only on the canvas. */
 export async function openSharedDeckInEditor(
 	api: ExcalidrawImperativeAPI,
 	server: SyncServer | null,

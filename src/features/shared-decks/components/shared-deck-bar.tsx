@@ -8,7 +8,6 @@ import { runCommand } from '@/lib/run-command';
 import { roleLabel } from '../lib/share-roles';
 import { useSharedDeckViewStore } from '../stores/shared-deck-view-store';
 
-/** Says whose deck is open read-only, and offers a copy when the owner allows it. */
 export function SharedDeckBar() {
 	const deck = useSharedDeckViewStore((state) => state.openedDeck);
 	const server = useSyncServer();

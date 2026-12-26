@@ -1,4 +1,3 @@
-/** What a mexboard:// link does with the deck it names. */
 export type DeckLinkKind = 'library' | 'shared';
 
 /** The deck id in a mexboard://<kind>/<deck id> link, or null for any other link. */

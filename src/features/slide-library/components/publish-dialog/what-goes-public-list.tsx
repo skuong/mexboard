@@ -5,7 +5,6 @@ import { usePublishDialogStore } from '../../stores/publish-dialog-store';
 
 type ListItem = { label: string; isPublic: boolean };
 
-/** A plain list of what the public copy holds and what it leaves out. */
 export function WhatGoesPublicList() {
 	const slideCount = usePublishDialogStore((state) => state.scene?.slides.length ?? 0);
 	const allowCopy = usePublishDialogStore((state) => state.form.allowCopy);

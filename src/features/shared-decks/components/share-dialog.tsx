@@ -17,7 +17,6 @@ import { ShareInviteForm } from './share-invite-form';
 import { SharePeopleList } from './share-people-list';
 import { UnsharedChangesNotice } from './unshared-changes-notice';
 
-/** Shares the open drawing with other Mexboard accounts. */
 export function ShareDialog() {
 	const fileName = useShareDialogStore((state) => state.fileName);
 	const closeDialog = useShareDialogStore((state) => state.closeDialog);

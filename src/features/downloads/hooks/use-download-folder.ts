@@ -13,7 +13,6 @@ function changeFolder(change: FolderChange): Promise<DownloadFolder | null> {
 		: runCommand(commands.resetDownloadFolder());
 }
 
-/** Where received files and exports are saved, and the actions that change it. */
 export function useDownloadFolder() {
 	const queryClient = useQueryClient();
 	const folderQuery = useQuery({

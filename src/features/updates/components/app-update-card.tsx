@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { type UpdateStatus, useAppUpdateStore } from '@/features/updates/stores/app-update-store';
 
-/** Shows whether a newer Mexboard is out and lets the user choose to install it. */
 export function AppUpdateCard() {
 	const status = useAppUpdateStore((state) => state.status);
 	const checkForUpdate = useAppUpdateStore((state) => state.checkForUpdate);

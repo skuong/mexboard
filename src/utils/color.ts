@@ -18,7 +18,6 @@ function toOklch(r: number, g: number, b: number): [number, number, number] {
 	const m_ = 0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb;
 	const s_ = 0.0883024619 * lr + 0.2220049874 * lg + 0.6896925507 * lb;
 
-	// cube root
 	const l1 = Math.cbrt(l_);
 	const m1 = Math.cbrt(m_);
 	const s1 = Math.cbrt(s_);
@@ -36,7 +35,6 @@ function toOklch(r: number, g: number, b: number): [number, number, number] {
 	return [L, C, h];
 }
 
-/** The formats a color clip can be copied as. */
 export const COLOR_FORMATS = [
 	{ format: 'hex', label: 'HEX' },
 	{ format: 'hex-no-hash', label: 'HEX (no #)' },

@@ -4,7 +4,6 @@ import { useShareDialogFileName } from '../hooks/use-share-dialog-file-name';
 import { useSharedDecksChanges } from '../hooks/use-shared-decks-changes';
 import { SharePersonRow } from './share-person-row';
 
-/** Everyone with access, and a reminder of what the encryption covers. */
 export function SharePeopleList() {
 	const fileName = useShareDialogFileName();
 	const { data: share, isLoading, error } = useDrawingShare(fileName);

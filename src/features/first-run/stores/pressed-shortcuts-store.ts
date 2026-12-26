@@ -2,7 +2,6 @@ import { create } from 'zustand';
 import type { GlobalShortcutAction } from '@/bindings';
 
 type PressedShortcutsState = {
-	/** The shortcuts that reached Mexboard while the setup was open. */
 	pressed: GlobalShortcutAction[];
 	markPressed: (action: GlobalShortcutAction) => void;
 };

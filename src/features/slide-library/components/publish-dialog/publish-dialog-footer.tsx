@@ -5,7 +5,6 @@ import { useDetailsProblem } from '../../hooks/use-details-problem';
 import { usePublishDrawing } from '../../hooks/use-publish-drawing';
 import { PUBLISH_STEPS, usePublishDialogStore } from '../../stores/publish-dialog-store';
 
-/** Back and Next between the steps, and Publish on the last one. */
 export function PublishDialogFooter() {
 	const step = usePublishDialogStore((state) => state.step);
 	const goToStep = usePublishDialogStore((state) => state.goToStep);

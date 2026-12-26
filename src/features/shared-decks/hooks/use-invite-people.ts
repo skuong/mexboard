@@ -10,7 +10,6 @@ import { drawingShareQueryKey } from './use-drawing-share';
 
 export type Invitation = { emails: string[]; role: GrantableRole; showsSlides: boolean };
 
-/** Adds people to the drawing's share and emails them. */
 export function useInvitePeople(fileName: string) {
 	const server = useSyncServer();
 	const queryClient = useQueryClient();

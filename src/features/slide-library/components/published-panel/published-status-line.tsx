@@ -1,7 +1,6 @@
 import { cn } from '@/lib/utils';
 import { usePanelPublication } from '../../hooks/use-panel-publication';
 
-/** Whether people can watch the deck now, and where they find it. */
 export function PublishedStatusLine() {
 	const { deck } = usePanelPublication();
 	if (!deck) return null;

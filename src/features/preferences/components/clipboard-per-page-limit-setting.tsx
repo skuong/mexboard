@@ -2,7 +2,6 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { clipboardPerPageLimitOptions } from '@/features/clipboard/constant/clipboard-per-page-limit-options';
 import { useClipboardPerPageLimitStore } from '@/features/clipboard/stores/use-clipboard-per-page-limit-store';
 
-/** How many clips the clipboard list loads at a time. */
 export function ClipboardPerPageLimitSetting() {
 	const { perPageLimit, setPerPageLimit } = useClipboardPerPageLimitStore();
 

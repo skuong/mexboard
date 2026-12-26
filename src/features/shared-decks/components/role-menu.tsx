@@ -17,7 +17,6 @@ type RoleMenuProps = {
 	onRemove?: () => void;
 };
 
-/** Picks Can view or Can copy, and optionally removes the person. */
 export function RoleMenu({ role, disabled, onChange, onRemove }: RoleMenuProps) {
 	return (
 		<DropdownMenu>

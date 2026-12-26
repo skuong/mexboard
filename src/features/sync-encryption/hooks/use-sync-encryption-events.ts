@@ -4,7 +4,6 @@ import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server'
 import { useSyncEncryptionStore } from '@/features/sync-encryption/stores/sync-encryption-store';
 import { useWindowEvent } from '@/hooks/use-window-event';
 
-/** Keeps the encryption store in step with what the Rust side reports. */
 export function useSyncEncryptionEvents() {
 	const server = useSyncServer();
 	const isOn = useSyncEncryptionStore((state) => state.status.state === 'on');

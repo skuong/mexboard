@@ -4,7 +4,6 @@ import { LibraryCardPreview } from './library-card-preview';
 import { LibraryRulesCheckbox } from './library-rules-checkbox';
 import { WhatGoesPublicList } from './what-goes-public-list';
 
-/** Step 3: the deck as the library will show it, and exactly what goes public. */
 export function CheckStep() {
 	return (
 		<div className="flex flex-col gap-4">

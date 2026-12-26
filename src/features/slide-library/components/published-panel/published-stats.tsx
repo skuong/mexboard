@@ -1,6 +1,5 @@
 import { usePanelPublication } from '../../hooks/use-panel-publication';
 
-/** Views, copies and the version people see now. */
 export function PublishedStats() {
 	const { deck } = usePanelPublication();
 	if (!deck) return null;

@@ -18,7 +18,6 @@ function describeStatus({ error, status, isDirect }: IncomingTransfer): string {
 	return STATUS_SUMMARY[status];
 }
 
-/** Files another device sent to this computer. */
 export function IncomingTransferCard({ transfer }: { transfer: IncomingTransfer }) {
 	const deviceName = useDeviceName();
 	const from = `From ${deviceName(transfer.fromDeviceId)}`;

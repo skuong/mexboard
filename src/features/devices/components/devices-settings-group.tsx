@@ -8,7 +8,6 @@ import { SettingsRow } from '@/features/preferences/components/settings-row';
 
 const ADD_DEVICE_HINT = 'To add a device, sign in to Mexboard on it, then approve it here.';
 
-/** The devices signed in to this account, as the phone's Devices tab shows them. */
 export function DevicesSettingsGroup() {
 	const { data: devices, isPending, error } = useUserDevices();
 	const [deviceToRemove, setDeviceToRemove] = useState<UserDevice | null>(null);

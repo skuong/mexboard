@@ -3,7 +3,6 @@ import { commands, type GlobalShortcutAction } from '@/bindings';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { runCommand } from '@/lib/run-command';
 
-/** Takes Mexboard's shortcut back out of the desktop's keyboard settings. */
 export function useRemoveDesktopShortcut() {
 	const queryClient = useQueryClient();
 	return useMutation({

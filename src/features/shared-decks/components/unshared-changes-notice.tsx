@@ -4,7 +4,6 @@ import { useDrawingShare } from '../hooks/use-drawing-share';
 import { useShareActions } from '../hooks/use-share-actions';
 import { useShareDialogFileName } from '../hooks/use-share-dialog-file-name';
 
-/** Shown when the saved drawing differs from what people received. */
 export function UnsharedChangesNotice() {
 	const fileName = useShareDialogFileName();
 	const { data: share } = useDrawingShare(fileName);

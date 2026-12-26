@@ -12,7 +12,6 @@ import { InviteEmailPreview } from './invite-email-preview';
 import { InviteOutcomeNotice } from './invite-outcome-notice';
 import { RoleMenu } from './role-menu';
 
-/** Adds people by email, showing what they'll be emailed before anything is sent. */
 export function ShareInviteForm() {
 	const invite = useInvitePeople(useShareDialogFileName());
 	const { value: showsSlides } = useStoredSetting(showSlidesInInvitesSetting);

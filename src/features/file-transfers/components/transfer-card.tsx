@@ -8,14 +8,12 @@ import { describeFiles } from '@/features/file-transfers/lib/describe-files';
 
 type TransferCardProps = {
 	files: TransferFile[];
-	/** Who it's from or to, and how it stands, under the file names. */
 	summary: ReactNode;
 	/** Takes a finished transfer off the list. Left out while it runs or waits on the user. */
 	onDismiss?: () => void;
 	children?: ReactNode;
 };
 
-/** The frame shared by sending and receiving cards above the clipboard list. */
 export function TransferCard({ files, summary, onDismiss, children }: TransferCardProps) {
 	return (
 		<Card className="py-2">

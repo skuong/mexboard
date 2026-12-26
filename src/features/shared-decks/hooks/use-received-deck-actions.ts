@@ -4,7 +4,6 @@ import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server'
 import { runCommand } from '@/lib/run-command';
 import { RECEIVED_DECKS_QUERY_KEY } from './use-received-decks';
 
-/** Opening, copying and leaving a deck someone shared. */
 export function useReceivedDeckActions(deckId: string) {
 	const server = useSyncServer();
 	const queryClient = useQueryClient();

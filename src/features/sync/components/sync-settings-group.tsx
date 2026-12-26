@@ -17,7 +17,6 @@ function describeConnection(isConnected: boolean, isConnecting: boolean): string
 	return isConnected ? 'On. Clips you copy reach your other devices.' : 'Off';
 }
 
-/** Turns syncing on and off, and whether it starts when Mexboard opens. */
 export function SyncSettingsGroup() {
 	const { data: session } = authClient.useSession();
 	const { isConnected, isConnecting, connect, disconnect, refresh } = useSyncConnectionStore();

@@ -6,7 +6,6 @@ import { DetailsStep } from './details-step';
 import { PublishDialogFooter } from './publish-dialog-footer';
 import { PublishStepRail } from './publish-step-rail';
 
-/** Publish to the slide library, in three steps: details, who sees it, and a last check. */
 export function PublishDialog() {
 	const isOpen = usePublishDialogStore((state) => state.fileName !== null);
 	const closeDialog = usePublishDialogStore((state) => state.closeDialog);

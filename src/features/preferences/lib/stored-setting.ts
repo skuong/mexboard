@@ -3,7 +3,6 @@ import { load } from '@tauri-apps/plugin-store';
 
 /** A value kept in Mexboard's settings file, where the Rust side and `mxb` can read it too. */
 export type StoredSetting<Value> = {
-	/** The field in the settings file. */
 	fileKey: string;
 	defaultValue: Value;
 	/** The value the file holds, or undefined when it holds something this version doesn't know. */

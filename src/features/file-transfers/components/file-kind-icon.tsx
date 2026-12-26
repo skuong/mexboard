@@ -29,7 +29,6 @@ const ICON_BY_EXTENSION: Record<string, LucideIcon> = {
 	docx: FileText,
 };
 
-/** An icon for a file, picked by its extension. */
 export function FileKindIcon({ name }: { name: string }) {
 	const extension = name.split('.').pop()?.toLowerCase() ?? '';
 	const Icon = ICON_BY_EXTENSION[extension] ?? File;

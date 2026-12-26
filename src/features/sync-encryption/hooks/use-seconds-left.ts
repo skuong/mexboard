@@ -10,7 +10,6 @@ export function useSecondsLeft(expiresAt: number | null): number {
 	return expiresAt ? Math.max(0, Math.round((expiresAt - now) / 1000)) : 0;
 }
 
-/** Formats seconds as `9:42`. */
 export function formatMinutesAndSeconds(totalSeconds: number): string {
 	const seconds = String(totalSeconds % 60).padStart(2, '0');
 	return `${Math.floor(totalSeconds / 60)}:${seconds}`;
