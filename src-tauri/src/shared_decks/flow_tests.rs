@@ -1,12 +1,14 @@
 //! Runs the whole sharing flow against a local server. Skipped unless
 //! MEXBOARD_TEST_API points at one, with sessions for owner@example.com
-//! (OWNER_TOKEN) and lina@example.com (LINA_TOKEN), who confirmed their emails.
+//! (OWNER_TOKEN) and lina@example.com (LINA_TOKEN), who confirmed their emails,
+//! and one for any other account (KEY_RESET_TOKEN), whose sync key is replaced.
 
 use super::api_types::{ShareRole, SlidesShownInInvite};
 use super::deck_access::{open_deck_key, open_deck_title};
 use super::deck_key::DeckKey;
 use super::deck_transfer::{download_version, upload_version, DECK_CHUNK_SIZE};
 use super::member_keys::{changes_for_new_people, seal_to};
+use super::reseal_sharing_key::reseal_sharing_key;
 use super::sharing_context::SharingContext;
 use crate::sync_encryption::server_api::SyncServer;
 use crate::sync_encryption::SyncKey;
@@ -115,5 +117,49 @@ fn a_deck_reaches_the_person_it_was_shared_with_and_no_one_else() {
 
         owner.api.delete_or_leave(&deck_id).await.unwrap();
         assert!(owner.api.deck_details(&deck_id).await.is_err());
+    });
+}
+
+#[test]
+fn shared_slides_still_open_after_the_sync_key_is_replaced() {
+    let Some(server) = server("KEY_RESET_TOKEN") else {
+        eprintln!("skipped: MEXBOARD_TEST_API and KEY_RESET_TOKEN are not set");
+        return;
+    };
+    tauri::async_runtime::block_on(async {
+        let old_key = SyncKey::from_bytes([1; 32]);
+        let new_key = SyncKey::generate();
+        let owner = SharingContext::with_sync_key(&server, &old_key)
+            .await
+            .unwrap();
+        let deck_id = owner.api.create_deck().await.unwrap();
+        let deck_key = DeckKey::generate();
+        upload_version(&owner.api, &deck_id, &deck_key, "Tides", b"slides")
+            .await
+            .unwrap();
+        let own_key = seal_to(&deck_key, &deck_id, Some(&owner.key_pair.public_key())).unwrap();
+        owner
+            .api
+            .save_own_sealed_key(&deck_id, &own_key)
+            .await
+            .unwrap();
+
+        reseal_sharing_key(&server, &old_key, &new_key)
+            .await
+            .unwrap();
+
+        let owner = SharingContext::with_sync_key(&server, &new_key)
+            .await
+            .unwrap();
+        let deck = owner.api.deck_details(&deck_id).await.unwrap().deck;
+        assert_eq!(
+            open_deck_title(&owner.key_pair, &deck).as_deref(),
+            Some("Tides")
+        );
+
+        owner.api.delete_or_leave(&deck_id).await.unwrap();
+        reseal_sharing_key(&server, &new_key, &old_key)
+            .await
+            .unwrap();
     });
 }

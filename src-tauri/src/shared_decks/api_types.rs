@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+use super::sharing_key::SharingKeyPair;
+use crate::sync_encryption::SyncKey;
+
 /// What someone may do with a shared deck.
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, specta::Type, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
@@ -29,6 +32,17 @@ pub struct SharingKeyUpload {
     pub sealed_private_key: String,
     pub key_id: String,
     pub sync_key_id: String,
+}
+
+impl SharingKeyUpload {
+    pub fn new(pair: &SharingKeyPair, sync_key: &SyncKey) -> Self {
+        Self {
+            public_key: pair.public_key(),
+            sealed_private_key: pair.seal_private_key(sync_key),
+            key_id: pair.key_id(),
+            sync_key_id: sync_key.key_id(),
+        }
+    }
 }
 
 /// One looked-up email.

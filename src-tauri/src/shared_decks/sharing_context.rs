@@ -5,6 +5,7 @@ use tauri::{AppHandle, Manager};
 
 use super::api::SharedDecksApi;
 use super::api_types::SharingKeyUpload;
+use super::reseal_sharing_key::pause_sharing;
 use super::sharing_key::SharingKeyPair;
 use crate::sync_encryption::server_api::SyncServer;
 use crate::sync_encryption::{SyncEncryptionState, SyncKey};
@@ -21,6 +22,7 @@ impl<'a> SharingContext<'a> {
     /// Opens the account's sharing key, or makes one when the account has
     /// none yet or the sync key that sealed it was replaced.
     pub async fn start(app: &AppHandle, server: &'a SyncServer) -> Result<Self, String> {
+        let _sharing_pause = pause_sharing().await;
         let sync_key = app
             .state::<SyncEncryptionState>()
             .usable_key()
@@ -48,12 +50,7 @@ async fn open_or_make_key_pair(
         }
     }
     let pair = SharingKeyPair::generate();
-    let upload = SharingKeyUpload {
-        public_key: pair.public_key(),
-        sealed_private_key: pair.seal_private_key(sync_key),
-        key_id: pair.key_id(),
-        sync_key_id: sync_key.key_id(),
-    };
-    api.save_sharing_key(&upload).await?;
+    api.save_sharing_key(&SharingKeyUpload::new(&pair, sync_key))
+        .await?;
     Ok(pair)
 }
