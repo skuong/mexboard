@@ -1,6 +1,6 @@
-import { Pin } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import { ClipCardButton } from '@/features/clipboard/components/clip-card-button';
+import { PinIcon } from '@/features/clipboard/components/pin-icon';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 import { useToggleClipPin } from '@/features/clipboard/hooks/use-toggle-clip-pin';
 import { cn } from '@/utils/cn';
@@ -21,7 +21,7 @@ export function PinButton({ isSelected }: { isSelected: boolean }) {
 			isAlwaysShown={isSelected || item.is_favorite}
 			onClick={togglePin}
 		>
-			<Pin className={cn('size-4', item.is_favorite && 'fill-current')} />
+			<PinIcon className={cn('size-4', item.is_favorite && 'fill-current')} />
 		</ClipCardButton>
 	);
 }
