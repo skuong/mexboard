@@ -12,13 +12,12 @@ type FieldMillisecondsProps = {
 /** Takes seconds from the person and gives milliseconds to the code. */
 export function FieldMilliseconds({ label, valueMs, onChange }: FieldMillisecondsProps) {
 	const id = useId();
-	/** What you are typing, until the field loses focus; otherwise the saved value shows. */
-	const [draft, setDraft] = useState<string | null>(null);
+	const [typedSeconds, setTypedSeconds] = useState<string | null>(null);
 
 	const commit = () => {
-		if (draft === null) return;
-		setDraft(null);
-		const seconds = Number.parseFloat(draft);
+		if (typedSeconds === null) return;
+		setTypedSeconds(null);
+		const seconds = Number.parseFloat(typedSeconds);
 		if (Number.isNaN(seconds)) return;
 		const nextMs = Math.round(Math.min(Math.max(seconds * 1000, 0), MAX_MS));
 		if (nextMs !== valueMs) onChange(nextMs);
@@ -33,8 +32,8 @@ export function FieldMilliseconds({ label, valueMs, onChange }: FieldMillisecond
 				<input
 					id={id}
 					inputMode="decimal"
-					value={draft ?? formatSeconds(valueMs)}
-					onChange={(event) => setDraft(event.target.value)}
+					value={typedSeconds ?? formatSeconds(valueMs)}
+					onChange={(event) => setTypedSeconds(event.target.value)}
 					onBlur={commit}
 					onKeyDown={(event) => event.key === 'Enter' && commit()}
 					className="h-full min-w-0 flex-1 bg-transparent pl-2.5 text-sm text-foreground outline-none"

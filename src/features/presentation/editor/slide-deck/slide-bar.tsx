@@ -12,10 +12,8 @@ import { openPresentationPanel } from './open-presentation-panel';
 import { clickCount } from './slide-numbers';
 import { TransitionPicker } from './transition-picker';
 
-/** Space under the frame, and room kept for the zoom and undo buttons at the bottom. */
 const GAP_BELOW_FRAME = 14;
-const BOTTOM_CONTROLS = 72;
-/** Half the bar's width, so it stays inside the canvas near its edges. */
+const ROOM_FOR_ZOOM_AND_UNDO_BUTTONS = 72;
 const HALF_BAR_WIDTH = 190;
 
 export function SlideBar() {
@@ -24,7 +22,7 @@ export function SlideBar() {
 	const gridOpen = usePresentationEditorStore((state) => state.slideGridOpen);
 	const previewing = useSlidePreviewStore((state) => state.preview !== null);
 	const slide = useCurrentSlide();
-	const position = slide ? barPosition(slide, viewport) : null;
+	const position = slide ? positionUnderVisibleFrame(slide, viewport) : null;
 	if (!api || !slide || !position || gridOpen || previewing) return null;
 	const clicks = clickCount(slide);
 
@@ -61,8 +59,7 @@ export function SlideBar() {
 	);
 }
 
-/** Where the bar goes in the canvas: centered under the frame, or null when the frame is out of view. */
-function barPosition(
+function positionUnderVisibleFrame(
 	{ rect }: DeckSlide,
 	{ scrollX, scrollY, zoom, width, height }: EditorViewport,
 ) {
@@ -72,7 +69,7 @@ function barPosition(
 	if (left < 0 || left > width || frameBottom < 0 || frameTop > height) return null;
 	return {
 		left: Math.min(Math.max(left, HALF_BAR_WIDTH), width - HALF_BAR_WIDTH),
-		top: Math.min(frameBottom + GAP_BELOW_FRAME, height - BOTTOM_CONTROLS),
+		top: Math.min(frameBottom + GAP_BELOW_FRAME, height - ROOM_FOR_ZOOM_AND_UNDO_BUTTONS),
 	};
 }
 

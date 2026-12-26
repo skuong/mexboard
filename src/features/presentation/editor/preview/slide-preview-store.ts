@@ -7,7 +7,6 @@ type SlidePreview = {
 	/** Null while the slides are still being drawn for the preview. */
 	show: PreparedShow | null;
 	position: DeckPosition;
-	/** Whether clicks advance by themselves, until the slide's last click. */
 	autoPlaying: boolean;
 };
 

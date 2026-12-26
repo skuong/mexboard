@@ -6,10 +6,7 @@ import { useSlidePreviewStore } from './slide-preview-store';
 
 const store = () => useSlidePreviewStore.getState();
 
-/**
- * Plays a slide in place: its arrival from the slide before, then each click.
- * Skipped slides don't play, so they can't be previewed.
- */
+/** Skipped slides aren't part of the prepared show, so they can't be previewed. */
 export async function startPreview(api: ExcalidrawImperativeAPI, frameId: string) {
 	store().setPreview({
 		frameId,
@@ -42,5 +39,4 @@ export function stepPreview(direction: -1 | 1) {
 
 export const stopPreview = () => store().setPreview(null);
 
-/** Stops the clicks from advancing by themselves, once someone steps by hand. */
-export const holdPreview = () => store().updatePreview({ autoPlaying: false });
+export const stopAutoplay = () => store().updatePreview({ autoPlaying: false });
