@@ -1,3 +1,26 @@
+# [1.44.0-beta.5](https://github.com/skuong/mexboard/compare/v1.44.0-beta.4...v1.44.0-beta.5) (2026-12-26)
+
+
+### Bug Fixes
+
+* **agents:** say in words when an agent renamed a drawing ([d8295f8](https://github.com/skuong/mexboard/commit/d8295f885de2883a2f9a31b633fe584f2f0cdcbd))
+* keep reading clips, drawings and settings while offline ([a6873d5](https://github.com/skuong/mexboard/commit/a6873d55ac35179e752d53bac9e65a688413c88f))
+* make selected text easy to see in light and dark ([5bc06dd](https://github.com/skuong/mexboard/commit/5bc06ddd8da28a28ff76c9c1826a15bdff256979))
+* **mcp:** name the agent when it speaks the 2026-07-28 protocol ([2393910](https://github.com/skuong/mexboard/commit/239391085270752d94adb2f422d204b2402802ae))
+* **mxb:** send people on Wayland to Settings to set up shortcuts ([b9443d4](https://github.com/skuong/mexboard/commit/b9443d42bd60dd9418d77bb3b4552c932fbf0d05))
+* **presentation:** export dark slides as dark on Linux and macOS ([1a1fe3f](https://github.com/skuong/mexboard/commit/1a1fe3fb94f8e66c66faf87762f5e921baedd7ac))
+* **tab:** drop the filled background behind the tab bar ([431a816](https://github.com/skuong/mexboard/commit/431a816c89a6383f1d530fa3377bd210ccee9087))
+
+
+### Features
+
+* **mcp:** let agents pause saving, resume it and skip the next copy ([c236521](https://github.com/skuong/mexboard/commit/c236521c4f2a085be8ea9f5d62ba767ec5b9ac9a))
+* **mxb:** change the download folder, paste separator and file manager menu ([40fac35](https://github.com/skuong/mexboard/commit/40fac35565d1b4b18e5a0f08a458962105e03e46))
+* **mxb:** open the Send dialog for files ([c511957](https://github.com/skuong/mexboard/commit/c511957015f438404f0b54a974916467d6bcf992))
+* **settings:** link the terms of use and privacy policy in About ([b2a5e10](https://github.com/skuong/mexboard/commit/b2a5e10abf0d62a5b1c110445f5dfe26a5592d33))
+* show the invite email in the Share dialog before it is sent ([12c95a8](https://github.com/skuong/mexboard/commit/12c95a89ff66d0e0b534ab131245bb623e4252d0))
+* unlock shared slides in the background, and open Shared with me from an invite ([aabac51](https://github.com/skuong/mexboard/commit/aabac512ca90679dedc9eb1b10d943493bf94863))
+
 # [1.44.0-beta.4](https://github.com/skuong/mexboard/compare/v1.44.0-beta.3...v1.44.0-beta.4) (2026-12-26)
 
 
