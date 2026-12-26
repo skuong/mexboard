@@ -7,8 +7,7 @@ import { installFakeTauri } from '@/test/browser/fake-tauri';
 import { useAutoDownloadSettingStore } from '../stores/auto-download-setting-store';
 import { FilesSettingsGroup } from './files-settings-group';
 
-const directSwitch = () =>
-	page.getByRole('switch', { name: 'Receive directly on the same network' });
+const directSwitch = () => page.getByRole('switch', { name: 'Share directly on the same network' });
 const automaticSwitch = () =>
 	page.getByRole('switch', { name: 'Download small files automatically' });
 
@@ -21,7 +20,7 @@ async function openFilesSettings(savedSettings = {}) {
 	);
 }
 
-describe('receiving files directly', () => {
+describe('sharing files directly', () => {
 	beforeEach(() => {
 		useAutoDownloadSettingStore.setState(useAutoDownloadSettingStore.getInitialState(), true);
 	});
@@ -38,12 +37,12 @@ describe('receiving files directly', () => {
 		await expect.element(directSwitch()).not.toBeChecked();
 	});
 
-	it('needs automatic downloads', async () => {
+	it('says that receiving this way needs automatic downloads', async () => {
 		await openFilesSettings();
+		const hint = page.getByText('Turn on automatic downloads', { exact: false });
+		await expect.element(hint).not.toBeInTheDocument();
 		await automaticSwitch().click();
-		await expect.element(directSwitch()).toBeDisabled();
-		await expect.element(directSwitch()).not.toBeChecked();
-		await automaticSwitch().click();
+		await expect.element(hint).toBeVisible();
 		await expect.element(directSwitch()).toBeChecked();
 	});
 });

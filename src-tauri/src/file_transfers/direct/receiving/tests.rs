@@ -5,11 +5,10 @@ use std::sync::Arc;
 use reqwest::{Client, Method, StatusCode};
 use tokio::task::JoinHandle;
 
-use super::certificate::TransferCertificate;
-use super::listener::{listen, serve_transfer};
-use super::session::{DirectSession, SessionEnd, TransferCard};
+use super::session::{ReceivingCard, ReceivingEnd, ReceivingSession};
 use super::transfer_saver::{ExpectedFile, TransferSaver};
 use crate::file_transfers::chunk_cipher::{seal_chunk, ChunkPosition, FileKey};
+use crate::file_transfers::direct::listener::DirectListener;
 use crate::file_transfers::limits::{count_chunks, sealed_size_of, FILE_CHUNK_SIZE};
 use crate::file_transfers::protocol::SealedFileSize;
 use crate::file_transfers::state::OfferedFile;
@@ -23,7 +22,7 @@ struct FakeCard {
     is_cancelled: AtomicBool,
 }
 
-impl TransferCard for Arc<FakeCard> {
+impl ReceivingCard for Arc<FakeCard> {
     fn still_wants_files(&self) -> bool {
         !self.is_cancelled.load(Ordering::Relaxed)
     }
@@ -40,7 +39,7 @@ struct Transfer {
     client: Client,
     url: String,
     token: String,
-    end: JoinHandle<SessionEnd>,
+    end: JoinHandle<ReceivingEnd>,
 }
 
 impl Transfer {
@@ -65,13 +64,9 @@ impl Transfer {
         let saver =
             TransferSaver::new(TRANSFER_ID.into(), folder.clone(), expected_files.collect());
         let card = Arc::new(FakeCard::default());
-        let (session, token) = DirectSession::new(saver, Box::new(card.clone()));
-        let listener = listen().await.unwrap();
-        let url = format!(
-            "https://127.0.0.1:{}",
-            listener.local_addr().unwrap().port()
-        );
-        let acceptor = TransferCertificate::generate().unwrap().acceptor;
+        let (session, token) = ReceivingSession::new(saver, Box::new(card.clone()));
+        let listener = DirectListener::open().await.unwrap();
+        let endpoint = listener.endpoint(token);
         Self {
             folder,
             card,
@@ -80,9 +75,9 @@ impl Transfer {
                 .no_proxy()
                 .build()
                 .unwrap(),
-            url,
-            token,
-            end: tokio::spawn(serve_transfer(listener, acceptor, Arc::new(session))),
+            url: format!("https://127.0.0.1:{}", endpoint.port),
+            token: endpoint.token,
+            end: tokio::spawn(listener.serve(Arc::new(session))),
         }
     }
 
@@ -134,7 +129,7 @@ async fn saves_every_file_and_stops_listening() {
     let complete = transfer.request(Method::POST, "/complete", vec![]).await;
     assert_eq!(complete, StatusCode::NO_CONTENT);
 
-    let SessionEnd::Saved(paths) = (&mut transfer.end).await.unwrap() else {
+    let ReceivingEnd::Saved(paths) = (&mut transfer.end).await.unwrap() else {
         panic!("the files weren't saved");
     };
     assert_eq!(paths[0], transfer.folder.join("_movie.mp4"));
@@ -181,7 +176,7 @@ async fn assert_gives_up(
     let (method, path, body) = bad_request;
     assert_eq!(transfer.request(method, path, body).await, refusal);
     let end = (&mut transfer.end).await.unwrap();
-    assert!(matches!(end, SessionEnd::GivenUp));
+    assert!(matches!(end, ReceivingEnd::GivenUp));
     assert_eq!(transfer.files_left(), 0);
 }
 
@@ -222,12 +217,12 @@ async fn tells_the_sender_when_the_user_cancels_here() {
     transfer.card.is_cancelled.store(true, Ordering::Relaxed);
     assert_eq!(transfer.send_chunk((0, b"hi"), 0).await, StatusCode::GONE);
     let end = (&mut transfer.end).await.unwrap();
-    assert!(matches!(end, SessionEnd::GivenUp));
+    assert!(matches!(end, ReceivingEnd::GivenUp));
 }
 
 #[tokio::test(start_paused = true)]
 async fn stops_listening_when_nobody_comes() {
     let mut transfer = Transfer::start("silence", &[("note.txt", 2)]).await;
     let end = (&mut transfer.end).await.unwrap();
-    assert!(matches!(end, SessionEnd::GivenUp));
+    assert!(matches!(end, ReceivingEnd::GivenUp));
 }

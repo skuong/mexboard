@@ -1,19 +1,25 @@
-//! Takes files straight from the phone on the same network. Must match the
-//! phone app's DirectUploadApi.kt and direct-messages.ts.
+//! Passes files straight between this computer and the phone on the same network.
+//! Must match the phone app's direct-messages.ts, DirectUploadApi.kt and
+//! DirectDownloadApi.kt.
 
-mod answer_ask;
 mod certificate;
+mod end_signal;
 mod listener;
 mod local_addresses;
 mod messages;
-mod routes;
-mod session;
-mod transfer_saver;
-mod window_card;
+mod other_device;
+mod receiving;
+mod requests;
 
-pub use answer_ask::answer_ask;
-pub use messages::DirectAsk;
+use serde_json::Value;
+use tauri::AppHandle;
 
-#[cfg(test)]
-#[path = "direct_tests.rs"]
-mod tests;
+/// Returns whether the relay message was about a direct transfer.
+pub fn handle_relay_message(app: &AppHandle, sender_named_by_server: &str, body: &Value) -> bool {
+    if let Some(ask) = messages::read(body, messages::ASK_KIND) {
+        receiving::answer_ask(app, sender_named_by_server, ask);
+    } else {
+        return false;
+    }
+    true
+}
