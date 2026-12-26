@@ -20,8 +20,9 @@ export function SlideNotes({ slide }: { slide: DeckSlide }) {
 			updateSlideSettings(api, slide.frameId, notesSettings(doc), CaptureUpdateAction.EVENTUALLY);
 	};
 
+	// Contained, so typing here doesn't lay out the animations above again on every key.
 	return (
-		<section className="flex max-h-2/5 shrink-0 flex-col gap-2 border-t border-border p-3">
+		<section className="contain-content flex max-h-2/5 shrink-0 flex-col gap-2 border-t border-border p-3">
 			<h3 className="shrink-0 truncate text-sm font-medium">Notes for {slide.name}</h3>
 			<NotesEditor
 				ref={editorRef}
