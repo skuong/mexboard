@@ -1,4 +1,4 @@
-import { PenLine } from 'lucide-react';
+import { PenTool } from 'lucide-react';
 import { SettingsGroup } from '@/features/preferences/components/settings-group';
 import { SettingsButtonRow } from '@/features/preferences/components/settings-row';
 import { useSettingsViewStore } from '@/features/preferences/stores/settings-view-store';
@@ -13,7 +13,7 @@ export function DrawingKeysSettingsGroup() {
 	return (
 		<SettingsGroup title="In the Draw window">
 			<SettingsButtonRow
-				icon={PenLine}
+				icon={PenTool}
 				label="Drawing and presenting"
 				value={PRESETS[keys.preset].name}
 				showChevron

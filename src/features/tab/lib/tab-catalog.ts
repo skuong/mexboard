@@ -1,4 +1,4 @@
-import { Clipboard, ImagePlay, type LucideIcon, Pencil, Shapes, Smile } from 'lucide-react';
+import { Clipboard, ImagePlay, type LucideIcon, PenTool, Shapes, Smile } from 'lucide-react';
 import type { HotkeyAction } from '@/features/hotkey/hotkey-actions';
 
 export type TabValue = 'clipboard' | 'emoji' | 'gif' | 'icons' | 'draw';
@@ -49,7 +49,7 @@ export const TAB_CATALOG: readonly TabDefinition[] = [
 		value: 'draw',
 		label: 'Drawing',
 		description: 'Sketch with Excalidraw',
-		Icon: Pencil,
+		Icon: PenTool,
 		hotkeyAction: 'openDrawingTab',
 	},
 ];
