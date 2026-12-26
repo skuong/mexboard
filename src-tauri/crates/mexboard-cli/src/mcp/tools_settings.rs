@@ -4,7 +4,8 @@ use mexboard_protocol::methods::settings::{
 };
 use mexboard_protocol::methods::Empty;
 use rmcp::handler::server::wrapper::Parameters;
-use rmcp::{tool, tool_router, Json, Peer, RoleServer};
+use rmcp::service::RequestContext;
+use rmcp::{tool, tool_router, Json, RoleServer};
 use serde_json::Value;
 
 use super::app_call::call;
@@ -18,8 +19,11 @@ impl MexboardServer {
             whether agents may change it.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
-    async fn list_settings(&self, peer: Peer<RoleServer>) -> Result<Json<SettingList>, String> {
-        call::<ListSettings>(&self.options, &peer, Empty::default())
+    async fn list_settings(
+        &self,
+        context: RequestContext<RoleServer>,
+    ) -> Result<Json<SettingList>, String> {
+        call::<ListSettings>(&self.options, &context, Empty::default())
             .await
             .map(Json)
     }
@@ -30,11 +34,11 @@ impl MexboardServer {
     )]
     async fn get_setting(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(input): Parameters<SettingKeyInput>,
     ) -> Result<Json<SettingInfo>, String> {
         let params = SettingKeyParams { key: input.key };
-        call::<GetSetting>(&self.options, &peer, params)
+        call::<GetSetting>(&self.options, &context, params)
             .await
             .map(Json)
     }
@@ -51,14 +55,14 @@ impl MexboardServer {
     )]
     async fn set_setting(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(input): Parameters<SetSettingInput>,
     ) -> Result<Json<SettingInfo>, String> {
         let params = SetSettingParams {
             key: input.key,
             value: Value::String(input.value),
         };
-        call::<SetSetting>(&self.options, &peer, params)
+        call::<SetSetting>(&self.options, &context, params)
             .await
             .map(Json)
     }
@@ -74,11 +78,11 @@ impl MexboardServer {
     )]
     async fn reset_setting(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(input): Parameters<SettingKeyInput>,
     ) -> Result<Json<SettingInfo>, String> {
         let params = SettingKeyParams { key: input.key };
-        call::<ResetSetting>(&self.options, &peer, params)
+        call::<ResetSetting>(&self.options, &context, params)
             .await
             .map(Json)
     }

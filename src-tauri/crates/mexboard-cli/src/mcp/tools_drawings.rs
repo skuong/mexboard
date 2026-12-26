@@ -7,7 +7,8 @@ use mexboard_protocol::methods::drawing_view::DrawingView;
 use mexboard_protocol::methods::Empty;
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::{CallToolResult, ContentBlock};
-use rmcp::{tool, tool_router, Json, Peer, RoleServer};
+use rmcp::service::RequestContext;
+use rmcp::{tool, tool_router, Json, RoleServer};
 
 use super::app_call::call;
 use super::server::MexboardServer;
@@ -20,8 +21,11 @@ impl MexboardServer {
             with how many slides each has.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
-    async fn list_drawings(&self, peer: Peer<RoleServer>) -> Result<Json<DrawingList>, String> {
-        call::<ListDrawings>(&self.options, &peer, Empty::default())
+    async fn list_drawings(
+        &self,
+        context: RequestContext<RoleServer>,
+    ) -> Result<Json<DrawingList>, String> {
+        call::<ListDrawings>(&self.options, &context, Empty::default())
             .await
             .map(Json)
     }
@@ -34,10 +38,10 @@ impl MexboardServer {
     )]
     async fn get_drawing(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(params): Parameters<GetDrawingParams>,
     ) -> Result<Json<DrawingView>, String> {
-        call::<GetDrawing>(&self.slow_options(), &peer, params)
+        call::<GetDrawing>(&self.slow_options(), &context, params)
             .await
             .map(Json)
     }
@@ -50,7 +54,7 @@ impl MexboardServer {
     )]
     async fn render_drawing(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(params): Parameters<RenderDrawingParams>,
     ) -> Result<CallToolResult, String> {
         let which = params
@@ -59,7 +63,7 @@ impl MexboardServer {
             .map_or("the whole drawing".to_string(), |slide| {
                 format!("slide {slide}")
             });
-        let image = call::<RenderDrawing>(&self.slow_options(), &peer, params).await?;
+        let image = call::<RenderDrawing>(&self.slow_options(), &context, params).await?;
         let caption = format!("{which}, {} x {} pixels", image.width, image.height);
         Ok(CallToolResult::success(vec![
             ContentBlock::image(image.png_base64, "image/png"),
@@ -81,10 +85,10 @@ impl MexboardServer {
     )]
     async fn open_drawing(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(params): Parameters<OpenDrawingParams>,
     ) -> Result<Json<OpenedDrawing>, String> {
-        call::<OpenDrawing>(&self.slow_options(), &peer, params)
+        call::<OpenDrawing>(&self.slow_options(), &context, params)
             .await
             .map(Json)
     }

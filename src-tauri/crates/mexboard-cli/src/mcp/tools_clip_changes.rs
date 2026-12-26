@@ -3,7 +3,8 @@ use mexboard_protocol::methods::clip_actions::{
     AddClip, AddClipParams, ClipParams, CopyClip, DeleteClip, SetFavorite, SetFavoriteParams,
 };
 use rmcp::handler::server::wrapper::Parameters;
-use rmcp::{tool, tool_router, Json, Peer, RoleServer};
+use rmcp::service::RequestContext;
+use rmcp::{tool, tool_router, Json, RoleServer};
 
 use super::app_call::call;
 use super::params::{AddClipInput, ClipInput, PinClipInput};
@@ -22,11 +23,11 @@ impl MexboardServer {
     )]
     async fn add_clip(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(input): Parameters<AddClipInput>,
     ) -> Result<Json<ClipSummary>, String> {
         let params = AddClipParams { text: input.text };
-        call::<AddClip>(&self.options, &peer, params)
+        call::<AddClip>(&self.options, &context, params)
             .await
             .map(Json)
     }
@@ -41,13 +42,13 @@ impl MexboardServer {
     )]
     async fn copy_clip(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(input): Parameters<ClipInput>,
     ) -> Result<Json<ClipSummary>, String> {
         let params = ClipParams {
             clip: clip_ref(&input.clip)?,
         };
-        call::<CopyClip>(&self.options, &peer, params)
+        call::<CopyClip>(&self.options, &context, params)
             .await
             .map(Json)
     }
@@ -63,14 +64,14 @@ impl MexboardServer {
     )]
     async fn pin_clip(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(input): Parameters<PinClipInput>,
     ) -> Result<Json<ClipSummary>, String> {
         let params = SetFavoriteParams {
             clip: clip_ref(&input.clip)?,
             is_favorite: input.pinned,
         };
-        call::<SetFavorite>(&self.options, &peer, params)
+        call::<SetFavorite>(&self.options, &context, params)
             .await
             .map(Json)
     }
@@ -86,13 +87,13 @@ impl MexboardServer {
     )]
     async fn delete_clip(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(input): Parameters<ClipInput>,
     ) -> Result<Json<ClipSummary>, String> {
         let params = ClipParams {
             clip: clip_ref(&input.clip)?,
         };
-        call::<DeleteClip>(&self.options, &peer, params)
+        call::<DeleteClip>(&self.options, &context, params)
             .await
             .map(Json)
     }
