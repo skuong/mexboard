@@ -19,6 +19,7 @@ mod icons;
 mod keyring;
 mod klipy;
 mod link_preview;
+mod logging;
 mod media;
 mod paste_sequence;
 mod public_decks;
@@ -59,19 +60,13 @@ fn main() {
         )
         .expect("failed to export specta bindings");
 
-    let log_level = if cfg!(debug_assertions) {
-        tauri_plugin_log::log::LevelFilter::Debug
-    } else {
-        tauri_plugin_log::log::LevelFilter::Off
-    };
-
     tauri::Builder::default()
         .plugin(tauri_plugin_updater::Builder::new().build())
         .register_asynchronous_uri_scheme_protocol("image", |context, request, responder| {
             image_protocol_handler(context, request, responder);
         })
         .plugin(tauri_plugin_cli::init())
-        .plugin(tauri_plugin_log::Builder::new().level(log_level).build())
+        .plugin(logging::plugin())
         .plugin(tauri_plugin_store::Builder::default().build())
         .plugin(tauri_plugin_single_instance::init(|app, args, cwd| {
             cli::handle_cli_args(app, Some(args), Path::new(&cwd));
