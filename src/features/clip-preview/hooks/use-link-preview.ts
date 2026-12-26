@@ -4,6 +4,7 @@ import { commands } from '@/bindings';
 import { useAlwaysLoadPreviewSites } from '@/features/clip-preview/hooks/use-always-load-preview-sites';
 import type { LinkAnalysis } from '@/features/clip-preview/utils/link-analysis';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
+import { runCommand } from '@/lib/run-command';
 
 /**
  * The link's preview, loaded only after the user presses Load preview, or at
@@ -21,11 +22,7 @@ export function useLinkPreview(address: string, link: LinkAnalysis) {
 		enabled: wasRequested || loadsByItself,
 		staleTime: Number.POSITIVE_INFINITY,
 		retry: false,
-		queryFn: async () => {
-			const result = await commands.loadLinkPreview(address);
-			if (result.status === 'error') throw new Error(result.error);
-			return result.data;
-		},
+		queryFn: () => runCommand(commands.loadLinkPreview(address)),
 	});
 
 	return {
