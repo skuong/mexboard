@@ -4,12 +4,10 @@ import {
 	usePresentationSessionStore,
 } from '../../stores/presentation-session-store';
 
-/** How far back the trail reaches, and how many dots it keeps at most. */
 const TRAIL_MS = 220;
 const TRAIL_DOTS = 8;
 const DOT_SIZE_PX = 12;
 
-/** Fading dots behind the laser as it moves, so the room can follow a quick gesture. */
 export function LaserTrail() {
 	const laser = usePresentationSessionStore((state) => state.laser);
 	const laserOn = usePresentationSessionStore((state) => state.shared.laserOn);

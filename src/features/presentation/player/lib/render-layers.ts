@@ -5,7 +5,6 @@ import { filesForDarkTheme } from '@/features/drawing-image-colors/lib/files-for
 import type { SceneRect } from '../../model/deck';
 import type { LayerPlan } from './layer-plan';
 
-/** A layer drawn as SVG markup, placed in scene coordinates. */
 export type RenderedLayer = LayerPlan & { rect: SceneRect; markup: string };
 
 type RenderOptions = {

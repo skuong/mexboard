@@ -18,7 +18,6 @@ type TransitionOptions = {
 	morphPairs: readonly MorphPair[];
 };
 
-/** Plays the way `to` arrives from the slide shown before it. */
 export function playSlideTransition({
 	world,
 	camera,

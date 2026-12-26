@@ -1,6 +1,5 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 
-/** Key under an element's `customData` that names the shapes it morphs with. */
 export const MORPH_KEY = 'mexboardMorph';
 
 type WithCustomData = { id: string; customData?: Record<string, unknown> };
@@ -15,15 +14,11 @@ export function readMorphKey(element: WithCustomData): string {
 	return typeof stored === 'string' && stored.length > 0 ? stored : element.id;
 }
 
-/** Returns the element's `customData` with its morph name set. */
 export function withMorphKey(element: WithCustomData, key: string): Record<string, unknown> {
 	return { ...element.customData, [MORPH_KEY]: key };
 }
 
-/**
- * The words a shape shows, so two shapes with the same text pair without
- * being linked: a text element's own text, or the label inside a shape.
- */
+/** Lets two shapes with the same words pair without being linked. */
 export function morphTextKey(
 	element: ExcalidrawElement,
 	byId: ReadonlyMap<string, ExcalidrawElement>,

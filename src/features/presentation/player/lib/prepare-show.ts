@@ -6,7 +6,6 @@ import { planLayers } from './layer-plan';
 import { type RenderedLayer, renderLayers } from './render-layers';
 import { loadSceneFonts } from './scene-fonts';
 
-/** Everything a stage needs to play the deck, drawn once when the window opens. */
 export type PreparedShow = {
 	/** The slides that play, hidden ones left out. */
 	slides: DeckSlide[];
@@ -34,7 +33,7 @@ export async function prepareShow(snapshot: PresentationSnapshot): Promise<Prepa
 	};
 }
 
-/** The slide to start on. Starting from a hidden slide starts on the next one that plays. */
+/** Starting from a hidden slide starts on the next one that plays. */
 function startIndex(allSlides: DeckSlide[], slides: DeckSlide[], startFrameId: string | null) {
 	const from = allSlides.findIndex((slide) => slide.frameId === startFrameId);
 	if (from < 0) return 0;

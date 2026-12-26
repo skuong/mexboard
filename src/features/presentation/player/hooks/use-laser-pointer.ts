@@ -3,10 +3,6 @@ import { presentationActions } from '../../present/lib/presentation-actions';
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
 import type { StageCamera } from '../lib/stage-camera';
 
-/**
- * While the laser is on, turns mouse moves over the stage into laser points
- * for this window and the others.
- */
 export function useLaserPointer(camera: StageCamera, enabled: boolean) {
 	const laserOn = usePresentationSessionStore((state) => state.shared.laserOn);
 	const active = enabled && laserOn;

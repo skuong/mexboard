@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-/** Key under an element's `customData` that holds its animation. */
 export const BUILD_STEP_KEY = 'mexboardBuild';
 
 export const BUILD_EFFECTS = ['sketchIn', 'fade', 'rise', 'zoom', 'pop', 'wipe'] as const;
@@ -44,13 +43,11 @@ const buildStepSchema = z.object({
 
 type WithCustomData = { customData?: Record<string, unknown> };
 
-/** The element's own animation, or null when it has none or it can't be read. */
 export function readBuildStep(element: WithCustomData): BuildStep | null {
 	const result = buildStepSchema.safeParse(element.customData?.[BUILD_STEP_KEY]);
 	return result.success ? result.data : null;
 }
 
-/** Returns the element's `customData` with the animation set, or removed when null. */
 export function withBuildStep(
 	element: WithCustomData,
 	step: BuildStep | null,

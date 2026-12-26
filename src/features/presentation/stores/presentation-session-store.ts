@@ -17,7 +17,6 @@ type PresentationSessionState = {
 	show: PreparedShow | null;
 	/** The drawing the show was drawn from, for pictures of a slide such as the phone remote's. */
 	snapshot: PresentationSnapshot | null;
-	/** Set when the drawing could not be loaded or drawn. */
 	loadError: string | null;
 	shared: SharedPresentationState;
 	laser: LaserPoint | null;

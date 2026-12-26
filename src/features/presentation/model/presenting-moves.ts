@@ -21,7 +21,6 @@ function moveTo(shared: SharedPresentationState, position: DeckPosition): Shared
 	};
 }
 
-/** The next click or slide; past the last click, the end screen. */
 export function movedForward(
 	shared: SharedPresentationState,
 	slides: readonly DeckSlide[],
@@ -33,7 +32,6 @@ export function movedForward(
 	return moveTo(shared, next);
 }
 
-/** The click or slide before; from the end screen, back to the last click. */
 export function movedBack(
 	shared: SharedPresentationState,
 	slides: readonly DeckSlide[],

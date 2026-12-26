@@ -6,7 +6,6 @@ import { isSameDeck } from '../model/same-deck';
 
 export type PresentationTab = 'animate' | 'notes';
 
-/** What the drawing window's canvas shows, for placing badges over elements. */
 export type EditorViewport = {
 	scrollX: number;
 	scrollY: number;
@@ -35,13 +34,11 @@ type PresentationEditorState = EditorScene & {
 	sidebarOpen: boolean;
 	/** The slide being worked on, which useCurrentSlideTracking keeps up to date. */
 	currentSlideId: string | null;
-	/** The slide last picked in the slide rail or grid. */
 	pickedSlideId: string | null;
 	/** When it was picked, so the current slide can wait while the camera glides to it. */
 	pickedAt: number;
 	/** The drawing's file name, or null while it is a new, unsaved drawing. */
 	drawingFileName: string | null;
-	/** Whether every slide shows at once, as a grid over the canvas. */
 	slideGridOpen: boolean;
 	setApi: (api: ExcalidrawImperativeAPI | null) => void;
 	setScene: (scene: EditorScene) => void;

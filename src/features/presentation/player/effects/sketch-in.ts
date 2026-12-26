@@ -38,7 +38,6 @@ export function playSketchIn(layer: HTMLElement, { durationMs, delayMs }: Effect
 	}
 }
 
-/** A path drawn only as a stroke, which can be traced from start to end. */
 function isLine(shape: SVGGraphicsElement): shape is SVGPathElement {
 	if (!(shape instanceof SVGPathElement)) return false;
 	const stroke = shape.getAttribute('stroke');

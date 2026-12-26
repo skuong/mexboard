@@ -18,18 +18,15 @@ type StageProps = {
 	position: DeckPosition;
 	/** False for previews: each position shows as it ends, with no motion. */
 	animated?: boolean;
-	/** True lets the mouse move the shared laser pointer while it is on. */
 	pointsLaser?: boolean;
 	/** True draws only the position's slide, which is lighter for small previews. */
 	slideOnly?: boolean;
-	/** True lets the presenter's pen and zoom tools act on this stage. */
 	takesPresenterTools?: boolean;
 	/** True outlines the slide, for a stage that sits on the app's background instead of black. */
 	framed?: boolean;
 	className?: string;
 };
 
-/** Plays the deck at a position, filling its box as far as the slide fits. */
 export function Stage({
 	show,
 	position,

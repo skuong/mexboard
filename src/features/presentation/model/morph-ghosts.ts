@@ -5,7 +5,6 @@ import { planMorphs } from './morph-pairs';
 /** Where a shape was on the slide before, laid over this slide, and where it ends up. */
 export type MorphGhost = { from: SceneRect; to: SceneRect };
 
-/** The shapes that move or resize as the slide arrives by Morph, for drawing over it while editing. */
 export function morphGhosts(
 	elements: readonly ExcalidrawElement[],
 	slides: readonly DeckSlide[],
@@ -27,7 +26,6 @@ export function morphGhosts(
 	});
 }
 
-/** Shapes that keep their place and size need no arrow. */
 const staysPut = ({ from, to }: MorphGhost) =>
 	[from.x - to.x, from.y - to.y, from.width - to.width, from.height - to.height].every(
 		(difference) => Math.abs(difference) < 1,
@@ -40,7 +38,6 @@ const boundsOf = ({ x, y, width, height }: ExcalidrawElement): SceneRect => ({
 	height,
 });
 
-/** Moves a rectangle from one frame to the same place in another, scaled to the other's size. */
 export function placeOnSlide(rect: SceneRect, fromFrame: SceneRect, toFrame: SceneRect): SceneRect {
 	const scaleX = toFrame.width / fromFrame.width;
 	const scaleY = toFrame.height / fromFrame.height;

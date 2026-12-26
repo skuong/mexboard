@@ -3,11 +3,8 @@ import { slideInView, type VisibleScene } from './slide-in-view';
 
 export type CurrentSlideClues = {
 	slides: readonly DeckSlide[];
-	/** The slide the selection is on. */
 	selectedSlideId: string | null;
-	/** The slide last picked in the slide rail or grid. */
 	pickedSlideId: string | null;
-	/** Whether the camera is still on its way to the picked slide. */
 	pickIsOnItsWay: boolean;
 	view: VisibleScene;
 };
@@ -30,7 +27,6 @@ export function findCurrentSlideId(clues: CurrentSlideClues): string | null {
 	return slideInView(slides, view)?.frameId ?? picked?.frameId ?? slides[0]?.frameId ?? null;
 }
 
-/** Whether at least half of the rect is inside the view. */
 export function isShowingEnough(rect: SceneRect, view: VisibleScene): boolean {
 	const width = Math.min(rect.x + rect.width, view.x + view.width) - Math.max(rect.x, view.x);
 	const height = Math.min(rect.y + rect.height, view.y + view.height) - Math.max(rect.y, view.y);

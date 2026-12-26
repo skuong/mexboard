@@ -2,7 +2,6 @@ import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { DeckSlide } from './deck';
 import { morphTextKey, readMorphKey } from './morph-key';
 
-/** A shape on the slide before and the shape it turns into on the slide that arrives by Morph. */
 export type MorphPair = { fromId: string; toId: string };
 
 /** The pairs of each slide that arrives by Morph, by that slide's frame id. */
@@ -29,7 +28,6 @@ export function planMorphs(
 	return plans;
 }
 
-/** Every element that takes part in a morph, so it can be drawn on its own. */
 export function morphingElementIds(plans: MorphPlans): Set<string> {
 	return new Set(Object.values(plans).flatMap((pairs) => pairs.flatMap((p) => [p.fromId, p.toId])));
 }

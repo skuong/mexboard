@@ -1,7 +1,6 @@
 import type { SceneRect } from '../../model/deck';
 import { easeInOutCubic, fitRect, lerpRect, overviewRect, screenToScene } from './camera';
 
-/** The three boxes a stage is built from, outermost first. */
 export type StageNodes = {
 	/** The whole area the stage may use; letterboxing fills what the slide leaves. */
 	viewport: HTMLElement;
@@ -14,12 +13,9 @@ export type StageNodes = {
 export type StageCamera = {
 	jumpTo: (rect: SceneRect) => void;
 	flyTo: (rect: SceneRect, durationMs: number) => Promise<void>;
-	/** Pulls back until both slides show, then moves in on the new one. */
 	zoomTo: (rect: SceneRect, durationMs: number) => Promise<void>;
 	fadeTo: (rect: SceneRect, durationMs: number) => Promise<void>;
-	/** Fits the current view again, such as after the window changes size. */
 	refresh: () => void;
-	/** A point relative to the viewport, in scene coordinates. */
 	toScene: (point: { x: number; y: number }) => { x: number; y: number } | null;
 };
 
@@ -57,7 +53,6 @@ export function createStageCamera(getNodes: () => StageNodes | null): StageCamer
 		apply(rect);
 	};
 
-	/** Moves the view along `path`, which gives the rect for each moment from 0 to 1. */
 	const follow = (path: (progress: number) => SceneRect, durationMs: number) =>
 		new Promise<void>((resolve) => {
 			const run = ++generation;
