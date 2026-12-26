@@ -94,6 +94,7 @@ fn main() {
         .manage(WebSocketState::default())
         .manage(sync_encryption::SyncEncryptionState::default())
         .manage(file_transfers::FileTransfersState::default())
+        .manage(file_transfers::OpenOffers::default())
         .manage(file_transfers::SendRequests::default())
         .manage(relay::RelayReplayGuard::default())
         .setup(move |app| {

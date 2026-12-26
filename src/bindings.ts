@@ -794,6 +794,7 @@ export type OutgoingTransfer = {
 	totalBytes: number | null,
 	sentBytes: number | null,
 	status: OutgoingStatus,
+	isDirect: boolean,
 	deliveries: Delivery[],
 	/**  Why it failed, in words the window can show. */
 	error: string | null,
