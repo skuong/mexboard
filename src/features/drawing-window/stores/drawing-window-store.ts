@@ -1,9 +1,7 @@
 import { create } from 'zustand';
 
-/** Where the drawing's save stands, shown beside its name. */
 export type SaveStatus = 'unnamed' | 'saved' | 'edited' | 'saving' | 'failed';
 
-/** What the drawing window can be asked to do from its menu, name chip and start card. */
 export type DrawingWindowActions = {
 	newDrawing: () => void;
 	/** Names a new drawing and saves it. Returns why it couldn't, or null. */

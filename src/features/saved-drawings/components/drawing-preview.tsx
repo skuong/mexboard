@@ -4,7 +4,6 @@ import type { DrawingFile } from '@/bindings';
 import { cn } from '@/lib/utils';
 import { imageProtocolUrl } from '@/utils/image-protocol-url';
 
-/** The drawing's saved picture, or a placeholder while it has none. */
 export function DrawingPreview({ drawing }: { drawing: DrawingFile }) {
 	const src = imageProtocolUrl('/drawing', { name: drawing.fileName, v: drawing.modifiedAt });
 	const [failedSrc, setFailedSrc] = useState<string | null>(null);

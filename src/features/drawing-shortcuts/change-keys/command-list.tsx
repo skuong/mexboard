@@ -2,7 +2,6 @@ import { SettingsGroup } from '@/features/preferences/components/settings-group'
 import type { CommandId } from '../commands';
 import { CommandKeyRow } from './command-key-row';
 
-/** The commands found, in their groups. */
 export function CommandList({ groups }: { groups: [string, CommandId[]][] }) {
 	if (groups.length === 0) {
 		return <p className="p-3 text-sm text-muted-foreground">Nothing uses that yet.</p>;

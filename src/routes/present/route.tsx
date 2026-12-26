@@ -6,7 +6,6 @@ const searchSchema = z.object({
 	role: z.enum(['audience', 'presenter']).catch('audience'),
 });
 
-/** The windows a drawing is presented in. The drawing window opens them. */
 export const Route = createFileRoute('/present')({
 	validateSearch: searchSchema,
 	component: RouteComponent,

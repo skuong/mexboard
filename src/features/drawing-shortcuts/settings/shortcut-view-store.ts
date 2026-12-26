@@ -2,7 +2,6 @@ import { create } from 'zustand';
 import type { CommandId } from '../commands';
 
 type ShortcutViewState = {
-	/** The command a key ran last, which the key map names. */
 	lastCommand: CommandId | null;
 	changeKeysOpen: boolean;
 	setLastCommand: (id: CommandId) => void;

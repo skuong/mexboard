@@ -7,7 +7,6 @@ import type { KeyConflict } from './use-key-recorder';
 
 type KeyConflictNoticeProps = { id: CommandId; conflict: KeyConflict; onSettled: () => void };
 
-/** Two commands want one key: trade keys, take it, or leave things as they were. */
 export function KeyConflictNotice({ id, conflict, onSettled }: KeyConflictNoticeProps) {
 	const { keys, changeKeys } = useDrawingKeys();
 	const { binding, usedBy } = conflict;

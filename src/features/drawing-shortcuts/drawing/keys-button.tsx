@@ -2,7 +2,6 @@ import { Keyboard } from 'lucide-react';
 import { useDrawingKeys } from '../settings/use-drawing-keys';
 import { useKeyLabels } from '../settings/use-key-labels';
 
-/** Shows or hides the key map, from the canvas footer. */
 export function KeysButton() {
 	const { keys, toggleKeyMap } = useDrawingKeys();
 	const { withKey } = useKeyLabels();

@@ -20,7 +20,6 @@ type DrawingNameDialogProps = {
 	onClose: () => void;
 };
 
-/** Asks for a drawing name, for renaming or saving a copy. */
 export function DrawingNameDialog({
 	title,
 	description,

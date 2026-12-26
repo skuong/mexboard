@@ -42,7 +42,6 @@ export async function writeDrawingContent(api: ExcalidrawImperativeAPI, fileName
 	return elements;
 }
 
-/** Saves the canvas as another drawing and keeps editing this one. */
 export async function saveCopy(api: ExcalidrawImperativeAPI, name: string): Promise<string | null> {
 	const problem = await newFileNameProblem(name);
 	if (problem) return problem;

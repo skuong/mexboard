@@ -11,7 +11,6 @@ import {
 
 type SaveBeforeLeavingDialogProps = {
 	open: boolean;
-	/** The drawing's name, or null while it has none. */
 	drawingName: string | null;
 	error: string | null;
 	onDiscard: () => void;
@@ -19,7 +18,6 @@ type SaveBeforeLeavingDialogProps = {
 	onSave: () => void;
 };
 
-/** Asks what to do with a drawing that would be lost by closing the window or opening another. */
 export function SaveBeforeLeavingDialog({
 	open,
 	drawingName,

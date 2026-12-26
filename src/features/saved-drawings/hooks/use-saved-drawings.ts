@@ -6,7 +6,6 @@ import { runCommand } from '@/lib/run-command';
 const SAVED_DRAWINGS_QUERY_KEY = ['drawings'];
 const DRAWINGS_CHANGED_EVENT = 'drawings::changed';
 
-/** The drawings saved on this computer, kept in step with their folder. */
 export function useSavedDrawings() {
 	const queryClient = useQueryClient();
 

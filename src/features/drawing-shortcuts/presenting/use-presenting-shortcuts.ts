@@ -16,7 +16,6 @@ const WORKS_FOR_AUDIENCE = new Set<CommandId | null>([
 	'openPresenter',
 ]);
 
-/** The keys a person can change for a presentation window. */
 export function usePresentingShortcuts(role: PresentationRole) {
 	const { keys, toggleKeyMap } = useDrawingKeys();
 	useHeldKeys();

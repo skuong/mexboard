@@ -33,7 +33,6 @@ function whyReserved(place: CommandPlace, chord: HotkeyChord): string | null {
 
 export type KeyConflict = { binding: KeyBinding; usedBy: CommandId };
 
-/** Waits for a new key for one command, and stops to ask when another command has it. */
 export function useKeyRecorder(id: CommandId) {
 	const { keys, changeKeys } = useDrawingKeys();
 	const [problem, setProblem] = useState<string | null>(null);

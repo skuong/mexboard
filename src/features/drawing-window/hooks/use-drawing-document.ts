@@ -13,7 +13,6 @@ import { errorMessage } from '../lib/drawing-files';
 import { useDrawingWindowStore } from '../stores/drawing-window-store';
 import { useDrawingSaving } from './use-drawing-saving';
 
-/** Loads and saves the drawing the window shows, and knows whether it has unsaved changes. */
 export function useDrawingDocument(api: ExcalidrawImperativeAPI | null) {
 	const { markClean, ...saving } = useDrawingSaving(api);
 	const { setError } = saving;
@@ -33,7 +32,6 @@ export function useDrawingDocument(api: ExcalidrawImperativeAPI | null) {
 				api.history.clear();
 				markClean(fileName);
 				useDrawingWindowStore.getState().setStartCardOpen(fileName === null);
-				// A deck opens on its first slide.
 				const [firstSlide] = buildDeck(api.getSceneElements());
 				if (firstSlide) whenCanvasSettles(api, () => goToSlide(api, firstSlide.frameId));
 			} catch (loadError) {

@@ -16,7 +16,6 @@ type Borrowed = {
 	used: boolean;
 };
 
-/** The tool whose key is down now, and the one to go back to. */
 export const useBorrowedToolStore = create<{ borrowed: Borrowed | null }>()(() => ({
 	borrowed: null,
 }));

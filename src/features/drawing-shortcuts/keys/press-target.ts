@@ -6,7 +6,6 @@ export const isTyping = (target: EventTarget | null) =>
 	target instanceof HTMLElement &&
 	(target.isContentEditable || target.closest(TEXT_FIELDS) !== null);
 
-/** The button or link a press landed on, or null. */
 export const buttonAt = (target: EventTarget | null) =>
 	target instanceof Element ? target.closest<HTMLElement>('button, a') : null;
 

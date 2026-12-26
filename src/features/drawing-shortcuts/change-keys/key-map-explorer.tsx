@@ -14,7 +14,6 @@ const MAPS: { name: string; place: CommandPlace; layer: KeyLayer }[] = [
 	{ name: 'Presenting', place: 'presenting', layer: 'press' },
 ];
 
-/** The key map as a way to find commands: pick a key to list what it does. */
 export function KeyMapExplorer({ search }: { search: KeySearch }) {
 	const heldCodes = useHeldKeysStore((state) => state.codes);
 	const [map, setMap] = useState(MAPS[0]);

@@ -31,7 +31,6 @@ function presentFromCurrentSlide(api: ExcalidrawImperativeAPI) {
 
 type SlideAction = (api: ExcalidrawImperativeAPI) => void;
 
-/** What the slide keys do, with the same functions as the buttons. */
 export const SLIDE_ACTIONS = {
 	previousSlide: (api) => goToNeighbor(api, -1),
 	nextSlide: (api) => goToNeighbor(api, 1),

@@ -13,12 +13,10 @@ const KEYBOARD_WIDTH = 6.25;
 type KeyMapProps = {
 	place: CommandPlace;
 	layer: KeyLayer;
-	/** Codes of the keys to light up, such as the ones held down. */
 	litCodes: string[];
 	onPressKey: (command: CommandId | null, code: string) => void;
 };
 
-/** The left half of the keyboard, with what each key does printed on it. */
 export function KeyMap({ place, layer, litCodes, onPressKey }: KeyMapProps) {
 	const { keys } = useDrawingKeys();
 	const commands = commandsByCode(keys, place, layer);

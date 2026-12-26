@@ -15,7 +15,6 @@ import { KeyMap } from './key-map';
 
 type KeyMapDockProps<Place extends CommandPlace> = {
 	place: Place;
-	/** Runs a key's command when the key is pressed on screen. */
 	onRun: (id: CommandIdIn<Place>) => void;
 };
 
@@ -24,7 +23,6 @@ function heldLayer(codes: string[]): KeyLayer | null {
 	return codes.some((code) => code.startsWith('Shift')) ? 'shift' : null;
 }
 
-/** The key map at the bottom of the window. It follows the keys held down. */
 export function KeyMapDock<Place extends CommandPlace>({ place, onRun }: KeyMapDockProps<Place>) {
 	const { keys, toggleKeyMap } = useDrawingKeys();
 	const { withKey } = useKeyLabels();

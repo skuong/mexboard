@@ -26,7 +26,6 @@ export async function renderDrawing(
 		appState: { ...scene.appState, exportBackground: true, exportWithDarkMode: false },
 		files: scene.files,
 		exportingFrame,
-		// A slide's picture is exactly its frame.
 		exportPadding: exportingFrame ? 0 : 10,
 		mimeType: 'image/png',
 		maxWidthOrHeight: Math.min(Math.max(maxSize ?? DEFAULT_SIZE, 200), 2400),

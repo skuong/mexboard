@@ -3,7 +3,6 @@ import type { SlideView_Deserialize } from '@/bindings';
 import type { DeckSlide } from '@/features/presentation/model/deck';
 import { readOutlinePart } from '../outline/outline-part';
 
-/** A slide as an agent reads it: its outline parts, other text and settings. */
 export function describeSlide(
 	slide: DeckSlide,
 	number: number,

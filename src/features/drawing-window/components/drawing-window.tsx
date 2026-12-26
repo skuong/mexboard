@@ -49,7 +49,6 @@ keepImageColorsOnCanvas();
 const renderPresentationTopRight = () => <PresentationTopRight />;
 const closeStartCard = () => useDrawingWindowStore.getState().setStartCardOpen(false);
 
-/** The Draw window: one drawing or deck on Excalidraw's canvas, saved to Mexboard's Drawings. */
 export function DrawingWindow() {
 	const { resolvedTheme } = useTheme();
 	const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);

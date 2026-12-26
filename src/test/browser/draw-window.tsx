@@ -52,7 +52,6 @@ const line = (x: number, y: number, width: number, height: number) =>
 		],
 	}) as const;
 
-/** Puts two lines on the canvas and picks the pen, like a drawing in progress. */
 export function drawStrokes() {
 	const { api } = usePresentationEditorStore.getState();
 	if (!api) throw new Error('The canvas is not ready');

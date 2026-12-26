@@ -15,7 +15,6 @@ import { checkRevision, drawingRevision } from './drawing-revision';
 import { findSlide } from './find-slide';
 import type { DrawingScene } from './scene/drawing-scene';
 
-/** Changes one slide's name or settings, or moves it to another place in the deck. */
 export async function updateSlide(
 	scene: DrawingScene,
 	{ slide: which, changes, ifRevision }: UpdateSlideParams_Serialize,

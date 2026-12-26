@@ -12,7 +12,6 @@ type SavedDrawingsListProps = {
 	onOpen: (fileName: string | null) => void;
 };
 
-/** The Drawing tab's Mine list. */
 export function SavedDrawingsList({ searchQuery, onOpen }: SavedDrawingsListProps) {
 	const { data: drawings = [], error, isLoading } = useSavedDrawings();
 	const [openDialog, setOpenDialog] = useState<'rename' | 'delete' | null>(null);

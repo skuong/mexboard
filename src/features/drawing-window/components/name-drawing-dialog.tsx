@@ -10,7 +10,6 @@ type NameDrawingDialogProps = {
 	onClose: () => void;
 };
 
-/** Names an unnamed drawing and saves it. */
 export function NameDrawingDialog({ leaveGuard, onClose }: NameDrawingDialogProps) {
 	const nameDrawing = useDrawingWindowStore((state) => state.actions?.nameDrawing);
 	const [initialName] = useState(timestampDrawingName);

@@ -4,7 +4,6 @@ import { type AppExit, commands } from '@/bindings';
 import { useWindowEvent } from '@/hooks/use-window-event';
 import type { DrawingDocument } from './use-drawing-document';
 
-/** Something that would replace or close the drawing the window shows. */
 export type Departure =
 	| { type: 'close' }
 	| { type: 'leave-app'; exit: AppExit }
@@ -53,7 +52,6 @@ export function useLeaveGuard({ drawing, savesAutomatically }: LeaveGuardOptions
 		[hasUnsavedEdits, isDirty, isPreviewOutdated, leave, savesAutomatically, saveUnderCurrentName],
 	);
 
-	/** Saves the named drawing, then goes on. */
 	const saveAndLeave = useCallback(async () => {
 		if (await saveUnderCurrentName()) await leave();
 	}, [leave, saveUnderCurrentName]);
@@ -86,7 +84,6 @@ export function useLeaveGuard({ drawing, savesAutomatically }: LeaveGuardOptions
 
 	return {
 		savePromptOpen,
-		/** Whether a close or an open is waiting on the save prompt. */
 		hasPendingDeparture: () => pendingRef.current !== null,
 		requestDeparture,
 		leave,

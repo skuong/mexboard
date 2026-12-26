@@ -13,7 +13,6 @@ function groupCommands(ids: CommandId[]): [string, CommandId[]][] {
 	return [...groups];
 }
 
-/** Finds commands by name, or every command on one key with or without Shift and Space. */
 export function useKeySearch() {
 	const { keys } = useDrawingKeys();
 	const [words, setWords] = useState('');
