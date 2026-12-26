@@ -10,10 +10,10 @@ Mexboard is a clipboard manager for Linux, macOS and Windows that keeps everythi
 
 ## What you can and can't do
 
-- You can list, read, add, copy, pin and delete clips, read and change settings, and run health checks.
+- You can list, read, add, copy, pin and delete clips, pause and resume saving, read and change settings, and run health checks.
 - You can read drawings, make slides from an outline, change one slide, look at a picture of your work, rename a drawing, and open, present or rehearse a drawing.
 - You never see secret clips. They show up in lists, but reading one answers `SECRET_HIDDEN`.
-- You can't clear the history, paste into another app, change encryption, sign in or out, approve devices, or delete drawings or slides. Ask the person to do those in Mexboard.
+- You can't clear the history, paste clips into another app, change encryption, sign in or out, approve devices, or delete drawings or slides. Ask the person to do those in Mexboard.
 - Deleting a clip can't be undone. Check with the person before you call `delete_clip`.
 - Long text comes in pieces of up to 32 KB. Pass `nextOffset` back as `offset` to read the next piece.
 - Mexboard lists each step you take, without clip content, in Settings, so the person can see what you did.
@@ -59,6 +59,12 @@ A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide
 1. Call `list_clips` with `search` set to a few words from it.
 2. Call `get_clip` with the clip's id to read it, if you need to.
 3. Call `copy_clip` with the id. It's now on the clipboard, ready for the person to paste.
+
+### Keep something out of the history
+
+1. If the person is about to copy one private thing, such as a password, call `skip_next_copy`. Saving starts again after that copy.
+2. For longer, call `pause_saving` with `minutes`, or without it to pause until `resume_saving`. Tell the person when saving starts again.
+3. End a pause you didn't start only when the person asks. `get_status` shows it in `saving`.
 
 ### Change a setting
 

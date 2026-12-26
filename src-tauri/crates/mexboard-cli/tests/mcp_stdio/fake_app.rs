@@ -5,6 +5,7 @@ use std::sync::mpsc::{channel, Receiver, Sender};
 use std::thread;
 
 use mexboard_protocol::methods::app::{Hello, HelloOutput};
+use mexboard_protocol::methods::saving::{ChangeSaving, SavingStatus};
 use mexboard_protocol::{ErrorCode, Method, Request, Response, ResponseError, PROTOCOL_VERSION};
 use serde_json::json;
 
@@ -54,6 +55,9 @@ fn answer(request: &Request) -> Response {
                 app_version: "1.0.0".to_string(),
             }),
         ),
+        ChangeSaving::NAME => {
+            Response::success(request.id, json!(SavingStatus::PausedUntilResumed))
+        }
         _ => Response::failure(
             Some(request.id),
             ResponseError::new(ErrorCode::UnknownMethod, "The fake app can't do that."),

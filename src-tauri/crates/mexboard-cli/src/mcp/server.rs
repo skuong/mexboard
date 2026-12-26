@@ -24,6 +24,7 @@ impl MexboardServer {
             tool_router: Self::app_tools()
                 + Self::clip_read_tools()
                 + Self::clip_change_tools()
+                + Self::saving_tools()
                 + Self::settings_tools()
                 + Self::drawing_tools()
                 + Self::drawing_name_tools()

@@ -10,8 +10,8 @@ use super::server::MexboardServer;
 #[tool_router(router = app_tools, vis = "pub(super)")]
 impl MexboardServer {
     #[tool(
-        description = "What Mexboard is doing: version, sync, encryption state, clip count \
-            and folders. Call this first.",
+        description = "What Mexboard is doing: version, sync, encryption state, clip count, \
+            whether saving is paused, and folders. Call this first.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn get_status(
