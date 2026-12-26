@@ -1,4 +1,3 @@
-/// Used when the URL doesn't end in a usable file extension.
 const DEFAULT_EXTENSION: &str = "gif";
 const DEFAULT_STEM: &str = "mexboard-media";
 const MAX_STEM_LENGTH: usize = 60;

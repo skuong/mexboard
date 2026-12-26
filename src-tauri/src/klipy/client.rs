@@ -17,7 +17,6 @@ static HTTP: LazyLock<reqwest::Client> = LazyLock::new(|| {
         .expect("a client with only a timeout set always builds")
 });
 
-/// What to ask KLIPY for.
 pub enum Feed<'a> {
     Trending,
     Search(&'a str),

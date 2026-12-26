@@ -85,7 +85,6 @@ async fn video_preview(client: &Client, url: &Url) -> Result<PreviewAndPictureAd
     Ok((preview, details.thumbnail_url))
 }
 
-/// The picture at `address` as a `data:` URL, or `None` when it can't be had.
 async fn picture_data_url(client: &Client, address: &str) -> Option<String> {
     let picture = download(client, secure_url(address).ok()?, MAX_IMAGE_BYTES)
         .await

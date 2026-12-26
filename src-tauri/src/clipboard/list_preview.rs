@@ -17,7 +17,6 @@ impl Clipboard {
 }
 
 impl ClipboardsResponse {
-    /// A page of clips for the list, with long text shortened.
     pub fn from_page((rows, total): (Vec<PartialSelectClipboards>, u32)) -> Self {
         Self {
             items: rows

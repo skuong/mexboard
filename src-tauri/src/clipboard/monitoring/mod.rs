@@ -44,7 +44,6 @@ impl MonitorState {
     }
 }
 
-/// Polls the system clipboard and records anything new in the history.
 pub fn start(app: &AppHandle) {
     let app = app.clone();
     let change_signal = ClipboardChangeSignal::start();

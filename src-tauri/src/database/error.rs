@@ -1,6 +1,5 @@
 use drizzle::error::DrizzleError;
 
-/// What can go wrong in the clipboard database.
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     #[error("could not open the database: {0}")]

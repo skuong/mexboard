@@ -40,7 +40,6 @@ pub struct Download {
     pub bytes: Vec<u8>,
 }
 
-/// GETs `url` and keeps at most `max_bytes` of the body.
 pub async fn download(client: &Client, url: Url, max_bytes: usize) -> Result<Download, String> {
     let mut response = client.get(url).send().await.map_err(describe_error)?;
     if !response.status().is_success() {

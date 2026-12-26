@@ -4,7 +4,6 @@ use drizzle::core::expr::{alias, count};
 use drizzle::sqlite::prelude::*;
 
 impl Database {
-    /// One page of the history, newest first, plus the total number of items.
     pub fn get_all(&self, limit: u8, offset: u32) -> Result<(Vec<PartialSelectClipboards>, u32)> {
         let drizzle = self.lock()?;
         let clipboards = &drizzle.schema.clipboards;

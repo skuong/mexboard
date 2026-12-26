@@ -7,7 +7,6 @@ use std::path::{Path, PathBuf};
 use super::copied_files::{content_to_paths, COPIED_FILES_MIME};
 use crate::database::{self, Database};
 
-/// Picture files the preview pane may show as a thumbnail.
 const PICTURE_EXTENSIONS: &[&str] = &["png", "jpg", "jpeg", "gif", "webp", "bmp", "avif", "svg"];
 
 #[derive(Serialize, specta::Type)]
@@ -52,7 +51,6 @@ pub fn is_picture_file(path: &Path) -> bool {
         })
 }
 
-/// The paths kept in a copied-files clip, or an error for any other clip.
 pub fn copied_file_paths(database: &Database, id: u32) -> Result<Vec<PathBuf>, String> {
     let item = database
         .get_clipboard_by_id(id)?
@@ -63,7 +61,6 @@ pub fn copied_file_paths(database: &Database, id: u32) -> Result<Vec<PathBuf>, S
     }
 }
 
-/// Details of each file in copied-files clip `id`.
 #[tauri::command]
 #[specta::specta]
 pub fn describe_copied_files(

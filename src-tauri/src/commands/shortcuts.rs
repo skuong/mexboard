@@ -2,7 +2,6 @@ use crate::shortcuts::status::GlobalShortcutStatus;
 use crate::shortcuts::GlobalShortcutAction;
 use tauri::AppHandle;
 
-/// Registers `accelerator` as the system-wide shortcut for `action`.
 #[tauri::command]
 #[specta::specta]
 pub fn set_global_shortcut(

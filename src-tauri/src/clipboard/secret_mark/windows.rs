@@ -47,7 +47,6 @@ fn holds_zero(name: &str) -> bool {
     }
 }
 
-/// Reads a format that holds one 32-bit number.
 fn read_number(format: u32) -> Option<u32> {
     if !open_clipboard() {
         return None;

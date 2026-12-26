@@ -8,13 +8,11 @@ use super::super::Result;
 /// writes here go through one mutex, so 16 bits is plenty and keeps keys short.
 const JITTER_BITS: u32 = 16;
 
-/// The item currently at the top of the history.
 pub(super) struct TopItem {
     pub id: u32,
     pub sort_order: String,
 }
 
-/// The item at the top of the history, or `None` when the history is empty.
 pub(super) fn top_item(drizzle: &DrizzleState) -> Result<Option<TopItem>> {
     let clipboards = &drizzle.schema.clipboards;
     let rows: Vec<(u32, String)> = drizzle
@@ -30,13 +28,11 @@ pub(super) fn top_item(drizzle: &DrizzleState) -> Result<Option<TopItem>> {
         .map(|(id, sort_order)| TopItem { id, sort_order }))
 }
 
-/// A new sort order above every existing item, for putting an item on top.
 pub(super) fn sort_order_above_top(drizzle: &DrizzleState) -> Result<String> {
     let top = top_item(drizzle)?;
     key_above(top.as_ref().map(|top| top.sort_order.as_str()))
 }
 
-/// A key above `current_top`, or a first key when there is nothing yet.
 pub(super) fn key_above(current_top: Option<&str>) -> Result<String> {
     let options = Options {
         jitter_bits: JITTER_BITS,

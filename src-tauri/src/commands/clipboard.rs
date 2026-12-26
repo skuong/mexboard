@@ -84,7 +84,6 @@ pub fn get_saving_status(state: State<'_, MonitorState>) -> SavingStatus {
     state.status()
 }
 
-/// Pauses or resumes saving new copies.
 #[tauri::command]
 #[specta::specta]
 pub fn change_saving(change: SavingChange, app: AppHandle) {

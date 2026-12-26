@@ -9,7 +9,6 @@ use crate::database::Database;
 use crate::utils::held_modifiers::{self, KeyRelease};
 use crate::utils::simulate_ctrl_v::{simulate_ctrl_v_after, FOCUS_DELAY};
 
-/// How many of the newest items a run can paste.
 const MAX_ITEMS: usize = 500;
 
 /// How long to wait for the user to let go of the shortcut's modifiers

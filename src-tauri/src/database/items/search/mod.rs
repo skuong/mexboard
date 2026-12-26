@@ -8,7 +8,6 @@ use drizzle::core::expr::{alias, and, coalesce, count, eq, gt, instr, lower, rep
 use drizzle::sqlite::prelude::*;
 use words::{search_words, ZERO_WIDTH_SPACE};
 
-/// Which items a search looks through.
 #[derive(PartialEq)]
 enum SearchScope {
     History,
@@ -32,7 +31,6 @@ impl Database {
         self.search_in(SearchScope::History, query, limit, offset)
     }
 
-    /// Like [`Database::search`], looking through the favorites only.
     pub fn search_favorites(
         &self,
         query: &str,
