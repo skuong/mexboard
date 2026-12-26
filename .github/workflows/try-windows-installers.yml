@@ -1,0 +1,13 @@
+name: Try Windows installers
+
+on:
+  push:
+    branches:
+      - try/windows-installers
+
+jobs:
+  windows:
+    uses: ./.github/workflows/build-windows.yml
+    with:
+      version: 1.44.0-beta.2
+    secrets: inherit

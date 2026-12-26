@@ -47,6 +47,10 @@ jobs:
       - name: Check mxb in each installer
         run: node scripts/check-bundled-mxb.js "${{ inputs.version }}"
 
+      - name: Try the installers
+        shell: pwsh
+        run: scripts/try-windows-installers.ps1
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v6
         with:
