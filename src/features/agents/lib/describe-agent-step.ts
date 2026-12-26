@@ -19,6 +19,7 @@ const STEP_DESCRIPTIONS: Record<string, string> = {
 	'drawing.updateSlide': 'Changed a slide',
 	'drawing.render': 'Looked at a drawing',
 	'drawing.open': 'Opened a drawing',
+	'drawing.rename': 'Renamed a drawing',
 };
 
 export function describeAgentStep(method: string): string {
