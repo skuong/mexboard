@@ -68,12 +68,9 @@ export const commands = {
 	pasteTextToOtherApp: (text: string) => typedError<null, string>(__TAURI_INVOKE("paste_text_to_other_app", { text })),
 	reinitializeClipboard: () => typedError<null, string>(__TAURI_INVOKE("reinitialize_clipboard")),
 	getSavingStatus: () => __TAURI_INVOKE<SavingStatus>("get_saving_status"),
-	/**  Pauses or resumes saving new copies. */
 	changeSaving: (change: SavingChange) => __TAURI_INVOKE<void>("change_saving", { change }),
-	/**  The agent steps Settings lists, newest first. */
 	getAgentActivity: () => __TAURI_INVOKE<AgentStep[]>("get_agent_activity"),
 	clearAgentActivity: () => __TAURI_INVOKE<void>("clear_agent_activity"),
-	/**  A window's answer to a job it was handed. */
 	finishDrawingJob: (jobId: number, outcome: DrawingJobOutcome_Deserialize) => __TAURI_INVOKE<void>("finish_drawing_job", { jobId, outcome }),
 	/**  The main window's job runner is listening, so jobs can go to it. */
 	reportDrawingJobsReady: () => __TAURI_INVOKE<void>("report_drawing_jobs_ready"),
@@ -123,7 +120,6 @@ export const commands = {
 	 *  pastes it into the app underneath.
 	 */
 	pasteGifToOtherApp: (gif: Gif) => typedError<null, string>(__TAURI_INVOKE("paste_gif_to_other_app", { gif })),
-	/**  Registers `accelerator` as the system-wide shortcut for `action`. */
 	setGlobalShortcut: (action: GlobalShortcutAction, accelerator: string) => typedError<null, string>(__TAURI_INVOKE("set_global_shortcut", { action, accelerator })),
 	/**  Whether the system-wide shortcut for `action` works, and who owns it. */
 	getGlobalShortcutStatus: (action: GlobalShortcutAction) => __TAURI_INVOKE<GlobalShortcutStatus>("get_global_shortcut_status", { action }),
@@ -135,7 +131,6 @@ export const commands = {
 	 *  also uses them gives them up, which the user must have agreed to.
 	 */
 	addDesktopShortcut: (action: GlobalShortcutAction, accelerator: string, takeKeys: boolean) => typedError<null, AddShortcutError>(__TAURI_INVOKE("add_desktop_shortcut", { action, accelerator, takeKeys })),
-	/**  Takes the shortcut for `action` out of the desktop's keyboard settings. */
 	removeDesktopShortcut: (action: GlobalShortcutAction) => typedError<null, string>(__TAURI_INVOKE("remove_desktop_shortcut", { action })),
 	/**
 	 *  Asks for both shortcuts through the desktop's shortcuts portal, which
@@ -252,7 +247,6 @@ export const commands = {
 	 */
 	takeSendRequests: () => __TAURI_INVOKE<string[]>("take_send_requests"),
 	fileManagerMenuIsOn: () => __TAURI_INVOKE<boolean>("file_manager_menu_is_on"),
-	/**  Adds "Send to device" to file managers' menus, or takes it out. */
 	setFileManagerMenu: (isOn: boolean) => typedError<null, string>(__TAURI_INVOKE("set_file_manager_menu", { isOn })),
 	/**  `None` when terminals find `mxb` without a link. */
 	mxbLinkStatus: () => __TAURI_INVOKE<"ready" | "notSetUp" | 
@@ -283,10 +277,9 @@ export const commands = {
 	 *  taken back from the server.
 	 */
 	cancelFileTransfer: (id: string) => typedError<null, string>(__TAURI_INVOKE("cancel_file_transfer", { id })),
-	/**  Takes a finished transfer off the list. Saved files stay where they are. */
 	dismissFileTransfer: (id: string) => __TAURI_INVOKE<void>("dismiss_file_transfer", { id }),
 	downloadFolder: () => typedError<DownloadFolder, string>(__TAURI_INVOKE("download_folder")),
-	/**  Opens the folder picker and saves the pick. `None` if the user cancels. */
+	/**  `None` if the user cancels. */
 	chooseDownloadFolder: () => typedError<{
 	/**  The folder the user chose, or their Downloads folder. */
 	path: string,
@@ -295,7 +288,6 @@ export const commands = {
 	/**  The chosen folder was deleted or is on a drive that's gone. */
 	isMissing: boolean,
 } | null, string>(__TAURI_INVOKE("choose_download_folder")),
-	/**  Goes back to saving in the Downloads folder. */
 	resetDownloadFolder: () => typedError<DownloadFolder, string>(__TAURI_INVOKE("reset_download_folder")),
 	/**
 	 *  The drawing's share, or None when it isn't shared. Hands the deck key to
@@ -317,11 +309,9 @@ export const commands = {
 	/**  A small PNG as base64, or null when the slide can't be made small enough. */
 	firstSlide: string | null,
 } | null) => typedError<InviteResult, string>(__TAURI_INVOKE("share_drawing", { server, fileName, emails, role, shown })),
-	/**  Uploads the drawing as saved now, so everyone gets the new version. */
 	sendDrawingUpdate: (server: SyncServer, fileName: string) => typedError<DrawingShare, string>(__TAURI_INVOKE("send_drawing_update", { server, fileName })),
 	/**  Stops sharing: the server deletes the deck, and nobody can download it again. */
 	stopSharingDrawing: (server: SyncServer, fileName: string) => typedError<null, string>(__TAURI_INVOKE("stop_sharing_drawing", { server, fileName })),
-	/**  Changes one person between Can view and Can copy. */
 	changeShareRole: (server: SyncServer, fileName: string, memberId: string, role: ShareRole) => typedError<DrawingShare, string>(__TAURI_INVOKE("change_share_role", { server, fileName, memberId, role })),
 	/**
 	 *  Removes someone, then sends the drawing again under a new deck key, so
@@ -335,7 +325,6 @@ export const commands = {
 	 *  in the background too, whenever the server says something changed.
 	 */
 	listReceivedDecks: (server: SyncServer) => typedError<ReceivedDecks, string>(__TAURI_INVOKE("list_received_decks", { server })),
-	/**  Downloads and opens a deck someone shared, to view or present it. */
 	openReceivedDeck: (server: SyncServer, deckId: string) => typedError<OpenedSharedDeck, string>(__TAURI_INVOKE("open_received_deck", { server, deckId })),
 	/**  Saves an editable copy among this account's drawings, when the owner allows it. */
 	saveReceivedDeckCopy: (server: SyncServer, deckId: string) => typedError<string, string>(__TAURI_INVOKE("save_received_deck_copy", { server, deckId })),
@@ -354,16 +343,13 @@ export const commands = {
 	copyLibraryDeck: (server: SyncServer, deckId: string) => typedError<string, string>(__TAURI_INVOKE("copy_library_deck", { server, deckId })),
 	/**  One page of the history: the newest clip, then the pinned ones, then the rest. */
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
-	/**  One page of the pinned clips, newest first. */
 	getPinnedClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_pinned_clipboard_items", { limit, offset })),
 	/**
 	 *  One page of the clips whose text contains every word of `query`, newest
 	 *  first. With `pinned_only`, only the pinned ones.
 	 */
 	searchClipboardItems: (query: string, pinnedOnly: boolean, limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("search_clipboard_items", { query, pinnedOnly, limit, offset })),
-	/**  Moves a clipboard item to the top of the history. */
 	bumpClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("bump_clipboard_item", { id })),
-	/**  Deletes the history, keeping the pinned clips. */
 	clearClipboard: () => typedError<null, string>(__TAURI_INVOKE("clear_clipboard")),
 	deleteClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("delete_clipboard_item", { id })),
 	/**
@@ -371,11 +357,8 @@ export const commands = {
 	 *  start of long texts.
 	 */
 	getClipboardItem: (id: number) => typedError<Clipboard, string>(__TAURI_INVOKE("get_clipboard_item", { id })),
-	/**  Widens the main window for the preview pane when the screen has room. */
 	openPreviewSpace: () => typedError<PreviewLayout, string>(__TAURI_INVOKE("open_preview_space")),
-	/**  Narrows the main window back to the list's width. */
 	closePreviewSpace: () => typedError<null, string>(__TAURI_INVOKE("close_preview_space")),
-	/**  Details of each file in copied-files clip `id`. */
 	describeCopiedFiles: (id: number) => typedError<CopiedFileDetails[], string>(__TAURI_INVOKE("describe_copied_files", { id })),
 	/**  Visits `url` once and reads its title, description and preview picture. */
 	loadLinkPreview: (url: string) => typedError<LinkPreview, string>(__TAURI_INVOKE("load_link_preview", { url })),
@@ -383,7 +366,6 @@ export const commands = {
 };
 
 /* Types */
-/**  Why a shortcut couldn't be added to the desktop's settings. */
 export type AddShortcutError = {
 	message: string,
 	/**
@@ -403,7 +385,6 @@ export type AgentStep = {
 	at: string,
 };
 
-/**  How Mexboard stops running. */
 export type AppExit = "quit" | "restart";
 
 export type AppliedOutline = {
@@ -479,7 +460,6 @@ export type Clipboard = {
 	updated_at: string,
 };
 
-/**  An image on the system clipboard, as raw RGBA8 pixels. */
 export type ClipboardImage = {
 	rgba: number[],
 	width: number,
@@ -526,7 +506,6 @@ export type Delivery = {
 	outcome: FileOfferOutcome,
 };
 
-/**  How a desktop shortcut gets set up on this desktop. */
 export type DesktopShortcutSetup = 
 /**  Mexboard adds it to COSMIC's keyboard settings, after the user asks. */
 "cosmic" | 
@@ -546,7 +525,6 @@ export type DownloadFolder = {
 	isMissing: boolean,
 };
 
-/**  A downloaded media file and the small icon shown while dragging it. */
 export type DraggableMedia = {
 	filePath: string,
 	iconPath: string,
@@ -600,7 +578,6 @@ export type DrawingJob_Serialize = { kind: "describe"; params: GetDrawingParams 
 /**  Only sent to the Draw window, once it shows the drawing. */
 { kind: "present"; params: PresentParams };
 
-/**  A drawing's public deck, and whether the drawing changed since it was published. */
 export type DrawingPublication = {
 	deckId: string,
 	hasUnpublishedChanges: boolean,
@@ -614,7 +591,6 @@ export type DrawingSave = "saved" |
  */
 "unsavedInOpenWindow";
 
-/**  A drawing's share as its owner sees it in the Share dialog. */
 export type DrawingShare = {
 	deckId: string,
 	version: number | null,
@@ -680,7 +656,6 @@ export type ElementView_Serialize = {
 	height: number,
 };
 
-/**  How a device finished with an offer. */
 export type FileOfferOutcome = "received" | "declined";
 
 /**  Every transfer since Mexboard opened, newest first. */
@@ -719,17 +694,13 @@ export type Gif = {
 	blurPreview: string | null,
 };
 
-/**  One page of trending or search results. */
 export type GifPage = {
 	page: number,
 	hasNext: boolean,
 	gifs: Gif[],
 };
 
-/**  What a system-wide shortcut does. */
-export type GlobalShortcutAction = 
-/**  Shows Mexboard, or hides it when it's showing. */
-"toggleWindowVisibility" | 
+export type GlobalShortcutAction = "toggleWindowVisibility" | 
 /**  Pastes the next older history item, starting from the newest. */
 "pasteHistoryInOrder";
 
@@ -737,7 +708,6 @@ export type GlobalShortcutStatus = {
 	owner: ShortcutOwner,
 	/**  How the desktop's shortcut gets set up, when the desktop is the owner. */
 	desktopSetup: DesktopShortcutSetup | null,
-	/**  The keys, when Mexboard registers them or can read them from the desktop. */
 	keys: string | null,
 	/**  The keys in the desktop's own words, when the shortcuts portal gave them. */
 	keysDescription: string | null,
@@ -757,7 +727,6 @@ export type IncomingStatus =
 /**  The sender took it back, or the server deleted it. */
 "withdrawn";
 
-/**  Files another device sent to this computer. */
 export type IncomingTransfer = {
 	id: string,
 	fromDeviceId: string,
@@ -775,7 +744,6 @@ export type IncomingTransfer = {
 	expiresAt: number | null,
 };
 
-/**  What came of adding people in the Share dialog. */
 export type InviteResult = {
 	share: DrawingShare,
 	/**  People who were added, but got no email. */
@@ -788,7 +756,6 @@ export type KeyRequestOutcome = "waiting" | "approved" | "denied" |
 /**  Expired, or answered by a request this device no longer waits on. */
 "ended";
 
-/**  A new device asking for the key, as this device shows it for approval. */
 export type KeyRequestPrompt = {
 	id: string,
 	deviceName: string,
@@ -797,8 +764,8 @@ export type KeyRequestPrompt = {
 };
 
 /**
- *  What can go wrong when talking to KLIPY. Sent to the frontend tagged by
- *  `kind`, so the GIF tab can show a message that fits.
+ *  Sent to the frontend tagged by `kind`, so the GIF tab can show a message
+ *  that fits.
  */
 export type KlipyError = { kind: "missingApiKey" } | { kind: "invalidApiKey" } | { kind: "rateLimited" } | { kind: "network"; message: string } | { kind: "badResponse"; message: string };
 
@@ -837,7 +804,6 @@ export type OpenedSharedDeck = {
 
 export type OutgoingStatus = "uploading" | "sent" | "failed" | "cancelled";
 
-/**  Files this computer is sending. */
 export type OutgoingTransfer = {
 	id: string,
 	toDeviceIds: string[],
@@ -918,9 +884,7 @@ export type OutlineSlide_Serialize = {
 };
 
 /**  Whether Mexboard may press keys in other apps, which pasting needs. */
-export type PastePermission = 
-/**  This system asks for no permission. */
-"notNeeded" | "granted" | 
+export type PastePermission = "notNeeded" | "granted" | 
 /**  macOS: Mexboard isn't allowed under Privacy & Security > Accessibility. */
 "missing";
 
@@ -930,14 +894,12 @@ export type PresentParams = {
 	rehearse: boolean,
 };
 
-/**  Where the preview pane shows. */
 export type PreviewLayout = 
 /**  Beside the list, in a window widened for it. */
 "beside" | 
 /**  Over the list, in the window as it is, because the screen is too narrow. */
 "over";
 
-/**  A deck someone shared with this account, for the Shared with me list. */
 export type ReceivedDeck = {
 	deckId: string,
 	/**  Null while the deck key hasn't reached this account yet. */
@@ -950,7 +912,6 @@ export type ReceivedDeck = {
 	updatedAt: number | null,
 };
 
-/**  The Shared with me list. */
 export type ReceivedDecks = {
 	decks: ReceivedDeck[],
 	/**
@@ -1018,14 +979,12 @@ export type SharePersonState =
 /**  Has an account, but no sharing key yet, or a new one since. */
 "waitingForKey";
 
-/**  What someone may do with a shared deck. */
 export type ShareRole = "owner" | 
 /**  Open, present and save an editable copy. */
 "copy" | 
 /**  Open and present. */
 "view";
 
-/**  Who turns the keys into a Mexboard action. */
 export type ShortcutOwner = 
 /**  Mexboard registers the keys with the system itself. */
 "mexboard" | 
@@ -1142,12 +1101,9 @@ export type SlidesShownInInvite = {
 	firstSlide: string | null,
 };
 
-/**  What the app shows about encryption. */
 export type SyncEncryptionStatus = 
 /**  Not known yet: the app hasn't reached the server. */
-{ state: "unknown" } | 
-/**  The user turned encryption off on this device. */
-{ state: "off" } | 
+{ state: "unknown" } | { state: "off" } | 
 /**
  *  The server says encryption is off, but not because of a choice made
  *  on this device. Nothing is sent until the user turns it off here too.
@@ -1157,16 +1113,13 @@ export type SyncEncryptionStatus =
  *  Clips are sealed with this key. `securityCode` is its id, shown in
  *  groups so the user can compare it across devices.
  */
-{ state: "on"; securityCode: string } | 
-/**  The account is encrypted but this device has no key yet. */
-{ state: "needs-approval" } | 
+{ state: "on"; securityCode: string } | { state: "needs-approval" } | 
 /**
  *  Another device approved this one. Its key is used once the user checks
  *  that `securityCode` matches a device that already had the key.
  */
 { state: "check-security-code"; securityCode: string };
 
-/**  Where the sync server is and how to sign in to it, passed in by the app. */
 export type SyncServer = {
 	apiBaseUrl: string,
 	sessionToken: string,
@@ -1189,7 +1142,7 @@ export type ThesvgIcon = {
 	variants: string[],
 };
 
-/**  One file of a transfer. Sizes are in bytes. */
+/**  Sizes are in bytes. */
 export type TransferFile = {
 	name: string,
 	size: number | null,
@@ -1230,7 +1183,6 @@ export type UpdatedSlide_Serialize = {
 	saved: DrawingSave,
 };
 
-/**  What this device shows while it waits for another device to approve it. */
 export type WaitingForApproval = {
 	pairingCode: string,
 	expiresAt: number | null,
