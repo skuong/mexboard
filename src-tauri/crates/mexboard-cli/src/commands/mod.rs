@@ -9,6 +9,7 @@ pub mod mcp_install;
 #[cfg(any(windows, test))]
 mod path_list;
 pub mod saving;
+pub mod send;
 pub mod settings;
 pub mod slides;
 mod status;
@@ -68,6 +69,7 @@ pub fn run(command: Command, options: &GlobalOptions, output: &Output) -> CliRes
         Command::Pause(args) => saving::pause(&args, &context),
         Command::Resume => saving::change_saving(SavingChange::Resume, &context),
         Command::SkipNext => saving::change_saving(SavingChange::SkipNextCopy, &context),
+        Command::Send(args) => send::run(&args, &context),
         Command::Mcp(McpArgs { command: None }) => crate::mcp::run(options),
         Command::Mcp(McpArgs {
             command: Some(McpCommand::Install(args)),

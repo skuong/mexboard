@@ -37,6 +37,7 @@ mod upload_files;
 mod views;
 
 pub use direct::OpenOffers;
+pub use files_to_send::files_to_send;
 pub use handle_file_message::{handle_file_message, FileMessage};
 pub use send_requests::{request_send, SendRequests};
 pub use state::FileTransfersState;

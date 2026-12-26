@@ -6,6 +6,7 @@ use crate::commands::clip::ClipCommand;
 use crate::commands::drawing::{DrawingCommand, PresentArgs};
 use crate::commands::mcp_install::InstallArgs;
 use crate::commands::saving::PauseArgs;
+use crate::commands::send::SendArgs;
 use crate::commands::settings::SettingsCommand;
 use crate::commands::slides::SlidesCommand;
 #[cfg(windows)]
@@ -94,6 +95,8 @@ pub enum Command {
     Resume,
     /// Leave the next copy out of the history, such as a password
     SkipNext,
+    /// Open Mexboard's Send dialog with these files, to pick their devices
+    Send(SendArgs),
     /// Let AI agents use Mexboard: runs the MCP server on stdin and stdout
     Mcp(McpArgs),
     /// Help for AI agents
