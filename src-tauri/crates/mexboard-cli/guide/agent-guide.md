@@ -33,8 +33,15 @@ A clip is named by its id, such as `42`, or by its place in the history, such as
 | `tabs.shown` | Tabs in the tab bar, in order, such as `clipboard,emoji,draw` |
 | `shortcuts.toggleWindow` | Shortcut that shows or hides Mexboard, such as `Meta+V` |
 | `shortcuts.pasteInOrder` | Shortcut that pastes the next older clip |
+| `clipboard.pasteSeparator` | What goes between texts pasted together: `new-line`, `blank-line`, `space` or `comma` |
+| `clipboard.skipPasswords` | Leave out copies that password managers mark. Only the person can change it |
+| `appearance.theme` | `system`, `light` or `dark` |
+| `drawings.saveAutomatically` | Save named drawings a moment after each change |
 | `sync.connectAutomatically` | Connect to sync whenever the person is signed in |
 | `files.autoDownloadSmall` | Download files under 25 MB from the person's devices on their own |
+| `files.shareDirectly` | Send files straight between the person's devices on the same network. Only the person can change it |
+| `files.downloadFolder` | Folder for received files and exports. Only the person can change it |
+| `files.fileManagerMenu` | Send to device in COSMIC Files' right-click menu, on Linux |
 
 `list_settings` gives each one's current value and allowed values.
 
@@ -83,6 +90,6 @@ A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide
 
 ## Without MCP
 
-Agents that only run shell commands can use `mxb` with `--json`. Every command prints one JSON object whose first field, `schema`, names its shape. Exit codes: 0 done, 1 something failed, 2 wrong usage, 3 not found, 4 the app can't be reached, 5 a yes or a terminal is needed, 6 a conflict such as a taken shortcut, a taken drawing name or a drawing that changed. The plain CLI acts for the person, so ask before you change or delete anything with it. `mxb pause --minutes 15`, `mxb resume` and `mxb skip-next` stop and start saving, for example around a password.
+Agents that only run shell commands can use `mxb` with `--json`. Every command prints one JSON object whose first field, `schema`, names its shape. Exit codes: 0 done, 1 something failed, 2 wrong usage, 3 not found, 4 the app can't be reached, 5 a yes or a terminal is needed, 6 a conflict such as a taken shortcut, a taken drawing name or a drawing that changed. The plain CLI acts for the person, so ask before you change or delete anything with it. `mxb pause --minutes 15`, `mxb resume` and `mxb skip-next` stop and start saving, for example around a password. `mxb send report.pdf` opens Mexboard's Send dialog with the file, and the person picks the devices there.
 
 Docs: https://mexboard.com/docs
