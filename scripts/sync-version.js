@@ -17,6 +17,13 @@ const cargoTomlPath = join(rootDir, 'src-tauri', 'Cargo.toml');
 const cargoLockPath = join(rootDir, 'src-tauri', 'Cargo.lock');
 const tauriConfPath = join(rootDir, 'src-tauri', 'tauri.conf.json');
 
+const PACKAGES_SHARING_APP_VERSION = ['mexboard', 'mexboard-cli'];
+
+function setLockedVersion(cargoLock, packageName) {
+	const lockedVersion = new RegExp(`(?<=name = "${packageName}"\\nversion = ")[^"]+`);
+	return cargoLock.replace(lockedVersion, newVersion);
+}
+
 const requestedVersion = process.argv[2] || process.env.RELEASE_VERSION;
 
 // Read current version from package.json
@@ -42,10 +49,7 @@ console.log(`Updated Cargo.toml version to ${newVersion}`);
 
 if (existsSync(cargoLockPath)) {
 	const cargoLock = readFileSync(cargoLockPath, 'utf-8');
-	const updatedCargoLock = cargoLock.replace(
-		/(\[\[package\]\]\nname = "mexboard"\nversion = ")[^"]+(")/,
-		`$1${newVersion}$2`,
-	);
+	const updatedCargoLock = PACKAGES_SHARING_APP_VERSION.reduce(setLockedVersion, cargoLock);
 
 	writeFileSync(cargoLockPath, updatedCargoLock, 'utf-8');
 	console.log(`Updated Cargo.lock version to ${newVersion}`);
