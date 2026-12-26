@@ -24,14 +24,9 @@ function useShareAction<Input>(fileName: string, action: ShareAction<Input>) {
 	});
 }
 
-/** Everything the owner can do in the Share dialog. */
+/** What the owner can do in the Share dialog besides inviting people. */
 export function useShareActions(fileName: string) {
 	return {
-		invite: useShareAction(
-			fileName,
-			(server, file, input: { emails: string[]; role: GrantableRole }) =>
-				runSharingCommand(commands.shareDrawing(server, file, input.emails, input.role)),
-		),
 		sendUpdate: useShareAction<void>(fileName, (server, file) =>
 			runSharingCommand(commands.sendDrawingUpdate(server, file)),
 		),

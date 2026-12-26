@@ -2,14 +2,14 @@
 
 use tauri::{command, AppHandle};
 
-use super::api_types::ShareRole;
+use super::api_types::{ShareRole, SlidesShownInInvite};
 use super::deck_transfer::upload_version;
 use super::local_shares::{content_hash, forget_drawing, remember_share, LocalShare};
 use super::member_keys::changes_for_new_people;
 use super::owned_drawing::{load_owned_share, read_drawing_file, to_drawing_share, NOT_SHARED};
 use super::sharing_context::SharingContext;
 use super::start_share::start_sharing_drawing;
-use super::views::DrawingShare;
+use super::views::{DrawingShare, InviteResult};
 use super::waiting_keys::hand_out_waiting_keys;
 use crate::sync_encryption::server_api::SyncServer;
 
@@ -39,7 +39,8 @@ pub async fn get_drawing_share(
     Ok(Some(to_drawing_share(&share, &drawing)))
 }
 
-/// Shares the drawing with these emails, starting a share when there is none.
+/// Shares the drawing with these emails, starting a share when there is none,
+/// and has the server email the new people. `shown` is what the email may show.
 #[command]
 #[specta::specta]
 pub async fn share_drawing(
@@ -48,7 +49,8 @@ pub async fn share_drawing(
     file_name: String,
     emails: Vec<String>,
     role: ShareRole,
-) -> Result<DrawingShare, String> {
+    shown: Option<SlidesShownInInvite>,
+) -> Result<InviteResult, String> {
     if role == ShareRole::Owner {
         return Err(ONLY_VIEW_OR_COPY.to_owned());
     }
@@ -63,9 +65,16 @@ pub async fn share_drawing(
     };
     let people = context.api.look_up_people(&emails).await?;
     let changes = changes_for_new_people(&deck_key, &deck_id, &people, role)?;
-    context.api.save_members(&deck_id, &changes).await?;
+    let outcome = context
+        .api
+        .invite_members(&deck_id, &changes, shown.as_ref())
+        .await?;
     let share = load_owned_share(&app, &context, &drawing.file_name).await?;
-    Ok(to_drawing_share(&share, &drawing))
+    Ok(InviteResult {
+        share: to_drawing_share(&share, &drawing),
+        not_emailed: outcome.not_emailed,
+        reason: outcome.reason,
+    })
 }
 
 /// Uploads the drawing as saved now, so everyone gets the new version.

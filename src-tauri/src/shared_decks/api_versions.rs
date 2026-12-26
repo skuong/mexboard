@@ -4,7 +4,9 @@ use reqwest::Method;
 use serde_json::Value;
 
 use super::api::{with_json, SharedDecksApi};
-use super::api_types::{MemberChange, SealedDeckKey, VersionUpload};
+use super::api_types::{
+    InviteOutcome, MemberChange, SealedDeckKey, SlidesShownInInvite, VersionUpload,
+};
 
 impl SharedDecksApi<'_> {
     pub async fn start_version(
@@ -66,6 +68,18 @@ impl SharedDecksApi<'_> {
             &body,
         );
         Self::send(request).await.map(drop)
+    }
+
+    /// Adds people and emails those who don't have an invite to this deck yet.
+    pub async fn invite_members(
+        &self,
+        deck_id: &str,
+        changes: &[MemberChange],
+        shown: Option<&SlidesShownInInvite>,
+    ) -> Result<InviteOutcome, String> {
+        let body = serde_json::json!({ "members": changes, "invite": { "shown": shown } });
+        let path = format!("/shared-decks/{deck_id}/members");
+        Self::json(with_json(self.request(Method::PUT, &path), &body)).await
     }
 
     /// Saves the deck key sealed to the owner's own sharing key.

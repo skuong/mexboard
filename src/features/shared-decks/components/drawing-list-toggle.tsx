@@ -7,7 +7,8 @@ export function DrawingListToggle() {
 	const view = useDrawingListViewStore((state) => state.view);
 	const setView = useDrawingListViewStore((state) => state.setView);
 	const { data: received } = useReceivedDecks();
-	const sharedLabel = received?.length ? `Shared with me · ${received.length}` : 'Shared with me';
+	const receivedCount = received?.decks.length ?? 0;
+	const sharedLabel = receivedCount > 0 ? `Shared with me · ${receivedCount}` : 'Shared with me';
 
 	return (
 		<ToggleGroup
