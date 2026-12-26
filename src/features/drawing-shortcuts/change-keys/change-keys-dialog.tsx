@@ -9,7 +9,6 @@ import { PresetPicker } from './preset-picker';
 import { SearchBar } from './search-bar';
 import { useKeySearch } from './use-key-search';
 
-/** The wide screen for changing keys, over the Draw window. */
 export function ChangeKeysDialog() {
 	const open = useShortcutViewStore((state) => state.changeKeysOpen);
 	const setOpen = useShortcutViewStore((state) => state.setChangeKeysOpen);

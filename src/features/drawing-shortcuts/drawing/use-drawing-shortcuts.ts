@@ -30,7 +30,6 @@ const WORKS_READ_ONLY = new Set<DrawingCommandId>([
 
 const isTool = (id: DrawingCommandId): id is ToolCommandId => id in TOOLS;
 
-/** Every key of the Draw window that Mexboard handles before Excalidraw. */
 export function useDrawingShortcuts() {
 	const { keys, toggleKeyMap } = useDrawingKeys();
 	const isReadOnly = useSharedDeckViewStore((state) => state.openedDeck !== null);

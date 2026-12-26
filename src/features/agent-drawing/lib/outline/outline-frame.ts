@@ -12,7 +12,6 @@ import {
 import { readOutlinePart, withOutlinePart } from './outline-part';
 import { slideLayout } from './slide-layout';
 
-/** The frame an outline made for this key, if the drawing has it. */
 export function findOutlineFrame(
 	elements: readonly ExcalidrawElement[],
 	slideKey: string,
@@ -43,7 +42,6 @@ export function outlineFingerprint(slide: OutlineSlide_Serialize): string {
 	]);
 }
 
-/** The frame's name, slide settings and outline mark for this outline slide. */
 function frameFields(
 	frame: { customData?: Record<string, unknown> },
 	slide: OutlineSlide_Serialize,

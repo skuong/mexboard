@@ -5,7 +5,6 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { keycapsOf } from '../keys/binding';
 import type { KeySearch } from './use-key-search';
 
-/** Find a command by its name, or press a key to see what it does. */
 export function SearchBar({ search }: { search: KeySearch }) {
 	const { words, code, searchWords, searchKey } = search;
 	const recorder = useHotkeyRecorder({

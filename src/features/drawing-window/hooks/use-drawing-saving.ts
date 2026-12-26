@@ -11,7 +11,6 @@ const currentFileName = () => usePresentationEditorStore.getState().drawingFileN
 const setSaveStatus = (status: SaveStatus) =>
 	useDrawingWindowStore.getState().setSaveStatus(status);
 
-/** Saves the drawing the window shows, and knows what still has to be saved. */
 export function useDrawingSaving(api: ExcalidrawImperativeAPI | null) {
 	const savedHashRef = useRef<number | null>(null);
 	const previewOutdatedRef = useRef(false);
@@ -37,7 +36,6 @@ export function useDrawingSaving(api: ExcalidrawImperativeAPI | null) {
 		return hashElementsVersion(elements) !== savedHashRef.current;
 	}, [api]);
 
-	/** Whether a drawing that has a name changed since it was saved. */
 	const hasUnsavedEdits = useCallback(() => currentFileName() !== null && isDirty(), [isDirty]);
 
 	/** Whether the saved drawing still shows an older preview, as saveQuickly leaves it. */

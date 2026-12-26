@@ -2,7 +2,6 @@ import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { useEffect } from 'react';
 import type { DrawingDocument } from './use-drawing-document';
 
-/** How long editing has to pause before a named drawing saves itself. */
 const AUTOSAVE_DELAY_MS = 1200;
 
 type AutosaveOptions = {

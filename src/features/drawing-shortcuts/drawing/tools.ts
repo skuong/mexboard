@@ -3,7 +3,6 @@ import type { DrawingCommandId } from '../commands';
 
 type ToolType = Exclude<Parameters<ExcalidrawImperativeAPI['setActiveTool']>[0]['type'], 'custom'>;
 
-/** Which Excalidraw tool each tool command picks. */
 export const TOOLS = {
 	select: 'selection',
 	draw: 'freedraw',

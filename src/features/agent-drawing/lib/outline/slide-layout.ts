@@ -7,7 +7,6 @@ export const LINE_HEIGHT = 1.25;
 
 export type WrapText = (text: string, fontSize: number, maxWidth: number) => string[];
 
-/** One text element of a slide, placed in scene coordinates. */
 export type PlacedText = {
 	role: Extract<PartRole, 'title' | 'subtitle' | 'bullet'>;
 	text: string;
@@ -20,7 +19,6 @@ export type PlacedText = {
 
 export type SlidePlan = { texts: PlacedText[]; diagramArea: SceneRect | null };
 
-/** The layout an outline slide asks for, or the one its content suggests. */
 export function slideLayout(slide: OutlineSlide_Serialize): SlideLayout {
 	if (slide.layout) return slide.layout;
 	if (slide.diagram) return 'diagram';

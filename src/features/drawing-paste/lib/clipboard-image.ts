@@ -20,7 +20,6 @@ function preferredImageType(types: readonly string[]) {
 	return PASTEABLE_IMAGE_TYPES.find((type) => types.includes(type));
 }
 
-/** Reads the image the system clipboard holds, or null when it holds none. */
 export async function readClipboardImage(
 	clipboard: SystemClipboard = navigator.clipboard,
 ): Promise<File | null> {

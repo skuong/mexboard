@@ -34,7 +34,6 @@ const THREE_SLIDES: PresentationSnapshot = {
 	startFrameId: null,
 };
 
-/** Opens a presentation window on a deck of three slides, with this preset in use. */
 export async function presentWithKeys(role: PresentationRole, preset: Preset) {
 	usePresentationSessionStore.setState(usePresentationSessionStore.getInitialState(), true);
 	usePresenterToolStore.setState(usePresenterToolStore.getInitialState(), true);

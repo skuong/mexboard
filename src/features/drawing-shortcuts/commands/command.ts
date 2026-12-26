@@ -3,7 +3,6 @@ export type CommandPlace = 'drawing' | 'presenting';
 
 export type Command = {
 	label: string;
-	/** Fits on a key of the on-screen keyboard. */
 	keyLabel: string;
 	place: CommandPlace;
 	group: string;
@@ -15,7 +14,6 @@ export type Command = {
 
 type CommandInGroup = Omit<Command, 'place' | 'group'>;
 
-/** Fills in what every command of one group shares. */
 export function commandGroup<Id extends string>(
 	place: CommandPlace,
 	group: string,

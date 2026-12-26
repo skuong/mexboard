@@ -48,7 +48,6 @@ const KEY_LABELS = {
 	Minus: '-',
 };
 
-/** The keycaps to draw, such as `Space` and `E`. */
 export function keycapsOf(binding: KeyBinding): string[] {
 	const chord = byPosition(chordOf(binding));
 	const label = formatForDisplay(chord, { useSymbols: false, keyLabels: KEY_LABELS });
@@ -60,7 +59,6 @@ export function keycapsOf(binding: KeyBinding): string[] {
 export const codeOf = (binding: KeyBinding) =>
 	parseHotkey(byPosition(chordOf(binding))).code ?? null;
 
-/** What the keys do on their own, with Shift, and while Space is held. */
 export type KeyLayer = 'press' | 'shift' | 'space';
 
 /** The layer the binding is in, or null for one with Ctrl or a named key such as F5. */

@@ -3,7 +3,6 @@ import type { Command } from '../commands/command';
 import { HOME_CODES } from '../keys/left-half-keys';
 
 type KeycapProps = {
-	/** What is printed on the key. */
 	cap: string;
 	code: string;
 	command: Command | null;
@@ -12,7 +11,6 @@ type KeycapProps = {
 	onPress: () => void;
 };
 
-/** One key: its letter, and under it what it does now. The four resting keys are darker. */
 export function Keycap({ cap, code, command, isLit, widthPercent, onPress }: KeycapProps) {
 	return (
 		<div className="shrink-0 px-0.5" style={{ width: `${widthPercent}%` }}>

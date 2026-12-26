@@ -5,7 +5,6 @@ import { useSettingsViewStore } from '@/features/preferences/stores/settings-vie
 import { PRESETS } from '../keys/drawing-keys';
 import { useDrawingKeys } from '../settings/use-drawing-keys';
 
-/** The row in Settings > Shortcuts that opens the keys for drawing and presenting. */
 export function DrawingKeysSettingsGroup() {
 	const { keys } = useDrawingKeys();
 	const openShortcutsPage = useSettingsViewStore((state) => state.openShortcutsPage);

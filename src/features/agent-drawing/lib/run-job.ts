@@ -6,7 +6,6 @@ import { renderDrawing } from './render-drawing';
 import { openScene } from './scene/open-scene';
 import { updateSlide } from './update-slide';
 
-/** Does one job the app handed this window and returns its answer. */
 export async function runJob(job: DrawingJob_Serialize): Promise<DrawingJobAnswer_Deserialize> {
 	switch (job.kind) {
 		case 'describe': {

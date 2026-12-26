@@ -1,6 +1,5 @@
 import type { DrawingJobErrorCode } from '@/bindings';
 
-/** A drawing job that can't be done, with the code the app reports to the agent. */
 export class DrawingJobFailure extends Error {
 	constructor(
 		readonly code: DrawingJobErrorCode,

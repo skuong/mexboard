@@ -31,7 +31,6 @@ export const activeTool = () => canvasState().activeTool.type;
 export const elementCount = () =>
 	usePresentationEditorStore.getState().api?.getSceneElements().length;
 
-/** Draws one stroke on the canvas with the mouse, near its middle. */
 export async function drawStroke() {
 	const canvas = page.elementLocator(pressableCanvas());
 	await userEvent.dragAndDrop(canvas, canvas, {

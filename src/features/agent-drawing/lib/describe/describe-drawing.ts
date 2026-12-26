@@ -6,7 +6,6 @@ import { drawingRevision } from '../drawing-revision';
 import type { DrawingScene } from '../scene/drawing-scene';
 import { describeSlide } from './describe-slide';
 
-/** The drawing as slides and their text, and every element when asked for. */
 export function describeDrawing(
 	scene: DrawingScene,
 	includeElements: boolean,

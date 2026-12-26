@@ -17,7 +17,6 @@ import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selec
 import { BottomBar } from '@/features/tab/components/bottom-bar';
 import { type FakeClip, installFakeClipboardHistory } from './fake-clipboard-history';
 
-/** The size Mexboard's main window opens at. */
 const MAIN_WINDOW = { width: 400, height: 600 } as const;
 
 /** Opens the clipboard tab over these saved clips, listed newest first. */

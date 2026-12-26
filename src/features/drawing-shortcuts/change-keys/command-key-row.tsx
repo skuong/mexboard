@@ -9,7 +9,6 @@ import { useDrawingKeys } from '../settings/use-drawing-keys';
 import { KeyConflictNotice } from './key-conflict-notice';
 import { useKeyRecorder } from './use-key-recorder';
 
-/** One command and its key. Press the key button, then the new key. */
 export function CommandKeyRow({ id }: { id: CommandId }) {
 	const { keys } = useDrawingKeys();
 	const { isRecording, problem, conflict, toggle, putBack, settleConflict } = useKeyRecorder(id);

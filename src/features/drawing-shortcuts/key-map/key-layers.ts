@@ -14,7 +14,6 @@ export const LAYERS_IN: Record<CommandPlace, KeyLayer[]> = {
 	presenting: ['press'],
 };
 
-/** Which command each key runs in one layer, by the key's place. */
 export function commandsByCode(keys: DrawingKeys, place: CommandPlace, layer: KeyLayer) {
 	const commands = new Map<string, CommandId>();
 	for (const id of commandIdsIn(place)) {

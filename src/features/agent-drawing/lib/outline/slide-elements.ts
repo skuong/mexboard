@@ -12,7 +12,6 @@ import { wrapLines } from './wrap-lines';
 
 export type SlideElements = { elements: ExcalidrawElement[]; files: BinaryFiles };
 
-/** The text and diagram an outline slide puts inside its frame. */
 export async function slideElements(
 	slide: OutlineSlide_Serialize,
 	frameId: string,

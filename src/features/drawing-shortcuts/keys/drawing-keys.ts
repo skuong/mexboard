@@ -25,7 +25,6 @@ export function currentKey({ preset, changes }: DrawingKeys, id: CommandId): Key
 export const isKeyChanged = ({ preset, changes }: DrawingKeys, id: CommandId) =>
 	changes[preset][id] !== undefined;
 
-/** The other command in the same place that has this key now. */
 export function commandUsing(
 	keys: DrawingKeys,
 	binding: KeyBinding,

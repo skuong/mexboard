@@ -15,7 +15,6 @@ export type StartChoice = 'blank' | 'deck' | 'flowchart' | 'clipboard';
 const STARTER_FLOWCHART = 'flowchart LR\n  A[Idea] --> B[Plan] --> C[Ship]';
 const MAX_PASTED_CHARACTERS = 4000;
 
-/** Puts what the new drawing starts with on the canvas. */
 export async function applyStartChoice(api: ExcalidrawImperativeAPI, choice: StartChoice) {
 	if (choice === 'deck') startDeck(api);
 	if (choice === 'flowchart') await placeDiagram(api, STARTER_FLOWCHART);

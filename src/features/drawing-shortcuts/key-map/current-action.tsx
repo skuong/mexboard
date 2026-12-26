@@ -16,7 +16,6 @@ const LAYER_TIPS: Record<KeyLayer, string> = {
 const BORROW_TIP = 'Hold a tool key while you draw to borrow that tool. Let go to get yours back.';
 const PRESENTING_TIP = 'Arrows, Space, a clicker, slide numbers and Esc always work too.';
 
-/** Says which tool is on and what the last key did, next to the key map. */
 export function CurrentAction({ place, layer }: { place: CommandPlace; layer: KeyLayer }) {
 	const { keys } = useDrawingKeys();
 	const lastCommand = useShortcutViewStore((state) => state.lastCommand);

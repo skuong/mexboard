@@ -32,7 +32,6 @@ let isPressing = false;
 /** True while a key meant for Excalidraw is on its way, so Mexboard's own shortcuts let it pass. */
 export const isPressMeantForExcalidraw = () => isPressing;
 
-/** Presses one of Excalidraw's own keys on its canvas. */
 export function pressExcalidrawKey(name: keyof typeof EXCALIDRAW_KEYS) {
 	const { key, code, ctrl = false, shift = false }: ExcalidrawKey = EXCALIDRAW_KEYS[name];
 	const press = new KeyboardEvent('keydown', {

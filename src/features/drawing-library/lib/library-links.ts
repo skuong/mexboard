@@ -9,7 +9,6 @@ const LIBRARY_FILES_PATH = '/libraries/';
 export const LIBRARY_RETURN_URL = `${import.meta.env.VITE_TAURI_APP_SCHEME}://draw/library`;
 
 export type LibraryRequest = {
-	/** The `.excalidrawlib` file to download. */
 	fileUrl: string;
 	/** The drawing window's id when it opened the site, or null if missing. */
 	token: string | null;

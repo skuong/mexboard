@@ -3,7 +3,6 @@ import { keycapsOf } from '../keys/binding';
 import { currentKey } from '../keys/drawing-keys';
 import { useDrawingKeys } from './use-drawing-keys';
 
-/** Reads the key a command has now, such as `Space+F`, for buttons and hints. */
 export function useKeyLabels() {
 	const { keys } = useDrawingKeys();
 
