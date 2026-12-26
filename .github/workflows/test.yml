@@ -31,3 +31,27 @@ jobs:
         env:
           VITE_TAURI_APP_SCHEME: ${{ vars.VITE_TAURI_APP_SCHEME || 'mexboard' }}
         run: pnpm test
+
+  rust-test:
+    name: Run Rust tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev
+
+      - name: Test the app and mxb
+        working-directory: src-tauri
+        run: cargo test --workspace --locked
