@@ -7,6 +7,8 @@ use crate::commands::drawing::{DrawingCommand, PresentArgs};
 use crate::commands::mcp_install::InstallArgs;
 use crate::commands::settings::SettingsCommand;
 use crate::commands::slides::SlidesCommand;
+#[cfg(windows)]
+use crate::commands::windows_path::WindowsPathCommand;
 
 /// Use Mexboard, the clipboard manager, from a terminal, a script or an AI agent.
 #[derive(Debug, Parser)]
@@ -97,6 +99,10 @@ pub enum Command {
     },
     /// Print the CLI, app and protocol versions
     Version,
+    /// What the Windows installers run so that every terminal finds mxb
+    #[cfg(windows)]
+    #[command(subcommand, hide = true)]
+    WindowsPath(WindowsPathCommand),
     /// Print a shell completion script
     Completions {
         #[arg(value_enum)]

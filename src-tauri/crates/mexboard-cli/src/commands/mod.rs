@@ -6,11 +6,15 @@ mod doctor;
 pub mod drawing;
 mod logs;
 pub mod mcp_install;
+#[cfg(any(windows, test))]
+mod path_list;
 pub mod settings;
 pub mod slides;
 mod status;
 mod version;
 mod window;
+#[cfg(windows)]
+pub mod windows_path;
 
 use clap::CommandFactory;
 
@@ -66,6 +70,8 @@ pub fn run(command: Command, options: &GlobalOptions, output: &Output) -> CliRes
         Command::Agent(command) => agent::run(command),
         Command::Docs { topic } => agent::open_docs(topic.as_deref(), &context),
         Command::Version => version::run(&context),
+        #[cfg(windows)]
+        Command::WindowsPath(command) => windows_path::run(command),
         Command::Completions { shell } => {
             clap_complete::generate(
                 shell,
