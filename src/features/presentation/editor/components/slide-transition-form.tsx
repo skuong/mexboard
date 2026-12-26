@@ -4,7 +4,6 @@ import { ArrivalTiles } from '../effect-tiles/arrival-tiles';
 import { updateSlideSettings } from '../lib/slide-edits';
 import { FieldMilliseconds } from './field-milliseconds';
 
-/** How the presentation moves to this slide from the one before. */
 export function SlideTransitionForm({ slide }: { slide: DeckSlide }) {
 	const api = usePresentationEditorStore((state) => state.api);
 	if (!api) return null;

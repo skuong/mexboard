@@ -8,7 +8,6 @@ type PanelEdges = {
 	leftMenuRight: number | undefined;
 };
 
-/** Space kept between a panel and the content fitted beside it. */
 const PANEL_GAP = 16;
 
 /**

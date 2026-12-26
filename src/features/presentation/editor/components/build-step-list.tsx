@@ -5,12 +5,10 @@ import { usePresentationEditorStore } from '../../stores/presentation-editor-sto
 import { usePreviewedClick } from '../preview/use-previewed-click';
 import { BuildStepRow } from './build-step-row';
 
-/** The slide's animation steps, grouped by the click that plays them. */
 export function BuildStepList({ slide }: { slide: DeckSlide }) {
 	const elements = usePresentationEditorStore((state) => state.elements);
 	const byId = new Map(elements.map((element) => [element.id, element]));
 	const orderedStepIds = slide.clicks.flatMap((click) => click.steps.map(({ step }) => step.id));
-	// The click playing in the preview lights up, so the list and the canvas read together.
 	const previewedClick = usePreviewedClick(slide.frameId);
 
 	if (orderedStepIds.length === 0) {

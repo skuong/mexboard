@@ -14,7 +14,6 @@ type ArrivalTilesProps = {
 	onChange: (transition: SlideTransition) => void;
 };
 
-/** How a slide arrives from the slide before, each choice playing a small sample of itself. */
 export function ArrivalTiles({ value, onChange }: ArrivalTilesProps) {
 	return (
 		<fieldset className="grid grid-cols-5 gap-1.5">

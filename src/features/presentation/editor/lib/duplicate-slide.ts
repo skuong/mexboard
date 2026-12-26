@@ -6,10 +6,6 @@ import { newSlideRect } from '../../model/new-slide-rect';
 import { withSlideSettings } from '../../model/slide-settings';
 import { copySlideElements } from './copy-slide-elements';
 
-/**
- * Copies a slide right after itself in the deck, placed after the last slide
- * on the canvas. Returns the copy's frame id, for goToSlide to show.
- */
 export function duplicateSlide(
 	api: ExcalidrawImperativeAPI,
 	slides: readonly DeckSlide[],

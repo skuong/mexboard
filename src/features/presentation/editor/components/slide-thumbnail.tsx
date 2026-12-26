@@ -6,8 +6,7 @@ import { usePresentationEditorStore } from '../../stores/presentation-editor-sto
 import { useSlideThumbnail } from '../hooks/use-slide-thumbnail';
 
 /**
- * The slide drawn small, in its own shape, with a blank box while it draws.
- * It's a bitmap: as SVG, every stroke on the slide is painted again whenever
+ * A bitmap, because as SVG every stroke on the slide is painted again whenever
  * the canvas beside it changes, which slows the pen down.
  */
 export function SlideThumbnail({ slide, className }: { slide: DeckSlide; className?: string }) {

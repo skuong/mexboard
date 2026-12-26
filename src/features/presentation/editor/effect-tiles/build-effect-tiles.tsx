@@ -4,7 +4,6 @@ import { TileButton } from './tile-button';
 
 type BuildEffectTilesProps = { value: BuildEffect; onChange: (effect: BuildEffect) => void };
 
-/** How shapes come in, each choice playing a small sample of itself. */
 export function BuildEffectTiles({ value, onChange }: BuildEffectTilesProps) {
 	return (
 		<fieldset className="grid grid-cols-3 gap-1.5">

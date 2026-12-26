@@ -2,7 +2,6 @@ import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import { type BuildStep, readBuildStep } from '../../model/build-step';
 import { type DeckSlide, isFrameElement } from '../../model/deck';
 
-/** What the Animate tab can do with the current selection. */
 export type SelectionTarget =
 	| { kind: 'none' }
 	| { kind: 'outsideSlide' }
@@ -11,7 +10,6 @@ export type SelectionTarget =
 	/** One shape on each of two slides, which can be paired for Morph. */
 	| { kind: 'morphPair'; earlier: MorphEnd; later: MorphEnd };
 
-/** One shape of a hand-made Morph pair, with the slide it sits on. */
 export type MorphEnd = { element: ExcalidrawElement; slide: DeckSlide; slideIndex: number };
 
 export function selectionTarget(
@@ -42,7 +40,6 @@ export function selectionTarget(
 	return { kind: 'elements', slide, elementIds, step: readBuildStep(selected[0]) };
 }
 
-/** The slide the selection sits in: a selected frame, or the frame of a selected shape. */
 export function selectedSlideId(
 	selectedIds: readonly string[],
 	elements: readonly ExcalidrawElement[],

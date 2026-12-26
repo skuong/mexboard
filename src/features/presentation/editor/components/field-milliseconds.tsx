@@ -9,7 +9,7 @@ type FieldMillisecondsProps = {
 	onChange: (valueMs: number) => void;
 };
 
-/** A labelled number field in seconds that saves milliseconds when it loses focus. */
+/** Takes seconds from the person and gives milliseconds to the code. */
 export function FieldMilliseconds({ label, valueMs, onChange }: FieldMillisecondsProps) {
 	const id = useId();
 	/** What you are typing, until the field loses focus; otherwise the saved value shows. */

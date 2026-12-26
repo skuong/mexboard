@@ -16,7 +16,6 @@ type SlideGridCardProps = {
 	onOpen: () => void;
 };
 
-/** One slide in the grid of all slides. Drag it to reorder; double-click to open it. */
 export function SlideGridCard({
 	slide,
 	index,

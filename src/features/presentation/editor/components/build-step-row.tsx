@@ -16,7 +16,6 @@ type BuildStepRowProps = {
 	orderedStepIds: string[];
 };
 
-/** One step in the list. Pressing it selects its shapes, so the form above edits it. */
 export function BuildStepRow({
 	slide,
 	step,

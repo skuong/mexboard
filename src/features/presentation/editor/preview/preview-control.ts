@@ -29,7 +29,6 @@ export async function startPreview(api: ExcalidrawImperativeAPI, frameId: string
 	if (previous) window.setTimeout(() => stepPreview(1), 250);
 }
 
-/** Moves the preview one click forward or back, staying on the previewed slide. */
 export function stepPreview(direction: -1 | 1) {
 	const preview = store().preview;
 	if (!preview?.show) return;

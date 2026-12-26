@@ -14,7 +14,6 @@ import { useCurrentSlide } from '../hooks/use-current-slide';
 import { startPresentation, startRehearsal } from '../lib/start-presentation';
 import { TopBarLabel } from './top-bar-label';
 
-/** Present from the first slide, or open the menu to start from this slide or rehearse. */
 export function PresentButton() {
 	const api = usePresentationEditorStore((state) => state.api);
 	const hasSlides = usePresentationEditorStore((state) =>

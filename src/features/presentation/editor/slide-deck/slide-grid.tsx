@@ -13,7 +13,6 @@ import { SLIDE_DRAG_SENSORS } from './slide-drag-sensors';
 import { SlideGridCard } from './slide-grid-card';
 import { presentedNumbers } from './slide-numbers';
 
-/** Every slide at once over the canvas, to see the whole story and reorder it. */
 export function SlideGrid({ readOnly }: { readOnly: boolean }) {
 	const api = usePresentationEditorStore((state) => state.api);
 	const slides = usePresentationEditorStore((state) => state.slides);

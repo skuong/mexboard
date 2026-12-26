@@ -9,7 +9,6 @@ import { Panel } from './editor-panel';
 
 type MorphPairPanelProps = { earlier: MorphEnd; later: MorphEnd };
 
-/** Pairs a shape on one slide with a shape on the next, so Morph moves one into the other. */
 export function MorphPairPanel({ earlier, later }: MorphPairPanelProps) {
 	const api = usePresentationEditorStore((state) => state.api);
 	if (!api) return null;

@@ -14,7 +14,6 @@ const TAB_LABELS: Record<PresentationTab, string> = {
 	notes: 'Notes',
 };
 
-/** The docked panel for building a presentation from the drawing's frames. */
 export function PresentationSidebar() {
 	const activeTab = usePresentationEditorStore((state) => state.activeTab);
 	const setActiveTab = usePresentationEditorStore((state) => state.setActiveTab);
