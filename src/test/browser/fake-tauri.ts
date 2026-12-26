@@ -17,6 +17,7 @@ export function pretendToRunOnLinux() {
 export function installFakeTauri(savedSettings: IpcArgs = {}) {
 	const settings = new Map(Object.entries(savedSettings));
 	const calls: string[] = [];
+	const openedUrls: string[] = [];
 	const savedDrawings = new Map<string, string>();
 	const previews = new Map<string, unknown>();
 	mockWindows('draw');
@@ -64,6 +65,9 @@ export function installFakeTauri(savedSettings: IpcArgs = {}) {
 					savedDrawings.delete(String(args.fileName));
 					void emit('drawings::changed');
 					return null;
+				case 'plugin:opener|open_url':
+					openedUrls.push(String(args.url));
+					return null;
 				case 'plugin:window|available_monitors':
 					return [];
 				default:
@@ -72,5 +76,5 @@ export function installFakeTauri(savedSettings: IpcArgs = {}) {
 		},
 		{ shouldMockEvents: true },
 	);
-	return { savedDrawings, previews, calls };
+	return { savedDrawings, previews, calls, openedUrls };
 }
