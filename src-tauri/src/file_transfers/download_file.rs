@@ -6,12 +6,10 @@ use tauri::{AppHandle, Manager};
 use tokio::io::AsyncWriteExt;
 
 use super::api::FileTransferApi;
-use super::chunk_cipher::{open_chunk, ChunkPosition};
-use super::chunk_compression::{decode_chunk, FileEncoding};
 use super::describe_error::describe_error;
-use super::limits::{fits_chunk, FILE_CHUNK_SIZE};
 use super::partial_path::partial_path_for;
 use super::publish::publish;
+use super::received_chunk::{open_received_chunk, ReceivedChunk};
 use super::state::{is_cancelled, FileTransfersState, OfferedFile};
 use crate::downloads::free_path_in;
 
@@ -71,8 +69,7 @@ async fn write_chunks(
     let mut output = tokio::fs::File::create(partial_path)
         .await
         .map_err(write_failed)?;
-    let chunk_count = file.offered.sealed.chunk_count;
-    for chunk_index in 0..chunk_count {
+    for chunk_index in 0..file.offered.sealed.chunk_count {
         if is_cancelled(cancelled) {
             return Err(DownloadStop::Cancelled);
         }
@@ -80,23 +77,14 @@ async fn write_chunks(
             .download_chunk(file.transfer_id, file.file_index, chunk_index)
             .await
             .map_err(|error| DownloadStop::Failed(describe_error(&error)))?;
-        let expected = (file.size - chunk_index * FILE_CHUNK_SIZE).min(FILE_CHUNK_SIZE);
-        if !fits_chunk(file.offered.encoding, sealed.len() as u64, expected) {
-            return Err(damaged());
-        }
-        let position = ChunkPosition {
+        let chunk = ReceivedChunk {
             transfer_id: file.transfer_id,
             file_index: file.file_index,
             chunk_index,
-            is_last_chunk: chunk_index + 1 == chunk_count,
+            file_size: file.size,
+            offered: file.offered,
         };
-        let opened = open_chunk(&file.offered.key, position, &sealed).map_err(|_| damaged())?;
-        let plaintext = match file.offered.encoding {
-            None => opened,
-            Some(FileEncoding::Zstd) => {
-                decode_chunk(&opened, expected as usize).map_err(|_| damaged())?
-            }
-        };
+        let plaintext = open_received_chunk(chunk, &sealed).map_err(|_| damaged())?;
         output.write_all(&plaintext).await.map_err(write_failed)?;
         app.state::<FileTransfersState>()
             .update_incoming(file.transfer_id, |entry| {
