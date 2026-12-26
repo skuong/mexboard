@@ -9,7 +9,6 @@ import { useGifFeed } from '@/features/klipy/hooks/use-gif-feed';
 import { useGifShortcuts } from '@/features/klipy/hooks/use-gif-shortcuts';
 import { useGifSearchQueryStore } from '@/features/klipy/stores/gif-search-query-store';
 
-/** Trending and searchable GIFs from KLIPY. Picking one pastes it into the app underneath. */
 export function GifTab() {
 	const searchQuery = useGifSearchQueryStore((state) => state.searchQuery);
 	const feed = useGifFeed(searchQuery);

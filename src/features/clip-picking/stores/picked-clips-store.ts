@@ -27,7 +27,6 @@ export const usePickedClipsStore = create<PickedClipsState>()((set) => ({
 	clearPicks: () => set({ pickedIds: [] }),
 }));
 
-/** While any clip is picked, every clip shows a checkbox and pressing one picks it. */
 export const useIsPickingClips = () => usePickedClipsStore((state) => state.pickedIds.length > 0);
 
 export const isPickingClips = () => usePickedClipsStore.getState().pickedIds.length > 0;

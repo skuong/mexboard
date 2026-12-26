@@ -3,7 +3,6 @@ import { commands } from '@/bindings';
 import { useClipSeparator } from '@/features/clip-picking/hooks/use-clip-separator';
 import { usePickedClipsStore } from '@/features/clip-picking/stores/picked-clips-store';
 
-/** Pastes the picked clips together, in the order they were picked, into the app the user came from. */
 export function usePastePickedClips() {
 	const { separator } = useClipSeparator();
 

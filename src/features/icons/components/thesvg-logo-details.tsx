@@ -15,7 +15,6 @@ const LICENSE_CHIPS = {
 	restricted: { label: 'Brand use only', className: 'bg-muted text-muted-foreground' },
 };
 
-/** The top of a logo's sheet: the chosen version large, the brand's name and tags. */
 export function ThesvgLogoDetails({ icon, variant }: { icon: ThesvgIcon; variant: string }) {
 	const licenseChip = LICENSE_CHIPS[getThesvgLicenseKind(icon.license)];
 

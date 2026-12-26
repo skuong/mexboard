@@ -15,7 +15,6 @@ type GifCellProps = {
 	onPick: (gif: Gif) => void;
 };
 
-/** One GIF in the grid: a still picture that animates while pointed at. */
 export const GifCell = memo(function GifCell({
 	gif,
 	isActive,

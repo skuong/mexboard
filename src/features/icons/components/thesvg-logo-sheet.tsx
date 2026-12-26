@@ -3,7 +3,6 @@ import { ThesvgLogoSheetBody } from '@/features/icons/components/thesvg-logo-she
 import { useSheetIconName } from '@/features/icons/hooks/use-sheet-icon-name';
 import { useThesvgIcons } from '@/features/icons/thesvg/use-thesvg-icons';
 
-/** The sheet a theSVG logo opens in: its versions, paste and copy, and its license. */
 export function ThesvgLogoSheet() {
 	const { isOpen, iconName: slug } = useSheetIconName('thesvg');
 	const { data: catalog } = useThesvgIcons();

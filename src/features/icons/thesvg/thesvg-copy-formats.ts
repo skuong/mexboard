@@ -4,7 +4,6 @@ import { fetchThesvgIconSvg } from '@/features/icons/thesvg/use-thesvg-icons';
 import type { CopyFormat } from '@/features/icons/utils/copy-format';
 import { svgToJsx } from '@/features/icons/utils/svg-to-jsx';
 
-/** The ways theSVG itself offers a logo: SVG, JSX, its CDN link and Markdown. */
 export function getThesvgCopyFormats(icon: ThesvgIcon, variant: string): CopyFormat[] {
 	const url = getThesvgIconUrl(icon.slug, variant);
 	return [

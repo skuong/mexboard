@@ -5,7 +5,6 @@ import { gifCellHeight } from '@/features/klipy/utils/gif-cell-height';
 import { useElementWidth } from '@/hooks/use-element-width';
 
 const COLUMN_COUNT = 3;
-/** Space between cells, in px, both across and down. */
 export const GAP = 8;
 /**
  * Rows rendered above and below the visible area, so a quick scroll doesn't

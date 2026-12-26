@@ -6,7 +6,6 @@ import { useSelectedIconStore } from '@/features/icons/stores/selected-icon-stor
 
 type IconSheetFrameProps = {
 	isOpen: boolean;
-	/** Read by screen readers as the sheet's name. */
 	title: string;
 	/** Run by Enter, unless a button or field has focus. */
 	onPaste: () => void;

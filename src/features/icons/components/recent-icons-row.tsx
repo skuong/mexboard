@@ -11,7 +11,6 @@ type RecentIconsRowProps<Icon> = {
 	rowHeight?: number;
 };
 
-/** One row of the icons used most recently, as many as fit across. */
 export function RecentIconsRow<Icon>(props: RecentIconsRowProps<Icon>) {
 	const { icons, getKey, renderIcon, minCellWidth, gap } = props;
 	const rowRef = useRef<HTMLUListElement>(null);

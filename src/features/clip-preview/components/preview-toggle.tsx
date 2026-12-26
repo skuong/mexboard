@@ -7,7 +7,6 @@ type PreviewToggleProps = PropsWithChildren<{
 	onPressedChange: (pressed: boolean) => void;
 }>;
 
-/** An icon switch in the pane's header, such as Wrap lines. */
 export function PreviewToggle({ label, pressed, onPressedChange, children }: PreviewToggleProps) {
 	return (
 		<Toggle

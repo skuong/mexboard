@@ -11,15 +11,12 @@ import { formatTime } from '@/utils/formatting';
 type PreviewFrameProps = PropsWithChildren<{
 	icon: LucideIcon;
 	title: string;
-	/** Switches for how the content shows, beside the close button. */
 	tools?: ReactNode;
-	/** Short facts about the clip, at the bottom left. */
 	facts?: ReactNode;
 	/** Buttons at the bottom right. Copy and Paste when left out. */
 	actions?: ReactNode;
 }>;
 
-/** The pane's frame: what the clip is and where it came from, its content, then facts and actions. */
 export function PreviewFrame({
 	icon: Icon,
 	title,

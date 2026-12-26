@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import type { IconProviderId } from '@/features/icons/icon-provider';
 
-/** The icon whose sheet is open: a Lucide component name or a theSVG slug. */
 export type SelectedIcon = { provider: IconProviderId; iconName: string };
 
 type SelectedIconState = {

@@ -14,7 +14,6 @@ import { useToggleClipPin } from '@/features/clipboard/hooks/use-toggle-clip-pin
 import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
 import { CopiedFilesMenuItems } from '@/features/file-transfers/components/copied-files-menu-items';
 
-/** What a right click on a clip offers. */
 export function ClipboardItemMenu() {
 	const item = useClipboardItem();
 	const queryClient = useQueryClient();

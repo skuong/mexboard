@@ -3,7 +3,6 @@ import { ArrowUpRight, Scale } from 'lucide-react';
 import type { ThesvgIcon } from '@/bindings';
 import { describeThesvgLicense } from '@/features/icons/thesvg/thesvg-license';
 
-/** The logo's license and a link to the brand's own rules, under the copy buttons. */
 export function ThesvgLicenseLine({ icon }: { icon: ThesvgIcon }) {
 	return (
 		<div className="mt-3.5 flex items-center gap-2 border-t pt-3 text-[11.5px] text-muted-foreground">

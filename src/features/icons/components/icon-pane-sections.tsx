@@ -4,16 +4,12 @@ import { IconSectionHeading } from '@/features/icons/components/icon-section-hea
 type IconPaneSectionsProps = {
 	/** The recently used row, or null while searching or before anything was used. */
 	recentRow: ReactNode | null;
-	/** "All icons" or "Results". */
 	gridTitle: string;
-	/** Count and any note about hidden icons. */
 	gridDetail: string;
-	/** The provider's menu (style or licenses), shown on the first heading. */
 	menu: ReactNode;
 	grid: ReactNode;
 };
 
-/** The layout both providers share: an optional recent row, then the grid. */
 export function IconPaneSections({
 	recentRow,
 	gridTitle,

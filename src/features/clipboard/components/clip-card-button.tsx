@@ -7,7 +7,6 @@ type ClipCardButtonProps = Omit<ComponentProps<'button'>, 'aria-label' | 'title'
 	isAlwaysShown: boolean;
 };
 
-/** An icon button in the corner of a clip card. */
 export function ClipCardButton({ label, isAlwaysShown, className, ...props }: ClipCardButtonProps) {
 	return (
 		<button

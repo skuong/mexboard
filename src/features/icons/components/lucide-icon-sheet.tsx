@@ -12,7 +12,6 @@ import { useRecentIconsStore } from '@/features/icons/stores/recent-icons-store'
 import { useSelectedIconStore } from '@/features/icons/stores/selected-icon-store';
 import { pasteIntoPreviousApp } from '@/features/icons/utils/icon-clipboard';
 
-/** The sheet a Lucide icon opens in: preview, size and stroke, paste and copy. */
 export function LucideIconSheet() {
 	const { isOpen, iconName } = useSheetIconName('lucide');
 	const lucideStyle = useIconPreferencesStore((state) => state.lucideStyle);

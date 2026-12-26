@@ -25,7 +25,6 @@ const gridProps = {
 	gap: 10,
 };
 
-/** theSVG's brand logos, downloaded on first use. */
 export default function ThesvgIconPane() {
 	const { data: catalog, isPending, isError, error, refetch, isFetching } = useThesvgIcons();
 	const searchQuery = useIconSearchQueryStore((state) => state.searchQuery);

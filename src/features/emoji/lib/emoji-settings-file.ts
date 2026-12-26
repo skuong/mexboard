@@ -1,6 +1,5 @@
 import { load } from '@tauri-apps/plugin-store';
 
-/** Reads a value the Emoji tab saved in Mexboard's settings file. */
 export async function readEmojiSetting(key: string): Promise<unknown> {
 	const store = await load(import.meta.env.VITE_SETTINGS_FILE_NAME);
 	return store.get<unknown>(key);

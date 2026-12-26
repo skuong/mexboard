@@ -6,7 +6,6 @@ import { useWindowEvent } from '@/hooks/use-window-event';
 const SAVING_STATUS_CHANGED_EVENT = 'clipboard::saving-status-changed';
 const SAVING_STATUS_QUERY_KEY = ['saving-status'];
 
-/** Whether new copies are saved right now, and a way to pause or resume. */
 export function useSavingStatus() {
 	const queryClient = useQueryClient();
 

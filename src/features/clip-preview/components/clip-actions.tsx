@@ -6,7 +6,6 @@ import { useIsPickingClips } from '@/features/clip-picking/stores/picked-clips-s
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 
-/** The pane's usual buttons: copy the clip, or paste it. */
 export function ClipActions() {
 	return (
 		<>

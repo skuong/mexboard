@@ -19,7 +19,6 @@ import { CLIP_SEPARATOR_LABELS, CLIP_SEPARATORS } from '@/features/clip-picking/
 import { usePickedClipsStore } from '@/features/clip-picking/stores/picked-clips-store';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 
-/** What goes between the picked clips, or pasting them one by one instead. */
 export function ClipSeparatorMenu() {
 	const { separator, setSeparator } = useClipSeparator();
 	const { hotkeys } = useHotkeysConfig();

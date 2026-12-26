@@ -2,9 +2,7 @@ import { create } from 'zustand';
 import { type SelectionStep, stepSelection } from '@/features/clipboard/utils/step-selection';
 
 type SelectedClipboardItemState = {
-	/** The clip chosen with the keyboard or the preview button, if any. */
 	selectedId: number | null;
-	/** The ids of the clips the list shows, top to bottom. Keyboard selection moves through them. */
 	listedIds: number[];
 	select: (id: number) => void;
 	clearSelection: () => void;

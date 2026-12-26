@@ -36,7 +36,6 @@ export function IconGrid<Icon>(props: IconGridProps<Icon>) {
 		rowVirtualizer.measure();
 	}, [rowHeight, rowVirtualizer]);
 
-	// A new search starts at the top of the results.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: scroll back up whenever the list of icons changes.
 	useEffect(() => {
 		scrollContainerRef.current?.scrollTo({ top: 0 });
