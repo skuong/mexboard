@@ -30,7 +30,6 @@ use tauri::AppHandle;
 pub use cosmic::is_cosmic_session;
 pub use setup::{add, keys, keys_description, remove, setup, start};
 
-/// How a desktop shortcut gets set up on this desktop.
 // Only Linux desktops get the first three.
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, specta::Type)]
@@ -46,7 +45,6 @@ pub enum DesktopShortcutSetup {
     ByHand,
 }
 
-/// Why a shortcut couldn't be added to the desktop's settings.
 #[derive(Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct AddShortcutError {
@@ -65,13 +63,11 @@ impl From<String> for AddShortcutError {
     }
 }
 
-/// Asks the desktop for both shortcuts through the portal.
 #[cfg(target_os = "linux")]
 pub async fn bind_through_portal(app: &AppHandle) -> Result<(), String> {
     portal::bind(app).await
 }
 
-/// Opens the desktop's own page for changing the portal's shortcuts.
 #[cfg(target_os = "linux")]
 pub async fn configure_through_portal() -> Result<(), String> {
     portal::configure().await

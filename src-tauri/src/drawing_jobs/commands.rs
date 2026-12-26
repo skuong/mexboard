@@ -1,11 +1,8 @@
-//! How the windows talk back to the drawing job queue.
-
 use tauri::{State, WebviewWindow};
 
 use super::job::DrawingJobOutcome;
 use super::DrawingJobs;
 
-/// A window's answer to a job it was handed.
 #[tauri::command]
 #[specta::specta]
 pub fn finish_drawing_job(jobs: State<'_, DrawingJobs>, job_id: u32, outcome: DrawingJobOutcome) {

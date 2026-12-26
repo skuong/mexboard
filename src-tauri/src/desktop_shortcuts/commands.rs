@@ -17,7 +17,6 @@ pub fn add_desktop_shortcut(
     super::add(&app, action, &accelerator, take_keys)
 }
 
-/// Takes the shortcut for `action` out of the desktop's keyboard settings.
 #[tauri::command]
 #[specta::specta]
 pub fn remove_desktop_shortcut(app: AppHandle, action: GlobalShortcutAction) -> Result<(), String> {

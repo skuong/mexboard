@@ -6,7 +6,6 @@ use crate::ErrorCode;
 /// Matches a response to its request.
 pub type RequestId = u64;
 
-/// A JSON-RPC 2.0 request.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Request {
     pub jsonrpc: String,

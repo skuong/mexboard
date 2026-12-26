@@ -6,7 +6,6 @@ use serde_json::{json, Value};
 /// Every tab, in the frontend's `TAB_CATALOG` order.
 pub const TAB_NAMES: [&str; 5] = ["clipboard", "emoji", "gif", "icons", "draw"];
 
-/// The tab that can't be hidden.
 pub const ALWAYS_SHOWN_TAB: &str = "clipboard";
 
 /// The label and the icon name older versions saved with each tab.

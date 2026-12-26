@@ -1,5 +1,3 @@
-//! Starting Mexboard in the background when a command needs it.
-
 use std::path::Path;
 use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};

@@ -24,7 +24,6 @@ pub fn custom_shortcuts_are_available() -> bool {
     custom_shortcuts::are_available()
 }
 
-/// The keys of Mexboard's custom shortcut for `subcommand`, if GNOME has one.
 pub fn keys_for(subcommand: &str) -> Option<String> {
     let path = custom_shortcuts::mexboard_path(subcommand);
     let (_, shortcut) = custom_shortcuts::all()

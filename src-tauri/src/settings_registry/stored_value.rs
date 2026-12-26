@@ -35,7 +35,7 @@ pub fn default_value(app: &AppHandle, key: SettingKey) -> Value {
     }
 }
 
-/// Saves a value already checked by `parse_value`.
+/// The value must already be checked by `parse_value`.
 pub fn write(app: &AppHandle, key: SettingKey, value: Value) -> Result<(), ResponseError> {
     match key {
         SettingKey::SavingNewCopies => {

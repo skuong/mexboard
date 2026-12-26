@@ -9,7 +9,6 @@ const PASTE_MODIFIER: Key = Key::Control;
 
 const KEY_DELAY: Duration = Duration::from_millis(20);
 
-/// Presses Ctrl+V (Cmd+V on macOS) through the system's input.
 pub async fn press_ctrl_v() -> Result<(), String> {
     let mut keyboard = new_keyboard()?;
     keyboard

@@ -24,11 +24,9 @@ pub enum KeyRelease {
     /// The modifiers are up. Mexboard took the keyboard focus for a moment to
     /// see them, so the app underneath needs a moment to get it back.
     ReleasedAfterTakingFocus,
-    /// The modifiers were still held when the time ran out.
     StillHeld,
 }
 
-/// Waits until no modifier key is held, for at most `timeout`.
 pub async fn wait_until_released(timeout: Duration) -> KeyRelease {
     #[cfg(target_os = "linux")]
     if std::env::var_os("WAYLAND_DISPLAY").is_some() {

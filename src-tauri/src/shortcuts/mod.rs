@@ -15,11 +15,9 @@ pub use registration::{
 
 use serde::{Deserialize, Serialize};
 
-/// What a system-wide shortcut does.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Deserialize, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub enum GlobalShortcutAction {
-    /// Shows Mexboard, or hides it when it's showing.
     ToggleWindowVisibility,
     /// Pastes the next older history item, starting from the newest.
     PasteHistoryInOrder,
@@ -36,7 +34,6 @@ impl GlobalShortcutAction {
         }
     }
 
-    /// The `mexboard` subcommand a desktop's shortcut runs for the action.
     pub fn subcommand(self) -> &'static str {
         match self {
             Self::ToggleWindowVisibility => "show",

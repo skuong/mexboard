@@ -7,11 +7,9 @@ use tauri_plugin_store::StoreExt;
 use super::{hints::CONFLICT_HINT, press_check, presses, GlobalShortcutAction, WAYLAND_HINT};
 use crate::commands::is_wayland_session;
 
-/// The shortcut registered for each action.
 #[derive(Default)]
 pub struct RegisteredShortcuts(Mutex<HashMap<GlobalShortcutAction, Shortcut>>);
 
-/// Registers every action's saved shortcut, or its default.
 pub fn register(app: &AppHandle) {
     if is_wayland_session() {
         // The grab would go to XWayland, which says yes but only passes the
@@ -70,14 +68,12 @@ pub fn apply(
     Ok(())
 }
 
-/// Whether the system accepted the shortcut for `action`.
 pub fn is_registered(app: &AppHandle, action: GlobalShortcutAction) -> bool {
     let state = app.state::<RegisteredShortcuts>();
     let registered = state.0.lock().unwrap_or_else(PoisonError::into_inner);
     registered.contains_key(&action)
 }
 
-/// Runs the action of a shortcut the user pressed.
 pub fn handle(app: &AppHandle, shortcut: &Shortcut, event: ShortcutEvent) {
     if event.state != ShortcutState::Pressed {
         return;

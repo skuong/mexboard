@@ -58,7 +58,6 @@ impl Keys {
             .replace("Control", "Ctrl")
     }
 
-    /// Back in Mexboard's way of writing keys.
     pub fn to_accelerator(&self) -> String {
         let mut parts: Vec<String> = self
             .modifiers

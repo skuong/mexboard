@@ -30,7 +30,6 @@ where
         .map_err(|_| format!("the desktop has no {name}"))
 }
 
-/// The invisible surface that takes the keyboard focus.
 pub struct FocusProbe {
     shm: WlShm,
     surface: WlSurface,

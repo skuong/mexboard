@@ -12,7 +12,6 @@ use super::library_handoff::hand_back_library;
 pub const LIBRARY_WINDOW_LABEL: &str = "draw-library";
 const LIBRARY_SITE_HOST: &str = "libraries.excalidraw.com";
 
-/// Handles a link the drawing window wants in a new window.
 pub fn open_draw_window_link(app: &AppHandle, url: &Url) -> NewWindowResponse<tauri::Wry> {
     if !is_library_site(url) {
         return open_new_window_in_browser(app, url);

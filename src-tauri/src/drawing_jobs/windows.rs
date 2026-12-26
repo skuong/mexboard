@@ -1,5 +1,3 @@
-//! Which window can take a drawing job right now.
-
 use std::time::Duration;
 
 use mexboard_protocol::{ErrorCode, ResponseError};
@@ -17,7 +15,6 @@ const DRAW_WINDOW: &str = "draw";
 
 #[derive(Clone, Default)]
 struct WindowState {
-    /// The main window's job runner is listening.
     main_ready: bool,
     /// The drawing the Draw window shows, once it has loaded.
     open_drawing: Option<String>,

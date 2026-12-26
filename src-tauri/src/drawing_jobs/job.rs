@@ -10,7 +10,6 @@ use mexboard_protocol::methods::drawing_view::DrawingView;
 use mexboard_protocol::{ErrorCode, ResponseError};
 use serde::{Deserialize, Serialize};
 
-/// Event that hands a job to a window.
 pub const JOB_EVENT: &str = "agent-drawing::job";
 
 #[derive(Debug, Clone, Serialize, specta::Type)]
@@ -40,7 +39,6 @@ pub struct PresentParams {
 }
 
 impl DrawingJob {
-    /// The drawing the job is about, as the client named it.
     pub fn drawing(&self) -> &str {
         match self {
             Self::Describe(params) => &params.drawing,

@@ -5,7 +5,6 @@ use tokio::io::{AsyncBufReadExt, AsyncRead, AsyncReadExt, AsyncWrite, AsyncWrite
 use super::caller::Caller;
 use super::{agent_policy, router};
 
-/// Answers one client's requests, one line each, until it hangs up.
 pub async fn serve<R, W>(app: &AppHandle, reader: R, mut writer: W)
 where
     R: AsyncRead + Unpin,

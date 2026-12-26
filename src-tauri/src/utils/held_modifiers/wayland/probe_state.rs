@@ -10,7 +10,6 @@ use wayland_protocols_wlr::layer_shell::v1::client::{
     zwlr_layer_surface_v1::{self, ZwlrLayerSurfaceV1},
 };
 
-/// What the invisible surface has learned from the compositor so far.
 #[derive(Default)]
 pub struct ProbeState {
     /// The serial of a configure that still needs a buffer, once one came.

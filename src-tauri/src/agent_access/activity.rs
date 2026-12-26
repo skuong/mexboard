@@ -6,7 +6,6 @@ use tauri::{AppHandle, Emitter, Manager};
 
 /// Settings shows this many of the newest steps.
 const KEPT_STEPS: usize = 30;
-/// Tells the window that the list changed.
 const CHANGED_EVENT: &str = "agents::activity-changed";
 
 /// One step an agent took. It names the step, never the clip or its text.

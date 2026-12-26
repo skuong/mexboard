@@ -2,7 +2,6 @@ use tauri::{AppHandle, Emitter, Manager};
 
 use super::draw_window_size::{opening_size, MIN_SIZE};
 
-/// What the drawing window should show.
 enum DrawWindowContent {
     /// A local drawing, or a new one when None.
     Drawing(Option<String>),

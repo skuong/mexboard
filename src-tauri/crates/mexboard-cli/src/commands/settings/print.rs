@@ -1,5 +1,3 @@
-//! How settings look on a terminal, in a pipe and as JSON.
-
 use mexboard_protocol::methods::settings::SettingInfo;
 use serde_json::Value;
 

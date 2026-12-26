@@ -1,5 +1,3 @@
-//! Finding the clip a client names, and describing it the way clients see it.
-
 use mexboard_protocol::methods::clip::{ClipKind, ClipRef, ClipSummary};
 use mexboard_protocol::ResponseError;
 

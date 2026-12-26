@@ -1,4 +1,4 @@
-/// ANSI colors for text on stderr or stdout, or plain text when colors are off.
+/// Plain text when colors are off.
 #[derive(Debug, Clone, Copy)]
 pub struct Style {
     enabled: bool,

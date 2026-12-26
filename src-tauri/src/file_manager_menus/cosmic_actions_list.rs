@@ -31,7 +31,6 @@ impl fmt::Display for ActionsListError {
     }
 }
 
-/// The list with Mexboard's action first, which runs `command`.
 pub fn with_send_action(list: &str, command: &str) -> Result<String, ActionsListError> {
     let others = without_send_action(list)?;
     let action = send_action(command);

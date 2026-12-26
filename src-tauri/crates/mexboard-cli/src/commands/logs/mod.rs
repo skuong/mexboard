@@ -41,7 +41,6 @@ pub fn run(args: &LogsArgs, context: &Context) -> CliResult<()> {
     Ok(())
 }
 
-/// Prints lines as they're written, until Ctrl+C.
 fn follow(log: &mut File) -> CliResult<()> {
     let mut stdout = std::io::stdout();
     let mut chunk = Vec::new();

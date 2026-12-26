@@ -180,7 +180,6 @@ pub fn save_drawing(
     Ok(())
 }
 
-/// Payload of the `drawing::renamed` event sent to the draw window.
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DrawingRenamed {

@@ -5,7 +5,6 @@ use mexboard_protocol::methods::Empty;
 
 use crate::commands::Context;
 
-/// The app's id, which names its folders.
 const APP_IDENTIFIER: &str = "com.mexboard";
 
 /// Where the app writes its log: the app says when it's running, otherwise

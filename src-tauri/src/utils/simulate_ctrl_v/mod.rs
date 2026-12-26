@@ -14,12 +14,10 @@ use tokio::time::sleep;
 /// Gives the app underneath time to take focus after Mexboard hides.
 pub const FOCUS_DELAY: Duration = Duration::from_millis(150);
 
-/// Presses Ctrl+V in the focused app, after Mexboard hid.
 pub async fn simulate_ctrl_v() -> Result<(), String> {
     simulate_ctrl_v_after(FOCUS_DELAY).await
 }
 
-/// Presses Ctrl+V in the focused app after `delay`.
 pub async fn simulate_ctrl_v_after(delay: Duration) -> Result<(), String> {
     sleep(delay).await;
     #[cfg(target_os = "linux")]
