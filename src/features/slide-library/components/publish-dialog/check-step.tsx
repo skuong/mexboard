@@ -6,20 +6,20 @@ import { WhatGoesPublicList } from './what-goes-public-list';
 
 export function CheckStep() {
 	return (
-		<div className="flex flex-col gap-4">
-			<div className="grid gap-6 sm:grid-cols-2">
-				<LibraryCardPreview />
+		<div className="grid gap-6 sm:grid-cols-2">
+			<LibraryCardPreview />
+			<div className="flex flex-col gap-5">
 				<WhatGoesPublicList />
+				<Alert>
+					<TriangleAlert />
+					<AlertTitle>This makes a public copy</AlertTitle>
+					<AlertDescription>
+						Anyone can watch it on mexboard.com, and search engines may list it. It isn't encrypted.
+						Your private shares stay as they are.
+					</AlertDescription>
+				</Alert>
+				<LibraryRulesCheckbox />
 			</div>
-			<Alert>
-				<TriangleAlert />
-				<AlertTitle>This makes a public copy</AlertTitle>
-				<AlertDescription>
-					Anyone can watch it on mexboard.com, and search engines may list it. It isn't encrypted.
-					Your private shares stay as they are.
-				</AlertDescription>
-			</Alert>
-			<LibraryRulesCheckbox />
 		</div>
 	);
 }
