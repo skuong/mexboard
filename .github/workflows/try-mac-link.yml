@@ -1,0 +1,33 @@
+name: Try the mxb link on a Mac
+
+on:
+  push:
+    branches: [try/mac-mxb-link]
+
+permissions:
+  contents: read
+
+jobs:
+  try:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Compile the scripts and run them without the password prompt
+        run: bash scripts/try-mac-link.sh
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
+      - name: Build the real app
+        env:
+          VITE_TAURI_APP_SCHEME: ${{ vars.VITE_TAURI_APP_SCHEME }}
+          VITE_BETTER_AUTH_BASE_URL: ${{ vars.VITE_BETTER_AUTH_BASE_URL }}
+          VITE_WEBSOCKET_BASE_URL: ${{ vars.VITE_WEBSOCKET_BASE_URL }}
+          VITE_SETTINGS_FILE_NAME: ${{ vars.VITE_SETTINGS_FILE_NAME }}
+          VITE_CLIPBOARD_PER_PAGE_LIMIT_OPTIONS: ${{ vars.VITE_CLIPBOARD_PER_PAGE_LIMIT_OPTIONS }}
+        run: pnpm tauri build --config src-tauri/tauri.bundle-mxb.conf.json --bundles app --config '{"bundle":{"createUpdaterArtifacts":false}}'
+      - name: Test the link module and use mxb through the link
+        run: bash scripts/try-mac-link.sh app
