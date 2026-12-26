@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 import { Stage } from '../../player/components/stage';
 import type { PreparedShow } from '../../player/lib/prepare-show';
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';

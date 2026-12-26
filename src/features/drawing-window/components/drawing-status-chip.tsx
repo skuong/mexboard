@@ -1,8 +1,8 @@
+import { cn } from 'cn';
 import { useState } from 'react';
 import { drawingTitle } from '@/features/presentation/editor/lib/drawing-title';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
 import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-deck-view-store';
-import { cn } from '@/lib/utils';
 import { renameDrawing } from '../lib/drawing-files';
 import { type SaveStatus, useDrawingWindowStore } from '../stores/drawing-window-store';
 import { DrawingNameDialog } from './drawing-name-dialog';

@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 import { FORMAT_LABELS } from '../lib/format-labels';
 import { EXPORT_FORMATS, type ExportFormat, FORMAT_CAPABILITIES } from '../model/export-options';
 import { useExportDialogStore } from '../stores/export-dialog-store';

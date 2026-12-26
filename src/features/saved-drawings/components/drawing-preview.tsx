@@ -1,7 +1,7 @@
+import { cn } from 'cn';
 import { LineSquiggle } from 'lucide-react';
 import { useState } from 'react';
 import type { DrawingFile } from '@/bindings';
-import { cn } from '@/lib/utils';
 import { imageProtocolUrl } from '@/utils/image-protocol-url';
 
 export function DrawingPreview({ drawing }: { drawing: DrawingFile }) {

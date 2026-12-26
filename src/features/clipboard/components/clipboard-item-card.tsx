@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import { type MouseEvent, memo, useEffect, useRef } from 'react';
 import { commands } from '@/bindings';
 import { Card, CardContent } from '@/components/ui/card';
@@ -11,7 +12,6 @@ import { ClipboardItemMenu } from '@/features/clipboard/components/clipboard-ite
 import { QuickPasteKey } from '@/features/clipboard/components/quick-paste-key';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
-import { cn } from '@/utils/cn';
 
 /**
  * One clip in the list. Pressing it pastes, or picks it while clips are being

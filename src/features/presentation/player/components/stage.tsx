@@ -1,5 +1,5 @@
+import { cn } from 'cn';
 import { useMemo, useRef } from 'react';
-import { cn } from '@/lib/utils';
 import type { DeckPosition } from '../../model/deck-position';
 import { useCamera } from '../hooks/use-camera';
 import { useLaserPointer } from '../hooks/use-laser-pointer';

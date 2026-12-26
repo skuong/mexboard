@@ -1,7 +1,7 @@
 import type { Editor } from '@tiptap/core';
+import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { cn } from '@/lib/utils';
 import type { FormatButtonSpec } from '../lib/format-buttons';
 
 type NotesToolbarButtonProps = { editor: Editor; button: FormatButtonSpec; pressed: boolean };

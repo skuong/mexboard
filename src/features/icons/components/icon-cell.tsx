@@ -1,9 +1,9 @@
+import { cn } from 'cn';
 import type { ReactNode } from 'react';
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import type { IconProviderId } from '@/features/icons/icon-provider';
 import { useSelectedIconStore } from '@/features/icons/stores/selected-icon-store';
-import { cn } from '@/utils/cn';
 
 type IconCellProps = {
 	provider: IconProviderId;

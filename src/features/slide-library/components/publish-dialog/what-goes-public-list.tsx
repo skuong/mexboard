@@ -1,5 +1,5 @@
+import { cn } from 'cn';
 import { Check, X } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { slideCountLabel } from '../../lib/slide-count-label';
 import { usePublishDialogStore } from '../../stores/publish-dialog-store';
 

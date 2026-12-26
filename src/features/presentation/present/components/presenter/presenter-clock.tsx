@@ -1,6 +1,6 @@
+import { cn } from 'cn';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import { elapsedMs, formatElapsed } from '../../../model/presentation-timer';
 import { usePresentationSessionStore } from '../../../stores/presentation-session-store';
 import { useWallClock } from '../../hooks/use-wall-clock';

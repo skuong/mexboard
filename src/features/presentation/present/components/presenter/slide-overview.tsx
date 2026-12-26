@@ -1,9 +1,9 @@
 import { useHotkey } from '@tanstack/react-hotkeys';
+import { cn } from 'cn';
 import { X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Button } from '@/components/ui/button';
 import { revealTransition } from '@/lib/motion-tokens';
-import { cn } from '@/lib/utils';
 import { Stage } from '../../../player/components/stage';
 import type { PreparedShow } from '../../../player/lib/prepare-show';
 import { usePresentationSessionStore } from '../../../stores/presentation-session-store';

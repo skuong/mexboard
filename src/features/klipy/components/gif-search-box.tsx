@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import { Search } from 'lucide-react';
 import { type ComponentProps, useRef } from 'react';
 import { Input } from '@/components/ui/input';
@@ -5,7 +6,6 @@ import { useFocusSearchShortcut } from '@/features/hotkey/hooks/use-focus-search
 import { useGifSearchQueryStore } from '@/features/klipy/stores/gif-search-query-store';
 import { useDebouncedSearch } from '@/hooks/use-debounced-search';
 import { useSearchBoxEscape } from '@/hooks/use-search-box-escape';
-import { cn } from '@/utils/cn';
 
 const SEARCH_DELAY_MS = 300;
 

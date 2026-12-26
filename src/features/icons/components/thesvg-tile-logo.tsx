@@ -1,8 +1,8 @@
+import { cn } from 'cn';
 import type { ThesvgIcon } from '@/bindings';
 import { useIconTheme } from '@/features/icons/hooks/use-icon-theme';
 import { getThemeVariant, isDrawnOnlyIn } from '@/features/icons/thesvg/thesvg-backdrop';
 import { toSvgDataUri, useThesvgSvg } from '@/features/icons/thesvg/use-thesvg-svg';
-import { cn } from '@/utils/cn';
 
 /**
  * A logo on a tile of the current theme. It uses the version theSVG made for

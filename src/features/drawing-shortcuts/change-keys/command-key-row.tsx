@@ -1,7 +1,7 @@
+import { cn } from 'cn';
 import { RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Kbd, KbdGroup } from '@/components/ui/kbd';
-import { cn } from '@/lib/utils';
 import { type CommandId, getCommand } from '../commands';
 import { type KeyBinding, keycapsOf } from '../keys/binding';
 import { currentKey, isKeyChanged } from '../keys/drawing-keys';

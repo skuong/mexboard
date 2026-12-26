@@ -1,8 +1,8 @@
+import { cn } from 'cn';
 import { PickedClipsBar } from '@/features/clip-picking/components/picked-clips-bar';
 import { useIsPickingClips } from '@/features/clip-picking/stores/picked-clips-store';
 import { TabStrip } from '@/features/tab/components/tab-strip';
 import { ALWAYS_ON_TAB, type TabValue } from '@/features/tab/lib/tab-catalog';
-import { cn } from '@/utils/cn';
 
 type BottomBarProps = { tabs: TabValue[]; activeTab: TabValue };
 

@@ -1,4 +1,5 @@
 import { useDebouncer } from '@tanstack/react-pacer';
+import { cn } from 'cn';
 import { type ComponentProps, useCallback, useRef } from 'react';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { usePickedClipsStore } from '@/features/clip-picking/stores/picked-clips-store';
@@ -8,7 +9,6 @@ import { useClipboardSearchKeys } from '@/features/clipboard/hooks/use-clipboard
 import { useClipboardSearchQueryStore } from '@/features/clipboard/stores/clipboard-search-query-store';
 import { usePinnedFilterStore } from '@/features/clipboard/stores/pinned-filter-store';
 import { useFocusSearchShortcut } from '@/features/hotkey/hooks/use-focus-search-shortcut';
-import { cn } from '@/utils/cn';
 
 const SEARCH_DELAY_MS = 150;
 

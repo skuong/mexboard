@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import {
 	Eraser,
 	LayoutGrid,
@@ -10,7 +11,6 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useKeyLabels } from '@/features/drawing-shortcuts/settings/use-key-labels';
-import { cn } from '@/lib/utils';
 import { usePresentationSessionStore } from '../../../stores/presentation-session-store';
 import { presentationActions } from '../../lib/presentation-actions';
 import { presenterToolActions } from '../../lib/presenter-tool-actions';

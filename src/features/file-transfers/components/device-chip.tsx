@@ -1,7 +1,7 @@
+import { cn } from 'cn';
 import { Check } from 'lucide-react';
 import type { UserDevice } from '@/features/devices/lib/fetch-user-devices';
 import { PLATFORM_ICON } from '@/features/devices/lib/platform-icon';
-import { cn } from '@/lib/utils';
 
 type DeviceChipProps = {
 	device: UserDevice;

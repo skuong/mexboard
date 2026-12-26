@@ -1,6 +1,6 @@
 import { useSortable } from '@dnd-kit/react/sortable';
+import { cn } from 'cn';
 import { EyeOff } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import type { DeckSlide } from '../../model/deck';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { SlideThumbnail } from '../components/slide-thumbnail';

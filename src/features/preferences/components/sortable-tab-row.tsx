@@ -1,9 +1,9 @@
 import { useSortable } from '@dnd-kit/react/sortable';
+import { cn } from 'cn';
 import { GripVertical } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { ALWAYS_ON_TAB, getTabDefinition } from '@/features/tab/lib/tab-catalog';
 import { type TabSetting, useTabSettingsStore } from '@/features/tab/stores/tab-settings-store';
-import { cn } from '@/lib/utils';
 
 /**
  * One tab in Settings > General: switch it on and off, and drag a shown tab by

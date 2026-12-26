@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { cn } from 'cn';
 import { ChevronLeft } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -11,7 +12,6 @@ import {
 	useSettingsViewStore,
 } from '@/features/preferences/stores/settings-view-store';
 import { CloudSettings } from '@/features/sync/components/cloud-settings';
-import { cn } from '@/lib/utils';
 
 const SECTIONS: { value: SettingsSection; label: string }[] = [
 	{ value: 'general', label: 'General' },
