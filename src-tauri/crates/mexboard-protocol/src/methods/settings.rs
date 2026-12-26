@@ -18,6 +18,8 @@ pub enum SettingType {
     Tabs,
     /// A word from `allowedValues`, such as `dark`.
     Choice,
+    /// The absolute path of a folder.
+    Folder,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

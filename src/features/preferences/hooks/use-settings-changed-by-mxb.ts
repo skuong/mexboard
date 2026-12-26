@@ -2,12 +2,15 @@ import { useQueryClient } from '@tanstack/react-query';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
 import { useEffect } from 'react';
 import { themeSetting } from '@/features/appearance/theme-setting';
+import { clipSeparatorSetting } from '@/features/clip-picking/lib/clip-separator';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { skipMarkedPasswordsSetting } from '@/features/clipboard/settings/skip-marked-passwords-setting';
 import { useClipboardPerPageLimitStore } from '@/features/clipboard/stores/use-clipboard-per-page-limit-store';
+import { DOWNLOAD_FOLDER_QUERY_KEY } from '@/features/downloads/hooks/use-download-folder';
 import { saveDrawingsAutomaticallySetting } from '@/features/drawing-window/settings/save-drawings-automatically-setting';
 import { shareFilesDirectlySetting } from '@/features/file-transfers/settings/share-files-directly-setting';
 import { useAutoDownloadSettingStore } from '@/features/file-transfers/stores/auto-download-setting-store';
+import { useFileManagerMenuSettingStore } from '@/features/file-transfers/stores/file-manager-menu-setting-store';
 import { announceStoredSettingChange } from '@/features/preferences/lib/stored-setting';
 import { useAutoConnectSettingStore } from '@/features/sync/stores/auto-connect-setting-store';
 import { useTabSettingsStore } from '@/features/tab/stores/tab-settings-store';
@@ -44,6 +47,15 @@ export function useSettingsChangedByMxb() {
 					return;
 				case 'files.shareDirectly':
 					void announceStoredSettingChange(shareFilesDirectlySetting.fileKey);
+					return;
+				case 'files.fileManagerMenu':
+					void useFileManagerMenuSettingStore.getState().load();
+					return;
+				case 'files.downloadFolder':
+					void queryClient.invalidateQueries({ queryKey: DOWNLOAD_FOLDER_QUERY_KEY });
+					return;
+				case 'clipboard.pasteSeparator':
+					void announceStoredSettingChange(clipSeparatorSetting.fileKey);
 					return;
 				case 'appearance.theme':
 					// Every window shows the theme, so tell them all.

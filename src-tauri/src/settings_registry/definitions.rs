@@ -1,3 +1,4 @@
+use mexboard_protocol::methods::paste_clips::ClipSeparator;
 use mexboard_protocol::methods::settings::SettingType;
 use serde_json::{json, Value};
 
@@ -23,13 +24,16 @@ pub enum SettingKey {
     Theme,
     SkipMarkedPasswords,
     SaveDrawingsAutomatically,
+    PastedClipsSeparator,
+    DownloadFolder,
+    FileManagerMenu,
 }
 
 /// The choices for the theme. `system` follows the desktop's light or dark.
 pub const THEME_CHOICES: [&str; 3] = ["system", "light", "dark"];
 
 impl SettingKey {
-    pub const ALL: [Self; 11] = [
+    const ALL: [Self; 14] = [
         Self::ClipsPerPage,
         Self::SavingNewCopies,
         Self::ShownTabs,
@@ -41,7 +45,17 @@ impl SettingKey {
         Self::Theme,
         Self::SkipMarkedPasswords,
         Self::SaveDrawingsAutomatically,
+        Self::PastedClipsSeparator,
+        Self::DownloadFolder,
+        Self::FileManagerMenu,
     ];
+
+    /// The settings that do something on this system.
+    pub fn available() -> impl Iterator<Item = Self> {
+        Self::ALL
+            .into_iter()
+            .filter(|key| cfg!(target_os = "linux") || *key != Self::FileManagerMenu)
+    }
 
     /// The name clients use, such as `clipboard.perPage`.
     pub fn name(self) -> &'static str {
@@ -57,11 +71,14 @@ impl SettingKey {
             Self::Theme => "appearance.theme",
             Self::SkipMarkedPasswords => "clipboard.skipPasswords",
             Self::SaveDrawingsAutomatically => "drawings.saveAutomatically",
+            Self::PastedClipsSeparator => "clipboard.pasteSeparator",
+            Self::DownloadFolder => "files.downloadFolder",
+            Self::FileManagerMenu => "files.fileManagerMenu",
         }
     }
 
     pub fn from_name(name: &str) -> Option<Self> {
-        Self::ALL.into_iter().find(|key| key.name() == name)
+        Self::available().find(|key| key.name() == name)
     }
 
     pub fn description(self) -> &'static str {
@@ -83,6 +100,9 @@ impl SettingKey {
                 "Leave out copies that password managers mark as passwords"
             }
             Self::SaveDrawingsAutomatically => "Save named drawings a moment after each change",
+            Self::PastedClipsSeparator => "What goes between texts pasted together",
+            Self::DownloadFolder => "Folder for files from your devices and for exports",
+            Self::FileManagerMenu => "Send to device in COSMIC Files' right-click menu",
         }
     }
 
@@ -91,13 +111,15 @@ impl SettingKey {
             Self::ClipsPerPage => SettingType::Number,
             Self::ShownTabs => SettingType::Tabs,
             Self::ToggleWindowShortcut | Self::PasteInOrderShortcut => SettingType::Shortcut,
-            Self::Theme => SettingType::Choice,
+            Self::Theme | Self::PastedClipsSeparator => SettingType::Choice,
+            Self::DownloadFolder => SettingType::Folder,
             Self::SavingNewCopies
             | Self::ConnectSyncAutomatically
             | Self::AutoDownloadSmallFiles
             | Self::ShareFilesDirectly
             | Self::SkipMarkedPasswords
-            | Self::SaveDrawingsAutomatically => SettingType::Boolean,
+            | Self::SaveDrawingsAutomatically
+            | Self::FileManagerMenu => SettingType::Boolean,
         }
     }
 
@@ -114,12 +136,16 @@ impl SettingKey {
             Self::SavingNewCopies
             | Self::ConnectSyncAutomatically
             | Self::AutoDownloadSmallFiles
-            | Self::SkipMarkedPasswords => {
+            | Self::SkipMarkedPasswords
+            | Self::FileManagerMenu => {
                 json!(true)
             }
             // Listening makes Windows and macOS ask about their firewall.
             Self::ShareFilesDirectly => json!(cfg!(target_os = "linux")),
             Self::SaveDrawingsAutomatically => json!(false),
+            Self::PastedClipsSeparator => json!(ClipSeparator::default().name()),
+            // Only the running app knows where the Downloads folder is.
+            Self::DownloadFolder => Value::Null,
         }
     }
 
@@ -133,6 +159,12 @@ impl SettingKey {
                     .collect(),
             ),
             Self::Theme => Some(THEME_CHOICES.iter().map(|choice| json!(choice)).collect()),
+            Self::PastedClipsSeparator => Some(
+                ClipSeparator::ALL
+                    .iter()
+                    .map(|separator| json!(separator.name()))
+                    .collect(),
+            ),
             _ => None,
         }
     }
@@ -143,7 +175,8 @@ impl SettingKey {
     }
 
     /// Whether an agent may change the setting. One that could weaken privacy,
-    /// such as saving passwords, answers false.
+    /// such as saving passwords, or put received files somewhere they run,
+    /// answers false.
     pub fn agents_may_change(self) -> bool {
         match self {
             Self::ClipsPerPage
@@ -154,8 +187,10 @@ impl SettingKey {
             | Self::ConnectSyncAutomatically
             | Self::AutoDownloadSmallFiles
             | Self::Theme
-            | Self::SaveDrawingsAutomatically => true,
-            Self::SkipMarkedPasswords | Self::ShareFilesDirectly => false,
+            | Self::SaveDrawingsAutomatically
+            | Self::PastedClipsSeparator
+            | Self::FileManagerMenu => true,
+            Self::SkipMarkedPasswords | Self::ShareFilesDirectly | Self::DownloadFolder => false,
         }
     }
 

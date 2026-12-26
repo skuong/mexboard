@@ -3,6 +3,7 @@
 
 pub(crate) mod definitions;
 mod parse_value;
+mod settings_file;
 mod stored_value;
 mod tabs;
 
@@ -14,7 +15,7 @@ use tauri::AppHandle;
 pub use definitions::SettingKey;
 
 pub fn list(app: &AppHandle) -> Vec<SettingInfo> {
-    SettingKey::ALL.iter().map(|key| info(app, *key)).collect()
+    SettingKey::available().map(|key| info(app, key)).collect()
 }
 
 pub fn get(app: &AppHandle, name: &str) -> Result<SettingInfo, ResponseError> {
@@ -32,7 +33,7 @@ pub fn set(app: &AppHandle, name: &str, raw: &Value) -> Result<SettingInfo, Resp
 
 pub fn reset(app: &AppHandle, name: &str) -> Result<SettingInfo, ResponseError> {
     let key = find(name)?;
-    stored_value::write(app, key, key.default_value())?;
+    stored_value::reset(app, key)?;
     Ok(info(app, key))
 }
 
@@ -50,7 +51,7 @@ fn info(app: &AppHandle, key: SettingKey) -> SettingInfo {
         description: key.description().to_string(),
         value_type: key.value_type(),
         value: stored_value::read(app, key),
-        default_value: key.default_value(),
+        default_value: stored_value::default_value(app, key),
         allowed_values: key.allowed_values(),
         kept_after_restart: key.kept_after_restart(),
         agents_may_change: key.agents_may_change(),
