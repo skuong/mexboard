@@ -47,6 +47,9 @@ pub enum ServerMessage {
     },
     /// Something changed in the decks this account shares or was given.
     SharedDecksChanged,
+    /// Another device took this computer off the account. The connection
+    /// closes next.
+    DeviceRemoved,
 }
 
 pub fn clip_frame(content: &str, encrypted: bool) -> String {

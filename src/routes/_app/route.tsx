@@ -9,6 +9,7 @@ import { usePreviewLayout } from '@/features/clip-preview/hooks/use-preview-layo
 import { usePreviewPaneStore } from '@/features/clip-preview/stores/preview-pane-store';
 import { ClipboardTab } from '@/features/clipboard/components/clipboard-tab';
 import { useContextMenu } from '@/features/context-menu/hooks/use-context-menu';
+import { RemovedFromAccountDialog } from '@/features/devices/components/removed-from-account-dialog';
 import { useThisDeviceRegistration } from '@/features/devices/hooks/use-this-device-registration';
 import { FileTransfersRoot } from '@/features/file-transfers/components/file-transfers-root';
 import { FirstRunOverlay } from '@/features/first-run/components/first-run-overlay';
@@ -81,6 +82,7 @@ function RouteComponent() {
 			<ClipPreviewPane />
 			<Outlet />
 			<SyncEncryptionDialogs />
+			<RemovedFromAccountDialog />
 			<LibraryCopyDialog />
 			<SharedDecksInBackground />
 			<FileTransfersRoot />
