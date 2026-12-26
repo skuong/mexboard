@@ -68,6 +68,7 @@ pub struct IncomingTransfer {
     pub total_bytes: f64,
     pub received_bytes: f64,
     pub status: IncomingStatus,
+    pub is_direct: bool,
     /// Where each received file was saved, in the order of `files`.
     pub saved_paths: Vec<String>,
     pub error: Option<String>,

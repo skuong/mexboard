@@ -10,6 +10,7 @@ mod chunk_compression;
 pub mod commands;
 mod compression_policy;
 mod describe_error;
+pub mod direct;
 mod download_file;
 mod files_to_send;
 mod handle_file_message;

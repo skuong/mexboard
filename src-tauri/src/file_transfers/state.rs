@@ -8,7 +8,7 @@ use super::api::FileTransferApi;
 use super::chunk_cipher::FileKey;
 use super::chunk_compression::FileEncoding;
 use super::protocol::SealedFileSize;
-use super::views::{FileTransfers, IncomingTransfer, OutgoingTransfer};
+use super::views::{FileTransfers, IncomingStatus, IncomingTransfer, OutgoingTransfer};
 
 /// What's needed to download an offered file, beyond what the window sees.
 #[derive(Clone, Copy)]
@@ -99,6 +99,12 @@ impl FileTransfersState {
             .iter_mut()
             .find(|entry| entry.view.id == id)
             .map(change)
+    }
+
+    pub fn remove_unfinished_direct(&self, id: &str) {
+        lock(&self.incoming).retain(|IncomingEntry { view, .. }| {
+            view.id != id || !view.is_direct || view.status == IncomingStatus::Received
+        });
     }
 
     /// Takes a finished transfer off the list, in either direction.

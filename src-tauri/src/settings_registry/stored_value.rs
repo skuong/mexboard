@@ -19,6 +19,7 @@ fn file_field(key: SettingKey) -> Option<&'static str> {
         SettingKey::ShownTabs => Some("tabs"),
         SettingKey::ConnectSyncAutomatically => Some("syncConnectAutomatically"),
         SettingKey::AutoDownloadSmallFiles => Some("fileTransfersAutoDownloadSmall"),
+        SettingKey::ReceiveFilesDirectly => Some("receiveFilesDirectly"),
         SettingKey::Theme => Some("theme"),
         SettingKey::SkipMarkedPasswords => Some("skipMarkedPasswords"),
         SettingKey::SaveDrawingsAutomatically => Some("saveDrawingsAutomatically"),

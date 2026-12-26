@@ -19,6 +19,7 @@ pub enum SettingKey {
     PasteInOrderShortcut,
     ConnectSyncAutomatically,
     AutoDownloadSmallFiles,
+    ReceiveFilesDirectly,
     Theme,
     SkipMarkedPasswords,
     SaveDrawingsAutomatically,
@@ -28,7 +29,7 @@ pub enum SettingKey {
 pub const THEME_CHOICES: [&str; 3] = ["system", "light", "dark"];
 
 impl SettingKey {
-    pub const ALL: [Self; 10] = [
+    pub const ALL: [Self; 11] = [
         Self::ClipsPerPage,
         Self::SavingNewCopies,
         Self::ShownTabs,
@@ -36,6 +37,7 @@ impl SettingKey {
         Self::PasteInOrderShortcut,
         Self::ConnectSyncAutomatically,
         Self::AutoDownloadSmallFiles,
+        Self::ReceiveFilesDirectly,
         Self::Theme,
         Self::SkipMarkedPasswords,
         Self::SaveDrawingsAutomatically,
@@ -51,6 +53,7 @@ impl SettingKey {
             Self::PasteInOrderShortcut => "shortcuts.pasteInOrder",
             Self::ConnectSyncAutomatically => "sync.connectAutomatically",
             Self::AutoDownloadSmallFiles => "files.autoDownloadSmall",
+            Self::ReceiveFilesDirectly => "files.receiveDirectly",
             Self::Theme => "appearance.theme",
             Self::SkipMarkedPasswords => "clipboard.skipPasswords",
             Self::SaveDrawingsAutomatically => "drawings.saveAutomatically",
@@ -72,6 +75,7 @@ impl SettingKey {
             Self::AutoDownloadSmallFiles => {
                 "Download files under 25 MB from your devices on their own"
             }
+            Self::ReceiveFilesDirectly => "Take files straight from your phone on the same network",
             Self::Theme => "Light or dark look. system follows the desktop",
             Self::SkipMarkedPasswords => {
                 "Leave out copies that password managers mark as passwords"
@@ -89,6 +93,7 @@ impl SettingKey {
             Self::SavingNewCopies
             | Self::ConnectSyncAutomatically
             | Self::AutoDownloadSmallFiles
+            | Self::ReceiveFilesDirectly
             | Self::SkipMarkedPasswords
             | Self::SaveDrawingsAutomatically => SettingType::Boolean,
         }
@@ -110,6 +115,8 @@ impl SettingKey {
             | Self::SkipMarkedPasswords => {
                 json!(true)
             }
+            // Listening makes Windows and macOS ask about their firewall.
+            Self::ReceiveFilesDirectly => json!(cfg!(target_os = "linux")),
             Self::SaveDrawingsAutomatically => json!(false),
         }
     }
@@ -146,7 +153,7 @@ impl SettingKey {
             | Self::AutoDownloadSmallFiles
             | Self::Theme
             | Self::SaveDrawingsAutomatically => true,
-            Self::SkipMarkedPasswords => false,
+            Self::SkipMarkedPasswords | Self::ReceiveFilesDirectly => false,
         }
     }
 

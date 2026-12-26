@@ -166,8 +166,7 @@ export const commands = {
 	sendTextViaWebsocket: (message: string) => typedError<null, string>(__TAURI_INVOKE("send_text_via_websocket", { message })),
 	/**
 	 *  Sends a message straight to the user's other connected devices, or to the
-	 *  chosen ones. `body` is JSON. It is always sealed, so nothing is sent while
-	 *  this device has no sync key.
+	 *  chosen ones. `body` is JSON.
 	 */
 	sendRelayMessage: (body: string, toDeviceIds: string[] | null) => typedError<null, string>(__TAURI_INVOKE("send_relay_message", { body, toDeviceIds })),
 	/**
@@ -735,6 +734,7 @@ export type IncomingTransfer = {
 	totalBytes: number | null,
 	receivedBytes: number | null,
 	status: IncomingStatus,
+	isDirect: boolean,
 	/**  Where each received file was saved, in the order of `files`. */
 	savedPaths: string[],
 	error: string | null,
