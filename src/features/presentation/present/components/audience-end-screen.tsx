@@ -2,7 +2,6 @@ import { motion } from 'motion/react';
 import { panelTransition } from '@/lib/motion-tokens';
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
 
-/** What the room sees after the last click: a quiet thank-you with the deck's name. */
 export function AudienceEndScreen() {
 	const title = usePresentationSessionStore((state) => state.snapshot?.title);
 	return (

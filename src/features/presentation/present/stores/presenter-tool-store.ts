@@ -5,7 +5,6 @@ export type PresenterTool = 'pen' | 'zoom' | null;
 
 type PresenterToolState = {
 	tool: PresenterTool;
-	/** Whether every slide shows at once, for the presenter to pick one. */
 	overviewOpen: boolean;
 	setTool: (tool: PresenterTool) => void;
 	setOverviewOpen: (open: boolean) => void;

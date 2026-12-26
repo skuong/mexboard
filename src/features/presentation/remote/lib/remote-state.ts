@@ -16,7 +16,6 @@ type RemoteStateInput = {
 	now: number;
 };
 
-/** What the phone remote shows for where the presentation is now. */
 export function buildRemoteState(input: RemoteStateInput): PresentationStateMessage {
 	const { slides, shared } = input;
 	const slide = slides[shared.position.slideIndex];

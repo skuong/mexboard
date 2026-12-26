@@ -23,7 +23,6 @@ const mark = (name: string, label: string, icon: LucideIcon): FormatButtonSpec =
 	toggle: (editor) => editor.chain().focus().toggleMark(name).run(),
 });
 
-/** Buttons that style the selected words. */
 export const MARK_BUTTONS: readonly FormatButtonSpec[] = [
 	mark('bold', 'Bold (Ctrl+B)', Bold),
 	mark('italic', 'Italic (Ctrl+I)', Italic),
@@ -31,7 +30,6 @@ export const MARK_BUTTONS: readonly FormatButtonSpec[] = [
 	mark('strike', 'Strikethrough (Ctrl+Shift+S)', Strikethrough),
 ];
 
-/** Buttons that turn the current lines into a list. */
 export const LIST_BUTTONS: readonly FormatButtonSpec[] = [
 	{
 		label: 'Bulleted list (Ctrl+Shift+8)',

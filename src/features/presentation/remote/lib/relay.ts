@@ -13,7 +13,6 @@ export async function sendRelayMessage(body: unknown, toDeviceIds?: string[]): P
 	return result.status === 'ok';
 }
 
-/** Calls back with each relay message this device gets. Returns a function that stops listening. */
 export function listenForRelayMessages(onMessage: (message: ReceivedRelayMessage) => void) {
 	return listen<ReceivedRelayMessage>('relay::message', (event) => onMessage(event.payload));
 }

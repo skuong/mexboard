@@ -6,7 +6,6 @@ import type { FormatButtonSpec } from '../lib/format-buttons';
 
 type NotesToolbarButtonProps = { editor: Editor; button: FormatButtonSpec; pressed: boolean };
 
-/** One formatting button; outlined while the cursor is in its format. */
 export function NotesToolbarButton({ editor, button, pressed }: NotesToolbarButtonProps) {
 	return (
 		<Tooltip>

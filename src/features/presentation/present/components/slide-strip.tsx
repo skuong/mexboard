@@ -4,7 +4,6 @@ import type { PreparedShow } from '../../player/lib/prepare-show';
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
 import { presentationActions } from '../lib/presentation-actions';
 
-/** Every slide small, in order. Pressing one jumps to it. */
 export function SlideStrip({ show }: { show: PreparedShow }) {
 	const currentIndex = usePresentationSessionStore((state) => state.shared.position.slideIndex);
 

@@ -10,7 +10,6 @@ import {
 	type StateMessage,
 } from '../lib/presentation-events';
 
-/** Keeps this window in step with the other presentation windows. */
 export function useSessionSync() {
 	const ready = usePresentationSessionStore((state) => state.show !== null);
 

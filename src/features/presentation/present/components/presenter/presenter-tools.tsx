@@ -40,7 +40,6 @@ function ToolButton({ icon: Icon, label, title, on, onPress }: ToolButtonProps) 
 	);
 }
 
-/** One pill for what the pointer does on the slide, then clear, all slides, black screen and end. */
 export function PresenterTools() {
 	const { laserOn, blackout, ink } = usePresentationSessionStore((state) => state.shared);
 	const tool = usePresenterToolStore((state) => state.tool);
