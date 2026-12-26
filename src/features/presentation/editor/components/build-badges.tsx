@@ -1,5 +1,4 @@
 import { getCommonBounds } from '@excalidraw/excalidraw';
-import { createPortal } from 'react-dom';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { useCurrentSlide } from '../hooks/use-current-slide';
 import { useSlidePreviewStore } from '../preview/slide-preview-store';
@@ -17,14 +16,14 @@ export function BuildBadges() {
 	const byId = new Map(elements.map((element) => [element.id, element]));
 	const steps = slide.clicks.flatMap((click) => click.steps);
 
-	return createPortal(
-		<div className="pointer-events-none fixed inset-0 z-10 overflow-hidden" aria-hidden>
+	return (
+		<div className="absolute inset-0 z-[3]" aria-hidden>
 			{steps.map(({ step, elementIds }, index) => {
 				const stepElements = elementIds.flatMap((id) => byId.get(id) ?? []);
 				if (stepElements.length === 0) return null;
 				const [minX, minY] = getCommonBounds(stepElements);
-				const left = (minX + viewport.scrollX) * viewport.zoom + viewport.offsetLeft;
-				const top = (minY + viewport.scrollY) * viewport.zoom + viewport.offsetTop;
+				const left = (minX + viewport.scrollX) * viewport.zoom;
+				const top = (minY + viewport.scrollY) * viewport.zoom;
 				return (
 					<span
 						key={step.id}
@@ -35,7 +34,6 @@ export function BuildBadges() {
 					</span>
 				);
 			})}
-		</div>,
-		document.body,
+		</div>
 	);
 }

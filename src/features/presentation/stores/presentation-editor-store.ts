@@ -10,8 +10,6 @@ export type EditorViewport = {
 	scrollX: number;
 	scrollY: number;
 	zoom: number;
-	offsetLeft: number;
-	offsetTop: number;
 	/** The canvas size in screen pixels. */
 	width: number;
 	height: number;
@@ -60,7 +58,7 @@ export const usePresentationEditorStore = create<PresentationEditorState>()((set
 	viewBackgroundColor: '#ffffff',
 	slides: [],
 	selectedElementIds: [],
-	viewport: { scrollX: 0, scrollY: 0, zoom: 1, offsetLeft: 0, offsetTop: 0, width: 0, height: 0 },
+	viewport: { scrollX: 0, scrollY: 0, zoom: 1, width: 0, height: 0 },
 	activeTab: 'animate',
 	sidebarOpen: false,
 	currentSlideId: null,
