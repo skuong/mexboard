@@ -1,7 +1,6 @@
 import type { ExportScene } from '@/features/presentation/export/lib/export-scene';
-import { renderPagePng } from '@/features/presentation/export/lib/render-page';
+import { renderFinishedSlidePng } from '@/features/presentation/export/lib/render-finished-slide';
 import { buildWebPageDeck } from '@/features/presentation/export/web-page/build-web-page-deck';
-import { lastClickIndex } from '@/features/presentation/model/deck-position';
 
 /** Wide enough for a sharp cover in the library grid and on the stage. */
 const COVER_LONG_SIDE = 1280;
@@ -23,17 +22,8 @@ export async function buildPublicCopy(
 			richNotes: null,
 		},
 	}));
+	if (scene.slides.length === 0) throw new Error('Add a slide before publishing.');
 	const coverSlideIndex = Math.min(options.coverSlideIndex, scene.slides.length - 1);
-	const coverSlide = scene.slides[coverSlideIndex];
-	if (!coverSlide) throw new Error('Add a slide before publishing.');
-	const cover = await renderPagePng(
-		scene,
-		{
-			slide: coverSlide,
-			position: { slideIndex: coverSlideIndex, clickIndex: lastClickIndex(coverSlide) },
-		},
-		'asShown',
-		COVER_LONG_SIDE,
-	);
+	const cover = await renderFinishedSlidePng(scene, coverSlideIndex, COVER_LONG_SIDE);
 	return { deckJson: JSON.stringify({ ...deck, slides }), cover };
 }

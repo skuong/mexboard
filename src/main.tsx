@@ -1,4 +1,4 @@
-import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { focusManager, QueryClientProvider } from '@tanstack/react-query';
 import { createHashHistory, createRouter, RouterProvider } from '@tanstack/react-router';
 import type { UnlistenFn } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
@@ -10,16 +10,10 @@ import {
 	authBearerTokenStore,
 	useAuthBearerTokenStore,
 } from '@/features/auth/stores/auth-bearer-token-store';
+import { createQueryClient } from '@/lib/query-client';
 import { routeTree } from './routeTree.gen';
 
-const queryClient = new QueryClient({
-	defaultOptions: {
-		queries: {
-			refetchOnWindowFocus: true,
-			retry: false,
-		},
-	},
-});
+const queryClient = createQueryClient();
 
 focusManager.setEventListener((handleFocus) => {
 	let unlisten: UnlistenFn | undefined;

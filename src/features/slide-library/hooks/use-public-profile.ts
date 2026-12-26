@@ -8,6 +8,8 @@ export function usePublicProfile() {
 	return useQuery({
 		queryKey: ['public-profile'],
 		enabled: server !== null,
+		// Waits for the internet: a failed check would read as "no public name yet".
+		networkMode: 'online',
 		queryFn: () => (server ? fetchPublicProfile(server) : null),
 	});
 }

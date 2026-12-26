@@ -2,7 +2,8 @@ use mexboard_protocol::methods::drawing_changes::{
     AppliedOutline, ApplyOutline, ApplyOutlineParams, UpdateSlide, UpdateSlideParams, UpdatedSlide,
 };
 use rmcp::handler::server::wrapper::Parameters;
-use rmcp::{tool, tool_router, Json, Peer, RoleServer};
+use rmcp::service::RequestContext;
+use rmcp::{tool, tool_router, Json, RoleServer};
 
 use super::app_call::call;
 use super::server::MexboardServer;
@@ -25,10 +26,10 @@ impl MexboardServer {
     )]
     async fn apply_deck_outline(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(params): Parameters<ApplyOutlineParams>,
     ) -> Result<Json<AppliedOutline>, String> {
-        call::<ApplyOutline>(&self.slow_options(), &peer, params)
+        call::<ApplyOutline>(&self.slow_options(), &context, params)
             .await
             .map(Json)
     }
@@ -46,10 +47,10 @@ impl MexboardServer {
     )]
     async fn update_slide(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(params): Parameters<UpdateSlideParams>,
     ) -> Result<Json<UpdatedSlide>, String> {
-        call::<UpdateSlide>(&self.slow_options(), &peer, params)
+        call::<UpdateSlide>(&self.slow_options(), &context, params)
             .await
             .map(Json)
     }

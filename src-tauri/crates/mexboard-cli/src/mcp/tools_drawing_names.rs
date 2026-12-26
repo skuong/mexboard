@@ -2,7 +2,8 @@ use mexboard_protocol::methods::drawing_rename::{
     RenameDrawing, RenameDrawingParams, RenamedDrawing,
 };
 use rmcp::handler::server::wrapper::Parameters;
-use rmcp::{tool, tool_router, Json, Peer, RoleServer};
+use rmcp::service::RequestContext;
+use rmcp::{tool, tool_router, Json, RoleServer};
 
 use super::app_call::call;
 use super::server::MexboardServer;
@@ -22,10 +23,10 @@ impl MexboardServer {
     )]
     async fn rename_drawing(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(params): Parameters<RenameDrawingParams>,
     ) -> Result<Json<RenamedDrawing>, String> {
-        call::<RenameDrawing>(&self.options, &peer, params)
+        call::<RenameDrawing>(&self.options, &context, params)
             .await
             .map(Json)
     }

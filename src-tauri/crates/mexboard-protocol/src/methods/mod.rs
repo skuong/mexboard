@@ -13,6 +13,7 @@ pub mod drawing_render;
 pub mod drawing_view;
 pub mod paste_clips;
 pub mod saving;
+pub mod send_files;
 pub mod settings;
 
 use serde::de::DeserializeOwned;

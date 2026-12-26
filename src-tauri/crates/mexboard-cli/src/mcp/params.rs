@@ -1,5 +1,7 @@
 //! What each tool takes. The doc comments become the descriptions an agent reads.
 
+use std::num::NonZeroU32;
+
 use schemars::JsonSchema;
 use serde::Deserialize;
 
@@ -49,6 +51,14 @@ pub struct PinClipInput {
     pub clip: String,
     /// True pins the clip, false unpins it.
     pub pinned: bool,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct PauseSavingInput {
+    /// Start saving again on its own after this many minutes. Left out,
+    /// saving stays paused until it's resumed.
+    pub minutes: Option<NonZeroU32>,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]

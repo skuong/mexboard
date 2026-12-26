@@ -69,16 +69,8 @@ impl SharedDecksApi<'_> {
             .ok_or_else(|| "The server sent no deck id".into())
     }
 
-    pub async fn list_decks(&self) -> Result<Vec<DeckSummary>, String> {
-        #[derive(Deserialize)]
-        struct Body {
-            decks: Vec<DeckSummary>,
-        }
-        Ok(
-            Self::json::<Body>(self.request(Method::GET, "/shared-decks"))
-                .await?
-                .decks,
-        )
+    pub async fn list_decks(&self) -> Result<DeckList, String> {
+        Self::json(self.request(Method::GET, "/shared-decks")).await
     }
 
     pub async fn deck_details(&self, deck_id: &str) -> Result<DeckDetailsResponse, String> {

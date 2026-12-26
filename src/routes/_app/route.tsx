@@ -14,6 +14,8 @@ import { FileTransfersRoot } from '@/features/file-transfers/components/file-tra
 import { FirstRunOverlay } from '@/features/first-run/components/first-run-overlay';
 import { useOpenSettingsShortcut } from '@/features/preferences/hooks/use-open-settings-shortcut';
 import { useSettingsChangedByMxb } from '@/features/preferences/hooks/use-settings-changed-by-mxb';
+import { SharedDecksInBackground } from '@/features/shared-decks/components/shared-decks-in-background';
+import { useSharedDeckLinks } from '@/features/shared-decks/hooks/use-shared-deck-links';
 import { LibraryCopyDialog } from '@/features/slide-library/components/library-copy-dialog';
 import { useAutoConnectSync } from '@/features/sync/hooks/use-auto-connect-sync';
 import { SyncEncryptionDialogs } from '@/features/sync-encryption/components/sync-encryption-dialogs';
@@ -42,6 +44,7 @@ function RouteComponent() {
 	useSettingsChangedByMxb();
 	useOpenSettingsShortcut();
 	useClosePreviewWhenAway(activeTab);
+	useSharedDeckLinks(setActiveTab);
 	const isPreviewOpen = usePreviewPaneStore((state) => state.isOpen);
 	const previewLayout = usePreviewLayout();
 	const isPreviewBesideList = isPreviewOpen && previewLayout === 'beside';
@@ -79,6 +82,7 @@ function RouteComponent() {
 			<Outlet />
 			<SyncEncryptionDialogs />
 			<LibraryCopyDialog />
+			<SharedDecksInBackground />
 			<FileTransfersRoot />
 			<FirstRunOverlay />
 		</div>

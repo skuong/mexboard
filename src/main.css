@@ -22,6 +22,8 @@
 	--color-chart-2: var(--chart-2);
 	--color-chart-1: var(--chart-1);
 	--color-ring: var(--ring);
+	--color-selection-foreground: var(--selection-foreground);
+	--color-selection: var(--selection);
 	--color-input: var(--input);
 	--color-border: var(--border);
 	--color-destructive: var(--destructive);
@@ -67,6 +69,9 @@
 	--border: oklch(0.922 0 0);
 	--input: oklch(0.922 0 0);
 	--ring: oklch(0.708 0 0);
+	/* 99%, because WebKit darkens a fully opaque selection color on dark backgrounds. */
+	--selection: oklch(0.546 0.245 262.881 / 99%);
+	--selection-foreground: oklch(1 0 0);
 	--chart-1: oklch(0.87 0 0);
 	--chart-2: oklch(0.556 0 0);
 	--chart-3: oklch(0.439 0 0);
@@ -126,6 +131,9 @@
 	}
 	html {
 		@apply font-sans;
+	}
+	::selection {
+		@apply bg-selection text-selection-foreground;
 	}
 }
 

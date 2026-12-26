@@ -24,6 +24,7 @@ impl MexboardServer {
             tool_router: Self::app_tools()
                 + Self::clip_read_tools()
                 + Self::clip_change_tools()
+                + Self::saving_tools()
                 + Self::settings_tools()
                 + Self::drawing_tools()
                 + Self::drawing_name_tools()
@@ -79,10 +80,7 @@ impl ServerHandler for MexboardServer {
             return Ok(bundled.into());
         }
         match resources::drawing_name(&request.uri) {
-            Some(drawing) => {
-                self.read_drawing(&request.uri, drawing, &context.peer)
-                    .await
-            }
+            Some(drawing) => self.read_drawing(&request.uri, drawing, &context).await,
             None => Err(ErrorData::resource_not_found(
                 format!("No resource {}", request.uri),
                 None,

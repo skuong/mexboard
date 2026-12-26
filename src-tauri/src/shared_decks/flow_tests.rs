@@ -1,8 +1,8 @@
 //! Runs the whole sharing flow against a local server. Skipped unless
 //! MEXBOARD_TEST_API points at one, with sessions for owner@example.com
-//! (OWNER_TOKEN) and lina@example.com (LINA_TOKEN).
+//! (OWNER_TOKEN) and lina@example.com (LINA_TOKEN), who confirmed their emails.
 
-use super::api_types::ShareRole;
+use super::api_types::{ShareRole, SlidesShownInInvite};
 use super::deck_access::{open_deck_key, open_deck_title};
 use super::deck_key::DeckKey;
 use super::deck_transfer::{download_version, upload_version, DECK_CHUNK_SIZE};
@@ -53,9 +53,19 @@ fn a_deck_reaches_the_person_it_was_shared_with_and_no_one_else() {
         let people = owner.api.look_up_people(&emails).await.unwrap();
         let changes =
             changes_for_new_people(&deck_key, &deck_id, &people, ShareRole::Copy).unwrap();
-        owner.api.save_members(&deck_id, &changes).await.unwrap();
+        let shown = SlidesShownInInvite {
+            title: "Ocean currents".to_owned(),
+            slide_count: 12,
+            first_slide: None,
+        };
+        let outcome = owner
+            .api
+            .invite_members(&deck_id, &changes, Some(&shown))
+            .await
+            .unwrap();
+        assert!(outcome.not_emailed.is_empty());
 
-        let received = lina.api.list_decks().await.unwrap();
+        let received = lina.api.list_decks().await.unwrap().decks;
         let deck = received
             .iter()
             .find(|deck| deck.id == deck_id)

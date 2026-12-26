@@ -10,10 +10,10 @@ Mexboard is a clipboard manager for Linux, macOS and Windows that keeps everythi
 
 ## What you can and can't do
 
-- You can list, read, add, copy, pin and delete clips, read and change settings, and run health checks.
+- You can list, read, add, copy, pin and delete clips, pause and resume saving, read and change settings, and run health checks.
 - You can read drawings, make slides from an outline, change one slide, look at a picture of your work, rename a drawing, and open, present or rehearse a drawing.
 - You never see secret clips. They show up in lists, but reading one answers `SECRET_HIDDEN`.
-- You can't clear the history, paste into another app, change encryption, sign in or out, approve devices, or delete drawings or slides. Ask the person to do those in Mexboard.
+- You can't clear the history, paste clips into another app, change encryption, sign in or out, approve devices, or delete drawings or slides. Ask the person to do those in Mexboard.
 - Deleting a clip can't be undone. Check with the person before you call `delete_clip`.
 - Long text comes in pieces of up to 32 KB. Pass `nextOffset` back as `offset` to read the next piece.
 - Mexboard lists each step you take, without clip content, in Settings, so the person can see what you did.
@@ -33,8 +33,15 @@ A clip is named by its id, such as `42`, or by its place in the history, such as
 | `tabs.shown` | Tabs in the tab bar, in order, such as `clipboard,emoji,draw` |
 | `shortcuts.toggleWindow` | Shortcut that shows or hides Mexboard, such as `Meta+V` |
 | `shortcuts.pasteInOrder` | Shortcut that pastes the next older clip |
+| `clipboard.pasteSeparator` | What goes between texts pasted together: `new-line`, `blank-line`, `space` or `comma` |
+| `clipboard.skipPasswords` | Leave out copies that password managers mark. Only the person can change it |
+| `appearance.theme` | `system`, `light` or `dark` |
+| `drawings.saveAutomatically` | Save named drawings a moment after each change |
 | `sync.connectAutomatically` | Connect to sync whenever the person is signed in |
 | `files.autoDownloadSmall` | Download files under 25 MB from the person's devices on their own |
+| `files.shareDirectly` | Send files straight between the person's devices on the same network. Only the person can change it |
+| `files.downloadFolder` | Folder for received files and exports. Only the person can change it |
+| `files.fileManagerMenu` | Send to device in COSMIC Files' right-click menu, on Linux |
 
 `list_settings` gives each one's current value and allowed values.
 
@@ -60,6 +67,12 @@ A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide
 2. Call `get_clip` with the clip's id to read it, if you need to.
 3. Call `copy_clip` with the id. It's now on the clipboard, ready for the person to paste.
 
+### Keep something out of the history
+
+1. If the person is about to copy one private thing, such as a password, call `skip_next_copy`. Saving starts again after that copy.
+2. For longer, call `pause_saving` with `minutes`, or without it to pause until `resume_saving`. Tell the person when saving starts again.
+3. End a pause you didn't start only when the person asks. `get_status` shows it in `saving`.
+
 ### Change a setting
 
 1. Call `get_setting` to see the current value and the allowed values.
@@ -69,7 +82,7 @@ A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide
 ### Shortcuts or pasting don't work
 
 1. Call `run_doctor` and look at the `shortcuts.*`, `paste.permission` and `clipboard.read` checks.
-2. On Linux with Wayland, apps can't own shortcuts that work everywhere. Ask the person to add custom shortcuts in their desktop's keyboard settings that run `mexboard show` and `mexboard paste-next`.
+2. On Linux with Wayland, the desktop runs Mexboard's shortcuts. Ask the person to set them up in Mexboard, under Settings > Shortcuts. It adds them on most desktops, and shows the commands for custom shortcuts, such as `mexboard show --from-shortcut`, on the others.
 3. On COSMIC, if `clipboard.read` fails, the person sets `COSMIC_DATA_CONTROL_ENABLED=1` and logs in again.
 4. On macOS, pasting into other apps needs Accessibility permission, under System Settings > Privacy & Security > Accessibility.
 
@@ -83,6 +96,6 @@ A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide
 
 ## Without MCP
 
-Agents that only run shell commands can use `mxb` with `--json`. Every command prints one JSON object whose first field, `schema`, names its shape. Exit codes: 0 done, 1 something failed, 2 wrong usage, 3 not found, 4 the app can't be reached, 5 a yes or a terminal is needed, 6 a conflict such as a taken shortcut, a taken drawing name or a drawing that changed. The plain CLI acts for the person, so ask before you change or delete anything with it. `mxb pause --minutes 15`, `mxb resume` and `mxb skip-next` stop and start saving, for example around a password.
+Agents that only run shell commands can use `mxb` with `--json`. Every command prints one JSON object whose first field, `schema`, names its shape. Exit codes: 0 done, 1 something failed, 2 wrong usage, 3 not found, 4 the app can't be reached, 5 a yes or a terminal is needed, 6 a conflict such as a taken shortcut, a taken drawing name or a drawing that changed. The plain CLI acts for the person, so ask before you change or delete anything with it. `mxb pause --minutes 15`, `mxb resume` and `mxb skip-next` stop and start saving, for example around a password. `mxb send report.pdf` opens Mexboard's Send dialog with the file, and the person picks the devices there.
 
 Docs: https://mexboard.com/docs

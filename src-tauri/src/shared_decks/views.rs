@@ -2,7 +2,7 @@
 
 use serde::Serialize;
 
-use super::api_types::{DeckMember, DeckSummary, ShareRole};
+use super::api_types::{DeckMember, DeckSummary, NotEmailedReason, ShareRole};
 
 #[derive(Clone, Copy, Debug, Serialize, specta::Type, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -34,6 +34,27 @@ pub struct DrawingShare {
     pub version: Option<u32>,
     pub has_unshared_changes: bool,
     pub people: Vec<SharePerson>,
+}
+
+/// What came of adding people in the Share dialog.
+#[derive(Clone, Debug, Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct InviteResult {
+    pub share: DrawingShare,
+    /// People who were added, but got no email.
+    pub not_emailed: Vec<String>,
+    /// Why they got no email, or null when everyone did.
+    pub reason: Option<NotEmailedReason>,
+}
+
+/// The Shared with me list.
+#[derive(Clone, Debug, Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct ReceivedDecks {
+    pub decks: Vec<ReceivedDeck>,
+    /// False while the account still has to confirm its email address, which
+    /// it needs before decks shared with that address show here.
+    pub email_proven: bool,
 }
 
 /// A deck someone shared with this account, for the Shared with me list.

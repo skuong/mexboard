@@ -2,7 +2,8 @@ use mexboard_protocol::methods::clip::{
     ClipPage, GetClip, GetClipParams, ListClips, ListClipsParams,
 };
 use rmcp::handler::server::wrapper::Parameters;
-use rmcp::{tool, tool_router, Json, Peer, RoleServer};
+use rmcp::service::RequestContext;
+use rmcp::{tool, tool_router, Json, RoleServer};
 
 use super::app_call::call;
 use super::clip_piece::ClipPiece;
@@ -19,7 +20,7 @@ impl MexboardServer {
     )]
     async fn list_clips(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(input): Parameters<ListClipsInput>,
     ) -> Result<Json<ClipPage>, String> {
         let params = ListClipsParams {
@@ -28,7 +29,7 @@ impl MexboardServer {
             search: input.search,
             favorites_only: input.favorites_only,
         };
-        call::<ListClips>(&self.options, &peer, params)
+        call::<ListClips>(&self.options, &context, params)
             .await
             .map(Json)
     }
@@ -40,14 +41,14 @@ impl MexboardServer {
     )]
     async fn get_clip(
         &self,
-        peer: Peer<RoleServer>,
+        context: RequestContext<RoleServer>,
         Parameters(input): Parameters<GetClipInput>,
     ) -> Result<Json<ClipPiece>, String> {
         let params = GetClipParams {
             clip: clip_ref(&input.clip)?,
             reveal: false,
         };
-        let clip = call::<GetClip>(&self.options, &peer, params).await?;
+        let clip = call::<GetClip>(&self.options, &context, params).await?;
         Ok(Json(ClipPiece::from_clip(clip, input.offset.unwrap_or(0))))
     }
 }
