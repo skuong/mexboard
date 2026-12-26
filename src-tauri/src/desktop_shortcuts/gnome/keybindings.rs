@@ -14,7 +14,6 @@ const SCHEMAS: [&str; 5] = [
     "org.gnome.mutter.wayland.keybindings",
 ];
 
-/// A GNOME shortcut that uses some keys.
 pub struct GnomeShortcut {
     schema: &'static str,
     name: String,
@@ -51,7 +50,6 @@ impl GnomeShortcut {
     }
 }
 
-/// The GNOME shortcut that uses these keys, if one does.
 pub fn shortcut_using(keys: &Keys) -> Option<GnomeShortcut> {
     let source = gio::SettingsSchemaSource::default()?;
     SCHEMAS.into_iter().find_map(|schema_id| {

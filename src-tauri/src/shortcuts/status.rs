@@ -8,7 +8,6 @@ use crate::commands::is_wayland_session;
 use crate::desktop_shortcuts::{self, DesktopShortcutSetup};
 use crate::paste_sequence::PasteSequence;
 
-/// Who turns the keys into a Mexboard action.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub enum ShortcutOwner {
@@ -24,7 +23,6 @@ pub struct GlobalShortcutStatus {
     pub owner: ShortcutOwner,
     /// How the desktop's shortcut gets set up, when the desktop is the owner.
     pub desktop_setup: Option<DesktopShortcutSetup>,
-    /// The keys, when Mexboard registers them or can read them from the desktop.
     pub keys: Option<String>,
     /// The keys in the desktop's own words, when the shortcuts portal gave them.
     pub keys_description: Option<String>,

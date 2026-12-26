@@ -1,7 +1,6 @@
 use mexboard_protocol::{ErrorCode, ResponseError};
 use serde_json::json;
 
-/// Why a command failed, with what to do about it.
 #[derive(Debug, Clone)]
 pub struct CliError {
     pub code: ErrorCode,

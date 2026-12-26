@@ -13,7 +13,6 @@ use super::keys::Keys;
 use binding::Binding;
 use shortcuts_file::ShortcutsFile;
 
-/// Whether this session runs the COSMIC desktop.
 pub fn is_cosmic_session() -> bool {
     std::env::var("XDG_CURRENT_DESKTOP").is_ok_and(|desktops| {
         desktops
@@ -22,7 +21,6 @@ pub fn is_cosmic_session() -> bool {
     })
 }
 
-/// The keys of the custom shortcut that runs `mexboard <subcommand>`, if any.
 pub fn keys_for(subcommand: &str) -> Option<String> {
     let custom = config_files::read_custom().ok()?;
     let entry = custom
@@ -66,7 +64,6 @@ pub fn remove(app: &AppHandle, subcommand: &str) -> Result<(), String> {
     config_files::write_custom(app, &custom.without_mexboard(subcommand))
 }
 
-/// What the shortcut that already uses these keys is called, if one does.
 fn shortcut_using(binding: &Binding, file: &ShortcutsFile, subcommand: &str) -> Option<String> {
     let entry = file
         .entries()

@@ -1,5 +1,3 @@
-//! How big the Draw window opens.
-
 use tauri::{AppHandle, Manager, Monitor};
 
 /// Wide enough for the slide rail, Excalidraw's toolbar, the buttons beside it

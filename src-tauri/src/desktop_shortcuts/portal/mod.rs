@@ -39,7 +39,6 @@ pub fn keys_description(action: crate::shortcuts::GlobalShortcutAction) -> Optio
     SESSION.get()?.keys_description(action)
 }
 
-/// Asks for both of Mexboard's shortcuts. The desktop shows its dialog.
 pub async fn bind(app: &AppHandle) -> Result<(), String> {
     let session = SESSION
         .get()
@@ -47,7 +46,6 @@ pub async fn bind(app: &AppHandle) -> Result<(), String> {
     session.bind(app).await
 }
 
-/// Opens the desktop's own page for changing Mexboard's shortcuts.
 pub async fn configure() -> Result<(), String> {
     let session = SESSION
         .get()

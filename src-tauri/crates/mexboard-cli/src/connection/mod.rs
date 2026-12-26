@@ -1,5 +1,3 @@
-//! Talking to the running app over its control socket.
-
 mod app_binary;
 mod client;
 mod errors;
@@ -21,7 +19,6 @@ use self::errors::{is_timeout, lost_connection, no_answer_in_time, not_running_e
 use crate::args::GlobalOptions;
 use crate::error::{CliError, CliResult};
 
-/// Whether to start Mexboard when it isn't running.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WhenNotRunning {
     StartIt,
@@ -71,7 +68,6 @@ impl AppConnection {
         Ok(connection)
     }
 
-    /// Calls one method and waits for its answer.
     pub fn call<M: Method>(&mut self, params: &M::Params) -> CliResult<M::Output> {
         let started = Instant::now();
         let id = self.next_id;

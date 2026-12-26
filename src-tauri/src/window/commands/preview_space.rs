@@ -22,7 +22,6 @@ const SCREEN_MARGIN: f64 = 40.0;
 /// Always 0 on Wayland, where the window can't move itself.
 static SHIFTED_LEFT_BY: Mutex<f64> = Mutex::new(0.0);
 
-/// Where the preview pane shows.
 #[derive(Serialize, specta::Type, Clone, Copy, PartialEq, Eq, Debug)]
 #[serde(rename_all = "camelCase")]
 pub enum PreviewLayout {
@@ -32,7 +31,6 @@ pub enum PreviewLayout {
     Over,
 }
 
-/// Widens the main window for the preview pane when the screen has room.
 #[tauri::command]
 #[specta::specta]
 pub fn open_preview_space(app: AppHandle) -> Result<PreviewLayout, String> {
@@ -54,7 +52,6 @@ pub fn open_preview_space(app: AppHandle) -> Result<PreviewLayout, String> {
     Ok(PreviewLayout::Beside)
 }
 
-/// Narrows the main window back to the list's width.
 #[tauri::command]
 #[specta::specta]
 pub fn close_preview_space(app: AppHandle) -> Result<(), String> {

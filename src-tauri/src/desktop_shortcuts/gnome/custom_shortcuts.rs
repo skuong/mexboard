@@ -20,7 +20,6 @@ pub fn are_available() -> bool {
     })
 }
 
-/// Every custom shortcut, with the settings path that holds it.
 pub fn all() -> Vec<(String, CustomShortcut)> {
     let list = gio::Settings::new(MEDIA_KEYS).strv(LIST_KEY);
     list.iter()

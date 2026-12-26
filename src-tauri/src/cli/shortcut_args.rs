@@ -15,7 +15,6 @@ pub fn counts_as_shortcut_press(subcommand: &SubcommandMatches, is_first_launch:
     is_from_shortcut(subcommand) || !is_first_launch
 }
 
-/// Whether a desktop shortcut ran the command.
 fn is_from_shortcut(subcommand: &SubcommandMatches) -> bool {
     subcommand
         .matches

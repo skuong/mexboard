@@ -30,7 +30,6 @@ impl Binding {
         }
     }
 
-    /// Whether pressing one would also trigger the other.
     pub fn has_same_keys(&self, other: &Self) -> bool {
         let mut own = self.modifiers.clone();
         let mut others = other.modifiers.clone();
@@ -53,7 +52,6 @@ impl Binding {
         Some(Keys { modifiers, key }.to_accelerator())
     }
 
-    /// The binding in COSMIC's RON format.
     pub fn to_ron(&self) -> String {
         let modifiers: Vec<&str> = self.modifiers.iter().map(|m| ron_name(*m)).collect();
         let mut fields = vec![format!("modifiers: [{}]", modifiers.join(", "))];

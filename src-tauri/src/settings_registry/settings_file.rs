@@ -1,5 +1,3 @@
-//! The settings kept in the file that the window reads too.
-
 use mexboard_protocol::methods::paste_clips::ClipSeparator;
 use mexboard_protocol::{ErrorCode, ResponseError};
 use serde_json::{json, Value};

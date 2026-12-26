@@ -1,5 +1,3 @@
-//! Renaming a drawing for a client, as the Draw window's name chip does.
-
 use mexboard_protocol::methods::drawing_rename::{RenameDrawingParams, RenamedDrawing};
 use mexboard_protocol::{ErrorCode, ResponseError};
 use tauri::AppHandle;

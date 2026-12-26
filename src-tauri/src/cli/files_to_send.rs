@@ -1,5 +1,3 @@
-//! The files named by `mexboard send`, as absolute paths.
-
 use std::path::Path;
 
 use serde_json::Value;

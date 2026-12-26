@@ -57,7 +57,6 @@ impl SettingKey {
             .filter(|key| cfg!(target_os = "linux") || *key != Self::FileManagerMenu)
     }
 
-    /// The name clients use, such as `clipboard.perPage`.
     pub fn name(self) -> &'static str {
         match self {
             Self::ClipsPerPage => "clipboard.perPage",

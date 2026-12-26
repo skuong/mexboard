@@ -32,7 +32,6 @@ pub struct DrawingJobs {
     windows: WindowStates,
 }
 
-/// Hands the job to a window and waits for its answer.
 pub async fn run(app: &AppHandle, job: DrawingJob) -> Result<DrawingJobAnswer, ResponseError> {
     let jobs = app.state::<DrawingJobs>();
     let file_name = crate::window::safe_file_name(job.drawing())
