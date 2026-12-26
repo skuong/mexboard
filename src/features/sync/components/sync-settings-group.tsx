@@ -6,6 +6,7 @@ import { SettingsGroup } from '@/features/preferences/components/settings-group'
 import { SettingsRow } from '@/features/preferences/components/settings-row';
 import { useCustomerState } from '@/features/subscription/hooks/use-customer-state';
 import { describePlan } from '@/features/subscription/lib/describe-plan';
+import { forgetSyncTurnedOff, rememberSyncTurnedOff } from '@/features/sync/lib/sync-turned-off';
 import { useAutoConnectSettingStore } from '@/features/sync/stores/auto-connect-setting-store';
 import { useSyncConnectionStore } from '@/features/sync/stores/sync-connection-store';
 
@@ -30,7 +31,11 @@ export function SyncSettingsGroup() {
 	}, [refresh]);
 
 	const setSyncOn = (isOn: boolean) => {
-		if (!isOn) return void disconnect();
+		if (!isOn) {
+			rememberSyncTurnedOff();
+			return void disconnect();
+		}
+		forgetSyncTurnedOff();
 		if (session) void connect(session.session.token);
 	};
 
