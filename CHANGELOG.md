@@ -1,3 +1,24 @@
+# [1.44.0-beta.7](https://github.com/skuong/mexboard/compare/v1.44.0-beta.6...v1.44.0-beta.7) (2026-12-26)
+
+
+### Bug Fixes
+
+* **presentation:** keep the step numbers under the Presentation panel ([8558edc](https://github.com/skuong/mexboard/commit/8558edc01016016572e75a00ae822ac737371482))
+* **sharing:** keep shared slides after a key reset ([d076e8f](https://github.com/skuong/mexboard/commit/d076e8febf264e023f1836ceedb4f97c719a16fa))
+* **slide-library:** enlarge the publish window and stop cutting off the chosen cover's outline ([3dc43ed](https://github.com/skuong/mexboard/commit/3dc43ed56959cd4ea95afe20eabec75f2ca1c491))
+
+
+### Features
+
+* **devices:** remove a device in Settings, under Cloud ([5f57fbd](https://github.com/skuong/mexboard/commit/5f57fbde719c16b5a2e220edc2d7e8fbf4f5764b))
+* **devices:** sign out and say so when this computer is removed ([29108fc](https://github.com/skuong/mexboard/commit/29108fc5d56ad70b66c8a99bcbb8ba54089a6fce))
+* **presentation:** show a slide's notes and animations in one panel ([80cc7b8](https://github.com/skuong/mexboard/commit/80cc7b82697f8ac629d2908a865a3b2f803a9d47))
+
+
+### Performance Improvements
+
+* **presentation:** keep typing notes fast beside the animations ([ddcafe5](https://github.com/skuong/mexboard/commit/ddcafe5dcecd7ba31b4696ec1752be3157110472))
+
 # [1.44.0-beta.6](https://github.com/skuong/mexboard/compare/v1.44.0-beta.5...v1.44.0-beta.6) (2026-12-26)
 
 
