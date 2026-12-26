@@ -53,7 +53,7 @@ impl MexboardServer {
     }
 
     #[tool(
-        description = "Adds a clip to favorites, or removes it.",
+        description = "Pins a clip, so clearing the history keeps it, or unpins it.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,

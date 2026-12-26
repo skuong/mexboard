@@ -28,14 +28,14 @@ pub enum ClipCommand {
     Copy(OneClip),
     /// Paste one or more clips into the focused app, in the order given
     Paste(paste::PasteArgs),
-    /// Pin a clip as a favorite, so clearing the history keeps it
+    /// Pin a clip, so clearing the history keeps it
     Pin(OneClip),
-    /// Unpin a favorite
+    /// Unpin a clip
     Unpin(OneClip),
     /// Delete one clip
     #[command(visible_alias = "rm")]
     Delete(OneClip),
-    /// Delete the history. Favorites are kept unless you add --include-favorites
+    /// Delete the history. Pinned clips are kept unless you add --include-pinned
     Clear(clear::ClearArgs),
 }
 
