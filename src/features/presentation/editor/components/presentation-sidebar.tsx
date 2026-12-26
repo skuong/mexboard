@@ -6,7 +6,6 @@ import {
 } from '../../stores/presentation-editor-store';
 import { PRESENTATION_SIDEBAR_NAME } from '../lib/sidebar-name';
 import { AnimateTab } from './animate-tab';
-import { BuildBadges } from './build-badges';
 import { NotesTab } from './notes-tab';
 
 const TAB_LABELS: Record<PresentationTab, string> = {
@@ -44,7 +43,6 @@ export function PresentationSidebar() {
 					</TabsContent>
 				</div>
 			</Tabs>
-			<BuildBadges />
 		</Sidebar>
 	);
 }

@@ -17,6 +17,6 @@ export function sceneVersionKey(
 }
 
 export function viewportOf(appState: AppState): EditorViewport {
-	const { scrollX, scrollY, offsetLeft, offsetTop, width, height } = appState;
-	return { scrollX, scrollY, offsetLeft, offsetTop, width, height, zoom: appState.zoom.value };
+	const { scrollX, scrollY, width, height } = appState;
+	return { scrollX, scrollY, width, height, zoom: appState.zoom.value };
 }
