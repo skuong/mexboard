@@ -58,6 +58,7 @@ export function Stage({
 		() => (slideOnly ? show.layers.filter((layer) => layer.frameId === frameId) : show.layers),
 		[show.layers, slideOnly, frameId],
 	);
+	const colorFilter = show.theme === 'dark' ? DARK_THEME_FILTER : undefined;
 
 	return (
 		<div
@@ -73,17 +74,18 @@ export function Stage({
 					'absolute overflow-hidden',
 					framed && 'rounded-md shadow-lg ring-1 ring-border',
 				)}
-				style={{
-					background: show.background,
-					filter: show.theme === 'dark' ? DARK_THEME_FILTER : undefined,
-				}}
 			>
-				<div ref={world} className="absolute top-0 left-0 origin-top-left">
-					<StageLayers layers={layers} />
-					{animated && <InkLayer />}
-					{animated && <LaserTrail />}
-					{animated && <LaserDot />}
+				<div
+					className="absolute inset-0 overflow-hidden"
+					style={{ background: show.background, filter: colorFilter }}
+				>
+					<div ref={world} className="absolute top-0 left-0 origin-top-left">
+						<StageLayers layers={layers} />
+						{animated && <InkLayer />}
+						{animated && <LaserTrail />}
+					</div>
 				</div>
+				{animated && <LaserDot colorFilter={colorFilter} />}
 			</div>
 		</div>
 	);
