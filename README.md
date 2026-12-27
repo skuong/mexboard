@@ -43,11 +43,11 @@ You can add the command to your system keymap. You can use [PowerToys](https://l
 
 Example:
 
-- Win + Alt + V: C:\Users\sokhuong\AppData\Local\Mexboard\mexboard.exe show
+- Win + ' (apostrophe): C:\Users\sokhuong\AppData\Local\Mexboard\mexboard.exe show
 
 or 
 
-- Win + Alt + V: C:\Users\sokhuong\AppData\Local\Mexboard\mexboard.exe show --tab=clipboards
+- Win + ' (apostrophe): C:\Users\sokhuong\AppData\Local\Mexboard\mexboard.exe show --tab=clipboards
 
 Details for **PowerToys**:
 - Action: `Run Program`

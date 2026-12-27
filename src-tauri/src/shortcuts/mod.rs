@@ -53,7 +53,7 @@ impl GlobalShortcutAction {
 pub const DEFAULT_TOGGLE_ACCELERATOR: &str = "Shift+Meta+V";
 
 #[cfg(target_os = "windows")]
-pub const DEFAULT_TOGGLE_ACCELERATOR: &str = "Alt+Meta+V";
+pub const DEFAULT_TOGGLE_ACCELERATOR: &str = "Meta+'";
 
 #[cfg(not(any(target_os = "macos", target_os = "windows")))]
 pub const DEFAULT_TOGGLE_ACCELERATOR: &str = "Meta+V";

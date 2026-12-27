@@ -6,7 +6,7 @@ function getToggleWindowDefault(): HotkeyChord {
 		case 'mac':
 			return 'Shift+Meta+V';
 		case 'windows':
-			return 'Alt+Meta+V';
+			return "Meta+'";
 		default:
 			return 'Meta+V';
 	}

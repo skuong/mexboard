@@ -124,6 +124,7 @@ pub fn load_accelerator(app: &AppHandle, action: GlobalShortcutAction) -> String
 #[cfg(test)]
 mod tests {
     use super::*;
+    use tauri_plugin_global_shortcut::{Code, Modifiers};
 
     #[test]
     fn defaults_parse_as_shortcuts() {
@@ -134,6 +135,12 @@ mod tests {
                 "{accelerator} should parse"
             );
         }
+    }
+
+    #[test]
+    fn windows_key_with_apostrophe_parses() {
+        let shortcut: Shortcut = to_tauri_accelerator("Meta+'").parse().unwrap();
+        assert!(shortcut.matches(Modifiers::SUPER, Code::Quote));
     }
 
     #[test]
