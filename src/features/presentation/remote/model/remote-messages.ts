@@ -6,7 +6,7 @@ import { z } from 'zod';
  * the phone app's remote-messages.ts.
  */
 
-/** What the phone shows: where the deck is, the notes and the timer. Sent on every change. */
+/** What the phone shows: where the deck is, the notes and the timer. Sent whenever one of them changes. */
 export type PresentationStateMessage = {
 	kind: 'presentation-state';
 	/** Changes with every presentation, so the phone's commands reach only this one. */
