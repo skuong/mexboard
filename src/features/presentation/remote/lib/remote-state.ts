@@ -1,17 +1,24 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { DeckSlide } from '../../model/deck';
-import { isSamePosition, lastClickIndex, nextPosition } from '../../model/deck-position';
+import {
+	type DeckPosition,
+	isSamePosition,
+	lastClickIndex,
+	nextPosition,
+} from '../../model/deck-position';
 import { stepLabel } from '../../model/element-label';
-import { elapsedMs } from '../../model/presentation-timer';
+import { elapsedMs, isSameTimer } from '../../model/presentation-timer';
 import type { SharedPresentationState } from '../../present/lib/presentation-events';
 import type { PresentationStateMessage } from '../model/remote-messages';
+
+type ShownOnPhone = Pick<SharedPresentationState, 'position' | 'timer'>;
 
 type RemoteStateInput = {
 	sessionId: string;
 	title: string;
 	slides: readonly DeckSlide[];
 	elements: readonly ExcalidrawElement[];
-	shared: SharedPresentationState;
+	shared: ShownOnPhone;
 	slideImage: string | null;
 	now: number;
 };
@@ -27,7 +34,7 @@ export function buildRemoteState(input: RemoteStateInput): PresentationStateMess
 		slideCount: slides.length,
 		clickIndex: shared.position.clickIndex,
 		clickCount: slide ? lastClickIndex(slide) : 0,
-		nextLabel: nextLabel(slides, input.elements, shared),
+		nextLabel: nextLabel(slides, input.elements, shared.position),
 		notes: slide?.settings.notes ?? '',
 		timer: {
 			elapsedMs: elapsedMs(shared.timer, input.now),
@@ -37,17 +44,21 @@ export function buildRemoteState(input: RemoteStateInput): PresentationStateMess
 	};
 }
 
+export function looksSameOnPhone(a: ShownOnPhone, b: ShownOnPhone): boolean {
+	return isSamePosition(a.position, b.position) && isSameTimer(a.timer, b.timer);
+}
+
 /** The next click's first step, such as "Laptop rises", or the next slide's name. */
 function nextLabel(
 	slides: readonly DeckSlide[],
 	elements: readonly ExcalidrawElement[],
-	shared: SharedPresentationState,
+	position: DeckPosition,
 ): string | null {
-	const next = nextPosition(slides, shared.position);
-	if (isSamePosition(next, shared.position)) return null;
+	const next = nextPosition(slides, position);
+	if (isSamePosition(next, position)) return null;
 	const slide = slides[next.slideIndex];
 	if (!slide) return null;
-	if (next.slideIndex !== shared.position.slideIndex) return slide.name;
+	if (next.slideIndex !== position.slideIndex) return slide.name;
 
 	const firstStep = slide.clicks[next.clickIndex]?.steps[0];
 	if (!firstStep) return `Click ${next.clickIndex}`;

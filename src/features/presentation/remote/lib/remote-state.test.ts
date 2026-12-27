@@ -19,12 +19,7 @@ const stateAt = (slideIndex: number, clickIndex: number) =>
 		elements,
 		shared: {
 			position: { slideIndex, clickIndex },
-			blackout: false,
-			laserOn: false,
 			timer: { startedAt: 1_000, pausedAt: null },
-			ink: [],
-			zoom: null,
-			ended: false,
 		},
 		slideImage: null,
 		now: 61_000,

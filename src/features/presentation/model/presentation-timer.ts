@@ -12,6 +12,10 @@ export function elapsedMs(timer: PresentationTimer, now: number): number {
 	return Math.max(0, (timer.pausedAt ?? now) - timer.startedAt);
 }
 
+export function isSameTimer(a: PresentationTimer, b: PresentationTimer): boolean {
+	return a.startedAt === b.startedAt && a.pausedAt === b.pausedAt;
+}
+
 export function togglePause(timer: PresentationTimer, now: number): PresentationTimer {
 	return timer.pausedAt === null
 		? { ...timer, pausedAt: now }
