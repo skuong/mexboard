@@ -21,9 +21,9 @@ export function handlePhoneMessage(
 	if (!message.point) return presentationActions.setLaserOn(false);
 	const slide = show?.slides[shared.position.slideIndex];
 	if (!slide) return;
-	// The point goes first, so a dot that appears starts there instead of gliding from its last spot.
-	presentationActions.pointLaser(pointOnSlide(slide, message.point), true);
-	if (!shared.laserOn) presentationActions.setLaserOn(true);
+	const isAlreadyPointing = shared.laserOn;
+	presentationActions.pointLaser(pointOnSlide(slide, message.point), isAlreadyPointing);
+	if (!isAlreadyPointing) presentationActions.setLaserOn(true);
 }
 
 /** A point given from 0 to 1 across and down the slide, in scene coordinates. */

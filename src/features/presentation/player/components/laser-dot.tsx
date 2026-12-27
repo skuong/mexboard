@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
-import { usePresentationSessionStore } from '../../stores/presentation-session-store';
+import {
+	type LaserPoint,
+	usePresentationSessionStore,
+} from '../../stores/presentation-session-store';
 
 const FADE_AFTER_MS = 1500;
 /**
@@ -7,37 +10,37 @@ const FADE_AFTER_MS = 1500;
  * time between two of its points, so it moves steadily instead of jumping.
  */
 const GLIDE_MS = 80;
-const DOT_SIZE_PX = 18;
 
-export function LaserDot() {
+/** Drawn beside the slide instead of in it, so moving the dot doesn't draw the slide again. */
+export function LaserDot({ colorFilter }: { colorFilter?: string }) {
 	const laser = usePresentationSessionStore((state) => state.laser);
 	const laserOn = usePresentationSessionStore((state) => state.shared.laserOn);
-	const [stale, setStale] = useState(false);
+	const [fadedPoint, setFadedPoint] = useState<LaserPoint | null>(null);
 
 	useEffect(() => {
-		setStale(false);
-		if (!laser) return;
-		const timer = window.setTimeout(() => setStale(true), FADE_AFTER_MS);
+		const timer = window.setTimeout(() => setFadedPoint(laser), FADE_AFTER_MS);
 		return () => window.clearTimeout(timer);
 	}, [laser]);
 
-	if (!laserOn || !laser) return null;
-	const size = `calc(${DOT_SIZE_PX}px / var(--stage-scale, 1))`;
+	if (!laser) return null;
+	const faded = laser === fadedPoint;
+	const x = `calc((${laser.x}px - var(--stage-left)) * var(--stage-scale))`;
+	const y = `calc((${laser.y}px - var(--stage-top)) * var(--stage-scale))`;
 	return (
 		<div
-			className="pointer-events-none absolute rounded-full bg-red-500"
+			data-testid="laser-dot"
+			className="pointer-events-none absolute top-0 left-0 size-4.5 rounded-full bg-red-500 shadow-[0_0_16px_4px] shadow-red-500/60 will-change-transform"
 			style={{
-				transition: laser.glides
-					? `opacity 300ms, left ${GLIDE_MS}ms linear, top ${GLIDE_MS}ms linear`
-					: 'opacity 300ms',
-				left: laser.x,
-				top: laser.y,
-				width: size,
-				height: size,
-				opacity: stale ? 0 : 1,
-				transform: 'translate(-50%, -50%)',
-				boxShadow: `0 0 calc(16px / var(--stage-scale, 1)) calc(4px / var(--stage-scale, 1)) rgb(239 68 68 / 0.6)`,
+				transition: transitionOf(laser, faded),
+				transform: `translate(${x}, ${y}) translate(-50%, -50%)`,
+				filter: colorFilter,
+				opacity: laserOn && !faded ? 1 : 0,
 			}}
 		/>
 	);
+}
+
+function transitionOf(laser: LaserPoint, faded: boolean) {
+	if (faded) return 'opacity 300ms';
+	return laser.glides ? `transform ${GLIDE_MS}ms linear` : undefined;
 }

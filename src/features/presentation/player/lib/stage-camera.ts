@@ -43,7 +43,9 @@ export function createStageCamera(getNodes: () => StageNodes | null): StageCamer
 			height: `${fitted.height}px`,
 		});
 		nodes.world.style.transform = `scale(${scale}) translate(${-rect.x}px, ${-rect.y}px)`;
-		nodes.world.style.setProperty('--stage-scale', String(scale));
+		nodes.screen.style.setProperty('--stage-scale', String(scale));
+		nodes.screen.style.setProperty('--stage-left', `${rect.x}px`);
+		nodes.screen.style.setProperty('--stage-top', `${rect.y}px`);
 		sceneRect = rect;
 		screenRect = fitted;
 	};
