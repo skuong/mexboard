@@ -9,7 +9,7 @@ import {
 export function useClipboards(limit: number, { searchQuery, isPinnedOnly }: ClipboardListFilter) {
 	return useInfiniteQuery<
 		ClipboardsResponse,
-		string,
+		Error,
 		InfiniteData<ClipboardsResponse, number>,
 		readonly unknown[],
 		number
@@ -17,6 +17,9 @@ export function useClipboards(limit: number, { searchQuery, isPinnedOnly }: Clip
 		queryKey: [QUERY_KEY.CLIPBOARDS, limit, { searchQuery, isPinnedOnly }],
 		initialPageParam: 0,
 		refetchOnWindowFocus: false,
+		// The error message uses this query too: retrying as it appears would replace it with
+		// placeholders, then show it again, without end.
+		retryOnMount: false,
 		placeholderData: keepPreviousData,
 		getNextPageParam: (lastPage, allPages) => {
 			return allPages.length * limit < lastPage.total ? allPages.length : undefined;
