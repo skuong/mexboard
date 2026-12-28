@@ -4,6 +4,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::deck_outline::{SlideLayout, SlideTransition};
+use super::outline_icons::OutlineCard;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -43,6 +44,11 @@ pub struct SlideView {
     pub subtitle: Option<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub bullets: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cards: Vec<OutlineCard>,
+    /// Every icon an outline put on the slide, such as `lucide:rocket`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub icons: Vec<String>,
     /// The Mermaid source of the outline's diagram.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub diagram: Option<String>,
