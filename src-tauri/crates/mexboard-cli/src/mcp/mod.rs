@@ -16,6 +16,8 @@ mod tools_clip_changes;
 mod tools_clip_reads;
 mod tools_drawing_names;
 mod tools_drawings;
+mod tools_icons;
+mod tools_library;
 mod tools_saving;
 mod tools_settings;
 mod tools_slides;

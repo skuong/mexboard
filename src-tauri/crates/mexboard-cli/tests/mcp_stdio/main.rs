@@ -54,3 +54,23 @@ fn pauses_saving_for_some_minutes_or_until_resumed() {
         SavingChange::SkipNextCopy
     ));
 }
+
+fn method_called_by(tool: &str, arguments: Value) -> String {
+    let app = FakeApp::start(tool);
+    Agent::with_handshake(&app.socket).call_tool(tool, arguments);
+    app.requests.iter().nth(1).unwrap().method
+}
+
+#[test]
+fn asks_the_app_for_icons_and_libraries() {
+    let calls = [
+        ("find_icons", json!({ "queries": ["speed"] }), "icon.find"),
+        ("find_libraries", json!({ "query": "aws" }), "library.find"),
+        ("add_library", json!({ "library": "Arrows" }), "library.add"),
+        ("list_library_items", json!({}), "library.list"),
+        ("render_library_items", json!({}), "library.render"),
+    ];
+    for (tool, arguments, method) in calls {
+        assert_eq!(method_called_by(tool, arguments), method);
+    }
+}

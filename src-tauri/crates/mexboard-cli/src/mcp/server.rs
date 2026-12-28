@@ -28,7 +28,9 @@ impl MexboardServer {
                 + Self::settings_tools()
                 + Self::drawing_tools()
                 + Self::drawing_name_tools()
-                + Self::slide_tools(),
+                + Self::slide_tools()
+                + Self::icon_tools()
+                + Self::library_tools(),
         }
     }
 }
