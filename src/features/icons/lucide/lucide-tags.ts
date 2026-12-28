@@ -10,20 +10,21 @@ export type LucideTagIndex = ReadonlyMap<string, { id: string; tags: readonly st
 const NO_TAGS: readonly string[] = [];
 
 /** "arrow-down-0-1" and "ArrowDown01" both become "arrowdown01". */
-const toLookupKey = (name: string) => name.split('-').join('').toLowerCase();
+export const toLookupKey = (name: string) => name.split('-').join('').toLowerCase();
 
 export function buildLucideTagIndex(tagsFile: LucideTagsFile): LucideTagIndex {
 	return new Map(Object.entries(tagsFile).map(([id, tags]) => [toLookupKey(id), { id, tags }]));
 }
 
-/**
- * The tags ship as their own chunk, loaded the first time the Lucide pane
- * shows, so the rest of the app doesn't pay for them.
- */
+/** The tags ship as their own chunk, so only what searches icons pays for them. */
+export async function loadLucideTagIndex(): Promise<LucideTagIndex> {
+	return buildLucideTagIndex((await import('lucide-static/tags.json')).default);
+}
+
 export function useLucideTags() {
 	return useQuery({
 		queryKey: ['lucide-tags'],
-		queryFn: async () => buildLucideTagIndex((await import('lucide-static/tags.json')).default),
+		queryFn: loadLucideTagIndex,
 		staleTime: Number.POSITIVE_INFINITY,
 		gcTime: 60_000,
 	});

@@ -58,6 +58,11 @@ export const useIconPreferencesStore = create<IconPreferencesState>()((set, get)
 	};
 });
 
+/** Whether the person chose to see logos with restricted licenses, as saved now. */
+export async function areRestrictedLogosShown(): Promise<boolean> {
+	return parsePreferences(await readIconSetting(PREFERENCES_SETTING_KEY)).showRestrictedLogos;
+}
+
 /** Saved settings come from disk, so check each field instead of trusting the shape. */
 function parsePreferences(saved: unknown): IconPreferences {
 	if (typeof saved !== 'object' || saved === null) return DEFAULT_PREFERENCES;
