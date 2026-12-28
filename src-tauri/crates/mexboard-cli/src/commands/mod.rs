@@ -4,10 +4,13 @@ pub mod agent;
 pub mod clip;
 mod doctor;
 pub mod drawing;
+pub mod icon;
+pub mod library;
 mod logs;
 pub mod mcp_install;
 #[cfg(any(windows, test))]
 mod path_list;
+mod png_output;
 pub mod saving;
 pub mod send;
 pub mod settings;
@@ -61,6 +64,8 @@ pub fn run(command: Command, options: &GlobalOptions, output: &Output) -> CliRes
         Command::Settings(command) => settings::run(command, &context),
         Command::Drawing(command) => drawing::run(command, &context),
         Command::Slides(command) => slides::run(command, &context),
+        Command::Icon(command) => icon::run(command, &context),
+        Command::Library(command) => library::run(command, &context),
         Command::Present(args) => drawing::present(&args, &context),
         Command::Doctor => return doctor::run(&context),
         Command::Logs(args) => logs::run(&args, &context),

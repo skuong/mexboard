@@ -1,14 +1,12 @@
-use std::io::{IsTerminal, Write};
 use std::path::PathBuf;
 
-use base64::Engine;
 use clap::Args;
 use mexboard_protocol::methods::drawing_render::{RenderDrawing, RenderDrawingParams};
-use mexboard_protocol::ErrorCode;
 
 use super::DRAWING_TIMEOUT_SECONDS;
+use crate::commands::png_output::PngOutput;
 use crate::commands::Context;
-use crate::error::{CliError, CliResult};
+use crate::error::CliResult;
 
 #[derive(Debug, Args)]
 #[command(
@@ -30,14 +28,7 @@ pub struct RenderArgs {
 }
 
 pub fn run(args: &RenderArgs, context: &Context) -> CliResult<()> {
-    let to_stdout = args.output.as_os_str() == "-";
-    if to_stdout && std::io::stdout().is_terminal() {
-        return Err(CliError::new(
-            ErrorCode::InvalidRequest,
-            "A PNG can't be shown in a terminal.",
-        )
-        .with_hint("Pipe it somewhere, such as `| wl-copy`, or save it with -o slide.png."));
-    }
+    let output = PngOutput::to(&args.output)?;
     let params = RenderDrawingParams {
         drawing: args.drawing.clone(),
         slide: args.slide.clone(),
@@ -46,24 +37,14 @@ pub fn run(args: &RenderArgs, context: &Context) -> CliResult<()> {
     let image = context
         .connect_with_timeout(DRAWING_TIMEOUT_SECONDS)?
         .call::<RenderDrawing>(&params)?;
-    let png = base64::engine::general_purpose::STANDARD
-        .decode(&image.png_base64)
-        .map_err(|error| CliError::internal(format!("The app sent a broken picture: {error}")))?;
-    if to_stdout {
-        std::io::stdout()
-            .write_all(&png)
-            .map_err(|error| CliError::internal(error.to_string()))?;
-    } else {
-        std::fs::write(&args.output, &png).map_err(|error| {
-            CliError::internal(format!("Couldn't save {}: {error}", args.output.display()))
-        })?;
-        let saved = format!(
+    output.write(&image.png_base64)?;
+    if !output.is_stdout() {
+        context.output.note(&format!(
             "Saved {} ({} x {}).",
             args.output.display(),
             image.width,
             image.height
-        );
-        context.output.note(&saved);
+        ));
     }
     Ok(())
 }

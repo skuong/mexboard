@@ -1,6 +1,7 @@
 use clap::Args;
 use mexboard_protocol::methods::drawing::{GetDrawing, GetDrawingParams};
 use mexboard_protocol::methods::drawing_view::{DrawingView, SlideView};
+use mexboard_protocol::methods::outline_icons::OutlineCard;
 
 use super::DRAWING_TIMEOUT_SECONDS;
 use crate::commands::Context;
@@ -70,11 +71,14 @@ fn print_text(slide: &SlideView, context: &Context) {
         .diagram
         .as_ref()
         .map(|_| "[Mermaid diagram]".to_string());
+    let icons = (!slide.icons.is_empty()).then(|| format!("[Icons: {}]", slide.icons.join(", ")));
     let lines: Vec<String> = title
         .chain(&slide.subtitle)
         .cloned()
         .chain(slide.bullets.iter().map(|bullet| format!("• {bullet}")))
+        .chain(slide.cards.iter().map(card_line))
         .chain(diagram)
+        .chain(icons)
         .chain(slide.other_text.iter().cloned())
         .collect();
     if lines.is_empty() {
@@ -87,5 +91,12 @@ fn print_text(slide: &SlideView, context: &Context) {
         context
             .output
             .note(&format!("   {}", line.replace('\n', " ")));
+    }
+}
+
+fn card_line(card: &OutlineCard) -> String {
+    match &card.text {
+        Some(text) => format!("• {}: {text}", card.title),
+        None => format!("• {}", card.title),
     }
 }
