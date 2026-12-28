@@ -14,6 +14,7 @@ import { DrawingKeyMap } from '@/features/drawing-shortcuts/drawing/drawing-key-
 import { KeysButton } from '@/features/drawing-shortcuts/drawing/keys-button';
 import { ToolbarKeys } from '@/features/drawing-shortcuts/drawing/toolbar-keys';
 import { useDrawingShortcuts } from '@/features/drawing-shortcuts/drawing/use-drawing-shortcuts';
+import { setUpTextHooks } from '@/features/installed-fonts/lib/set-up-text-hooks';
 import { useStoredSetting } from '@/features/preferences/hooks/use-stored-setting';
 import { PresentationSidebar } from '@/features/presentation/editor/components/presentation-sidebar';
 import { PresentationTopRight } from '@/features/presentation/editor/components/presentation-top-right';
@@ -44,6 +45,7 @@ import { SaveBeforeLeavingDialog } from './save-before-leaving-dialog';
 import { StartCardLayer } from './start-card-layer';
 
 keepImageColorsOnCanvas();
+setUpTextHooks();
 
 // Defined once so Excalidraw doesn't redraw its toolbar on every render.
 const renderPresentationTopRight = () => <PresentationTopRight />;
