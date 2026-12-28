@@ -1,7 +1,13 @@
 import { emit } from '@tauri-apps/api/event';
 import { mockIPC, mockWindows } from '@tauri-apps/api/mocks';
+import type { InstalledFont } from '@/bindings';
 
 type IpcArgs = Record<string, unknown>;
+
+const INSTALLED_FONTS: InstalledFont[] = [
+	{ family: 'Arimo', drawsKhmer: false, drawsLatin: true },
+	{ family: 'Kantumruy Pro', drawsKhmer: true, drawsLatin: true },
+];
 
 /** What the Tauri OS plugin reads when code asks which platform it runs on. */
 export function pretendToRunOnLinux() {
@@ -36,6 +42,8 @@ export function installFakeTauri(savedSettings: IpcArgs = {}) {
 				case 'plugin:store|set':
 					settings.set(String(args.key), args.value);
 					return null;
+				case 'list_installed_fonts':
+					return INSTALLED_FONTS;
 				case 'drawing_exists':
 					return savedDrawings.has(String(args.fileName));
 				case 'read_drawing':

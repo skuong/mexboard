@@ -1,8 +1,10 @@
 import { CaptureUpdateAction, restore } from '@excalidraw/excalidraw';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
+import { addSavedFonts } from '@/features/installed-fonts/lib/saved-fonts';
 
-export function applySceneDocument(api: ExcalidrawImperativeAPI, document: string) {
+export async function applySceneDocument(api: ExcalidrawImperativeAPI, document: string) {
 	const data = restore(JSON.parse(document), null, null);
+	await addSavedFonts(data.elements);
 	api.resetScene();
 	api.addFiles(Object.values(data.files));
 	api.updateScene({

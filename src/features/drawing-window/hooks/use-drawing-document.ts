@@ -25,7 +25,7 @@ export function useDrawingDocument(api: ExcalidrawImperativeAPI | null) {
 			useSharedDeckViewStore.getState().setOpenedDeck(null);
 			try {
 				if (fileName) {
-					applySceneDocument(api, await runCommand(commands.readDrawing(fileName)));
+					await applySceneDocument(api, await runCommand(commands.readDrawing(fileName)));
 				} else {
 					api.resetScene();
 				}

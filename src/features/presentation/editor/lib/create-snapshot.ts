@@ -1,6 +1,7 @@
 import { getNonDeletedElements } from '@excalidraw/excalidraw';
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { BinaryFiles, ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
+import { withFontNames } from '@/features/installed-fonts/lib/saved-fonts';
 import type { PresentationSnapshot } from '../../present/lib/presentation-events';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { drawingTitle } from './drawing-title';
@@ -13,7 +14,7 @@ export function createSnapshot(
 	const appState = api.getAppState();
 	return {
 		title: drawingTitle(usePresentationEditorStore.getState().drawingFileName),
-		elements,
+		elements: withFontNames(elements),
 		files: imagesUsedBy(elements, api.getFiles()),
 		theme: appState.theme,
 		viewBackgroundColor: appState.viewBackgroundColor,
