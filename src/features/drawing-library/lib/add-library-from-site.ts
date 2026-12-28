@@ -25,7 +25,7 @@ export async function addLibraryFromSite(
 	}
 }
 
-async function downloadLibraryFile(fileUrl: string): Promise<Blob> {
+export async function downloadLibraryFile(fileUrl: string): Promise<Blob> {
 	const response = await tauriFetch(fileUrl);
 	if (!response.ok) throw new Error(`Could not download the library (${response.status}).`);
 	return response.blob();
