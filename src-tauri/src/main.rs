@@ -18,6 +18,7 @@ mod file_transfers;
 #[cfg(all(target_os = "linux", target_env = "gnu"))]
 mod freed_memory;
 mod icons;
+mod installed_fonts;
 mod keyring;
 mod klipy;
 mod link_preview;
@@ -71,6 +72,10 @@ fn main() {
         .register_asynchronous_uri_scheme_protocol("image", |context, request, responder| {
             image_protocol_handler(context, request, responder);
         })
+        .register_asynchronous_uri_scheme_protocol(
+            "installed-font",
+            installed_fonts::font_file_protocol_handler,
+        )
         .plugin(tauri_plugin_cli::init())
         .plugin(logging::plugin())
         .plugin(tauri_plugin_store::Builder::default().build())
@@ -95,6 +100,7 @@ fn main() {
         .manage(clipboard::monitoring::MonitorState::default())
         .manage(agent_access::activity::AgentActivity::default())
         .manage(drawing_jobs::DrawingJobs::default())
+        .manage(installed_fonts::InstalledFonts::default())
         .manage(shortcuts::RegisteredShortcuts::default())
         .manage(paste_sequence::PasteSequence::default())
         .manage(WebSocketState::default())
