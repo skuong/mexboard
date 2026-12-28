@@ -5,17 +5,17 @@ import { pretendToRunOnLinux } from './fake-tauri';
 export type FakeClip = { id: number; content: string; is_favorite: boolean };
 
 type PasteTogetherArgs = { ids: number[]; separator: ClipSeparator };
-type PageArgs = { query: string; pinnedOnly: boolean; limit: number; offset: number };
+export type PageArgs = { query: string; pinnedOnly: boolean; limit: number; offset: number };
 
 /**
  * Stands in for the Rust side of the clipboard list. `clips` are the saved
- * ones, newest first, and tests read the rest to see what was pasted. The
- * whole history is answered once `waitForHistory` resolves, and can't be read
- * when it rejects with a message, as a Rust command does.
+ * ones, newest first, and tests read the rest to see what was pasted. A page
+ * of clips is answered once `beforeRead` resolves, and can't be read when it
+ * rejects with a message, as a Rust command does.
  */
 export function installFakeClipboardHistory(
 	clips: FakeClip[],
-	waitForHistory = () => Promise.resolve(),
+	beforeRead: (request: PageArgs) => Promise<void> = () => Promise.resolve(),
 ) {
 	const pastedIds: number[] = [];
 	const pastedTogether: PasteTogetherArgs[] = [];
@@ -27,10 +27,14 @@ export function installFakeClipboardHistory(
 		...pinned().filter((clip) => clip.id !== newestId),
 		...clips.filter((clip) => clip.id !== newestId && !clip.is_favorite),
 	];
-	const page = (listed: FakeClip[], { limit, offset }: PageArgs) => ({
-		items: listed.slice(offset, offset + limit).map((clip) => ({ ...clip })),
-		total: listed.length,
-	});
+	const readPage = async (listed: FakeClip[], request: PageArgs) => {
+		await beforeRead(request);
+		const { limit, offset } = request;
+		return {
+			items: listed.slice(offset, offset + limit).map((clip) => ({ ...clip })),
+			total: listed.length,
+		};
+	};
 
 	mockWindows('main');
 	pretendToRunOnLinux();
@@ -39,12 +43,12 @@ export function installFakeClipboardHistory(
 			const args = payload as PageArgs & PasteTogetherArgs & { id: number };
 			switch (command) {
 				case 'get_all_clipboard_items':
-					return waitForHistory().then(() => page(pinnedFirst(), args));
+					return readPage(pinnedFirst(), args);
 				case 'get_pinned_clipboard_items':
-					return page(pinned(), args);
+					return readPage(pinned(), args);
 				case 'search_clipboard_items': {
 					const searched = args.pinnedOnly ? pinned() : clips;
-					return page(
+					return readPage(
 						searched.filter((clip) => clip.content.includes(args.query)),
 						args,
 					);
