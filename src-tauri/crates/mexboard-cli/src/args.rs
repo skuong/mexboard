@@ -4,6 +4,8 @@ use clap_complete::Shell;
 use crate::commands::agent::AgentCommand;
 use crate::commands::clip::ClipCommand;
 use crate::commands::drawing::{DrawingCommand, PresentArgs};
+use crate::commands::icon::IconCommand;
+use crate::commands::library::LibraryCommand;
 use crate::commands::mcp_install::InstallArgs;
 use crate::commands::saving::PauseArgs;
 use crate::commands::send::SendArgs;
@@ -79,6 +81,12 @@ pub enum Command {
     /// Make slides from an outline, and change one slide
     #[command(subcommand)]
     Slides(SlidesCommand),
+    /// Find Lucide icons and theSVG logos to use on slides
+    #[command(subcommand)]
+    Icon(IconCommand),
+    /// Find, add and list Excalidraw libraries, to use their items on slides
+    #[command(subcommand)]
+    Library(LibraryCommand),
     /// Present a drawing full screen, or rehearse it: `mxb present Roadmap --slide 2`
     Present(PresentArgs),
     /// Run every check and say how to fix what fails
