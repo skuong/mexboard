@@ -1,3 +1,4 @@
+import { addSavedFonts } from '@/features/installed-fonts/lib/saved-fonts';
 import { buildDeck, type DeckSlide } from '../../model/deck';
 import { type DeckPosition, slideStartPosition } from '../../model/deck-position';
 import { type MorphPlans, morphingElementIds, planMorphs } from '../../model/morph-pairs';
@@ -19,6 +20,7 @@ export type PreparedShow = {
 export async function prepareShow(snapshot: PresentationSnapshot): Promise<PreparedShow> {
 	const allSlides = buildDeck(snapshot.elements);
 	const slides = allSlides.filter((slide) => !slide.settings.hidden);
+	await addSavedFonts(snapshot.elements);
 	await loadSceneFonts(snapshot.elements);
 	const morphs = planMorphs(snapshot.elements, slides);
 	const plans = planLayers(snapshot.elements, slides, morphingElementIds(morphs));

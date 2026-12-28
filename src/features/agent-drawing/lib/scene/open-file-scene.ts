@@ -3,6 +3,7 @@ import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { BinaryFiles } from '@excalidraw/excalidraw/types';
 import { commands } from '@/bindings';
 import { createThumbnail } from '@/features/drawing-files/lib/create-thumbnail';
+import { addSavedFonts, withFontNames } from '@/features/installed-fonts/lib/saved-fonts';
 import { DrawingJobFailure, drawingNotFound } from '../job-failure';
 import type { DrawingScene } from './drawing-scene';
 
@@ -19,6 +20,7 @@ export async function openFileScene(
 	if (!exists.data && !createIfMissing) throw drawingNotFound(fileName);
 
 	const content = exists.data ? await readScene(fileName) : restore(null, null, null);
+	await addSavedFonts(content.elements);
 	const scene: DrawingScene = {
 		fileName,
 		exists: exists.data,
@@ -52,7 +54,7 @@ async function saveScene(
 	appState: DrawingScene['appState'],
 	files: BinaryFiles,
 ) {
-	const content = serializeAsJSON(elements, appState, files, 'local');
+	const content = serializeAsJSON(withFontNames(elements), appState, files, 'local');
 	const thumbnail = await createThumbnail(elements, appState, files);
 	const result = await commands.saveDrawing(fileName, content, thumbnail);
 	if (result.status === 'error') throw new DrawingJobFailure('internal', result.error);

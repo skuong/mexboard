@@ -14,6 +14,7 @@ import { DrawingKeyMap } from '@/features/drawing-shortcuts/drawing/drawing-key-
 import { KeysButton } from '@/features/drawing-shortcuts/drawing/keys-button';
 import { ToolbarKeys } from '@/features/drawing-shortcuts/drawing/toolbar-keys';
 import { useDrawingShortcuts } from '@/features/drawing-shortcuts/drawing/use-drawing-shortcuts';
+import { MissingFontsChip } from '@/features/installed-fonts/components/missing-fonts-chip';
 import { setUpTextHooks } from '@/features/installed-fonts/lib/set-up-text-hooks';
 import { useStoredSetting } from '@/features/preferences/hooks/use-stored-setting';
 import { PresentationSidebar } from '@/features/presentation/editor/components/presentation-sidebar';
@@ -113,6 +114,7 @@ export function DrawingWindow() {
 						<Footer>
 							<DrawingStatusChip />
 							<KeysButton />
+							<MissingFontsChip />
 						</Footer>
 						<PresentationSidebar />
 					</Excalidraw>

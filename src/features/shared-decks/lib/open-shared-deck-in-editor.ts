@@ -11,7 +11,7 @@ export async function openSharedDeckInEditor(
 ) {
 	if (!server) throw new Error('Sign in to open drawings shared with you.');
 	const { content, ...info } = await runCommand(commands.openReceivedDeck(server, deckId));
-	applySceneDocument(api, content);
+	await applySceneDocument(api, content);
 	api.history.clear();
 	useSharedDeckViewStore.getState().setOpenedDeck(info);
 }
