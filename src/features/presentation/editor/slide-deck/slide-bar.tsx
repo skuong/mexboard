@@ -6,6 +6,7 @@ import {
 	usePresentationEditorStore,
 } from '../../stores/presentation-editor-store';
 import { useCurrentSlide } from '../hooks/use-current-slide';
+import { passWheelToCanvas } from '../lib/pass-wheel-to-canvas';
 import { startPreview } from '../preview/preview-control';
 import { useSlidePreviewStore } from '../preview/slide-preview-store';
 import { openPresentationPanel } from './open-presentation-panel';
@@ -30,6 +31,7 @@ export function SlideBar() {
 		<div
 			className="pointer-events-auto absolute z-[4] flex -translate-x-1/2 items-center gap-0.5 whitespace-nowrap rounded-xl border bg-popover p-1 text-popover-foreground shadow-md"
 			style={position}
+			onWheel={passWheelToCanvas}
 		>
 			<TransitionPicker slide={slide} />
 			<Separator />
