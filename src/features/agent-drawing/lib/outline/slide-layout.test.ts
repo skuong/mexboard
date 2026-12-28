@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { planSlide, slideLayout, type WrapText } from './slide-layout';
+import type { WrapText } from './layout/placed-parts';
+import { planSlide, slideLayout } from './slide-layout';
 
 const frame = { x: 0, y: 0, width: 1600, height: 900 };
 // Ten characters fit on a line, whatever the size, so tests don't need a canvas.
