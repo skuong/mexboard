@@ -25,6 +25,7 @@ use crate::drawing_jobs::commands::*;
 use crate::file_manager_menus::commands::*;
 use crate::file_transfers::commands::*;
 use crate::icons::thesvg::*;
+use crate::installed_fonts::*;
 use crate::klipy::*;
 use crate::link_preview::*;
 use crate::mxb_link::commands::*;
@@ -79,6 +80,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             leave_app,
             refresh_hidden_window,
             get_system_theme,
+            list_installed_fonts,
             get_thesvg_icons,
             get_thesvg_icon_svg,
             download_media,

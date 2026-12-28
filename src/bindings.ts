@@ -92,6 +92,8 @@ export const commands = {
 	 *  the desktop has no preference, so the app falls back to that instead.
 	 */
 	getSystemTheme: () => __TAURI_INVOKE<string | null>("get_system_theme"),
+	/**  Every font family installed now, from A to Z. */
+	listInstalledFonts: () => typedError<InstalledFont[], string>(__TAURI_INVOKE("list_installed_fonts")),
 	/**
 	 *  Returns theSVG's catalog of brand icons. Uses the cached copy when it is
 	 *  less than a day old, and falls back to an older cached copy when the
@@ -742,6 +744,12 @@ export type IncomingTransfer = {
 	sentAt: number | null,
 	/**  When the server deletes the files. */
 	expiresAt: number | null,
+};
+
+export type InstalledFont = {
+	family: string,
+	drawsKhmer: boolean,
+	drawsLatin: boolean,
 };
 
 export type InviteResult = {
