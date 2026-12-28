@@ -12,6 +12,9 @@ import {
 import { readOutlinePart, withOutlinePart } from './outline-part';
 import { slideLayout } from './slide-layout';
 
+/** A slide as an outline describes it, with the fingerprint that tells whether it changed. */
+export type SlideOutline = { slide: OutlineSlide_Serialize; fingerprint: string };
+
 export function findOutlineFrame(
 	elements: readonly ExcalidrawElement[],
 	slideKey: string,
@@ -24,27 +27,9 @@ export function findOutlineFrame(
 	return (frame as ExcalidrawFrameLikeElement | undefined) ?? null;
 }
 
-/** Changes when anything in the outline slide does, so an unchanged slide is left alone. */
-export function outlineFingerprint(slide: OutlineSlide_Serialize): string {
-	const { key, layout, title, subtitle, bullets, diagram, notes, transition, hidden, build } =
-		slide;
-	return JSON.stringify([
-		key,
-		layout,
-		title,
-		subtitle,
-		bullets,
-		diagram,
-		notes,
-		transition,
-		hidden,
-		build,
-	]);
-}
-
 function frameFields(
 	frame: { customData?: Record<string, unknown> },
-	slide: OutlineSlide_Serialize,
+	{ slide, fingerprint }: SlideOutline,
 	order: number | null,
 ) {
 	const settings: Partial<SlideSettings> = {};
@@ -59,29 +44,22 @@ function frameFields(
 			role: 'slide',
 			layout: slideLayout(slide),
 			diagram: slide.diagram ?? undefined,
-			fingerprint: outlineFingerprint(slide),
+			fingerprint,
 		},
 	);
 	return { name: slide.title?.trim() || slide.key, customData };
 }
 
 /** A new, empty frame for the slide. `order` is set when the deck keeps a saved order. */
-export function newOutlineFrame(
-	slide: OutlineSlide_Serialize,
-	rect: SceneRect,
-	order: number | null,
-) {
+export function newOutlineFrame(outline: SlideOutline, rect: SceneRect, order: number | null) {
 	const [frame] = convertToExcalidrawElements([
-		{ type: 'frame', children: [], ...rect, ...frameFields({}, slide, order) },
+		{ type: 'frame', children: [], ...rect, ...frameFields({}, outline, order) },
 	]);
 	return frame as ExcalidrawFrameLikeElement;
 }
 
-export function updatedOutlineFrame(
-	frame: ExcalidrawFrameLikeElement,
-	slide: OutlineSlide_Serialize,
-) {
-	return newElementWith(frame, frameFields(frame, slide, null));
+export function updatedOutlineFrame(frame: ExcalidrawFrameLikeElement, outline: SlideOutline) {
+	return newElementWith(frame, frameFields(frame, outline, null));
 }
 
 /** Marks what an outline made inside the slide as deleted, leaving a person's own drawing. */

@@ -1,7 +1,8 @@
-import { convertToExcalidrawElements, getCommonBounds } from '@excalidraw/excalidraw';
+import { convertToExcalidrawElements } from '@excalidraw/excalidraw';
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { BinaryFiles } from '@excalidraw/excalidraw/types';
 import type { SceneRect } from '@/features/presentation/model/deck';
+import { fitInto } from '../elements/fit-into';
 import { DrawingJobFailure } from '../job-failure';
 
 /** Small diagrams grow to fill the slide, but not so far that text looks huge. */
@@ -27,29 +28,5 @@ export async function mermaidDiagram(source: string, area: SceneRect): Promise<D
 		);
 	}
 	const elements = convertToExcalidrawElements(parsed.elements, { regenerateIds: true });
-	return { elements: fitInto(elements, area), files: parsed.files ?? {} };
-}
-
-function fitInto(elements: ExcalidrawElement[], area: SceneRect): ExcalidrawElement[] {
-	if (elements.length === 0) return elements;
-	const [minX, minY, maxX, maxY] = getCommonBounds(elements);
-	const width = Math.max(maxX - minX, 1);
-	const height = Math.max(maxY - minY, 1);
-	const scale = Math.min(MAX_SCALE, area.width / width, area.height / height);
-	const left = area.x + (area.width - width * scale) / 2;
-	const top = area.y + (area.height - height * scale) / 2;
-	return elements.map((element) => {
-		const moved = {
-			...element,
-			x: left + (element.x - minX) * scale,
-			y: top + (element.y - minY) * scale,
-			width: element.width * scale,
-			height: element.height * scale,
-		};
-		if ('points' in element) {
-			Object.assign(moved, { points: element.points.map(([x, y]) => [x * scale, y * scale]) });
-		}
-		if (element.type === 'text') Object.assign(moved, { fontSize: element.fontSize * scale });
-		return moved as ExcalidrawElement;
-	});
+	return { elements: fitInto(elements, area, MAX_SCALE), files: parsed.files ?? {} };
 }
