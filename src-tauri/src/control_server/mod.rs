@@ -9,6 +9,7 @@ mod caller;
 mod connection;
 mod drawing_router;
 mod handlers;
+mod library_router;
 mod router;
 
 #[cfg(unix)]
