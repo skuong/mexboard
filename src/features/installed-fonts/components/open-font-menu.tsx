@@ -16,6 +16,9 @@ type OpenFontMenuProps = Omit<FontMenuProps, 'isOpened'> & {
 	anchor: RefObject<HTMLElement | null>;
 };
 
+/** Base UI takes 'always', for results that arrive after the typing, but its types leave it out. */
+const HIGHLIGHT_LATE_RESULTS_TOO = 'always' as unknown as boolean;
+
 export function OpenFontMenu({ anchor, ...picking }: OpenFontMenuProps) {
 	const { data: installed } = useInstalledFonts();
 	// Read once, since previews change the drawing while the menu is open.
@@ -40,7 +43,7 @@ export function OpenFontMenu({ anchor, ...picking }: OpenFontMenuProps) {
 			filter={null}
 			value={selected}
 			inputValue={query}
-			autoHighlight
+			autoHighlight={query ? HIGHLIGHT_LATE_RESULTS_TOO : true}
 			onInputValueChange={setQuery}
 			onValueChange={pick}
 			onItemHighlighted={pointAt}
