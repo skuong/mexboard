@@ -1,6 +1,8 @@
 const LIBRARY_SITE_HOST = 'libraries.excalidraw.com';
+export const LIBRARY_SITE_URL = `https://${LIBRARY_SITE_HOST}`;
 /** Library files live here; the app may only download from this folder. */
 const LIBRARY_FILES_PATH = '/libraries/';
+export const LIBRARY_FILES_URL = `${LIBRARY_SITE_URL}${LIBRARY_FILES_PATH}`;
 
 /**
  * Where the libraries site sends "Add to Excalidraw". It's never opened: the
@@ -29,6 +31,11 @@ export function parseLibraryRequest(link: string): LibraryRequest | null {
 	if (!fileUrl) return null;
 
 	return { fileUrl, token: params.get('token') };
+}
+
+/** The address of a file in the library folder, or null for one outside it. */
+export function libraryFileUrl(source: string): string | null {
+	return toLibrarySiteUrl(`${LIBRARY_FILES_URL}${source}`);
 }
 
 function toLibrarySiteUrl(value: string | null): string | null {
