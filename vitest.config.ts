@@ -5,6 +5,7 @@ import { defineConfig } from 'vitest/config';
 import { bundledScript } from './vite-plugins/bundled-script';
 import { emojibaseData } from './vite-plugins/emojibase-data';
 import { excalidrawFonts } from './vite-plugins/excalidraw-fonts';
+import { excalidrawTextHooks } from './vite-plugins/excalidraw-text-hooks';
 
 const alias = { '@': new URL('./src', import.meta.url).pathname };
 const BROWSER_TESTS = 'src/**/*.browser.test.tsx';
@@ -24,7 +25,14 @@ export default defineConfig({
 			},
 			{
 				// The app's own plugins, so the Draw window builds here as it does in the app.
-				plugins: [react(), tailwindcss(), bundledScript(alias), excalidrawFonts(), emojibaseData()],
+				plugins: [
+					react(),
+					tailwindcss(),
+					bundledScript(alias),
+					excalidrawFonts(),
+					excalidrawTextHooks(),
+					emojibaseData(),
+				],
 				resolve: { alias },
 				test: {
 					name: 'browser',
