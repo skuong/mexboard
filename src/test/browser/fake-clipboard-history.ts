@@ -10,7 +10,8 @@ type PageArgs = { query: string; pinnedOnly: boolean; limit: number; offset: num
 /**
  * Stands in for the Rust side of the clipboard list. `clips` are the saved
  * ones, newest first, and tests read the rest to see what was pasted. The
- * whole history is answered once `waitForHistory` resolves.
+ * whole history is answered once `waitForHistory` resolves, and can't be read
+ * when it rejects with a message, as a Rust command does.
  */
 export function installFakeClipboardHistory(
 	clips: FakeClip[],

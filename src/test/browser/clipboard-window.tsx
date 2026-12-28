@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import {
 	createMemoryHistory,
 	createRootRoute,
@@ -15,6 +15,7 @@ import { useClipboardSearchQueryStore } from '@/features/clipboard/stores/clipbo
 import { usePinnedFilterStore } from '@/features/clipboard/stores/pinned-filter-store';
 import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
 import { BottomBar } from '@/features/tab/components/bottom-bar';
+import { createQueryClient } from '@/lib/query-client';
 import { type FakeClip, installFakeClipboardHistory } from './fake-clipboard-history';
 
 const MAIN_WINDOW = { width: 400, height: 600 } as const;
@@ -32,7 +33,7 @@ export async function openClipboardTab(clips: FakeClip[], waitForHistory?: () =>
 		history: createMemoryHistory({ initialEntries: ['/'] }),
 	});
 	await render(
-		<QueryClientProvider client={new QueryClient()}>
+		<QueryClientProvider client={createQueryClient()}>
 			<RouterProvider router={router} />
 		</QueryClientProvider>,
 	);
