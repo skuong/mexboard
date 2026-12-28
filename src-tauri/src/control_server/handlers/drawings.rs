@@ -54,7 +54,7 @@ pub async fn update_slide(
     params: UpdateSlideParams,
 ) -> Result<UpdatedSlide, ResponseError> {
     match run(app, DrawingJob::UpdateSlide(params)).await? {
-        DrawingJobAnswer::UpdatedSlide(updated) => Ok(updated),
+        DrawingJobAnswer::UpdatedSlide(updated) => Ok(*updated),
         other => Err(unexpected(other)),
     }
 }
@@ -94,7 +94,7 @@ pub async fn open(
     })
 }
 
-fn unexpected(answer: DrawingJobAnswer) -> ResponseError {
+pub(super) fn unexpected(answer: DrawingJobAnswer) -> ResponseError {
     internal(format!(
         "The window gave the wrong kind of answer: {answer:?}"
     ))

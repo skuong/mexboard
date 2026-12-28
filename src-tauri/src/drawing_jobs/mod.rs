@@ -1,12 +1,14 @@
 //! Drawing work for the control socket, done by the app's own windows.
 //!
-//! Excalidraw runs in JavaScript, so laying out slides, reading the deck and
-//! drawing pictures happen in a window. A job goes to the Draw window when it
-//! shows that drawing, so the change appears at once and can be undone, and
-//! to the hidden main window otherwise, which works on the file.
+//! Excalidraw runs in JavaScript, so laying out slides, reading the deck,
+//! drawing pictures and using icons and libraries happen in a window. A job
+//! goes to the Draw window when it shows that drawing, so the change appears
+//! at once and can be undone, and to the hidden main window otherwise, which
+//! works on the file.
 
 pub mod commands;
 pub mod job;
+mod job_error;
 mod windows;
 
 use std::collections::HashMap;
@@ -34,17 +36,13 @@ pub struct DrawingJobs {
 
 pub async fn run(app: &AppHandle, job: DrawingJob) -> Result<DrawingJobAnswer, ResponseError> {
     let jobs = app.state::<DrawingJobs>();
-    let file_name = crate::window::safe_file_name(job.drawing())
-        .map_err(|error| ResponseError::new(ErrorCode::InvalidRequest, error))?;
-    let window = jobs.windows.window_for(app, &job, &file_name).await?;
+    let job = with_checked_file_name(job)?;
+    let window = jobs.windows.window_for(app, &job).await?;
 
     let job_id = jobs.next_id.fetch_add(1, Ordering::Relaxed);
     let (sender, answer) = oneshot::channel();
     jobs.lock_waiting().insert(job_id, sender);
-    let request = DrawingJobRequest {
-        job_id,
-        job: job.for_file(file_name),
-    };
+    let request = DrawingJobRequest { job_id, job };
     if let Err(error) = app.emit_to(window, JOB_EVENT, request) {
         jobs.lock_waiting().remove(&job_id);
         return Err(ResponseError::new(ErrorCode::Internal, error.to_string()));
@@ -61,6 +59,15 @@ pub async fn run(app: &AppHandle, job: DrawingJob) -> Result<DrawingJobAnswer, R
         )
         .with_hint("Try again. If it keeps happening, restart Mexboard.")),
     }
+}
+
+fn with_checked_file_name(job: DrawingJob) -> Result<DrawingJob, ResponseError> {
+    let Some(drawing) = job.drawing() else {
+        return Ok(job);
+    };
+    let file_name = crate::window::safe_file_name(drawing)
+        .map_err(|error| ResponseError::new(ErrorCode::InvalidRequest, error))?;
+    Ok(job.for_file(file_name))
 }
 
 impl DrawingJobs {

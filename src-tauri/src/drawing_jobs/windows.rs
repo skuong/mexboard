@@ -10,12 +10,13 @@ use super::DrawingJobs;
 /// The main window loads with the app; the Draw window may still be opening.
 const WINDOW_WAIT: Duration = Duration::from_secs(15);
 
-const MAIN_WINDOW: &str = "main";
-const DRAW_WINDOW: &str = "draw";
+pub(super) const MAIN_WINDOW: &str = "main";
+pub(super) const DRAW_WINDOW: &str = "draw";
 
 #[derive(Clone, Default)]
 struct WindowState {
     main_ready: bool,
+    draw_ready: bool,
     /// The drawing the Draw window shows, once it has loaded.
     open_drawing: Option<String>,
 }
@@ -31,6 +32,10 @@ impl Default for WindowStates {
 impl WindowStates {
     pub(super) fn set_main_ready(&self, is_ready: bool) {
         self.0.send_modify(|state| state.main_ready = is_ready);
+    }
+
+    pub(super) fn set_draw_ready(&self, is_ready: bool) {
+        self.0.send_modify(|state| state.draw_ready = is_ready);
     }
 
     #[cfg(test)]
@@ -52,15 +57,21 @@ impl WindowStates {
         &self,
         app: &AppHandle,
         job: &DrawingJob,
-        file_name: &str,
     ) -> Result<&'static str, ResponseError> {
         let draw_window_open = app.get_webview_window(DRAW_WINDOW).is_some();
-        if matches!(job, DrawingJob::Present(_)) {
-            self.wait_for(|state| state.open_drawing.as_deref() == Some(file_name))
-                .await?;
-            return Ok(DRAW_WINDOW);
+        match job {
+            DrawingJob::Present(params) => {
+                self.wait_for(|state| state.open_drawing.as_deref() == Some(&params.drawing))
+                    .await?;
+                return Ok(DRAW_WINDOW);
+            }
+            DrawingJob::AddLibrary(_) if draw_window_open => {
+                self.wait_for(|state| state.draw_ready).await?;
+                return Ok(DRAW_WINDOW);
+            }
+            _ => {}
         }
-        if draw_window_open && self.is_open(file_name) {
+        if draw_window_open && job.drawing().is_some_and(|drawing| self.is_open(drawing)) {
             return Ok(DRAW_WINDOW);
         }
         self.wait_for(|state| state.main_ready).await?;
@@ -85,5 +96,7 @@ impl WindowStates {
 
 /// Called when the Draw window closes, so jobs go to the main window again.
 pub fn forget_open_drawing(app: &AppHandle) {
-    app.state::<DrawingJobs>().windows.set_open_drawing(None);
+    let jobs = app.state::<DrawingJobs>();
+    jobs.windows.set_open_drawing(None);
+    jobs.windows.set_draw_ready(false);
 }

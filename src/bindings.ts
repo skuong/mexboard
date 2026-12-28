@@ -72,7 +72,7 @@ export const commands = {
 	getAgentActivity: () => __TAURI_INVOKE<AgentStep[]>("get_agent_activity"),
 	clearAgentActivity: () => __TAURI_INVOKE<void>("clear_agent_activity"),
 	finishDrawingJob: (jobId: number, outcome: DrawingJobOutcome_Deserialize) => __TAURI_INVOKE<void>("finish_drawing_job", { jobId, outcome }),
-	/**  The main window's job runner is listening, so jobs can go to it. */
+	/**  The window's job runner is listening, so jobs can go to it. */
 	reportDrawingJobsReady: () => __TAURI_INVOKE<void>("report_drawing_jobs_ready"),
 	/**  The drawing the Draw window shows, or None for a new, unsaved one. */
 	reportOpenDrawing: (fileName: string | null) => __TAURI_INVOKE<void>("report_open_drawing", { fileName }),
@@ -366,6 +366,11 @@ export const commands = {
 };
 
 /* Types */
+export type AddLibraryParams = {
+	/**  A library's source from find_libraries, or its exact name. */
+	library: string,
+};
+
 export type AddShortcutError = {
 	message: string,
 	/**
@@ -373,6 +378,30 @@ export type AddShortcutError = {
 	 *  give these up if the user agrees.
 	 */
 	canTakeKeys: boolean,
+};
+
+export type AddedLibrary = AddedLibrary_Serialize | AddedLibrary_Deserialize;
+
+export type AddedLibrary_Deserialize = {
+	name: string,
+	source: string,
+	/**  How many items were new. */
+	added: number,
+	/**  The first 30 new items, ready to use in an outline. */
+	addedItems: LibraryItemView_Deserialize[],
+	/**  Items the person's library already had. */
+	alreadyThere: number,
+};
+
+export type AddedLibrary_Serialize = {
+	name: string,
+	source: string,
+	/**  How many items were new. */
+	added: number,
+	/**  The first 30 new items, ready to use in an outline. */
+	addedItems: LibraryItemView_Serialize[],
+	/**  Items the person's library already had. */
+	alreadyThere: number,
 };
 
 /**  One step an agent took. It names the step, never the clip or its text. */
@@ -433,10 +462,16 @@ export type ApplyOutlineParams_Serialize = {
 };
 
 export type BulletBuild = 
-/**  Every bullet shows when the slide does. */
+/**  Every bullet or card shows when the slide does. */
 "allAtOnce" | 
-/**  Each bullet appears on its own click. */
+/**  Each bullet or card appears on its own click. */
 "eachBullet";
+
+export type BulletWithIcon = {
+	/**  Such as "lucide:zap", "thesvg:github" or "library:Cat". */
+	icon: string,
+	text: string,
+};
 
 /**  What goes between text clips that are pasted together. */
 export type ClipSeparator = "newLine" | "blankLine" | "space" | "comma";
@@ -491,6 +526,11 @@ export type DeckOutline_Deserialize = {
 	 *  the drawing keep their place; move one with update_slide.
 	 */
 	slides: OutlineSlide_Deserialize[],
+	/**
+	 *  The color of every Lucide icon in the outline. Default blue. Logos and
+	 *  library items keep their own colors.
+	 */
+	iconColor?: IconColor | null,
 };
 
 export type DeckOutline_Serialize = {
@@ -499,6 +539,11 @@ export type DeckOutline_Serialize = {
 	 *  the drawing keep their place; move one with update_slide.
 	 */
 	slides: OutlineSlide_Serialize[],
+	/**
+	 *  The color of every Lucide icon in the outline. Default blue. Logos and
+	 *  library items keep their own colors.
+	 */
+	iconColor?: IconColor | null,
 };
 
 export type Delivery = {
@@ -539,9 +584,9 @@ export type DrawingJob = DrawingJob_Serialize | DrawingJob_Deserialize;
 
 export type DrawingJobAnswer = DrawingJobAnswer_Serialize | DrawingJobAnswer_Deserialize;
 
-export type DrawingJobAnswer_Deserialize = { kind: "described"; value: DrawingView_Deserialize } | { kind: "appliedOutline"; value: AppliedOutline } | { kind: "updatedSlide"; value: UpdatedSlide_Deserialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never };
+export type DrawingJobAnswer_Deserialize = { kind: "described"; value: DrawingView_Deserialize } | { kind: "appliedOutline"; value: AppliedOutline } | { kind: "updatedSlide"; value: UpdatedSlide_Deserialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never } | { kind: "foundIcons"; value: FoundIcons_Deserialize } | { kind: "foundLibraries"; value: FoundLibraries_Deserialize } | { kind: "addedLibrary"; value: AddedLibrary_Deserialize } | { kind: "listedLibraryItems"; value: LibraryItemList_Deserialize } | { kind: "renderedLibraryItems"; value: RenderedLibraryItems_Deserialize };
 
-export type DrawingJobAnswer_Serialize = { kind: "described"; value: DrawingView_Serialize } | { kind: "appliedOutline"; value: AppliedOutline } | { kind: "updatedSlide"; value: UpdatedSlide_Serialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never };
+export type DrawingJobAnswer_Serialize = { kind: "described"; value: DrawingView_Serialize } | { kind: "appliedOutline"; value: AppliedOutline } | { kind: "updatedSlide"; value: UpdatedSlide_Serialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never } | { kind: "foundIcons"; value: FoundIcons_Serialize } | { kind: "foundLibraries"; value: FoundLibraries_Serialize } | { kind: "addedLibrary"; value: AddedLibrary_Serialize } | { kind: "listedLibraryItems"; value: LibraryItemList_Serialize } | { kind: "renderedLibraryItems"; value: RenderedLibraryItems_Serialize };
 
 export type DrawingJobError = {
 	code: DrawingJobErrorCode,
@@ -550,7 +595,7 @@ export type DrawingJobError = {
 };
 
 /**  The errors a window may report. Each maps to one protocol error code. */
-export type DrawingJobErrorCode = "drawingNotFound" | "slideNotFound" | "drawingChanged" | "diagramNotUnderstood" | "invalidRequest" | "internal";
+export type DrawingJobErrorCode = "drawingNotFound" | "slideNotFound" | "drawingChanged" | "diagramNotUnderstood" | "iconNotFound" | "libraryNotFound" | "downloadFailed" | "invalidRequest" | "internal";
 
 export type DrawingJobOutcome = DrawingJobOutcome_Serialize | DrawingJobOutcome_Deserialize;
 
@@ -572,11 +617,15 @@ export type DrawingJobRequest_Serialize = {
 
 export type DrawingJob_Deserialize = { kind: "describe"; params: GetDrawingParams } | { kind: "applyOutline"; params: ApplyOutlineParams_Deserialize } | { kind: "updateSlide"; params: UpdateSlideParams_Deserialize } | { kind: "render"; params: RenderDrawingParams_Deserialize } | 
 /**  Only sent to the Draw window, once it shows the drawing. */
-{ kind: "present"; params: PresentParams };
+{ kind: "present"; params: PresentParams } | { kind: "findIcons"; params: FindIconsParams_Deserialize } | { kind: "findLibraries"; params: FindLibrariesParams_Deserialize } | 
+/**  Goes to the Draw window while it's open, which shows the new items at once. */
+{ kind: "addLibrary"; params: AddLibraryParams } | { kind: "listLibraryItems"; params: ListLibraryItemsParams_Deserialize } | { kind: "renderLibraryItems"; params: RenderLibraryItemsParams_Deserialize };
 
 export type DrawingJob_Serialize = { kind: "describe"; params: GetDrawingParams } | { kind: "applyOutline"; params: ApplyOutlineParams_Serialize } | { kind: "updateSlide"; params: UpdateSlideParams_Serialize } | { kind: "render"; params: RenderDrawingParams_Serialize } | 
 /**  Only sent to the Draw window, once it shows the drawing. */
-{ kind: "present"; params: PresentParams };
+{ kind: "present"; params: PresentParams } | { kind: "findIcons"; params: FindIconsParams_Serialize } | { kind: "findLibraries"; params: FindLibrariesParams_Serialize } | 
+/**  Goes to the Draw window while it's open, which shows the new items at once. */
+{ kind: "addLibrary"; params: AddLibraryParams } | { kind: "listLibraryItems"; params: ListLibraryItemsParams_Serialize } | { kind: "renderLibraryItems"; params: RenderLibraryItemsParams_Serialize };
 
 export type DrawingPublication = {
 	deckId: string,
@@ -664,6 +713,82 @@ export type FileTransfers = {
 	incoming: IncomingTransfer[],
 };
 
+export type FindIconsParams = FindIconsParams_Serialize | FindIconsParams_Deserialize;
+
+export type FindIconsParams_Deserialize = {
+	/**
+	 *  One entry for each icon you need, in one or two words, such as
+	 *  ["speed", "security", "github"].
+	 */
+	queries: string[],
+	/**
+	 *  The most Lucide icons, logos and library items for each query, 1 to 20.
+	 *  Default 5.
+	 */
+	limit?: number | null,
+};
+
+export type FindIconsParams_Serialize = {
+	/**
+	 *  One entry for each icon you need, in one or two words, such as
+	 *  ["speed", "security", "github"].
+	 */
+	queries: string[],
+	/**
+	 *  The most Lucide icons, logos and library items for each query, 1 to 20.
+	 *  Default 5.
+	 */
+	limit?: number | null,
+};
+
+export type FindLibrariesParams = FindLibrariesParams_Serialize | FindLibrariesParams_Deserialize;
+
+export type FindLibrariesParams_Deserialize = {
+	/**
+	 *  A few words about the shapes you need, such as "aws architecture" or
+	 *  "stick figures".
+	 */
+	query: string,
+	/**  The most libraries to return, 1 to 20. Default 5. */
+	limit?: number | null,
+};
+
+export type FindLibrariesParams_Serialize = {
+	/**
+	 *  A few words about the shapes you need, such as "aws architecture" or
+	 *  "stick figures".
+	 */
+	query: string,
+	/**  The most libraries to return, 1 to 20. Default 5. */
+	limit?: number | null,
+};
+
+export type FoundIcons = FoundIcons_Serialize | FoundIcons_Deserialize;
+
+export type FoundIcons_Deserialize = {
+	results: IconMatches_Deserialize[],
+	/**  Why logos are missing, such as no internet for theSVG's list. */
+	logosProblem?: string | null,
+};
+
+export type FoundIcons_Serialize = {
+	results: IconMatches_Serialize[],
+	/**  Why logos are missing, such as no internet for theSVG's list. */
+	logosProblem?: string | null,
+};
+
+export type FoundLibraries = FoundLibraries_Serialize | FoundLibraries_Deserialize;
+
+export type FoundLibraries_Deserialize = {
+	/**  Best match first. */
+	libraries: PublicLibrary_Deserialize[],
+};
+
+export type FoundLibraries_Serialize = {
+	/**  Best match first. */
+	libraries: PublicLibrary_Serialize[],
+};
+
 export type GetDrawingParams = {
 	/**  The drawing's name, with or without `.excalidraw`. */
 	drawing: string,
@@ -721,6 +846,39 @@ export type GlobalShortcutStatus = {
 	lastPressFailure: string | null,
 };
 
+/**  Excalidraw's own stroke colors. */
+export type IconColor = "black" | "gray" | "red" | "pink" | "violet" | "blue" | "cyan" | "teal" | "green" | "orange";
+
+export type IconMatches = IconMatches_Serialize | IconMatches_Deserialize;
+
+export type IconMatches_Deserialize = {
+	query: string,
+	/**  Names to use as they are, such as `lucide:gauge`, best match first. */
+	lucide?: string[],
+	logos?: LogoMatch_Deserialize[],
+	/**
+	 *  Logos that match but have brand-only or unclear license terms. The
+	 *  person shows them in Mexboard's Icons tab, under theSVG > Licenses.
+	 */
+	hiddenLogos?: string[],
+	/**  Items in the person's Excalidraw library, such as `library:Cat`. */
+	libraryItems?: string[],
+};
+
+export type IconMatches_Serialize = {
+	query: string,
+	/**  Names to use as they are, such as `lucide:gauge`, best match first. */
+	lucide?: string[],
+	logos?: LogoMatch_Serialize[],
+	/**
+	 *  Logos that match but have brand-only or unclear license terms. The
+	 *  person shows them in Mexboard's Icons tab, under theSVG > Licenses.
+	 */
+	hiddenLogos?: string[],
+	/**  Items in the person's Excalidraw library, such as `library:Cat`. */
+	libraryItems?: string[],
+};
+
 export type IncomingStatus = 
 /**  Waiting for the user to download or decline it. */
 "offered" | "downloading" | "received" | "failed" | 
@@ -769,6 +927,48 @@ export type KeyRequestPrompt = {
  */
 export type KlipyError = { kind: "missingApiKey" } | { kind: "invalidApiKey" } | { kind: "rateLimited" } | { kind: "network"; message: string } | { kind: "badResponse"; message: string };
 
+export type LibraryItemList = LibraryItemList_Serialize | LibraryItemList_Deserialize;
+
+export type LibraryItemList_Deserialize = {
+	items: LibraryItemView_Deserialize[],
+	/**  How many items match in all. */
+	total: number,
+};
+
+export type LibraryItemList_Serialize = {
+	items: LibraryItemView_Serialize[],
+	/**  How many items match in all. */
+	total: number,
+};
+
+export type LibraryItemView = LibraryItemView_Serialize | LibraryItemView_Deserialize;
+
+export type LibraryItemView_Deserialize = {
+	/**
+	 *  The name to use, such as `library:Cat`. An item without a name, or with
+	 *  the same name as another item, has its id here instead.
+	 */
+	icon: string,
+	name?: string | null,
+	/**  The words drawn in it. */
+	text?: string | null,
+	width: number,
+	height: number,
+};
+
+export type LibraryItemView_Serialize = {
+	/**
+	 *  The name to use, such as `library:Cat`. An item without a name, or with
+	 *  the same name as another item, has its id here instead.
+	 */
+	icon: string,
+	name?: string | null,
+	/**  The words drawn in it. */
+	text?: string | null,
+	width: number,
+	height: number,
+};
+
 export type LinkPreview = {
 	title: string | null,
 	description: string | null,
@@ -779,6 +979,52 @@ export type LinkPreview = {
 	imageDataUrl: string | null,
 	/**  Where the link led after redirects. */
 	finalUrl: string,
+};
+
+export type ListLibraryItemsParams = ListLibraryItemsParams_Serialize | ListLibraryItemsParams_Deserialize;
+
+export type ListLibraryItemsParams_Deserialize = {
+	/**  Only items whose name or text has these words. */
+	search?: string | null,
+	/**  How many items to return, 1 to 200. Default 50. */
+	limit?: number | null,
+	/**  How many items to skip, for the next page. */
+	offset?: number | null,
+};
+
+export type ListLibraryItemsParams_Serialize = {
+	/**  Only items whose name or text has these words. */
+	search?: string | null,
+	/**  How many items to return, 1 to 200. Default 50. */
+	limit?: number | null,
+	/**  How many items to skip, for the next page. */
+	offset?: number | null,
+};
+
+export type LogoMatch = LogoMatch_Serialize | LogoMatch_Deserialize;
+
+export type LogoMatch_Deserialize = {
+	/**  The name to use, such as `thesvg:github`. */
+	icon: string,
+	title: string,
+	/**  Other versions, used as `thesvg:github/wordmark`. */
+	versions?: string[],
+	/**  The license theSVG records for the logo. */
+	license?: string | null,
+	/**  The license asks for the author's credit, such as in the speaker notes. */
+	creditRequired?: boolean,
+};
+
+export type LogoMatch_Serialize = {
+	/**  The name to use, such as `thesvg:github`. */
+	icon: string,
+	title: string,
+	/**  Other versions, used as `thesvg:github/wordmark`. */
+	versions?: string[],
+	/**  The license theSVG records for the logo. */
+	license?: string | null,
+	/**  The license asks for the author's credit, such as in the speaker notes. */
+	creditRequired: boolean,
 };
 
 export type MxbLinkStatus = "ready" | "notSetUp" | 
@@ -819,6 +1065,29 @@ export type OutgoingTransfer = {
 	startedAt: number | null,
 };
 
+/**  A bullet's text, or its text with an icon in place of the dot. */
+export type OutlineBullet = string | BulletWithIcon;
+
+export type OutlineCard = OutlineCard_Serialize | OutlineCard_Deserialize;
+
+export type OutlineCard_Deserialize = {
+	/**  Such as "lucide:zap", "thesvg:github" or "library:Cat". */
+	icon?: string | null,
+	/**  A few words under the icon. */
+	title: string,
+	/**  One short sentence under the title. */
+	text?: string | null,
+};
+
+export type OutlineCard_Serialize = {
+	/**  Such as "lucide:zap", "thesvg:github" or "library:Cat". */
+	icon?: string | null,
+	/**  A few words under the icon. */
+	title: string,
+	/**  One short sentence under the title. */
+	text?: string | null,
+};
+
 export type OutlineSlide = OutlineSlide_Serialize | OutlineSlide_Deserialize;
 
 export type OutlineSlide_Deserialize = {
@@ -829,14 +1098,22 @@ export type OutlineSlide_Deserialize = {
 	key: string,
 	/**
 	 *  How the slide is laid out. Left out, it follows the content: a diagram,
-	 *  bullets, or a title slide.
+	 *  cards, bullets, or a title slide.
 	 */
 	layout?: SlideLayout | null,
 	title?: string | null,
 	/**  A line under the title, on title and section slides. */
 	subtitle?: string | null,
+	/**
+	 *  An icon above the title of a title or section slide, or beside the
+	 *  title of any other slide: "lucide:rocket", "thesvg:github" or
+	 *  "library:Cat". find_icons gives the names.
+	 */
+	icon?: string | null,
 	/**  One line each, shown under the title. Keep each under about 12 words. */
-	bullets?: string[],
+	bullets?: OutlineBullet[],
+	/**  Two to six short points side by side, each with a large icon. */
+	cards?: OutlineCard_Deserialize[],
 	/**
 	 *  A Mermaid diagram, such as "flowchart LR\n  A[Phone] --> B[Desktop]".
 	 *  Flowcharts, sequence and class diagrams become shapes you can edit.
@@ -848,7 +1125,7 @@ export type OutlineSlide_Deserialize = {
 	transition?: SlideTransition | null,
 	/**  Hidden slides stay in the drawing but are skipped when presenting. */
 	hidden?: boolean | null,
-	/**  Whether the bullets appear one click at a time. Default all at once. */
+	/**  Whether the bullets or cards appear one click at a time. Default all at once. */
 	build?: BulletBuild | null,
 };
 
@@ -860,14 +1137,22 @@ export type OutlineSlide_Serialize = {
 	key: string,
 	/**
 	 *  How the slide is laid out. Left out, it follows the content: a diagram,
-	 *  bullets, or a title slide.
+	 *  cards, bullets, or a title slide.
 	 */
 	layout?: SlideLayout | null,
 	title?: string | null,
 	/**  A line under the title, on title and section slides. */
 	subtitle?: string | null,
+	/**
+	 *  An icon above the title of a title or section slide, or beside the
+	 *  title of any other slide: "lucide:rocket", "thesvg:github" or
+	 *  "library:Cat". find_icons gives the names.
+	 */
+	icon?: string | null,
 	/**  One line each, shown under the title. Keep each under about 12 words. */
-	bullets?: string[],
+	bullets?: OutlineBullet[],
+	/**  Two to six short points side by side, each with a large icon. */
+	cards?: OutlineCard_Serialize[],
 	/**
 	 *  A Mermaid diagram, such as "flowchart LR\n  A[Phone] --> B[Desktop]".
 	 *  Flowcharts, sequence and class diagrams become shapes you can edit.
@@ -879,7 +1164,7 @@ export type OutlineSlide_Serialize = {
 	transition?: SlideTransition | null,
 	/**  Hidden slides stay in the drawing but are skipped when presenting. */
 	hidden?: boolean | null,
-	/**  Whether the bullets appear one click at a time. Default all at once. */
+	/**  Whether the bullets or cards appear one click at a time. Default all at once. */
 	build?: BulletBuild | null,
 };
 
@@ -899,6 +1184,32 @@ export type PreviewLayout =
 "beside" | 
 /**  Over the list, in the window as it is, because the screen is too narrow. */
 "over";
+
+export type PublicLibrary = PublicLibrary_Serialize | PublicLibrary_Deserialize;
+
+export type PublicLibrary_Deserialize = {
+	/**  What to pass to add_library, such as `youritjang/software-architecture.excalidrawlib`. */
+	source: string,
+	name: string,
+	description: string,
+	authors: string[],
+	/**  Some of its items' names. Older libraries don't name their items. */
+	itemNames?: string[],
+	/**  How many items it names in all. */
+	namedItems: number,
+};
+
+export type PublicLibrary_Serialize = {
+	/**  What to pass to add_library, such as `youritjang/software-architecture.excalidrawlib`. */
+	source: string,
+	name: string,
+	description: string,
+	authors: string[],
+	/**  Some of its items' names. Older libraries don't name their items. */
+	itemNames?: string[],
+	/**  How many items it names in all. */
+	namedItems: number,
+};
 
 export type ReceivedDeck = {
 	deckId: string,
@@ -945,11 +1256,61 @@ export type RenderDrawingParams_Serialize = {
 	maxSize?: number | null,
 };
 
+export type RenderLibraryItemsParams = RenderLibraryItemsParams_Serialize | RenderLibraryItemsParams_Deserialize;
+
+export type RenderLibraryItemsParams_Deserialize = {
+	/**
+	 *  The items to show, such as ["library:Cat"]. Left out, the ones
+	 *  `search` and `offset` pick.
+	 */
+	items?: string[],
+	/**  Only items whose name or text has these words. */
+	search?: string | null,
+	/**  How many items to skip, for the next picture. */
+	offset?: number | null,
+};
+
+export type RenderLibraryItemsParams_Serialize = {
+	/**
+	 *  The items to show, such as ["library:Cat"]. Left out, the ones
+	 *  `search` and `offset` pick.
+	 */
+	items?: string[],
+	/**  Only items whose name or text has these words. */
+	search?: string | null,
+	/**  How many items to skip, for the next picture. */
+	offset?: number | null,
+};
+
 export type RenderedDrawing = {
 	/**  A PNG image, base64-encoded. */
 	pngBase64: string,
 	width: number,
 	height: number,
+};
+
+export type RenderedLibraryItems = RenderedLibraryItems_Serialize | RenderedLibraryItems_Deserialize;
+
+export type RenderedLibraryItems_Deserialize = {
+	/**  A PNG image, base64-encoded. Each item has its number under it. */
+	pngBase64: string,
+	width: number,
+	height: number,
+	/**  The items in the picture; the first one is number 1. */
+	items: LibraryItemView_Deserialize[],
+	/**  How many items match in all. A picture holds up to 24. */
+	total: number,
+};
+
+export type RenderedLibraryItems_Serialize = {
+	/**  A PNG image, base64-encoded. Each item has its number under it. */
+	pngBase64: string,
+	width: number,
+	height: number,
+	/**  The items in the picture; the first one is number 1. */
+	items: LibraryItemView_Serialize[],
+	/**  How many items match in all. A picture holds up to 24. */
+	total: number,
 };
 
 /**  What the Settings row, the tray, `mexboard pause` and `mxb` can ask for. */
@@ -1029,6 +1390,8 @@ export type SlideLayout =
 "section" | 
 /**  A title at the top and bullets under it. */
 "bullets" | 
+/**  A title at the top and cards side by side under it. */
+"cards" | 
 /**  A title at the top and the diagram filling the rest. */
 "diagram";
 
@@ -1048,6 +1411,9 @@ export type SlideView_Deserialize = {
 	title?: string | null,
 	subtitle?: string | null,
 	bullets?: string[],
+	cards?: OutlineCard_Deserialize[],
+	/**  Every icon an outline put on the slide, such as `lucide:rocket`. */
+	icons?: string[],
 	/**  The Mermaid source of the outline's diagram. */
 	diagram?: string | null,
 	/**
@@ -1074,6 +1440,9 @@ export type SlideView_Serialize = {
 	title?: string | null,
 	subtitle?: string | null,
 	bullets?: string[],
+	cards?: OutlineCard_Serialize[],
+	/**  Every icon an outline put on the slide, such as `lucide:rocket`. */
+	icons?: string[],
 	/**  The Mermaid source of the outline's diagram. */
 	diagram?: string | null,
 	/**

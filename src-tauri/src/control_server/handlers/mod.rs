@@ -10,6 +10,7 @@ mod drawing_files;
 pub mod drawing_names;
 pub mod drawings;
 mod errors;
+pub mod libraries;
 pub mod send_files;
 pub mod settings;
 pub mod status;

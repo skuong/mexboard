@@ -18,6 +18,7 @@ use tauri::AppHandle;
 use super::caller::Caller;
 use super::drawing_router;
 use super::handlers::{app_actions, clip_read, clip_write, doctor, send_files, settings, status};
+use super::library_router;
 
 pub async fn dispatch(
     app: &AppHandle,
@@ -68,6 +69,9 @@ pub async fn dispatch(
         RunDoctor::NAME => reply::<RunDoctor>(doctor::run(app).await),
         drawing if drawing_router::handles(drawing) => {
             drawing_router::dispatch(app, drawing, params).await
+        }
+        library if library_router::handles(library) => {
+            library_router::dispatch(app, library, params).await
         }
         unknown => Err(ResponseError::new(
             ErrorCode::UnknownMethod,
