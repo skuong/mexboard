@@ -28,6 +28,12 @@ pub enum ErrorCode {
     DrawingNameTaken,
     /// A Mermaid diagram couldn't be read.
     DiagramNotUnderstood,
+    /// No Lucide icon, theSVG logo or library item has that name.
+    IconNotFound,
+    /// No library on libraries.excalidraw.com has that name.
+    LibraryNotFound,
+    /// A logo or an Excalidraw library couldn't be downloaded.
+    DownloadFailed,
     InvalidSettingValue,
     /// A shortcut is already taken by another action or app.
     ShortcutUnavailable,
@@ -65,13 +71,14 @@ impl ErrorCode {
             Self::InvalidRequest | Self::UnknownMethod => 2,
             Self::ClipNotFound | Self::UnknownSetting => 3,
             Self::DrawingNotFound | Self::SlideNotFound => 3,
+            Self::IconNotFound | Self::LibraryNotFound => 3,
             Self::AppNotRunning | Self::AppStartFailed | Self::Timeout => 4,
             Self::ProtocolMismatch => 4,
             Self::NeedsConfirmation | Self::NeedsTerminal => 5,
             Self::AgentsTurnedOff | Self::SecretHidden | Self::NotAllowedForAgents => 5,
             Self::ShortcutUnavailable | Self::DrawingChanged | Self::DrawingNameTaken => 6,
             Self::InvalidSettingValue | Self::DiagramNotUnderstood => 2,
-            Self::ClipboardFailed | Self::Internal => 1,
+            Self::ClipboardFailed | Self::DownloadFailed | Self::Internal => 1,
         }
     }
 
