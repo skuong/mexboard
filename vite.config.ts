@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 import { bundledScript } from './vite-plugins/bundled-script';
 import { emojibaseData } from './vite-plugins/emojibase-data';
 import { excalidrawFonts } from './vite-plugins/excalidraw-fonts';
+import { excalidrawTextHooks } from './vite-plugins/excalidraw-text-hooks';
 
 const host = process.env.TAURI_DEV_HOST;
 const alias = { '@': new URL('./src', import.meta.url).pathname };
@@ -20,6 +21,7 @@ export default defineConfig(async () => ({
 		tailwindcss(),
 		bundledScript(alias),
 		excalidrawFonts(),
+		excalidrawTextHooks(),
 		emojibaseData(),
 	],
 	resolve: { alias },
