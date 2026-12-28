@@ -21,6 +21,11 @@ const STEP_DESCRIPTIONS: Record<string, string> = {
 	'drawing.render': 'Looked at a drawing',
 	'drawing.open': 'Opened a drawing',
 	'drawing.rename': 'Renamed a drawing',
+	'icon.find': 'Searched icons',
+	'library.find': 'Searched Excalidraw libraries',
+	'library.add': 'Added an Excalidraw library',
+	'library.list': 'Listed library items',
+	'library.render': 'Looked at library items',
 };
 
 export function describeAgentStep(method: string): string {
