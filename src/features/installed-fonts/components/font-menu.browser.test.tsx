@@ -1,7 +1,8 @@
 import { convertToExcalidrawElements } from '@excalidraw/excalidraw';
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import { commands, type InstalledFont } from '@/bindings';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
 import { openNewDrawing, WIDE_WINDOW } from '@/test/browser/draw-window';
 import { fontIdOf } from '../lib/font-id';
@@ -31,10 +32,27 @@ async function selectText(text: string) {
 	});
 }
 
-const openFontMenu = () => userEvent.click(page.getByTestId('font-family-show-fonts'));
+async function openFontMenu() {
+	await userEvent.click(page.getByTestId('font-family-show-fonts'));
+	await expect.element(page.getByPlaceholder('Search fonts')).toHaveFocus();
+}
 const fontRow = (name: string) => page.getByRole('option', { name });
 
+/** Leaves the fonts unread until the test calls what this returns. */
+function holdBackFontList() {
+	let finishReading = (_fonts: InstalledFont[]) => {};
+	const list = new Promise<{ status: 'ok'; data: InstalledFont[] }>((resolve) => {
+		finishReading = (data) => resolve({ status: 'ok', data });
+	});
+	vi.spyOn(commands, 'listInstalledFonts').mockReturnValue(list);
+	return finishReading;
+}
+
 describe('the font menu', () => {
+	afterEach(() => {
+		vi.restoreAllMocks();
+	});
+
 	it('draws the text in the installed font someone picks, and saves its name', async () => {
 		await selectText('ផែនការ');
 		await openFontMenu();
@@ -57,13 +75,22 @@ describe('the font menu', () => {
 		await expect.poll(drawnFont).toBe(EXCALIFONT);
 	});
 
+	it('picks the first result even when the fonts are read after the typing', async () => {
+		const finishReadingFonts = holdBackFontList();
+		await selectText('ផែនការ');
+		await openFontMenu();
+		await userEvent.keyboard('kantum');
+		finishReadingFonts([{ family: 'Kantumruy Pro', drawsKhmer: true, drawsLatin: true }]);
+		await expect.poll(drawnFont).toBe(KANTUMRUY);
+	});
+
 	it('lists Khmer fonts first for Khmer text, and every font for other text', async () => {
 		await selectText('ផែនការ');
 		await openFontMenu();
 		await expect.element(fontRow('Kantumruy Pro')).toBeVisible();
-		await expect.element(fontRow('Arimo')).not.toBeInTheDocument();
+		await expect.element(fontRow('Arimo, No Khmer')).not.toBeInTheDocument();
 		await userEvent.click(page.getByRole('button', { name: 'All fonts' }));
-		await expect.element(fontRow('Arimo')).toBeInTheDocument();
+		await expect.element(fontRow('Arimo, No Khmer')).toBeInTheDocument();
 	});
 });
 
