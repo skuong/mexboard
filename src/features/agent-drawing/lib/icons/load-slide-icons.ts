@@ -1,5 +1,5 @@
 import type { IconColor } from '@/bindings';
-import { readLibraryEntries } from '@/features/drawing-library/lib/library-entries';
+import { readLibraryEntries } from '@/features/drawing-library/lib/read-library-entries';
 import { DrawingJobFailure } from '../job-failure';
 import { ICON_COLORS } from './icon-colors';
 import { parseIconName } from './icon-name';

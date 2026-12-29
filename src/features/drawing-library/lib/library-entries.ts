@@ -1,6 +1,5 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { LibraryItem, LibraryItems } from '@excalidraw/excalidraw/types';
-import { libraryStorage } from './library-storage';
 
 export type LibraryEntry = {
 	/** What names the item: its name when no other item shares it, or its id. */
@@ -11,12 +10,6 @@ export type LibraryEntry = {
 	text: string;
 	elements: readonly ExcalidrawElement[];
 };
-
-/** The items in the person's Excalidraw library, as last saved. */
-export async function readLibraryEntries(): Promise<LibraryEntry[]> {
-	const saved = await libraryStorage.load({ source: 'load' });
-	return toLibraryEntries((saved?.libraryItems ?? []) as LibraryItems);
-}
 
 export function toLibraryEntries(items: LibraryItems): LibraryEntry[] {
 	const nameCounts = new Map<string, number>();

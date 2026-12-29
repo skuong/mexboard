@@ -1,8 +1,6 @@
 import type { LibraryItemList_Deserialize, ListLibraryItemsParams_Serialize } from '@/bindings';
-import {
-	type LibraryEntry,
-	readLibraryEntries,
-} from '@/features/drawing-library/lib/library-entries';
+import type { LibraryEntry } from '@/features/drawing-library/lib/library-entries';
+import { readLibraryEntries } from '@/features/drawing-library/lib/read-library-entries';
 import { rankByWords } from '@/utils/rank-by-words';
 import { describeLibraryEntry } from './describe-library-entry';
 
