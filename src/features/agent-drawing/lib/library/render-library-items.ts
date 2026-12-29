@@ -7,8 +7,8 @@ import type {
 import {
 	findLibraryEntry,
 	type LibraryEntry,
-	readLibraryEntries,
 } from '@/features/drawing-library/lib/library-entries';
+import { readLibraryEntries } from '@/features/drawing-library/lib/read-library-entries';
 import { fitInto } from '../elements/fit-into';
 import { withFreshIds } from '../elements/with-fresh-ids';
 import { parseIconName } from '../icons/icon-name';

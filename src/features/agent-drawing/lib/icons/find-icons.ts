@@ -4,10 +4,8 @@ import type {
 	LogoMatch_Deserialize,
 	ThesvgIcon,
 } from '@/bindings';
-import {
-	type LibraryEntry,
-	readLibraryEntries,
-} from '@/features/drawing-library/lib/library-entries';
+import type { LibraryEntry } from '@/features/drawing-library/lib/library-entries';
+import { readLibraryEntries } from '@/features/drawing-library/lib/read-library-entries';
 import { loadLucideIconIndex } from '@/features/icons/lucide/lucide-icon-index';
 import { areRestrictedLogosShown } from '@/features/icons/stores/icon-preferences-store';
 import { getThesvgLicenseKind } from '@/features/icons/thesvg/thesvg-license';
