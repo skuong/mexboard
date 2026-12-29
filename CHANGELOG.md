@@ -1,3 +1,35 @@
+# [1.44.0-beta.8](https://github.com/skuong/mexboard/compare/v1.44.0-beta.7...v1.44.0-beta.8) (2026-12-29)
+
+
+### Bug Fixes
+
+* **clipboard:** say why the history can't be read, not that it's empty ([f2bc5ed](https://github.com/skuong/mexboard/commit/f2bc5ed0136c04d10c51bcb1ccefd434d47f19d2))
+* **clipboard:** stop reading an unreadable history over and over ([cb464b5](https://github.com/skuong/mexboard/commit/cb464b5eb0bb22429aefec0fe1a0bbbd846d6b28))
+* **drawing:** break Khmer lines between words ([1e10ee0](https://github.com/skuong/mexboard/commit/1e10ee0c7cfef1fad8364ba5283665a37df3e9e9))
+* **drawing:** preview a font found while the list was still loading ([737b302](https://github.com/skuong/mexboard/commit/737b302db3394903957dd7b61e8eb9ded5230bfd))
+* **presentation:** keep panning when the slide bar is under the cursor ([6546891](https://github.com/skuong/mexboard/commit/654689171898cd71e299ad5580b64ecd62962b79))
+
+
+### Features
+
+* **agent-drawing:** let agents search, add and look at Excalidraw libraries ([c41e1d3](https://github.com/skuong/mexboard/commit/c41e1d38347ff8aa14073e810a87b7ec2d833403))
+* **agent-drawing:** put icons, logos and cards on slides ([9fab4a1](https://github.com/skuong/mexboard/commit/9fab4a16ee9f3a70ec22f1bc36571628c1def445))
+* **agents:** run icon and library jobs in the app's windows ([8c3460c](https://github.com/skuong/mexboard/commit/8c3460c01d812f25b8c6c21c71e38f2185572a99))
+* **cli:** add mxb icon and mxb library ([a735833](https://github.com/skuong/mexboard/commit/a73583370289631a6b5ad04465329ca817c417a5))
+* **drawing-library:** read the saved library and the public library list ([da5ad51](https://github.com/skuong/mexboard/commit/da5ad511472f8ee52f784eea33e2270b4bd67965))
+* **drawing:** let the app change how Excalidraw handles text ([90ccc09](https://github.com/skuong/mexboard/commit/90ccc0978433468765340a8207d6d516028e0eb8))
+* **drawing:** list the fonts installed on the computer ([924dc18](https://github.com/skuong/mexboard/commit/924dc1856c01f6288891a7863291212fbf9dca83))
+* **drawing:** use any installed font in drawings ([4e89473](https://github.com/skuong/mexboard/commit/4e8947373bc408977d67aad6047ff2ba571a6e3e))
+* **icons:** redraw Lucide icons as Excalidraw shapes ([c2e7b57](https://github.com/skuong/mexboard/commit/c2e7b5773a8627f5f261c7277f2543671e44228b))
+* **mcp:** tell agents about icons, logos and Excalidraw libraries ([f87e53e](https://github.com/skuong/mexboard/commit/f87e53ec9d41bc827d4020ebd09da47d4eda3605))
+* **protocol:** add icons, cards and Excalidraw libraries for agents ([d551596](https://github.com/skuong/mexboard/commit/d5515968acc014ac8a2f102e860146f9dae64699))
+
+
+### Performance Improvements
+
+* **presentation:** move the laser dot without drawing the slide again ([2a007a7](https://github.com/skuong/mexboard/commit/2a007a782c31db96ae0c2c70500ac5bbf2c48cb4))
+* **presentation:** send the phone remote a slide's picture only when it changes ([f16eee2](https://github.com/skuong/mexboard/commit/f16eee29390514d697fccf926d879b6f09f1a81b))
+
 # [1.44.0-beta.7](https://github.com/skuong/mexboard/compare/v1.44.0-beta.6...v1.44.0-beta.7) (2026-12-26)
 
 
