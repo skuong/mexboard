@@ -3,7 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::deck_outline::{DeckOutline, SlideTransition};
+use super::deck_outline::{DeckOutline, SlideTransition, TransitionEasing};
 use super::drawing_view::SlideView;
 use super::Method;
 
@@ -112,6 +112,9 @@ pub struct SlideChanges {
     /// 0 to 5000 milliseconds.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub transition_ms: Option<u32>,
+    /// How the transition's speed changes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub transition_easing: Option<TransitionEasing>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hidden: Option<bool>,
     /// Move the slide to this place in the deck, from 1.

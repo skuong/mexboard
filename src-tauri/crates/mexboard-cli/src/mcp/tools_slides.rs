@@ -37,9 +37,9 @@ impl MexboardServer {
     }
 
     #[tool(
-        description = "Changes one slide's name, speaker notes, transition or hidden state, \
-            or moves it to another place in the deck. Works on any slide, including ones a \
-            person drew. Only the fields you give change.",
+        description = "Changes one slide's name, speaker notes, transition and its duration \
+            and easing, or hidden state, or moves it to another place in the deck. Works on \
+            any slide, including ones a person drew. Only the fields you give change.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,

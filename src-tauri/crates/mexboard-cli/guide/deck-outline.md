@@ -30,7 +30,7 @@ A deck outline is JSON that describes slides. Mexboard turns each slide into a 1
 | `cards` | Short points side by side, each with a `title`, and an `icon` and `text` if you like. Up to four go in one row, more in two. |
 | `diagram` | Mermaid source. Flowcharts, sequence and class diagrams become shapes the person can edit; other kinds become a picture. |
 | `notes` | Speaker notes, shown to the presenter and on the phone remote. |
-| `transition` | `cut`, `fade` (default), `fly`, `zoom` or `morph`. Morph moves shapes that appear on both slides. |
+| `transition` | `cut`, `fade` (default), `fly`, `zoom` or `morph`. Morph moves shapes that appear on both slides. `update_slide` sets its duration and easing. |
 | `build` | `eachBullet` shows the bullets or cards one click at a time. Default `allAtOnce`. |
 | `hidden` | `true` keeps the slide but skips it when presenting. |
 
