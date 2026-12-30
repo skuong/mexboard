@@ -6,6 +6,7 @@ pub(crate) use device_id::sync_device_id;
 mod handle_server_message;
 mod protocol;
 pub(crate) use protocol::relay_frame;
+mod receive_clip;
 
 use futures_util::stream::SplitSink;
 use std::sync::atomic::{AtomicI64, Ordering};

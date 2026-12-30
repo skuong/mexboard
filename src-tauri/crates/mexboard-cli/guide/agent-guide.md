@@ -39,6 +39,7 @@ A clip is named by its id, such as `42`, or by its place in the history, such as
 | `appearance.theme` | `system`, `light` or `dark` |
 | `drawings.saveAutomatically` | Save named drawings a moment after each change |
 | `sync.connectAutomatically` | Connect to sync whenever the person is signed in |
+| `sync.copyReceivedClips` | Copy clips from the person's other devices as they arrive |
 | `files.autoDownloadSmall` | Download files under 25 MB from the person's devices on their own |
 | `files.shareDirectly` | Send files straight between the person's devices on the same network. Only the person can change it |
 | `files.downloadFolder` | Folder for received files and exports. Only the person can change it |

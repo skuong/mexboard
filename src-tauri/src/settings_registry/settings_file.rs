@@ -13,6 +13,7 @@ fn file_field(key: SettingKey) -> Option<&'static str> {
         SettingKey::ClipsPerPage => Some("clipboardPerPageLimit"),
         SettingKey::ShownTabs => Some("tabs"),
         SettingKey::ConnectSyncAutomatically => Some("syncConnectAutomatically"),
+        SettingKey::CopyReceivedClips => Some("copyReceivedClips"),
         SettingKey::AutoDownloadSmallFiles => Some("fileTransfersAutoDownloadSmall"),
         SettingKey::ShareFilesDirectly => Some("receiveFilesDirectly"),
         SettingKey::Theme => Some("theme"),

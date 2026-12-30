@@ -19,6 +19,7 @@ pub enum SettingKey {
     ToggleWindowShortcut,
     PasteInOrderShortcut,
     ConnectSyncAutomatically,
+    CopyReceivedClips,
     AutoDownloadSmallFiles,
     ShareFilesDirectly,
     Theme,
@@ -33,13 +34,14 @@ pub enum SettingKey {
 pub const THEME_CHOICES: [&str; 3] = ["system", "light", "dark"];
 
 impl SettingKey {
-    const ALL: [Self; 14] = [
+    const ALL: [Self; 15] = [
         Self::ClipsPerPage,
         Self::SavingNewCopies,
         Self::ShownTabs,
         Self::ToggleWindowShortcut,
         Self::PasteInOrderShortcut,
         Self::ConnectSyncAutomatically,
+        Self::CopyReceivedClips,
         Self::AutoDownloadSmallFiles,
         Self::ShareFilesDirectly,
         Self::Theme,
@@ -65,6 +67,7 @@ impl SettingKey {
             Self::ToggleWindowShortcut => "shortcuts.toggleWindow",
             Self::PasteInOrderShortcut => "shortcuts.pasteInOrder",
             Self::ConnectSyncAutomatically => "sync.connectAutomatically",
+            Self::CopyReceivedClips => "sync.copyReceivedClips",
             Self::AutoDownloadSmallFiles => "files.autoDownloadSmall",
             Self::ShareFilesDirectly => "files.shareDirectly",
             Self::Theme => "appearance.theme",
@@ -88,6 +91,7 @@ impl SettingKey {
             Self::ToggleWindowShortcut => "Shortcut that shows or hides Mexboard",
             Self::PasteInOrderShortcut => "Shortcut that pastes the next older clip",
             Self::ConnectSyncAutomatically => "Connect to sync whenever you're signed in",
+            Self::CopyReceivedClips => "Copy clips from your other devices as they arrive",
             Self::AutoDownloadSmallFiles => {
                 "Download files under 25 MB from your devices on their own"
             }
@@ -114,6 +118,7 @@ impl SettingKey {
             Self::DownloadFolder => SettingType::Folder,
             Self::SavingNewCopies
             | Self::ConnectSyncAutomatically
+            | Self::CopyReceivedClips
             | Self::AutoDownloadSmallFiles
             | Self::ShareFilesDirectly
             | Self::SkipMarkedPasswords
@@ -134,6 +139,7 @@ impl SettingKey {
             }
             Self::SavingNewCopies
             | Self::ConnectSyncAutomatically
+            | Self::CopyReceivedClips
             | Self::AutoDownloadSmallFiles
             | Self::SkipMarkedPasswords
             | Self::FileManagerMenu => {
@@ -184,6 +190,7 @@ impl SettingKey {
             | Self::ToggleWindowShortcut
             | Self::PasteInOrderShortcut
             | Self::ConnectSyncAutomatically
+            | Self::CopyReceivedClips
             | Self::AutoDownloadSmallFiles
             | Self::Theme
             | Self::SaveDrawingsAutomatically
