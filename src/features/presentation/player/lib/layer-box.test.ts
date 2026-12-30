@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mapRect, transformBetween } from './layer-box';
+import { boxAround, mapRect, transformBetween } from './layer-box';
 
 describe('layer boxes', () => {
 	it('lays a shape of one slide over the same spot of another', () => {
@@ -24,5 +24,9 @@ describe('layer boxes', () => {
 		expect(transformBetween(line, { x: 0, y: 0, width: 50, height: 0 })).toBe(
 			'translate(0px, 0px) scale(0.5, 1)',
 		);
+	});
+
+	it('gives a straight line a side to be drawn in', () => {
+		expect(boxAround([10, 20, 110, 20])).toEqual({ x: 10, y: 20, width: 100, height: 1 });
 	});
 });
