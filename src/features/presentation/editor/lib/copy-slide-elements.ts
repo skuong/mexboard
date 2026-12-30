@@ -71,6 +71,7 @@ function frameCustomData(frame: ExcalidrawElement) {
 	return withSlideSettings(frame, {
 		transition: 'morph',
 		transitionMs: MORPH_MS,
+		transitionEasing: 'automatic',
 		notes: '',
 		richNotes: null,
 		hidden: false,

@@ -1,5 +1,7 @@
+import { cubicBezier } from 'motion';
 import type { SceneRect } from '../../model/deck';
-import { easeInOutCubic, fitRect, lerpRect, overviewRect, screenToScene } from './camera';
+import { fitRect, lerpRect, overviewRect, screenToScene } from './camera';
+import { cssEasing, type EasedMotion } from './easing-curve';
 
 export type StageNodes = {
 	/** The whole area the stage may use; letterboxing fills what the slide leaves. */
@@ -12,9 +14,9 @@ export type StageNodes = {
 
 export type StageCamera = {
 	jumpTo: (rect: SceneRect) => void;
-	flyTo: (rect: SceneRect, durationMs: number) => Promise<void>;
-	zoomTo: (rect: SceneRect, durationMs: number) => Promise<void>;
-	fadeTo: (rect: SceneRect, durationMs: number) => Promise<void>;
+	flyTo: (rect: SceneRect, motion: EasedMotion) => Promise<void>;
+	zoomTo: (rect: SceneRect, motion: EasedMotion) => Promise<void>;
+	fadeTo: (rect: SceneRect, motion: EasedMotion) => Promise<void>;
 	refresh: () => void;
 	toScene: (point: { x: number; y: number }) => { x: number; y: number } | null;
 };
@@ -69,24 +71,30 @@ export function createStageCamera(getNodes: () => StageNodes | null): StageCamer
 			requestAnimationFrame(tick);
 		});
 
-	const flyTo = (rect: SceneRect, durationMs: number) => {
+	const flyTo = (rect: SceneRect, { durationMs, curve }: EasedMotion) => {
 		const from = sceneRect ?? rect;
-		return follow((progress) => lerpRect(from, rect, easeInOutCubic(progress)), durationMs);
+		const ease = cubicBezier(...curve);
+		return follow((progress) => lerpRect(from, rect, ease(progress)), durationMs);
 	};
 
-	const zoomTo = (rect: SceneRect, durationMs: number) => {
+	const zoomTo = (rect: SceneRect, { durationMs, curve }: EasedMotion) => {
 		const from = sceneRect ?? rect;
+		const ease = cubicBezier(...curve);
 		const overview = overviewRect(from, rect);
 		return follow((progress) => {
-			if (progress < 0.5) return lerpRect(from, overview, easeInOutCubic(progress * 2));
-			return lerpRect(overview, rect, easeInOutCubic(progress * 2 - 1));
+			if (progress < 0.5) return lerpRect(from, overview, ease(progress * 2));
+			return lerpRect(overview, rect, ease(progress * 2 - 1));
 		}, durationMs);
 	};
 
-	const fadeTo = async (rect: SceneRect, durationMs: number) => {
+	const fadeTo = async (rect: SceneRect, { durationMs, curve }: EasedMotion) => {
 		const run = ++generation;
 		const screen = getNodes()?.screen;
-		const half = { duration: durationMs / 2, fill: 'forwards' as const };
+		const half = {
+			duration: durationMs / 2,
+			easing: cssEasing(curve),
+			fill: 'forwards' as const,
+		};
 		await screen?.animate([{ opacity: 1 }, { opacity: 0 }], half).finished;
 		if (run === generation) apply(rect);
 		await screen?.animate([{ opacity: 0 }, { opacity: 1 }], half).finished;

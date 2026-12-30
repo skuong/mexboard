@@ -1,8 +1,7 @@
 import type { DeckSlide, SceneRect } from '../../model/deck';
 import type { MorphPair } from '../../model/morph-pairs';
+import { cssEasing, type EasedMotion } from './easing-curve';
 import { type LayerBox, layerBox, mapRect, placeBox, transformBetween } from './layer-box';
-
-const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 
 /** A morph that is playing; `cancel` ends it at once, leaving the new slide as it settled. */
 export type RunningMorph = { finished: Promise<void>; cancel: () => void };
@@ -18,13 +17,13 @@ export function playMorph(
 	from: DeckSlide,
 	to: DeckSlide,
 	pairs: readonly MorphPair[],
-	durationMs: number,
+	{ durationMs, curve }: EasedMotion,
 ): RunningMorph {
 	const overlay = world.ownerDocument.createElement('div');
 	overlay.style.pointerEvents = 'none';
 	world.append(overlay);
 	const animations: Animation[] = [];
-	const timing = { duration: durationMs, easing: EASE };
+	const timing = { duration: durationMs, easing: cssEasing(curve) };
 	const onNewSlide = (rect: SceneRect) => mapRect(rect, from.rect, to.rect);
 
 	const fromLayers = slideLayers(world, from.frameId).filter((layer) => layer.opacity > 0);

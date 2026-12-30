@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { easeInOutCubic, fitRect, lerpRect, overviewRect, screenToScene } from './camera';
+import { fitRect, lerpRect, overviewRect, screenToScene } from './camera';
 
 describe('camera', () => {
 	it('fits a wide slide into a tall window with bars above and below', () => {
@@ -15,10 +15,6 @@ describe('camera', () => {
 		const from = { x: 0, y: 0, width: 100, height: 100 };
 		const to = { x: 100, y: 50, width: 200, height: 100 };
 		expect(lerpRect(from, to, 0.5)).toEqual({ x: 50, y: 25, width: 150, height: 100 });
-	});
-
-	it('eases from 0 to 1', () => {
-		expect([easeInOutCubic(0), easeInOutCubic(0.5), easeInOutCubic(1)]).toEqual([0, 0.5, 1]);
 	});
 
 	it('turns a screen point into scene coordinates', () => {

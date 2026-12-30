@@ -9,7 +9,7 @@ const LINE_SHARE = 0.4;
  * Draws a layer's lines stroke by stroke, as if sketched by hand, then fades
  * in what can't be drawn as a line: fills, text and pictures.
  */
-export function playSketchIn(layer: HTMLElement, { durationMs, delayMs }: EffectTiming) {
+export function playSketchIn(layer: HTMLElement, { durationMs, delayMs, easing }: EffectTiming) {
 	const shapes = [...layer.querySelectorAll<SVGGraphicsElement>('path, text, use, image')];
 	const lines = shapes.filter(isLine);
 	const rest = shapes.filter((shape) => !isLine(shape));
@@ -24,7 +24,7 @@ export function playSketchIn(layer: HTMLElement, { durationMs, delayMs }: Effect
 				{ strokeDasharray: `${length} ${length}`, strokeDashoffset: length },
 				{ strokeDasharray: `${length} ${length}`, strokeDashoffset: 0 },
 			],
-			{ duration: eachLineMs, delay: delayMs + start, easing: 'ease-in-out', fill: 'backwards' },
+			{ duration: eachLineMs, delay: delayMs + start, easing, fill: 'backwards' },
 		);
 	});
 
@@ -33,6 +33,7 @@ export function playSketchIn(layer: HTMLElement, { durationMs, delayMs }: Effect
 		shape.animate([{ opacity: 0 }, { opacity: 1 }], {
 			duration: Math.max(durationMs - drawMs, 150),
 			delay: fadeDelay,
+			easing,
 			fill: 'backwards',
 		});
 	}
