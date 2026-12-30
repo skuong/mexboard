@@ -8,6 +8,10 @@ export type EffectTiming = {
 	easing: string;
 };
 
+/** Leaves room for strokes and arrowheads, which are drawn past the edges of their box. */
+const WIPED_IN = 'inset(-48px)';
+const WIPED_AWAY = 'inset(-48px calc(100% + 48px) -48px -48px)';
+
 const LAYER_KEYFRAMES: Record<Exclude<BuildEffect, 'sketchIn'>, Keyframe[]> = {
 	fade: [{ opacity: 0 }, { opacity: 1 }],
 	rise: [
@@ -23,8 +27,8 @@ const LAYER_KEYFRAMES: Record<Exclude<BuildEffect, 'sketchIn'>, Keyframe[]> = {
 		{ opacity: 1, transform: 'scale(1)' },
 	],
 	wipe: [
-		{ opacity: 1, clipPath: 'inset(-10% 110% -10% -10%)' },
-		{ opacity: 1, clipPath: 'inset(-10% -10% -10% -10%)' },
+		{ opacity: 1, clipPath: WIPED_AWAY },
+		{ opacity: 1, clipPath: WIPED_IN },
 	],
 };
 

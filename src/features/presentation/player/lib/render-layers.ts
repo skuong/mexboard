@@ -3,6 +3,7 @@ import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { BinaryFiles } from '@excalidraw/excalidraw/types';
 import { filesForDarkTheme } from '@/features/drawing-image-colors/lib/files-for-dark-theme';
 import type { SceneRect } from '../../model/deck';
+import { boxAround } from './layer-box';
 import type { LayerPlan } from './layer-plan';
 
 export type RenderedLayer = LayerPlan & { rect: SceneRect; markup: string };
@@ -37,8 +38,8 @@ export async function renderLayers(
 			svg.setAttribute('width', '100%');
 			svg.setAttribute('height', '100%');
 			svg.style.overflow = 'visible';
-			const [minX, minY, maxX, maxY] = getCommonBounds(layerElements);
-			const rect = { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
+			const rect = boxAround(getCommonBounds(layerElements));
+			svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
 			return { ...plan, rect, markup: svg.outerHTML };
 		}),
 	);
