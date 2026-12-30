@@ -12,6 +12,7 @@ import { shareFilesDirectlySetting } from '@/features/file-transfers/settings/sh
 import { useAutoDownloadSettingStore } from '@/features/file-transfers/stores/auto-download-setting-store';
 import { useFileManagerMenuSettingStore } from '@/features/file-transfers/stores/file-manager-menu-setting-store';
 import { announceStoredSettingChange } from '@/features/preferences/lib/stored-setting';
+import { copyReceivedClipsSetting } from '@/features/sync/settings/copy-received-clips-setting';
 import { useAutoConnectSettingStore } from '@/features/sync/stores/auto-connect-setting-store';
 import { useTabSettingsStore } from '@/features/tab/stores/tab-settings-store';
 
@@ -41,6 +42,9 @@ export function useSettingsChangedByMxb() {
 					return;
 				case 'sync.connectAutomatically':
 					void useAutoConnectSettingStore.getState().load();
+					return;
+				case 'sync.copyReceivedClips':
+					void announceStoredSettingChange(copyReceivedClipsSetting.fileKey);
 					return;
 				case 'files.autoDownloadSmall':
 					void useAutoDownloadSettingStore.getState().load();

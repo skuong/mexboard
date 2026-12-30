@@ -6,6 +6,7 @@ import { SettingsGroup } from '@/features/preferences/components/settings-group'
 import { SettingsRow } from '@/features/preferences/components/settings-row';
 import { useCustomerState } from '@/features/subscription/hooks/use-customer-state';
 import { describePlan } from '@/features/subscription/lib/describe-plan';
+import { CopyReceivedClipsRow } from '@/features/sync/components/copy-received-clips-row';
 import { forgetSyncTurnedOff, rememberSyncTurnedOff } from '@/features/sync/lib/sync-turned-off';
 import { useAutoConnectSettingStore } from '@/features/sync/stores/auto-connect-setting-store';
 import { useSyncConnectionStore } from '@/features/sync/stores/sync-connection-store';
@@ -61,6 +62,7 @@ export function SyncSettingsGroup() {
 					className="cursor-pointer"
 				/>
 			</SettingsRow>
+			<CopyReceivedClipsRow />
 		</SettingsGroup>
 	);
 }
