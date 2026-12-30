@@ -3,6 +3,7 @@ import type { DeckSlide } from '../../model/deck';
 import { type StepState, VISIBILITY_OPACITY, visibilityAtClick } from '../../model/step-visibility';
 import { playEntrance, stopAnimations } from '../effects/entrance-effects';
 import { playExit } from '../effects/exit-effects';
+import { cssEasing, effectCurve } from './easing-curve';
 
 function stepLayers(world: HTMLElement, frameId: string, stepId: string) {
 	const selector = `[data-frame-id="${CSS.escape(frameId)}"][data-step-id="${CSS.escape(stepId)}"]`;
@@ -33,5 +34,9 @@ export function playClick(world: HTMLElement, slide: DeckSlide, clickIndex: numb
 function enter(layer: HTMLElement, step: BuildStep, startMs: number) {
 	stopAnimations(layer);
 	layer.style.opacity = '1';
-	playEntrance(layer, step.effect, { durationMs: step.durationMs, delayMs: startMs });
+	playEntrance(layer, step.effect, {
+		durationMs: step.durationMs,
+		delayMs: startMs,
+		easing: cssEasing(effectCurve(step)),
+	});
 }

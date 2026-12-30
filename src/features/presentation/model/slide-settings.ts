@@ -1,5 +1,6 @@
 import type { JSONContent } from '@tiptap/core';
 import { z } from 'zod';
+import { SETTLING_EASINGS, type SettlingEasing } from './easing';
 
 export const SLIDE_SETTINGS_KEY = 'mexboardSlide';
 
@@ -11,6 +12,7 @@ export type SlideSettings = {
 	order: number | null;
 	transition: SlideTransition;
 	transitionMs: number;
+	transitionEasing: SettlingEasing;
 	/** The notes as plain text, read by exports, the phone remote and older versions. */
 	notes: string;
 	/** The notes with their formatting, as a TipTap document; null in files saved before it. */
@@ -22,6 +24,7 @@ export const DEFAULT_SLIDE_SETTINGS: SlideSettings = {
 	order: null,
 	transition: 'fade',
 	transitionMs: 500,
+	transitionEasing: 'automatic',
 	notes: '',
 	richNotes: null,
 	hidden: false,
@@ -32,6 +35,7 @@ const slideSettingsSchema = z.object({
 	order: z.number().int().nullable().catch(DEFAULT_SLIDE_SETTINGS.order),
 	transition: z.enum(SLIDE_TRANSITIONS).catch(DEFAULT_SLIDE_SETTINGS.transition),
 	transitionMs: z.number().min(0).max(5000).catch(DEFAULT_SLIDE_SETTINGS.transitionMs),
+	transitionEasing: z.enum(SETTLING_EASINGS).catch(DEFAULT_SLIDE_SETTINGS.transitionEasing),
 	notes: z.string().catch(DEFAULT_SLIDE_SETTINGS.notes),
 	// Checked node by node when the notes open, so only the outer shape is checked here.
 	richNotes: z

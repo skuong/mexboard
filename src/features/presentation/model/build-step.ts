@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { EASINGS, type Easing, SETTLING_EASINGS } from './easing';
 
 export const BUILD_STEP_KEY = 'mexboardBuild';
 
@@ -20,6 +21,7 @@ export type BuildStep = {
 	effect: BuildEffect;
 	durationMs: number;
 	delayMs: number;
+	easing: Easing;
 	exit: BuildExit;
 };
 
@@ -28,6 +30,7 @@ export const DEFAULT_BUILD_STEP: Omit<BuildStep, 'id' | 'order'> = {
 	effect: 'sketchIn',
 	durationMs: 800,
 	delayMs: 0,
+	easing: 'automatic',
 	exit: 'stay',
 };
 
@@ -38,14 +41,24 @@ const buildStepSchema = z.object({
 	effect: z.enum(BUILD_EFFECTS).catch(DEFAULT_BUILD_STEP.effect),
 	durationMs: z.number().min(0).max(10000).catch(DEFAULT_BUILD_STEP.durationMs),
 	delayMs: z.number().min(0).max(10000).catch(DEFAULT_BUILD_STEP.delayMs),
+	easing: z.enum(EASINGS).catch(DEFAULT_BUILD_STEP.easing),
 	exit: z.enum(BUILD_EXITS).catch(DEFAULT_BUILD_STEP.exit),
 });
+
+const EFFECTS_THAT_CAN_SPRING: readonly BuildEffect[] = ['rise', 'zoom', 'pop'];
+
+export function easingsForEffect(effect: BuildEffect): readonly Easing[] {
+	return EFFECTS_THAT_CAN_SPRING.includes(effect) ? EASINGS : SETTLING_EASINGS;
+}
 
 type WithCustomData = { customData?: Record<string, unknown> };
 
 export function readBuildStep(element: WithCustomData): BuildStep | null {
 	const result = buildStepSchema.safeParse(element.customData?.[BUILD_STEP_KEY]);
-	return result.success ? result.data : null;
+	if (!result.success) return null;
+	const step = result.data;
+	const easing = easingsForEffect(step.effect).includes(step.easing) ? step.easing : 'automatic';
+	return { ...step, easing };
 }
 
 export function withBuildStep(

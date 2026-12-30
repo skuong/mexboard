@@ -1,10 +1,12 @@
 import type { BuildEffect } from '../../model/build-step';
 import { playSketchIn } from './sketch-in';
 
-export type EffectTiming = { durationMs: number; delayMs: number };
-
-const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
-const POP_EASE = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
+export type EffectTiming = {
+	durationMs: number;
+	delayMs: number;
+	/** A CSS easing function. */
+	easing: string;
+};
 
 const LAYER_KEYFRAMES: Record<Exclude<BuildEffect, 'sketchIn'>, Keyframe[]> = {
 	fade: [{ opacity: 0 }, { opacity: 1 }],
@@ -38,7 +40,7 @@ export function playEntrance(layer: HTMLElement, effect: BuildEffect, timing: Ef
 	layer.animate(LAYER_KEYFRAMES[effect], {
 		duration: timing.durationMs,
 		delay: timing.delayMs,
-		easing: effect === 'pop' ? POP_EASE : EASE_OUT,
+		easing: timing.easing,
 		fill: 'backwards',
 	});
 }
