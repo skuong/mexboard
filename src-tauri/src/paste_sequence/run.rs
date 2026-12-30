@@ -19,8 +19,9 @@ const OWN_WRITES_KEPT: usize = 2;
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum Observed {
-    /// Mexboard put this content there during a run: leave the history order
-    /// alone, so the next press still pastes the next older item.
+    /// Mexboard put this content there itself, to paste it during a run or
+    /// because another device sent it: leave the history order alone, so the
+    /// next press still pastes the next older item.
     OwnWrite,
     /// The clipboard holds the same content as at the last read.
     Unchanged,
@@ -36,7 +37,7 @@ pub enum Observed {
 #[derive(Default)]
 pub struct RunState {
     run: Option<Run>,
-    /// Hashes of the last items written during the current run: the newest,
+    /// Hashes of the last contents Mexboard wrote on its own: the newest,
     /// and the one before it, which a read can still see while the newest
     /// write lands. Older ones count as new copies, so copying an item the
     /// run pasted earlier still ends the run.
@@ -221,6 +222,19 @@ mod tests {
         // The monitor reads before the first write is marked.
         assert_eq!(state.observe(hash(1)), Observed::Unchanged);
         assert_eq!(state.next_id(now, ids(&[])), Ok(Some(2)));
+    }
+
+    #[test]
+    fn a_clip_from_another_device_leaves_the_run_going() {
+        let mut state = RunState::default();
+        let now = Instant::now();
+        assert_eq!(state.next_id(now, ids(&[1, 2])), Ok(Some(1)));
+        state.mark_written(hash(1));
+        assert_eq!(state.observe(hash(1)), Observed::OwnWrite);
+        let received_clip = hash(9);
+        state.mark_written(received_clip);
+        assert_eq!(state.observe(received_clip), Observed::OwnWrite);
+        assert_eq!(state.next_id(now, ids(&[9, 1, 2])), Ok(Some(2)));
     }
 
     #[test]
