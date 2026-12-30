@@ -14,7 +14,6 @@
 @media (prefers-reduced-motion: no-preference) {
 	.effect-sample {
 		animation-duration: 1.6s;
-		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 	}
 	.effect-tile:is([data-picked="true"], :hover, :focus-visible) .effect-sample[data-effect="fade"] {
 		animation-name: effect-fade;
@@ -75,10 +74,7 @@
 		15% {
 			transform: scale(0);
 		}
-		45% {
-			transform: scale(1.25);
-		}
-		60%,
+		55%,
 		100% {
 			transform: none;
 		}
@@ -106,7 +102,6 @@
 
 	.arrival-sample {
 		animation-duration: 1.8s;
-		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 	}
 	.effect-tile:is([data-picked="true"], :hover, :focus-visible)
 		.arrival-sample[data-arrival="cut"][data-part="in"] {
