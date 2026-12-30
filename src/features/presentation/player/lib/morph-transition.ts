@@ -1,7 +1,14 @@
 import type { DeckSlide, SceneRect } from '../../model/deck';
 import type { MorphPair } from '../../model/morph-pairs';
 import { cssEasing, type EasedMotion } from './easing-curve';
-import { type LayerBox, layerBox, mapRect, placeBox, transformBetween } from './layer-box';
+import {
+	type LayerBox,
+	layerBox,
+	mapRect,
+	placeBox,
+	sharpBox,
+	transformBetween,
+} from './layer-box';
 
 /** A morph that is playing; `cancel` ends it at once, leaving the new slide as it settled. */
 export type RunningMorph = { finished: Promise<void>; cancel: () => void };
@@ -56,22 +63,24 @@ export function playMorph(
 	for (const pair of moving) {
 		const start = onNewSlide(pair.from.rect);
 		const end = pair.to.rect;
-		const leaving = copyLayer(overlay, pair.from, start);
-		const arriving = copyLayer(overlay, pair.to, end);
+		const leavingBox = sharpBox(start, end);
+		const arrivingBox = sharpBox(end, start);
+		const leaving = copyLayer(overlay, pair.from, leavingBox);
+		const arriving = copyLayer(overlay, pair.to, arrivingBox);
 		const fade = pair.from.opacity;
 		animations.push(
 			leaving.animate(
 				[
-					{ opacity: fade, transform: 'none' },
+					{ opacity: fade, transform: transformBetween(leavingBox, start) },
 					{ opacity: fade, offset: 0.5 },
-					{ opacity: 0, transform: transformBetween(start, end) },
+					{ opacity: 0, transform: transformBetween(leavingBox, end) },
 				],
 				timing,
 			),
 			arriving.animate(
 				[
-					{ opacity: 0, transform: transformBetween(end, start) },
-					{ opacity: pair.to.opacity, transform: 'none' },
+					{ opacity: 0, transform: transformBetween(arrivingBox, start) },
+					{ opacity: pair.to.opacity, transform: transformBetween(arrivingBox, end) },
 				],
 				timing,
 			),
@@ -107,6 +116,7 @@ function copyLayer(overlay: HTMLElement, layer: LayerBox, rect: SceneRect): HTML
 	copy.className = '';
 	copy.style.opacity = '0';
 	copy.style.transformOrigin = '0 0';
+	copy.querySelector('svg')?.setAttribute('preserveAspectRatio', 'none');
 	placeBox(copy, rect);
 	overlay.append(copy);
 	return copy;
