@@ -62,6 +62,20 @@ export function mapRect(rect: SceneRect, from: SceneRect, to: SceneRect): SceneR
 const canScale = (from: number, to: number) => from > THINNEST_SIDE && to > THINNEST_SIDE;
 
 /**
+ * The box to draw a picture in when it moves from one box to another. Browsers
+ * draw a moving picture once and then stretch it, which turns a small dot into
+ * a blurry square, so it's drawn at the larger size and only ever shrinks.
+ */
+export function sharpBox(start: SceneRect, end: SceneRect): SceneRect {
+	const side = (from: number, to: number) => (canScale(from, to) ? Math.max(from, to) : from);
+	return {
+		...start,
+		width: side(start.width, end.width),
+		height: side(start.height, end.height),
+	};
+}
+
+/**
  * The CSS transform that moves a box placed at `start` onto `end`, with the
  * transform origin at its top-left corner. A side too thin to measure, such
  * as the height of a straight line, keeps its size.
