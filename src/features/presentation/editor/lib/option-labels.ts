@@ -1,4 +1,5 @@
 import type { BuildEffect, BuildExit, BuildTrigger } from '../../model/build-step';
+import type { Easing } from '../../model/easing';
 import type { SlideTransition } from '../../model/slide-settings';
 
 export const EFFECT_LABELS: Record<BuildEffect, string> = {
@@ -14,6 +15,15 @@ export const TRIGGER_LABELS: Record<BuildTrigger, string> = {
 	click: 'On click',
 	withPrevious: 'With previous',
 	afterPrevious: 'After previous',
+};
+
+export const EASING_LABELS: Record<Easing, string> = {
+	automatic: 'Automatic',
+	easeInOut: 'Smooth',
+	easeOut: 'Slows down',
+	easeIn: 'Speeds up',
+	spring: 'Springy',
+	linear: 'Steady',
 };
 
 export const EXIT_LABELS: Record<BuildExit, string> = {
