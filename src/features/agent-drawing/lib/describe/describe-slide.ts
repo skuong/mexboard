@@ -40,6 +40,7 @@ export function describeSlide(
 		notes: slide.settings.notes,
 		transition: slide.settings.transition,
 		transitionMs: slide.settings.transitionMs,
+		transitionEasing: slide.settings.transitionEasing,
 		hidden: slide.settings.hidden,
 		// The first click plays by itself when the slide appears.
 		clicks: Math.max(0, slide.clicks.length - 1),

@@ -1,5 +1,5 @@
 use clap::{ArgGroup, Args};
-use mexboard_protocol::methods::deck_outline::SlideTransition;
+use mexboard_protocol::methods::deck_outline::{SlideTransition, TransitionEasing};
 use mexboard_protocol::methods::drawing_changes::{SlideChanges, UpdateSlide, UpdateSlideParams};
 use serde_json::Value;
 
@@ -30,6 +30,9 @@ pub struct SetArgs {
     /// How long the transition takes, 0 to 5000
     #[arg(long, value_name = "MILLISECONDS")]
     pub transition_ms: Option<u32>,
+    /// How the transition's speed changes: automatic, easeInOut, easeOut, easeIn or linear
+    #[arg(long, value_name = "EASING", value_parser = parse_transition_easing)]
+    pub transition_easing: Option<TransitionEasing>,
     /// Skip the slide when presenting
     #[arg(long)]
     pub hide: bool,
@@ -50,6 +53,7 @@ pub fn run(args: &SetArgs, context: &Context) -> CliResult<()> {
         notes: args.notes.clone(),
         transition: args.transition,
         transition_ms: args.transition_ms,
+        transition_easing: args.transition_easing,
         hidden: (args.hide || args.show).then_some(args.hide),
         position: args.position,
     };
@@ -78,4 +82,9 @@ pub fn run(args: &SetArgs, context: &Context) -> CliResult<()> {
 fn parse_transition(text: &str) -> Result<SlideTransition, String> {
     serde_json::from_value(Value::String(text.to_string()))
         .map_err(|_| "use cut, fade, fly, zoom or morph".to_string())
+}
+
+fn parse_transition_easing(text: &str) -> Result<TransitionEasing, String> {
+    serde_json::from_value(Value::String(text.to_string()))
+        .map_err(|_| "use automatic, easeInOut, easeOut, easeIn or linear".to_string())
 }

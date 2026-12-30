@@ -1373,6 +1373,8 @@ export type SlideChanges_Deserialize = {
 	transition?: SlideTransition | null,
 	/**  0 to 5000 milliseconds. */
 	transitionMs?: number | null,
+	/**  How the transition's speed changes. */
+	transitionEasing?: TransitionEasing | null,
 	hidden?: boolean | null,
 	/**  Move the slide to this place in the deck, from 1. */
 	position?: number | null,
@@ -1386,6 +1388,8 @@ export type SlideChanges_Serialize = {
 	transition?: SlideTransition | null,
 	/**  0 to 5000 milliseconds. */
 	transitionMs?: number | null,
+	/**  How the transition's speed changes. */
+	transitionEasing?: TransitionEasing | null,
 	hidden?: boolean | null,
 	/**  Move the slide to this place in the deck, from 1. */
 	position?: number | null,
@@ -1432,6 +1436,7 @@ export type SlideView_Deserialize = {
 	notes: string,
 	transition: SlideTransition,
 	transitionMs: number,
+	transitionEasing?: TransitionEasing,
 	hidden: boolean,
 	/**  Clicks it takes to show everything that animates in. */
 	clicks: number,
@@ -1461,6 +1466,7 @@ export type SlideView_Serialize = {
 	notes: string,
 	transition: SlideTransition,
 	transitionMs: number,
+	transitionEasing: TransitionEasing,
 	hidden: boolean,
 	/**  Clicks it takes to show everything that animates in. */
 	clicks: number,
@@ -1525,6 +1531,18 @@ export type TransferFile = {
 	size: number | null,
 	mimeType: string,
 };
+
+export type TransitionEasing = 
+/**  The curve that suits the transition. */
+"automatic" | 
+/**  Starts and ends slowly, for things that move from place to place. */
+"easeInOut" | 
+/**  Starts fast and slows down, for things that arrive. */
+"easeOut" | 
+/**  Starts slowly and speeds up, for things that leave. */
+"easeIn" | 
+/**  The same speed all the way. */
+"linear";
 
 export type UpdateSlideParams = UpdateSlideParams_Serialize | UpdateSlideParams_Deserialize;
 

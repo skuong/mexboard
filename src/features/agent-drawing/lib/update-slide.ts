@@ -57,6 +57,7 @@ function settingChanges(changes: SlideChanges_Serialize): Partial<SlideSettings>
 	if (changes.notes != null) Object.assign(settings, { notes: changes.notes, richNotes: null });
 	if (changes.transition) settings.transition = changes.transition;
 	if (changes.transitionMs != null) settings.transitionMs = Math.min(5000, changes.transitionMs);
+	if (changes.transitionEasing) settings.transitionEasing = changes.transitionEasing;
 	if (changes.hidden != null) settings.hidden = changes.hidden;
 	return settings;
 }
