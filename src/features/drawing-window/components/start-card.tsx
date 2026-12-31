@@ -6,6 +6,7 @@ import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
+import { StartFromTemplateButton } from '@/features/templates/components/start-from-template-button';
 import { panelTransition } from '@/lib/motion-tokens';
 import { firstFreeName } from '../lib/drawing-file-name';
 import { newFileNameProblem } from '../lib/drawing-files';
@@ -85,6 +86,7 @@ export function StartCard() {
 			/>
 			{problem && <p className="mt-1.5 text-sm text-destructive">{problem}</p>}
 			<StartChoiceGrid disabled={starting.isPending} onPick={start} />
+			<StartFromTemplateButton disabled={starting.isPending} />
 			<div className="mt-4 flex items-center justify-between gap-3">
 				<p className="text-xs text-muted-foreground">Named drawings are kept in Drawings.</p>
 				<Button variant="ghost" size="sm" onClick={close}>

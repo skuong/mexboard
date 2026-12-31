@@ -27,6 +27,7 @@ import {
 } from '@/features/presentation/editor/slide-deck/slide-deck-chrome';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
 import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-deck-view-store';
+import { TemplateGalleryDialog } from '@/features/templates/components/template-gallery-dialog';
 import { useAutosave } from '../hooks/use-autosave';
 import { useDrawingDocument } from '../hooks/use-drawing-document';
 import { useDrawingWindowActions } from '../hooks/use-drawing-window-actions';
@@ -125,6 +126,7 @@ export function DrawingWindow() {
 			<DrawingKeyMap />
 			<ChangeKeysDialog />
 			<StartCardLayer />
+			<TemplateGalleryDialog />
 			<SaveBeforeLeavingDialog
 				open={leaveGuard.savePromptOpen}
 				drawingName={fileName && drawingTitle(fileName)}

@@ -9,6 +9,11 @@ export function useOpenDrawing() {
 	});
 }
 
+/** Opens the Draw window on the templates to start a drawing from. */
+export function useOpenTemplates() {
+	return useMutation({ mutationFn: () => runCommand(commands.openTemplates()) });
+}
+
 export function useRenameDrawing(fileName: string) {
 	return useMutation({
 		mutationFn: (newName: string) => runCommand(commands.renameDrawing(fileName, newName)),

@@ -1,5 +1,5 @@
 import { convertToExcalidrawElements } from '@excalidraw/excalidraw';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { expect } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
@@ -10,6 +10,7 @@ import { useDrawingWindowStore } from '@/features/drawing-window/stores/drawing-
 import { AppThemeProvider } from '@/features/kept-colors/components/app-theme-provider';
 import { useKeptColorsStore } from '@/features/kept-colors/stores/kept-colors-store';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
+import { createQueryClient } from '@/lib/query-client';
 import { installFakeTauri } from './fake-tauri';
 
 /** Window sizes the slide bugs showed up at: the narrow one docks nothing by Excalidraw's default. */
@@ -30,7 +31,7 @@ export async function openNewDrawing(
 	useKeptColorsStore.setState(useKeptColorsStore.getInitialState(), true);
 	const fakeTauri = installFakeTauri(savedSettings);
 	const screen = await render(
-		<QueryClientProvider client={new QueryClient()}>
+		<QueryClientProvider client={createQueryClient()}>
 			<AppThemeProvider defaultTheme="dark">
 				<TooltipProvider>
 					<DrawingWindow />

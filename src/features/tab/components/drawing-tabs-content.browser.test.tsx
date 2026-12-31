@@ -62,6 +62,11 @@ describe('the Drawing tab', () => {
 		await expect.poll(() => calls).toContain('open_draw_window');
 	});
 
+	it('opens the templates', async () => {
+		await page.getByRole('button', { name: 'New drawing from a template' }).click();
+		await expect.poll(() => calls).toContain('open_templates');
+	});
+
 	it('renames a drawing', async () => {
 		await chooseFromMenu('Roadmap', 'Rename');
 		await nameBox().fill('Plan');
