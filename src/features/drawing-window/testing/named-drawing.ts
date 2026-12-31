@@ -20,6 +20,7 @@ export async function drawOnNamedDrawing({ savesAutomatically }: NamedDrawingOpt
 	await expect.poll(saveStatus).toBe('edited');
 	return {
 		calls,
+		savedDrawings,
 		savedStrokes: (): number => JSON.parse(savedDrawings.get(FILE_NAME) ?? '{}').elements?.length,
 		preview: () => previews.get(FILE_NAME),
 	};

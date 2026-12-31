@@ -1,8 +1,11 @@
-import { serializeAsJSON } from '@excalidraw/excalidraw';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { commands } from '@/bindings';
 import { createThumbnail } from '@/features/drawing-files/lib/create-thumbnail';
-import { withFontNames } from '@/features/installed-fonts/lib/saved-fonts';
+import {
+	type DrawingContent,
+	serializeDrawing,
+} from '@/features/drawing-files/lib/serialize-drawing';
+import { useKeptColorsStore } from '@/features/kept-colors/stores/kept-colors-store';
 import { runCommand } from '@/lib/run-command';
 import { toDrawingFileName } from './drawing-file-name';
 
@@ -18,18 +21,26 @@ export async function newFileNameProblem(name: string): Promise<string | null> {
 	return exists.data ? NAME_TAKEN : null;
 }
 
+export function drawingOnCanvas(api: ExcalidrawImperativeAPI): DrawingContent {
+	const { keepsColors } = useKeptColorsStore.getState();
+	return {
+		elements: api.getSceneElementsIncludingDeleted(),
+		appState: api.getAppState(),
+		files: api.getFiles(),
+		settings: { keepsColors },
+	};
+}
+
 /**
- * Writes the canvas to a drawing file with a fresh preview, and returns the
- * elements it wrote, so edits made while saving still count as unsaved.
+ * Writes the canvas to a drawing file with a fresh preview, and returns what it
+ * wrote, so edits made while saving still count as unsaved.
  */
 export async function writeDrawing(api: ExcalidrawImperativeAPI, fileName: string) {
-	const elements = api.getSceneElementsIncludingDeleted();
-	const appState = api.getAppState();
-	const files = api.getFiles();
-	const content = serializeAsJSON(withFontNames(elements), appState, files, 'local');
-	const thumbnail = await createThumbnail(elements, appState, files);
+	const drawing = drawingOnCanvas(api);
+	const content = serializeDrawing(drawing);
+	const thumbnail = await createThumbnail(drawing.elements, drawing.appState, drawing.files);
 	await runCommand(commands.saveDrawing(fileName, content, thumbnail));
-	return elements;
+	return drawing;
 }
 
 /**
@@ -37,15 +48,9 @@ export async function writeDrawing(api: ExcalidrawImperativeAPI, fileName: strin
  * window, by over half a second once there are a thousand strokes or so.
  */
 export async function writeDrawingContent(api: ExcalidrawImperativeAPI, fileName: string) {
-	const elements = api.getSceneElementsIncludingDeleted();
-	const content = serializeAsJSON(
-		withFontNames(elements),
-		api.getAppState(),
-		api.getFiles(),
-		'local',
-	);
-	await runCommand(commands.saveDrawingContent(fileName, content));
-	return elements;
+	const drawing = drawingOnCanvas(api);
+	await runCommand(commands.saveDrawingContent(fileName, serializeDrawing(drawing)));
+	return drawing;
 }
 
 export async function saveCopy(api: ExcalidrawImperativeAPI, name: string): Promise<string | null> {

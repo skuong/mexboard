@@ -1,27 +1,36 @@
 import { getNonDeletedElements, hashElementsVersion } from '@excalidraw/excalidraw';
-import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { useCallback, useRef, useState } from 'react';
+import type { DrawingContent } from '@/features/drawing-files/lib/serialize-drawing';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
 import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-deck-view-store';
-import { errorMessage, writeDrawing, writeDrawingContent } from '../lib/drawing-files';
+import {
+	drawingOnCanvas,
+	errorMessage,
+	writeDrawing,
+	writeDrawingContent,
+} from '../lib/drawing-files';
 import { type SaveStatus, useDrawingWindowStore } from '../stores/drawing-window-store';
 
 const currentFileName = () => usePresentationEditorStore.getState().drawingFileName;
 const setSaveStatus = (status: SaveStatus) =>
 	useDrawingWindowStore.getState().setSaveStatus(status);
 
+/** Changes with every edit that counts as unsaved until the next save. */
+const drawingVersion = ({ elements, settings }: DrawingContent) =>
+	`${hashElementsVersion(elements)}:${settings.keepsColors}`;
+
 export function useDrawingSaving(api: ExcalidrawImperativeAPI | null) {
-	const savedHashRef = useRef<number | null>(null);
+	const savedVersionRef = useRef<string | null>(null);
 	const previewOutdatedRef = useRef(false);
 	const [error, setError] = useState<string | null>(null);
 
-	/** Counts what is on the canvas, or the given elements, as saved under this name. */
+	/** Counts what is on the canvas, or the given content, as saved under this name. */
 	const markClean = useCallback(
-		(fileName: string | null, elements?: readonly ExcalidrawElement[]) => {
-			const saved = elements ?? api?.getSceneElementsIncludingDeleted();
+		(fileName: string | null, content?: DrawingContent) => {
+			const saved = content ?? (api && drawingOnCanvas(api));
 			usePresentationEditorStore.getState().setDrawingFileName(fileName);
-			savedHashRef.current = saved ? hashElementsVersion(saved) : null;
+			savedVersionRef.current = saved ? drawingVersion(saved) : null;
 			previewOutdatedRef.current = false;
 			setSaveStatus(fileName ? 'saved' : 'unnamed');
 		},
@@ -31,9 +40,9 @@ export function useDrawingSaving(api: ExcalidrawImperativeAPI | null) {
 	const isDirty = useCallback(() => {
 		// A deck someone shared is read-only, so there is nothing to save.
 		if (!api || useSharedDeckViewStore.getState().openedDeck) return false;
-		const elements = api.getSceneElementsIncludingDeleted();
-		if (currentFileName() === null) return getNonDeletedElements(elements).length > 0;
-		return hashElementsVersion(elements) !== savedHashRef.current;
+		const drawing = drawingOnCanvas(api);
+		if (currentFileName() === null) return getNonDeletedElements(drawing.elements).length > 0;
+		return drawingVersion(drawing) !== savedVersionRef.current;
 	}, [api]);
 
 	const hasUnsavedEdits = useCallback(() => currentFileName() !== null && isDirty(), [isDirty]);

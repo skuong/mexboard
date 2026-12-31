@@ -1,6 +1,7 @@
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { useCallback } from 'react';
 import { commands } from '@/bindings';
+import { useKeptColorsStore } from '@/features/kept-colors/stores/kept-colors-store';
 import { goToSlide } from '@/features/presentation/editor/lib/go-to-slide';
 import { whenCanvasSettles } from '@/features/presentation/editor/lib/when-canvas-settles';
 import { buildDeck } from '@/features/presentation/model/deck';
@@ -28,6 +29,7 @@ export function useDrawingDocument(api: ExcalidrawImperativeAPI | null) {
 					await applySceneDocument(api, await runCommand(commands.readDrawing(fileName)));
 				} else {
 					api.resetScene();
+					useKeptColorsStore.getState().setKeepsColors(false);
 				}
 				api.history.clear();
 				markClean(fileName);

@@ -53,7 +53,8 @@ const renderPresentationTopRight = () => <PresentationTopRight />;
 const closeStartCard = () => useDrawingWindowStore.getState().setStartCardOpen(false);
 
 export function DrawingWindow() {
-	const { resolvedTheme } = useTheme();
+	const { forcedTheme, resolvedTheme } = useTheme();
+	const theme = forcedTheme ?? resolvedTheme;
 	const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
 	const [naming, setNaming] = useState(false);
 	const fileName = usePresentationEditorStore((state) => state.drawingFileName);
@@ -102,7 +103,7 @@ export function DrawingWindow() {
 				<SlideRailBesideCanvas />
 				<div className="relative min-w-0 flex-1">
 					<Excalidraw
-						theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
+						theme={theme === 'dark' ? 'dark' : 'light'}
 						excalidrawAPI={setApi}
 						viewModeEnabled={viewingSharedDeck}
 						libraryReturnUrl={LIBRARY_RETURN_URL}

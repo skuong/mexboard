@@ -1,5 +1,6 @@
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { useEffect } from 'react';
+import { onDrawingChange } from '../lib/on-drawing-change';
 import type { DrawingDocument } from './use-drawing-document';
 
 const AUTOSAVE_DELAY_MS = 1200;
@@ -32,7 +33,7 @@ export function useAutosave({ api, drawing, enabled }: AutosaveOptions) {
 
 		autosaveSoon();
 		// Excalidraw calls this for selection and scrolling too, so only real edits count.
-		const unsubscribe = api.onChange(() => {
+		const unsubscribe = onDrawingChange(api, () => {
 			if (hasUnsavedEdits()) autosaveSoon();
 		});
 		return () => {
