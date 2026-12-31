@@ -24,8 +24,9 @@ export function useDrawingWindowActions({ drawing, leaveGuard, save, askForName 
 			const saved = await saveAs(toDrawingFileName(name) ?? name);
 			return saved ? null : "Couldn't save the drawing.";
 		};
-		const newDrawing = () => void requestDeparture({ type: 'open', fileName: null });
-		useDrawingWindowStore.getState().setActions({ newDrawing, nameDrawing, save, askForName });
+		const openDrawing = (fileName: string | null) =>
+			void requestDeparture({ type: 'open', fileName });
+		useDrawingWindowStore.getState().setActions({ openDrawing, nameDrawing, save, askForName });
 		return () => useDrawingWindowStore.getState().setActions(null);
 	}, [askForName, requestDeparture, save, saveAs]);
 }

@@ -3,7 +3,8 @@ import { create } from 'zustand';
 export type SaveStatus = 'unnamed' | 'saved' | 'edited' | 'saving' | 'failed';
 
 export type DrawingWindowActions = {
-	newDrawing: () => void;
+	/** Opens a saved drawing in this window, or a new one for null. */
+	openDrawing: (fileName: string | null) => void;
 	/** Names a new drawing and saves it. Returns why it couldn't, or null. */
 	nameDrawing: (name: string) => Promise<string | null>;
 	/** Saves a named drawing, or asks for a name for an unnamed one. */

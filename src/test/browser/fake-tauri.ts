@@ -9,6 +9,9 @@ const INSTALLED_FONTS: InstalledFont[] = [
 	{ family: 'Kantumruy Pro', drawsKhmer: true, drawsLatin: true },
 ];
 
+export const TEMPLATE_FILE_NAME = 'The life of a star.excalidraw';
+const KEEPS_ITS_COLORS = JSON.stringify({ elements: [], mexboard: { keepsColors: true } });
+
 /** What the Tauri OS plugin reads when code asks which platform it runs on. */
 export function pretendToRunOnLinux() {
 	Object.assign(window, {
@@ -69,6 +72,9 @@ export function installFakeTauri(savedSettings: IpcArgs = {}) {
 					void emit('drawings::changed');
 					return newFileName;
 				}
+				case 'create_drawing_from_template':
+					savedDrawings.set(TEMPLATE_FILE_NAME, KEEPS_ITS_COLORS);
+					return TEMPLATE_FILE_NAME;
 				case 'delete_drawing':
 					savedDrawings.delete(String(args.fileName));
 					void emit('drawings::changed');

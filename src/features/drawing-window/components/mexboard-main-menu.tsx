@@ -1,11 +1,12 @@
 import { MainMenu } from '@excalidraw/excalidraw';
 import { useFormatForDisplay } from '@tanstack/react-hotkeys';
-import { Copy, FilePlus2, Keyboard, PenLine, Save } from 'lucide-react';
+import { Copy, FilePlus2, Keyboard, LayoutTemplate, PenLine, Save } from 'lucide-react';
 import { useState } from 'react';
 import { useShortcutViewStore } from '@/features/drawing-shortcuts/settings/shortcut-view-store';
 import { KeepColorsMenuItem } from '@/features/kept-colors/components/keep-colors-menu-item';
 import { drawingTitle } from '@/features/presentation/editor/lib/drawing-title';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
+import { openTemplateGallery } from '@/features/templates/stores/template-gallery-store';
 import { renameDrawing, saveCopy } from '../lib/drawing-files';
 import { useDrawingWindowStore } from '../stores/drawing-window-store';
 import { DrawingNameDialog } from './drawing-name-dialog';
@@ -31,9 +32,12 @@ export function MexboardMainMenu() {
 			<MainMenu>
 				<MainMenu.Item
 					icon={<FilePlus2 className="size-4" />}
-					onSelect={() => actions?.newDrawing()}
+					onSelect={() => actions?.openDrawing(null)}
 				>
 					New drawing
+				</MainMenu.Item>
+				<MainMenu.Item icon={<LayoutTemplate className="size-4" />} onSelect={openTemplateGallery}>
+					New from a template…
 				</MainMenu.Item>
 				<MainMenu.Item
 					icon={<Save className="size-4" />}
