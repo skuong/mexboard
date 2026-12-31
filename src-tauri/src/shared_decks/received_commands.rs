@@ -4,7 +4,7 @@ use super::api_types::{DeckList, ShareRole};
 use super::deck_access::{open_deck_key, open_deck_title};
 use super::deck_cipher::open_title;
 use super::deck_transfer::download_version;
-use super::received_copy::save_as_new_drawing;
+use super::received_copy::save_as_copy;
 use super::sharing_context::SharingContext;
 use super::views::{to_received_deck, OpenedSharedDeck, ReceivedDeck, ReceivedDecks};
 use super::waiting_keys::hand_out_waiting_keys;
@@ -84,7 +84,7 @@ pub async fn save_received_deck_copy(
     if opened.role != ShareRole::Copy {
         return Err("The owner lets you view this deck, not copy it.".to_owned());
     }
-    let file_name = save_as_new_drawing(&app, &opened.title, &opened.content)?;
+    let file_name = save_as_copy(&app, &opened.title, &opened.content)?;
     let _ = app.emit("drawings::changed", ());
     Ok(file_name)
 }

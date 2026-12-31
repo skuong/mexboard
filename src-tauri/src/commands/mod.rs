@@ -32,6 +32,7 @@ use crate::mxb_link::commands::*;
 use crate::paste_sequence::commands::*;
 use crate::public_decks::library_copy::*;
 use crate::public_decks::publication_commands::*;
+use crate::public_decks::template_drawing::*;
 use crate::relay::commands::*;
 use crate::shared_decks::received_commands::*;
 use crate::shared_decks::share_commands::*;
@@ -52,6 +53,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             write_clipboard_item_to_system_clipboard,
             open_draw_window,
             open_shared_deck_window,
+            open_templates,
             list_drawings,
             read_drawing,
             drawing_exists,
@@ -147,6 +149,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             remember_drawing_publication,
             forget_drawing_publication,
             copy_library_deck,
+            create_drawing_from_template,
             // Start: Database
             get_all_clipboard_items,
             get_pinned_clipboard_items,

@@ -24,6 +24,7 @@ export const commands = {
 	writeClipboardItemToSystemClipboard: (id: number) => typedError<null, string>(__TAURI_INVOKE("write_clipboard_item_to_system_clipboard", { id })),
 	openDrawWindow: (fileName: string | null) => typedError<null, string>(__TAURI_INVOKE("open_draw_window", { fileName })),
 	openSharedDeckWindow: (deckId: string) => typedError<null, string>(__TAURI_INVOKE("open_shared_deck_window", { deckId })),
+	openTemplates: () => typedError<null, string>(__TAURI_INVOKE("open_templates")),
 	listDrawings: () => typedError<DrawingFile[], string>(__TAURI_INVOKE("list_drawings")),
 	readDrawing: (fileName: string) => typedError<string, string>(__TAURI_INVOKE("read_drawing", { fileName })),
 	drawingExists: (fileName: string) => typedError<boolean, string>(__TAURI_INVOKE("drawing_exists", { fileName })),
@@ -343,6 +344,8 @@ export const commands = {
 	forgetDrawingPublication: (fileName: string) => typedError<null, string>(__TAURI_INVOKE("forget_drawing_publication", { fileName })),
 	/**  Saves a library deck as "Copy of <title>" and returns the new drawing's file name. */
 	copyLibraryDeck: (server: SyncServer, deckId: string) => typedError<string, string>(__TAURI_INVOKE("copy_library_deck", { server, deckId })),
+	/**  Saves a template under its title and returns the new drawing's file name. */
+	createDrawingFromTemplate: (template: TemplateSource) => typedError<string, string>(__TAURI_INVOKE("create_drawing_from_template", { template })),
 	/**  One page of the history: the newest clip, then the pinned ones, then the rest. */
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
 	getPinnedClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_pinned_clipboard_items", { limit, offset })),
@@ -1506,6 +1509,12 @@ export type SyncEncryptionStatus =
 export type SyncServer = {
 	apiBaseUrl: string,
 	sessionToken: string,
+};
+
+export type TemplateSource = {
+	apiBaseUrl: string,
+	deckId: string,
+	coverUrl: string,
 };
 
 /**  One brand in theSVG's catalog, as shown in the Icons tab. */
