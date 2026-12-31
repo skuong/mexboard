@@ -1,6 +1,5 @@
 import { convertToExcalidrawElements } from '@excalidraw/excalidraw';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ThemeProvider } from 'next-themes';
 import { expect } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
@@ -8,6 +7,8 @@ import '@/main.css';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { DrawingWindow } from '@/features/drawing-window/components/drawing-window';
 import { useDrawingWindowStore } from '@/features/drawing-window/stores/drawing-window-store';
+import { AppThemeProvider } from '@/features/kept-colors/components/app-theme-provider';
+import { useKeptColorsStore } from '@/features/kept-colors/stores/kept-colors-store';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
 import { installFakeTauri } from './fake-tauri';
 
@@ -26,14 +27,15 @@ export async function openNewDrawing(
 	await page.viewport(size.width, size.height);
 	usePresentationEditorStore.setState(usePresentationEditorStore.getInitialState(), true);
 	useDrawingWindowStore.setState(useDrawingWindowStore.getInitialState(), true);
+	useKeptColorsStore.setState(useKeptColorsStore.getInitialState(), true);
 	const fakeTauri = installFakeTauri(savedSettings);
 	const screen = await render(
 		<QueryClientProvider client={new QueryClient()}>
-			<ThemeProvider attribute="class" forcedTheme="dark">
+			<AppThemeProvider defaultTheme="dark">
 				<TooltipProvider>
 					<DrawingWindow />
 				</TooltipProvider>
-			</ThemeProvider>
+			</AppThemeProvider>
 		</QueryClientProvider>,
 	);
 	await userEvent.click(screen.getByRole('button', { name: 'Skip' }));

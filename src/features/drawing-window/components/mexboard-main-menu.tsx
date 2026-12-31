@@ -3,6 +3,7 @@ import { useFormatForDisplay } from '@tanstack/react-hotkeys';
 import { Copy, FilePlus2, Keyboard, PenLine, Save } from 'lucide-react';
 import { useState } from 'react';
 import { useShortcutViewStore } from '@/features/drawing-shortcuts/settings/shortcut-view-store';
+import { KeepColorsMenuItem } from '@/features/kept-colors/components/keep-colors-menu-item';
 import { drawingTitle } from '@/features/presentation/editor/lib/drawing-title';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
 import { renameDrawing, saveCopy } from '../lib/drawing-files';
@@ -58,6 +59,7 @@ export function MexboardMainMenu() {
 				</MainMenu.Item>
 				<MainMenu.DefaultItems.Help />
 				<MainMenu.Separator />
+				<KeepColorsMenuItem />
 				<MainMenu.DefaultItems.ChangeCanvasBackground />
 				<MainMenu.Separator />
 				<MainMenu.DefaultItems.ClearCanvas />
