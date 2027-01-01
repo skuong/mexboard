@@ -31,6 +31,7 @@ pub enum DesignRule {
     ChartWithoutHighlight,
     UnevenSides,
     TooManySteps,
+    CrowdedPicture,
     HiddenContent,
     LargeDiagram,
     SmallText,

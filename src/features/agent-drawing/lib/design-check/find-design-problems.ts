@@ -9,8 +9,9 @@ import { comparisonProblems } from './rules/comparison-problems';
 import { contentProblems } from './rules/content-problems';
 import { deckProblems } from './rules/deck-problems';
 import { hiddenContentProblems } from './rules/hidden-content-problems';
+import { iconAndDiagramProblems } from './rules/icon-and-diagram-problems';
+import { labelProblems } from './rules/label-problems';
 import { notesProblems } from './rules/notes-problems';
-import { pictureProblems } from './rules/picture-problems';
 import { spaceProblems } from './rules/space-problems';
 import { titleProblems } from './rules/title-problems';
 
@@ -20,7 +21,8 @@ const SLIDE_RULES: readonly ((slide: DrawnSlide) => SlideProblem[])[] = [
 	hiddenContentProblems,
 	chartProblems,
 	comparisonProblems,
-	pictureProblems,
+	iconAndDiagramProblems,
+	labelProblems,
 	spaceProblems,
 	notesProblems,
 ];

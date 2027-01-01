@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 use super::outline_blocks::{OutlineComparison, OutlineNumber, OutlineStep};
 use super::outline_chart::OutlineChart;
 use super::outline_icons::{IconColor, OutlineBullet, OutlineCard};
+use super::outline_picture::OutlinePicture;
 use super::slide_theme::SlideTheme;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -31,8 +32,9 @@ pub struct OutlineSlide {
     /// Your own short name for the slide, such as "goals". Applying an outline
     /// again updates the slide with the same key instead of adding a copy.
     pub key: String,
-    /// How the slide is laid out. Left out, it follows the content: a chart,
-    /// number, comparison, steps, diagram, cards, bullets, or a title slide.
+    /// How the slide is laid out. Left out, it follows the content: a picture,
+    /// chart, number, comparison, steps, diagram, cards, bullets, or a title
+    /// slide.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub layout: Option<SlideLayout>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -67,6 +69,10 @@ pub struct OutlineSlide {
     /// Two to six steps in order, such as the dates of a plan.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub steps: Vec<OutlineStep>,
+    /// A simple drawing with lines from its parts to their names. On a title
+    /// slide it stands beside the title, without labels.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub picture: Option<OutlinePicture>,
     /// Speaker notes, shown to the presenter and on the phone remote.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
@@ -76,8 +82,8 @@ pub struct OutlineSlide {
     /// Hidden slides stay in the drawing but are skipped when presenting.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hidden: Option<bool>,
-    /// Whether the bullets, cards, bars, lines, sides or steps appear one
-    /// click at a time. Default all at once.
+    /// Whether the bullets, cards, bars, lines, sides, steps or labels appear
+    /// one click at a time. Default all at once.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub build: Option<BulletBuild>,
 }
@@ -105,6 +111,8 @@ pub enum SlideLayout {
     Compare,
     /// A title and steps in order.
     Steps,
+    /// A title and a drawing with its parts named.
+    Picture,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -145,7 +153,7 @@ pub enum TransitionEasing {
 pub enum BulletBuild {
     /// Everything shows when the slide does.
     AllAtOnce,
-    /// Each bullet, card, bar, line, side or step appears on its own
+    /// Each bullet, card, bar, line, side, step or label appears on its own
     /// click.
     EachBullet,
 }

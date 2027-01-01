@@ -11,12 +11,15 @@ export function textsUnderTitle({
 	number,
 	compare,
 	steps = [],
+	picture,
 }: OutlineSlide_Serialize): string[] {
 	const cardTexts = cards.flatMap(({ title, text }) => [title, text]);
 	const numberTexts = number ? [number.value, number.label, number.detail] : [];
 	const sides = compare?.sides ?? [];
 	const sideTexts = sides.flatMap(({ title, value, points = [] }) => [title, value, ...points]);
 	const stepTexts = steps.flatMap(({ title, text }) => [title, text]);
+	const labels = picture?.labels ?? [];
+	const labelTexts = labels.flatMap(({ text, detail }) => [text, detail]);
 	const texts = [
 		subtitle,
 		...bullets.map(bulletText),
@@ -24,6 +27,7 @@ export function textsUnderTitle({
 		...numberTexts,
 		...sideTexts,
 		...stepTexts,
+		...labelTexts,
 	];
 	return texts.flatMap((text) => text || []);
 }

@@ -50,4 +50,17 @@ describe('checking other blocks', () => {
 		const number = { value: '3 in 4', label: 'people agree' };
 		expect(rulesBrokenBy({ number, bullets: ['A point'] })).toEqual(['hiddenContent']);
 	});
+
+	it('reports more than six labels on a picture', () => {
+		const labels = Array.from({ length: 7 }, (_, index) => ({ part: `p${index}`, text: 'Part' }));
+		expect(rulesBrokenBy({ picture: { drawing: '<svg/>', labels } })).toEqual(['crowdedPicture']);
+	});
+
+	it('knows that a title slide shows its picture', () => {
+		const picture = { drawing: '<svg/>', labels: [] };
+		expect(rulesBrokenBy({ layout: 'title', picture })).toEqual([]);
+		expect(rulesBrokenBy({ layout: 'bullets', bullets: ['A'], picture })).toContain(
+			'hiddenContent',
+		);
+	});
 });
