@@ -1,3 +1,17 @@
+## [1.44.1-beta.1](https://github.com/skuong/mexboard/compare/v1.44.0...v1.44.1-beta.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **drawing:** keep panning when a slide's title is under the cursor ([1d448c9](https://github.com/skuong/mexboard/commit/1d448c90ef00a24fbadbb9a028cf2d7937515c8b))
+
+
+### Performance Improvements
+
+* **presentation:** draw only the slide on screen and keep it sharp while it moves ([1d8419b](https://github.com/skuong/mexboard/commit/1d8419bcb20700ea5d3350359c5f273130fbe86b))
+* **presentation:** draw the phone's slide picture while the slide is still ([272985f](https://github.com/skuong/mexboard/commit/272985f83835481c89acf814c21af9b035171668))
+* **presentation:** start items without searching the whole deck or redrawing wipes ([b2fa77d](https://github.com/skuong/mexboard/commit/b2fa77d281559aaf518bc8c130819c6ff8448927))
+
 # [1.44.0](https://github.com/skuong/mexboard/compare/v1.43.1...v1.44.0) (2027-01-01)
 
 
