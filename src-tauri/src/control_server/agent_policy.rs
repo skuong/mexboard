@@ -72,11 +72,12 @@ mod tests {
     }
 
     #[test]
-    fn agents_cannot_change_what_protects_privacy_or_decides_where_files_go() {
+    fn agents_cannot_change_privacy_settings_where_files_go_or_the_persons_slide_rules() {
         for key in [
             SettingKey::SkipMarkedPasswords,
             SettingKey::ShareFilesDirectly,
             SettingKey::DownloadFolder,
+            SettingKey::SlideRules,
         ] {
             let params = json!({ "key": key.name() });
             assert!(changes_a_locked_setting(SetSetting::NAME, &params));

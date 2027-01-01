@@ -19,6 +19,7 @@ fn file_field(key: SettingKey) -> Option<&'static str> {
         SettingKey::SkipMarkedPasswords => Some("skipMarkedPasswords"),
         SettingKey::SaveDrawingsAutomatically => Some("saveDrawingsAutomatically"),
         SettingKey::PastedClipsSeparator => Some("clipSeparator"),
+        SettingKey::SlideRules => Some("slideRules"),
         SettingKey::ToggleWindowShortcut | SettingKey::PasteInOrderShortcut => {
             key.shortcut_action().map(|action| action.settings_field())
         }
