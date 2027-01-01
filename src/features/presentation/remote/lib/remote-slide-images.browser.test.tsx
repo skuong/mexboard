@@ -26,19 +26,27 @@ describe('slide pictures for the phone remote', () => {
 
 	it('draws each position once, so going back and forth costs nothing', async () => {
 		vi.mocked(renderPagePng).mockResolvedValue(new Blob(['small picture']));
-		const pictureOf = slidePictures();
-		const first = await pictureOf(START_POSITION);
-		expect(await pictureOf(START_POSITION)).toBe(first);
+		const pictures = slidePictures();
+		const first = await pictures.draw(START_POSITION);
+		expect(await pictures.draw(START_POSITION)).toBe(first);
 		expect(renderPagePng).toHaveBeenCalledOnce();
+	});
+
+	it('knows which positions are drawn', async () => {
+		vi.mocked(renderPagePng).mockResolvedValue(new Blob(['small picture']));
+		const pictures = slidePictures();
+		expect(pictures.isDrawn(START_POSITION)).toBe(false);
+		await pictures.draw(START_POSITION);
+		expect(pictures.isDrawn(START_POSITION)).toBe(true);
 	});
 
 	it('leaves out a picture too heavy to send with every click', async () => {
 		vi.mocked(renderPagePng).mockResolvedValue(new Blob(['x'.repeat(400_000)]));
-		expect(await slidePictures()(START_POSITION)).toBeNull();
+		expect(await slidePictures().draw(START_POSITION)).toBeNull();
 	});
 
 	it('goes on without a picture when a slide cannot be drawn', async () => {
 		vi.mocked(renderPagePng).mockRejectedValue(new Error('no canvas'));
-		expect(await slidePictures()(START_POSITION)).toBeNull();
+		expect(await slidePictures().draw(START_POSITION)).toBeNull();
 	});
 });
