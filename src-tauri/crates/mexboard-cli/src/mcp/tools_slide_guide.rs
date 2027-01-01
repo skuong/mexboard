@@ -13,7 +13,7 @@ const PERSONS_RULES_SETTING: &str = "agents.slideRules";
 #[derive(Debug, Serialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct SlideGuide {
-    /// The rules the person wrote themselves. They come before the guide.
+    #[schemars(description = "The rules the person wrote themselves. They come before the guide.")]
     #[serde(skip_serializing_if = "Option::is_none")]
     persons_rules: Option<String>,
     guide: &'static str,

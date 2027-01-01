@@ -8,16 +8,16 @@ const PIECE_CHARS: usize = 32 * 1024;
 #[serde(rename_all = "camelCase")]
 pub struct ClipPiece {
     pub clip: ClipSummary,
-    /// The text from `offset`, up to 32 KB, for text clips.
+    #[schemars(description = "The text from `offset`, up to 32 KB, for text clips.")]
     pub text: Option<String>,
     pub offset: usize,
-    /// Where the next piece starts, when there is more text.
+    #[schemars(description = "Where the next piece starts, when there is more text.")]
     pub next_offset: Option<usize>,
-    /// The whole text's length in characters.
+    #[schemars(description = "The whole text's length in characters.")]
     pub total_chars: Option<usize>,
-    /// The paths of copied files, for file clips.
+    #[schemars(description = "The paths of copied files, for file clips.")]
     pub files: Option<Vec<String>>,
-    /// Why some content isn't here, such as an image.
+    #[schemars(description = "Why some content isn't here, such as an image.")]
     pub note: Option<String>,
 }
 
