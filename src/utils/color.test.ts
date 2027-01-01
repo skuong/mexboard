@@ -13,6 +13,14 @@ describe('convertColor', () => {
 		expect(convertColor('#f00', format)).toBe(expected);
 	});
 
+	it.each([
+		['#0000ff', 'oklch(45.20% 0.3132 264.05)'],
+		['#00ff00', 'oklch(86.64% 0.2948 142.50)'],
+		['#ffffff', 'oklch(100.00% 0.0000'],
+	])('gives the OKLCH that browsers show as %s', (hex, expected) => {
+		expect(convertColor(hex, 'oklch')).toContain(expected);
+	});
+
 	it('gives nothing for text that is no color', () => {
 		expect(convertColor('hello', 'hex')).toBeNull();
 	});
