@@ -29,8 +29,6 @@ pub async fn write_clipboard(
     manager.write_text(text).await
 }
 
-/// Puts files on the clipboard as a file manager's "Copy" would, so they can
-/// be pasted into a folder or a chat.
 #[tauri::command]
 #[specta::specta]
 pub async fn write_files_to_clipboard(
@@ -51,8 +49,6 @@ pub async fn paste_emoji_to_other_app(
     paste_text_to_other_app(emoji, manager, app_handle).await
 }
 
-/// Puts the text on the clipboard, hides Mexboard and pastes the text into
-/// the app that was in front before Mexboard opened.
 #[tauri::command]
 #[specta::specta]
 pub async fn paste_text_to_other_app(
@@ -60,9 +56,7 @@ pub async fn paste_text_to_other_app(
     manager: State<'_, ClipboardManager>,
     app_handle: AppHandle,
 ) -> Result<(), String> {
-    // Pasting from the window ends any "paste in order" run.
     app_handle.state::<PasteSequence>().reset();
-    // If the clipboard wasn't updated, pasting would insert whatever was there before.
     manager.write_text(text).await?;
 
     if let Some(window) = app_handle.get_webview_window("main") {

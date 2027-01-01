@@ -1,5 +1,3 @@
-//! `mxb library`: the Excalidraw library in the Draw window.
-
 mod add;
 mod find;
 mod list;

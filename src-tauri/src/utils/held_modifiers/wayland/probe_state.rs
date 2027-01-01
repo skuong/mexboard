@@ -12,14 +12,9 @@ use wayland_protocols_wlr::layer_shell::v1::client::{
 
 #[derive(Default)]
 pub struct ProbeState {
-    /// The serial of a configure that still needs a buffer, once one came.
     pub pending_configure: Option<u32>,
     pub has_keyboard_focus: bool,
-    /// The raw xkb mask of the modifiers held down, from the last
-    /// `wl_keyboard.modifiers`. `None` until the first one.
     pub held_modifiers: Option<u32>,
-    /// The compositor closed the surface, or moved the focus elsewhere, so the
-    /// keyboard can no longer be read.
     pub watch_ended: bool,
 }
 
@@ -67,7 +62,6 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for ProbeState {
             wl_keyboard::Event::Modifiers { mods_depressed, .. } => {
                 state.held_modifiers = Some(mods_depressed);
             }
-            // The keymap's file descriptor is closed when the event is dropped.
             _ => {}
         }
     }

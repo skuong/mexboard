@@ -1,5 +1,3 @@
-//! What `mxb status` shows: versions, sync, encryption, history and folders.
-
 use mexboard_protocol::methods::app::{AppPaths, AppStatus, EncryptionSummary};
 use mexboard_protocol::ResponseError;
 use tauri::{AppHandle, Manager};
@@ -25,7 +23,6 @@ pub async fn status(app: &AppHandle) -> Result<AppStatus, ResponseError> {
         release_channel: release_channel().to_string(),
         os: std::env::consts::OS.to_string(),
         display_server: display_server(),
-        // `mxb doctor` says when the keyring itself fails.
         signed_in: is_signed_in().await.unwrap_or(false),
         sync_connected,
         encryption: encryption_summary(app),
@@ -37,7 +34,6 @@ pub async fn status(app: &AppHandle) -> Result<AppStatus, ResponseError> {
     })
 }
 
-/// Beta builds carry a pre-release version such as `1.38.0-beta.1`.
 fn release_channel() -> &'static str {
     if APP_VERSION.contains('-') {
         "beta"
@@ -60,7 +56,6 @@ fn display_server() -> Option<String> {
     )
 }
 
-/// The state and the key's check code that every device shows, never the key.
 fn encryption_summary(app: &AppHandle) -> EncryptionSummary {
     let status = SyncEncryptionStatus::of(&app.state::<SyncEncryptionState>());
     let state = serde_json::to_value(&status)

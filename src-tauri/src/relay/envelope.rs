@@ -7,19 +7,13 @@ use crate::sync_encryption::{base64url, SyncEncryptionError, SyncKey};
 
 const PURPOSE: &str = "relay";
 const ENVELOPE_VERSION: u8 = 1;
-/// How far a message's send time may be from now, either way, in
-/// milliseconds. Older ones are replays; the margin allows for clocks that
-/// differ a little between devices.
 pub const MAX_CLOCK_DIFFERENCE_MS: i64 = 60_000;
 
-/// What a relay message holds once opened. The id and send time let the
-/// receiver drop a message the server sends again.
 #[derive(Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RelayEnvelope {
     pub v: u8,
     pub id: String,
-    /// Milliseconds since the epoch, on the sender's clock.
     pub sent_at: i64,
     pub body: Value,
 }

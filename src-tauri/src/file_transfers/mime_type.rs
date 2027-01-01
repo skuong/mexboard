@@ -1,7 +1,5 @@
 use std::path::Path;
 
-/// A file's type from its extension, so the receiving phone can offer to save
-/// photos and videos to the gallery. Unknown types are sent as plain bytes.
 pub fn mime_type_of(path: &Path) -> &'static str {
     let extension = path
         .extension()

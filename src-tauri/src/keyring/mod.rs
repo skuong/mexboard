@@ -1,9 +1,3 @@
-//! Mexboard's secrets in the system keyring: the sign-in session and the sync
-//! key. A keyring call can wait a long time, such as while the desktop asks
-//! the user to unlock the keyring, so every call runs on a thread meant for
-//! blocking work, never on the main thread or on the threads that run
-//! async commands.
-
 mod item;
 mod platform_store;
 
@@ -21,7 +15,6 @@ pub enum KeyringError {
     Stopped,
 }
 
-/// The saved value, or None when nothing is saved for the item.
 pub async fn read(item: KeyringItem) -> Result<Option<Zeroizing<String>>, KeyringError> {
     run_off_async_threads(move || match entry(item)?.get_password() {
         Ok(value) => Ok(Some(Zeroizing::new(value))),
@@ -35,7 +28,6 @@ pub async fn save(item: KeyringItem, value: Zeroizing<String>) -> Result<(), Key
     run_off_async_threads(move || entry(item)?.set_password(&value).map_err(failed)).await
 }
 
-/// Removing an item that was never saved succeeds.
 pub async fn remove(item: KeyringItem) -> Result<(), KeyringError> {
     run_off_async_threads(move || match entry(item)?.delete_credential() {
         Ok(()) | Err(Error::NoEntry) => Ok(()),
@@ -44,8 +36,6 @@ pub async fn remove(item: KeyringItem) -> Result<(), KeyringError> {
     .await
 }
 
-/// A panic inside the keyring crate ends only this call, as `Stopped`, where
-/// on the main thread it would end the app.
 async fn run_off_async_threads<T: Send + 'static>(
     keyring_call: impl FnOnce() -> Result<T, KeyringError> + Send + 'static,
 ) -> Result<T, KeyringError> {
@@ -58,7 +48,6 @@ fn entry(item: KeyringItem) -> Result<Entry, KeyringError> {
     Entry::new(item.service(), item.account()).map_err(failed)
 }
 
-/// Keeps only the message, because some keyring errors carry the secret's bytes.
 fn failed(error: Error) -> KeyringError {
     KeyringError::Failed(error.to_string())
 }

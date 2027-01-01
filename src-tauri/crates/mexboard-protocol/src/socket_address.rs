@@ -1,15 +1,10 @@
 use std::path::PathBuf;
 
-/// Overrides where the app listens and the CLI connects, so a development
-/// build can run beside the installed app.
 pub const SOCKET_ADDRESS_ENV: &str = "MEXBOARD_CONTROL_SOCKET";
 
-/// Where the running app listens for clients.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ControlSocketAddress {
-    /// A Unix domain socket file (Linux and macOS).
     UnixSocket(PathBuf),
-    /// A named pipe such as `\\.\pipe\mexboard-ana` (Windows).
     NamedPipe(String),
 }
 
@@ -22,7 +17,6 @@ impl std::fmt::Display for ControlSocketAddress {
     }
 }
 
-/// The address for the current user, or the one in [`SOCKET_ADDRESS_ENV`].
 pub fn control_socket_address() -> ControlSocketAddress {
     if let Some(custom) = std::env::var_os(SOCKET_ADDRESS_ENV).filter(|value| !value.is_empty()) {
         return platform::from_override(custom);
@@ -40,8 +34,6 @@ mod platform {
         ControlSocketAddress::UnixSocket(PathBuf::from(custom))
     }
 
-    /// `$XDG_RUNTIME_DIR` is private to the user on Linux. macOS gives each
-    /// user their own `$TMPDIR`, and its path is short enough for a socket.
     pub fn default_address() -> ControlSocketAddress {
         let base = ["XDG_RUNTIME_DIR", "TMPDIR"]
             .iter()

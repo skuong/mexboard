@@ -13,16 +13,9 @@ pub enum KeyRequestOutcome {
     Waiting,
     Approved,
     Denied,
-    /// Expired, or answered by a request this device no longer waits on.
     Ended,
 }
 
-/// Checks whether the request was answered. On approval the key is opened and
-/// checked against the account's key id, then held until the user confirms
-/// its security code matches another device's: the server passed the key on,
-/// so only that check shows it came from one of the user's devices. The
-/// request stays in place while the check runs, so two checks at once can't
-/// lose it.
 #[command]
 #[specta::specta]
 pub async fn check_sync_key_request(
@@ -34,7 +27,6 @@ pub async fn check_sync_key_request(
         return Ok(KeyRequestOutcome::Ended);
     };
     let Some(answer) = server.take_key_request_answer(&request_id).await? else {
-        // The server no longer knows the request: it expired.
         state.take_pending_request(&request_id);
         return Ok(KeyRequestOutcome::Ended);
     };

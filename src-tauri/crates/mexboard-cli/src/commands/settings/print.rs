@@ -17,7 +17,6 @@ pub(super) fn print_table(settings: &[SettingInfo], context: &Context) {
     table.print(context.output);
 }
 
-/// Prints just the value, so `mxb settings get` works in `$(...)`.
 pub(super) fn print_one(setting: &SettingInfo, context: &Context) {
     if context.output.is_json() {
         context
@@ -47,7 +46,6 @@ pub(super) fn print_changed(setting: &SettingInfo, verb: &str, context: &Context
     }
 }
 
-/// `true`, `50`, `Control+Alt+V` or `clipboard,emoji`, as a person types them.
 fn display_value(value: &Value) -> String {
     match value {
         Value::String(text) => text.clone(),

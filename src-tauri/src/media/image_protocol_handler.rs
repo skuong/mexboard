@@ -3,11 +3,6 @@ use tauri::{
     http::Request, http::Response, http::StatusCode, UriSchemeContext, UriSchemeResponder, Wry,
 };
 
-/// Serves images to the webview on the `image://` scheme:
-/// - `/preview?id=<clipboard id>`: an image item's preview, as WebP
-/// - `/full?id=<clipboard id>`: an image item's whole picture, as WebP
-/// - `/copied-file?id=<clipboard id>&index=<n>`: a copied picture file
-/// - `/drawing?name=<file name>`: a saved drawing's preview, as PNG
 pub fn image_protocol_handler(
     context: UriSchemeContext<'_, Wry>,
     request: Request<Vec<u8>>,
@@ -44,8 +39,6 @@ pub(super) fn status_response(status: StatusCode) -> Response<Vec<u8>> {
         .expect("an empty body with a status is always valid")
 }
 
-/// Serves a saved drawing's preview: `/drawing?name=<file name>`. Any other
-/// query parameter (e.g. `v=<modified time>`) is only there to bust the cache.
 fn drawing_thumbnail(app: &tauri::AppHandle, query: &str, responder: UriSchemeResponder) {
     let Some(name) = query_param(query, "name") else {
         responder.respond(status_response(StatusCode::BAD_REQUEST));

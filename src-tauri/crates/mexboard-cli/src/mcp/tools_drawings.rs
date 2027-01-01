@@ -95,7 +95,6 @@ impl MexboardServer {
 }
 
 impl MexboardServer {
-    /// Laying out slides and drawing pictures can take longer than other calls.
     pub(super) fn slow_options(&self) -> crate::args::GlobalOptions {
         self.options.with_timeout_at_least(DRAWING_TIMEOUT_SECONDS)
     }

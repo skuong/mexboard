@@ -7,8 +7,6 @@ use crate::commands::Context;
 
 const APP_IDENTIFIER: &str = "com.mexboard";
 
-/// Where the app writes its log: the app says when it's running, otherwise
-/// the folder Tauri uses on this system.
 pub fn find(context: &Context) -> PathBuf {
     let from_app = context
         .connect_if_running()

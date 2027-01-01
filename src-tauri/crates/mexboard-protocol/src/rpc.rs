@@ -3,7 +3,6 @@ use serde_json::Value;
 
 use crate::ErrorCode;
 
-/// Matches a response to its request.
 pub type RequestId = u64;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -26,7 +25,6 @@ impl Request {
     }
 }
 
-/// A JSON-RPC 2.0 response: exactly one of `result` and `error` is set.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Response {
     pub jsonrpc: String,
@@ -57,10 +55,8 @@ impl Response {
     }
 }
 
-/// A JSON-RPC error. `data` carries Mexboard's own code and hint.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ResponseError {
-    /// The JSON-RPC code, derived from [`ErrorCode`].
     pub code: i64,
     pub message: String,
     pub data: ErrorDetails,
@@ -69,7 +65,6 @@ pub struct ResponseError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ErrorDetails {
     pub code: ErrorCode,
-    /// What to do about it, in one sentence.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hint: Option<String>,
 }

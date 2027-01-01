@@ -20,7 +20,6 @@ pub enum Error {
 
 pub type Result<T> = std::result::Result<T, Error>;
 
-/// Tauri commands return errors to the frontend as strings.
 impl From<Error> for String {
     fn from(error: Error) -> Self {
         error.to_string()

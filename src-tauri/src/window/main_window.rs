@@ -3,18 +3,12 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 use tauri::{Manager, WindowEvent};
 
-/// When the main window last hid because it lost focus.
 static HIDDEN_ON_BLUR_AT: Mutex<Option<Instant>> = Mutex::new(None);
 
-/// On X11, pressing a global shortcut grabs the keyboard, which takes focus
-/// from the window and hides it just before the shortcut arrives.
 const SHORTCUT_BLUR_WINDOW: Duration = Duration::from_millis(300);
 
-/// Set while one of the main window's own dialogs, such as a folder picker,
-/// is up. The dialog takes focus, and the window must stay behind it.
 static DIALOG_IS_OPEN: AtomicBool = AtomicBool::new(false);
 
-/// Hides the main window instead of closing it, and whenever it loses focus.
 pub fn setup(app: &tauri::App) {
     let Some(window) = app.get_webview_window("main") else {
         return;
@@ -38,8 +32,6 @@ pub fn setup(app: &tauri::App) {
     });
 }
 
-/// Whether the window was showing until a moment ago, when it lost focus,
-/// e.g. to the keyboard grab of the shortcut that is being handled.
 pub fn was_just_hidden_on_blur() -> bool {
     HIDDEN_ON_BLUR_AT
         .lock()
@@ -47,8 +39,6 @@ pub fn was_just_hidden_on_blur() -> bool {
         .is_some_and(|at| at.elapsed() < SHORTCUT_BLUR_WINDOW)
 }
 
-/// Keeps the main window showing while its own dialog has focus. The window
-/// hides on blur again once this is dropped.
 pub struct KeepShowingForDialog;
 
 impl KeepShowingForDialog {

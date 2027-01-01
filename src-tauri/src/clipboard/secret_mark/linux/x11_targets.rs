@@ -1,5 +1,3 @@
-//! Asks the X11 clipboard's owner which types it offers (its TARGETS).
-
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
@@ -8,7 +6,6 @@ use x11rb::protocol::xproto::{Atom, AtomEnum, ConnectionExt as _, CreateWindowAu
 use x11rb::protocol::Event;
 use x11rb::{COPY_FROM_PARENT, CURRENT_TIME, NONE};
 
-/// How long the clipboard's owner gets to answer before the copy counts as unmarked.
 const ANSWER_TIMEOUT: Duration = Duration::from_millis(250);
 const POLL_INTERVAL: Duration = Duration::from_millis(5);
 
@@ -57,7 +54,6 @@ pub fn offered_types() -> Result<Vec<String>, String> {
         .collect()
 }
 
-/// False when nobody owns the clipboard or the owner had nothing to offer.
 fn owner_answered(connection: &impl Connection, window: u32) -> Result<bool, String> {
     let deadline = Instant::now() + ANSWER_TIMEOUT;
     loop {

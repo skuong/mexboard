@@ -9,8 +9,6 @@ pub fn refresh_hidden_window(app: AppHandle) -> Result<(), String> {
     reload_in_a_new_process(window).map_err(|error| error.to_string())
 }
 
-/// WebKitGTK keeps most of a page's memory over a plain reload, so its
-/// process has to end too. Session storage and the address outlive it.
 #[cfg(target_os = "linux")]
 fn reload_in_a_new_process(window: WebviewWindow) -> tauri::Result<()> {
     use crate::drawing_jobs::DrawingJobs;

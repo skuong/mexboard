@@ -1,18 +1,11 @@
-//! Which files are worth compressing before they are sent. Must match the
-//! phone app's compression-policy.ts.
-
 use std::path::Path;
 
 use super::chunk_compression::{encode_chunk, FileEncoding};
 
-/// Below this, compressing saves too little to notice.
 pub const MIN_COMPRESSED_FILE_SIZE: u64 = 64 * 1024;
 
-/// If a file's first chunk shrinks by less than this, the rest is sent as it
-/// is: the file is most likely compressed already.
 const MIN_FIRST_CHUNK_SAVING: f64 = 0.05;
 
-/// Photos, video, audio, archives and office files are compressed already.
 const ALREADY_COMPRESSED_EXTENSIONS: &[&str] = &[
     "jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "avif", "mp4", "mov", "m4v", "webm",
     "mkv", "avi", "mp3", "m4a", "aac", "ogg", "opus", "flac", "zip", "gz", "tgz", "bz2", "xz",
@@ -20,8 +13,6 @@ const ALREADY_COMPRESSED_EXTENSIONS: &[&str] = &[
     "dmg",
 ];
 
-/// How a file should be encoded when every device it goes to can open
-/// compressed files.
 pub fn choose_encoding(path: &Path, size: u64) -> Option<FileEncoding> {
     let extension = path
         .extension()

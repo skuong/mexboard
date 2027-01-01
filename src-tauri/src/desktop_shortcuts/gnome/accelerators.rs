@@ -1,6 +1,3 @@
-//! Keys as GNOME's settings write them, such as `<Super>v` or
-//! `<Primary><Alt>v`.
-
 use crate::desktop_shortcuts::keys::{Keys, Modifier};
 
 pub fn to_gnome(keys: &Keys) -> String {
@@ -17,7 +14,6 @@ pub fn to_gnome(keys: &Keys) -> String {
     format!("{modifiers}{}", keys.key)
 }
 
-/// `None` for text that isn't a key combination, such as an empty binding.
 pub fn from_gnome(accelerator: &str) -> Option<Keys> {
     let mut modifiers = Vec::new();
     let mut rest = accelerator.trim();

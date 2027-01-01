@@ -4,11 +4,9 @@ pub struct PendingKeyRequest {
     pub id: String,
     pub secret: KeyRequestSecret,
     pub pairing_code: String,
-    /// Milliseconds since the Unix epoch, as the server sent it.
     pub expires_at: f64,
 }
 
-/// Everything but the request's secret.
 #[derive(Clone, Debug, PartialEq)]
 pub struct PendingKeyRequestSummary {
     pub id: String,

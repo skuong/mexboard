@@ -1,5 +1,3 @@
-//! What each tool takes. The doc comments become the descriptions an agent reads.
-
 use std::num::NonZeroU32;
 
 use schemars::JsonSchema;

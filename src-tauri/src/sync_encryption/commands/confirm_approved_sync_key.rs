@@ -6,8 +6,6 @@ use crate::sync_encryption::status::SyncEncryptionStatus;
 
 use super::publish_status;
 
-/// The user saw that this device's security code matches one on a device
-/// that already had the key. The key is saved and clips start syncing.
 #[command]
 #[specta::specta]
 pub async fn confirm_approved_sync_key(app: AppHandle) -> Result<SyncEncryptionStatus, String> {
@@ -23,8 +21,6 @@ pub async fn confirm_approved_sync_key(app: AppHandle) -> Result<SyncEncryptionS
     Ok(publish_status(&app))
 }
 
-/// The codes didn't match: the key may not have come from the user's own
-/// device. It is dropped, and this device can ask for the key again.
 #[command]
 #[specta::specta]
 pub fn reject_approved_sync_key(app: AppHandle) -> SyncEncryptionStatus {

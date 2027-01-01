@@ -1,6 +1,3 @@
-//! The random key one shared deck is sealed with. It reaches each person
-//! sealed to their sharing key, and is replaced when someone is removed.
-
 use chacha20poly1305::aead::{rand_core::RngCore, OsRng};
 use hkdf::Hkdf;
 use sha2::Sha256;
@@ -28,7 +25,6 @@ impl DeckKey {
         &self.0
     }
 
-    /// A public fingerprint: 16 derived bytes in base64url.
     pub fn key_id(&self) -> String {
         let mut id = [0u8; 16];
         Hkdf::<Sha256>::new(None, &self.0)
@@ -37,7 +33,6 @@ impl DeckKey {
         base64url::encode(&id)
     }
 
-    /// Seals this key to a person's sharing key, bound to this deck.
     pub fn seal_for(&self, public_key: &str, deck_id: &str) -> Result<String, SyncEncryptionError> {
         let associated_data = associated_data(deck_id);
         seal_to_public_key(public_key, &purpose(&associated_data), &self.0)

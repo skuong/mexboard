@@ -11,7 +11,6 @@ use crate::file_transfers::direct::other_device::OtherDevice;
 use crate::file_transfers::direct::requests::{done, send_bytes, Answer, DirectSession, Refusal};
 use crate::file_transfers::sealed_transfer::SealedTransfer;
 
-/// A phone that can't connect says so at once. Only an older app stays silent.
 const MAX_WAIT_FOR_PHONE: Duration = Duration::from_secs(3);
 
 const CANCELLED: Refusal = Refusal::new(StatusCode::GONE, "cancelled");
@@ -25,7 +24,6 @@ pub trait SendingCard: Send + Sync + 'static {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SendingEnd {
     Received,
-    /// The user stopped the files on the phone.
     Declined,
     GivenUp,
 }

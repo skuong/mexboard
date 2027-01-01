@@ -3,7 +3,6 @@ use std::time::{Duration, SystemTime};
 
 use tauri::{AppHandle, Manager};
 
-/// How long a downloaded catalog is used before it is downloaded again.
 const CATALOG_MAX_AGE: Duration = Duration::from_secs(24 * 60 * 60);
 
 pub(super) fn cache_dir(app: &AppHandle) -> Result<PathBuf, String> {
@@ -28,7 +27,6 @@ pub(super) async fn is_fresh(path: &Path) -> bool {
         .is_some_and(|age| age < CATALOG_MAX_AGE)
 }
 
-/// Caching is an optimization: a failed write only means downloading again.
 pub(super) async fn write_to_cache(path: &Path, contents: &[u8]) {
     if let Err(error) = tokio::fs::write(path, contents).await {
         log::debug!("Couldn't cache {}: {error}", path.display());

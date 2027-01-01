@@ -1,5 +1,3 @@
-//! The waiting request is only removed by an answer for that same request.
-
 use super::key_transfer::KeyRequestSecret;
 use super::state::{PendingKeyRequest, SyncEncryptionState};
 

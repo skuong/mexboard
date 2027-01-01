@@ -7,7 +7,6 @@ use super::app_call::call;
 use super::server::MexboardServer;
 
 impl MexboardServer {
-    /// A `mexboard://drawings/{name}` resource: the drawing as get_drawing reads it.
     pub(super) async fn read_drawing(
         &self,
         uri: &str,

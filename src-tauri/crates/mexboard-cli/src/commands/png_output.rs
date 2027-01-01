@@ -6,7 +6,6 @@ use mexboard_protocol::ErrorCode;
 
 use crate::error::{CliError, CliResult};
 
-/// Where a command writes a picture: a file, or stdout for `-`.
 pub struct PngOutput<'a> {
     path: &'a Path,
 }

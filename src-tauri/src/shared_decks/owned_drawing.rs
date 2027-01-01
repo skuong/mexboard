@@ -1,5 +1,3 @@
-//! A local drawing being shared: its file, its share and its deck key.
-
 use tauri::AppHandle;
 
 use super::api_types::DeckDetailsResponse;

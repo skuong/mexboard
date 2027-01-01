@@ -16,12 +16,8 @@ use shortcut_args::{activation_token, counts_as_shortcut_press};
 
 pub const DEEP_LINK_SCHEME: &str = "mexboard";
 
-/// Runs what Mexboard was started with, or what a second `mexboard` passed
-/// on. `cwd` is the folder that command ran in.
 pub fn handle_cli_args(app: &AppHandle, args: Option<Vec<String>>, cwd: &Path) {
     if args.as_deref().is_some_and(contains_deep_link_arg) {
-        // Deep links are handled by the deep-link plugin. Don't log the
-        // arguments: the link carries the sign-in token.
         log::info!("Skipping CLI parsing for deep link args");
         return;
     }
@@ -53,9 +49,6 @@ pub fn handle_cli_args(app: &AppHandle, args: Option<Vec<String>>, cwd: &Path) {
                 presses::record(app, GlobalShortcutAction::ToggleWindowVisibility);
             }
         }
-        // `mexboard paste-next` is meant for a desktop keyboard shortcut. If
-        // it started Mexboard, the history isn't loaded yet and nothing should
-        // be pasted.
         "paste-next" => {
             if is_shortcut_press {
                 presses::record(app, GlobalShortcutAction::PasteHistoryInOrder);
@@ -69,7 +62,6 @@ pub fn handle_cli_args(app: &AppHandle, args: Option<Vec<String>>, cwd: &Path) {
         "pause" => change_saving(app, pause::pause_change(subcommand)),
         "resume" => change_saving(app, SavingChange::Resume),
         "skip-next" => change_saving(app, SavingChange::SkipNextCopy),
-        // The window waits for these files if it hasn't loaded yet.
         "send" => {
             crate::file_transfers::request_send(app, files_to_send::files_to_send(subcommand, cwd))
         }

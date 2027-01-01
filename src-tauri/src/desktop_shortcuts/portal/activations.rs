@@ -1,6 +1,3 @@
-//! Runs Mexboard's action when the portal says one of its shortcuts was
-//! pressed, and keeps the keys up to date when the user changes them.
-
 use futures_util::StreamExt;
 use tauri::AppHandle;
 

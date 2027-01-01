@@ -1,5 +1,3 @@
-//! `mxb agent guide`, `mxb agent outline` and `mxb docs`: what agents and people read to learn Mexboard.
-
 use clap::Subcommand;
 
 use crate::commands::Context;
@@ -24,7 +22,6 @@ pub fn run(command: AgentCommand) -> CliResult<()> {
     Ok(())
 }
 
-/// Opens a docs page, such as `cli` or `errors`, in the browser.
 pub fn open_docs(topic: Option<&str>, context: &Context) -> CliResult<()> {
     let address = match topic {
         Some(topic) => format!("{DOCS_HOME}/{}", topic.trim_matches('/')),

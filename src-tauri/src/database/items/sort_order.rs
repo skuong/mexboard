@@ -4,8 +4,6 @@ use jittered_fractional_indexing::{generate_key_between, Options};
 
 use super::super::Result;
 
-/// Jitter only guards against two writers picking the same key at once. All
-/// writes here go through one mutex, so 16 bits is plenty and keeps keys short.
 const JITTER_BITS: u32 = 16;
 
 pub(super) struct TopItem {
@@ -52,8 +50,6 @@ mod tests {
 
     #[test]
     fn each_key_sorts_above_the_previous_one() {
-        // `sort_order` uses SQLite's default BINARY collation, which orders
-        // these ASCII keys exactly like Rust's string comparison.
         let mut top = key_above(None).unwrap();
         for _ in 0..1_000 {
             let next = key_above(Some(&top)).unwrap();

@@ -44,9 +44,6 @@ pub async fn change_share_role(
     Ok(to_drawing_share(&share, &drawing))
 }
 
-/// Removes someone, then sends the drawing again under a new deck key, so
-/// later versions are out of their reach. Copies they already opened stay
-/// with them.
 #[command]
 #[specta::specta]
 pub async fn remove_share_person(

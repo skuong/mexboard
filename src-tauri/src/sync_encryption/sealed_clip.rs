@@ -3,8 +3,6 @@ use super::sealed_text::{open_text, seal_text};
 use super::sealed_text::{seal_text_with_nonce, NONCE_LENGTH};
 use super::{SyncEncryptionError, SyncKey};
 
-/// The longest clip text that can be sealed, in UTF-8 bytes. Sealed and in
-/// base64url it stays under the server's 900,000-character limit.
 pub const MAX_CLIP_BYTES: usize = 640 * 1024;
 const PURPOSE: &str = "clip";
 
@@ -13,7 +11,6 @@ pub fn seal_clip(key: &SyncKey, text: &str) -> Result<String, SyncEncryptionErro
     Ok(seal_text(key, PURPOSE, text))
 }
 
-/// Only for tests, which need fixed output: a nonce must never be reused.
 #[cfg(test)]
 pub(super) fn seal_clip_with_nonce(
     key: &SyncKey,

@@ -12,7 +12,6 @@ pub fn set_global_shortcut(
     crate::shortcuts::apply(&app, action, &accelerator)
 }
 
-/// Whether the system-wide shortcut for `action` works, and who owns it.
 #[tauri::command]
 #[specta::specta]
 pub fn get_global_shortcut_status(

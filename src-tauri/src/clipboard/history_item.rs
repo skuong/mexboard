@@ -32,8 +32,6 @@ impl HistoryContent {
         Ok(Self::Image(ClipboardImage::from(image)))
     }
 
-    /// The same hash the clipboard monitor computes when it reads this
-    /// content back.
     pub fn hash(&self) -> [u8; 32] {
         let hash = match self {
             Self::Text(text) => crypto::hash_bytes::hash(text.as_bytes()),
@@ -52,8 +50,6 @@ impl HistoryContent {
     }
 }
 
-/// Turns texts that follow each other into one text with `separator` between
-/// them. Images and files stay on their own.
 pub fn join_neighboring_texts(
     contents: Vec<HistoryContent>,
     separator: &str,

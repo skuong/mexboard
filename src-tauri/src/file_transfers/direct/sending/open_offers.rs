@@ -13,7 +13,6 @@ pub struct OfferId {
     pub phone_id: String,
 }
 
-/// Offers a phone may still decline, which it does through the server.
 #[derive(Default)]
 pub struct OpenOffers(Mutex<HashMap<OfferId, Arc<SendingSession>>>);
 

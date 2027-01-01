@@ -7,7 +7,6 @@ pub async fn write_image(manager: &ClipboardManager, image: ClipboardImage) -> R
         clipboard.set_image(arboard::ImageData {
             width: image.width as usize,
             height: image.height as usize,
-            // Borrowed, so a retry doesn't copy the pixels again.
             bytes: Cow::Borrowed(&image.rgba),
         })
     })

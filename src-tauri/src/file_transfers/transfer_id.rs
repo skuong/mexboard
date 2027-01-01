@@ -1,6 +1,5 @@
 use chacha20poly1305::aead::{rand_core::RngCore, OsRng};
 
-/// A random version 4 UUID, which the server takes as a transfer's id.
 pub fn new_transfer_id() -> String {
     let mut bytes = [0u8; 16];
     OsRng.fill_bytes(&mut bytes);
@@ -17,8 +16,6 @@ pub fn new_transfer_id() -> String {
     )
 }
 
-/// Whether an id from the server has the shape of one, so it can go in a
-/// request path and a file name as it is.
 pub fn is_transfer_id(id: &str) -> bool {
     id.len() == 36
         && id.chars().enumerate().all(|(at, character)| match at {

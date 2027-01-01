@@ -1,6 +1,3 @@
-//! The deck outline: the part an agent writes. Mexboard lays each slide out
-//! as a frame, so the agent never writes raw Excalidraw elements.
-
 use serde::{Deserialize, Serialize};
 
 use super::outline_icons::{IconColor, OutlineBullet, OutlineCard};

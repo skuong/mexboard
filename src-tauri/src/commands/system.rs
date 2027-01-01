@@ -14,8 +14,6 @@ pub fn is_cosmic_data_control_enabled() -> bool {
         .unwrap_or(false)
 }
 
-/// Restarts Mexboard, e.g. so an installed update takes effect. An open Draw
-/// window asks about unsaved work first.
 #[tauri::command]
 #[specta::specta]
 pub fn restart_app(app: tauri::AppHandle) {

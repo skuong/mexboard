@@ -1,6 +1,3 @@
-//! What this device trusts without the user's word: not the server saying
-//! encryption is off, and not a key the server passed on from an approval.
-
 use super::state::{AccountEncryption, SyncEncryptionState};
 use super::status::SyncEncryptionStatus;
 use super::SyncKey;

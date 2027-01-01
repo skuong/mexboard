@@ -1,7 +1,3 @@
-//! "Send to device" in file managers' right-click menus. Each entry runs
-//! `mexboard send` with the selected files, which opens the Send dialog.
-//! Only COSMIC Files has one for now.
-
 pub mod commands;
 #[cfg(target_os = "linux")]
 mod cosmic_actions_list;
@@ -12,8 +8,6 @@ mod setting;
 pub use setting::is_on;
 use tauri::AppHandle;
 
-/// Adds or removes the entries to match the setting. Run at start-up, so an
-/// entry keeps pointing at Mexboard when it moves, such as a new AppImage.
 pub fn sync(app: &AppHandle) {
     if let Err(error) = apply(app, is_on(app)) {
         log::warn!("Failed to update file manager menus: {error}");

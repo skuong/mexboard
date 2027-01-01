@@ -7,9 +7,7 @@ use crate::error::{CliError, CliResult};
 
 #[derive(Debug, Clone, Copy, Subcommand)]
 pub enum WindowsPathCommand {
-    /// Let every terminal find mxb
     Add,
-    /// Take mxb's folder out of the PATH again
     Remove,
 }
 

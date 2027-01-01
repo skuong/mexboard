@@ -6,7 +6,6 @@ use serde_json::{json, Value};
 
 const CLIENT_NAME: &str = "claude-code";
 
-/// An AI agent that started `mxb mcp` and talks to it over stdin and stdout.
 pub struct Agent {
     server: Child,
     stdin: ChildStdin,
@@ -15,7 +14,6 @@ pub struct Agent {
 }
 
 impl Agent {
-    /// Introduces itself once, as agents did up to MCP 2025-11-25.
     pub fn with_handshake(socket: &Path) -> Self {
         let mut agent = Self::start(socket, None);
         agent.request(
@@ -30,7 +28,6 @@ impl Agent {
         agent
     }
 
-    /// Introduces itself in every request, as agents do since MCP 2026-07-28.
     pub fn without_handshake(socket: &Path) -> Self {
         let metadata = json!({
             "io.modelcontextprotocol/protocolVersion": "2026-07-28",

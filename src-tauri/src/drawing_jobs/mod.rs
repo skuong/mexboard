@@ -1,11 +1,3 @@
-//! Drawing work for the control socket, done by the app's own windows.
-//!
-//! Excalidraw runs in JavaScript, so laying out slides, reading the deck,
-//! drawing pictures and using icons and libraries happen in a window. A job
-//! goes to the Draw window when it shows that drawing, so the change appears
-//! at once and can be undone, and to the hidden main window otherwise, which
-//! works on the file.
-
 pub mod commands;
 pub mod job;
 mod job_error;
@@ -24,7 +16,6 @@ use job::{DrawingJob, DrawingJobAnswer, DrawingJobOutcome, DrawingJobRequest, JO
 pub use windows::forget_open_drawing;
 use windows::WindowStates;
 
-/// Long enough for a large Mermaid diagram or a big picture.
 const JOB_TIMEOUT: Duration = Duration::from_secs(30);
 
 #[derive(Default)]
@@ -79,8 +70,6 @@ impl DrawingJobs {
             .unwrap_or_else(|error| error.into_inner())
     }
 
-    /// Holds new jobs back until the main window's page has loaded again.
-    /// Returns false, and holds nothing back, while a job is still running.
     pub fn hold_until_main_window_reloads(&self) -> bool {
         let waiting = self.lock_waiting();
         if !waiting.is_empty() {

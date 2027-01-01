@@ -1,13 +1,8 @@
-//! Saves a presentation export (a PDF, a zip of pictures, a web page or a
-//! PowerPoint file) made in the draw window to the user's download folder.
-
 use base64::Engine;
 use tauri::AppHandle;
 
 use crate::downloads::{exports_folder, free_path_in};
 
-/// Writes the export under a safe name no other file in the download folder
-/// has, and returns the path it was saved to. `contents` is the file, base64-encoded.
 #[tauri::command]
 #[specta::specta]
 pub fn save_presentation_export(

@@ -1,5 +1,3 @@
-//! The fonts installed on this computer, for Drawing's font menu.
-
 mod commands;
 mod font_file_protocol;
 mod writing_systems;
@@ -10,7 +8,6 @@ pub use font_file_protocol::font_file_protocol_handler;
 use fontdb::Database;
 use std::sync::{Arc, RwLock};
 
-/// The fonts as they were when last listed.
 #[derive(Default)]
 pub struct InstalledFonts(RwLock<Option<Arc<Database>>>);
 

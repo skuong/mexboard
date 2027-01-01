@@ -9,9 +9,6 @@ use tokio_tungstenite::connect_async;
 use tokio_tungstenite::tungstenite::client::IntoClientRequest;
 use tokio_tungstenite::tungstenite::Message;
 
-/// Connects to the sync server (`server_url` is its ws:// or wss:// base),
-/// replacing any existing connection. Uses the JSON protocol and says this
-/// app can open end-to-end encrypted clips.
 #[command]
 #[specta::specta]
 pub async fn connect_websocket(
@@ -49,7 +46,6 @@ pub async fn connect_websocket(
         while let Some(message) = reader.next().await {
             match message {
                 Ok(Message::Text(frame)) => handle_server_message(&app, &frame).await,
-                // Pings are answered by tungstenite; other frames carry no messages.
                 Ok(_) => {}
                 Err(error) => {
                     let _ = app.emit("ws-error", error.to_string());
@@ -57,7 +53,6 @@ pub async fn connect_websocket(
                 }
             }
         }
-        // The server closed the connection or it failed: no longer connected.
         *writer.lock().await = None;
     });
     *state.reader.lock().await = Some(reader_task);

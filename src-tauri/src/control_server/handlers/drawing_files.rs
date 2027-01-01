@@ -1,12 +1,9 @@
-//! Reading drawing files directly, for what needs no Excalidraw code.
-
 use mexboard_protocol::{ErrorCode, ResponseError};
 use serde::Deserialize;
 use tauri::AppHandle;
 
 use crate::window::{drawings_dir, safe_file_name};
 
-/// The drawing's checked file name, or DRAWING_NOT_FOUND.
 pub fn find_drawing(app: &AppHandle, drawing: &str) -> Result<String, ResponseError> {
     let file_name = safe_file_name(drawing)
         .map_err(|error| ResponseError::new(ErrorCode::InvalidRequest, error))?;
@@ -35,7 +32,6 @@ struct SceneElement {
     is_deleted: bool,
 }
 
-/// Frames in the drawing, each one a slide. 0 when the file can't be read.
 pub fn count_slides(app: &AppHandle, file_name: &str) -> u32 {
     let Ok(dir) = drawings_dir(app) else {
         return 0;

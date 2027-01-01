@@ -1,7 +1,3 @@
-//! Sending files to the user's chosen devices. Files are sealed in chunks on
-//! the sending device, each with its own key; the keys travel in a manifest
-//! sealed with the sync key. The server only stores sealed bytes, in R2.
-
 mod api;
 mod api_routes;
 mod auto_download_setting;

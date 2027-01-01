@@ -1,6 +1,3 @@
-//! Changing a drawing's slides. Every change can carry the revision the agent
-//! last read, so it can't overwrite a change it hasn't seen.
-
 use serde::{Deserialize, Serialize};
 
 use super::deck_outline::{DeckOutline, SlideTransition, TransitionEasing};

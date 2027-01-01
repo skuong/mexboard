@@ -3,7 +3,6 @@ use serde::{Deserialize, Serialize};
 use super::saving::SavingStatus;
 use super::{Empty, Method};
 
-/// The first call on every connection, so each side learns the other's version.
 pub struct Hello;
 
 impl Method for Hello {
@@ -17,22 +16,17 @@ impl Method for Hello {
 #[serde(rename_all = "camelCase")]
 pub struct HelloParams {
     pub protocol_version: u32,
-    /// Such as `mxb 0.1.0`, for the app's log.
     pub client: String,
-    /// Agents get tighter rules, so the MCP server says it speaks for one.
     #[serde(default)]
     pub client_kind: ClientKind,
 }
 
-/// Who a connection acts for, as the client declares it in `app.hello`.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub enum ClientKind {
-    /// The `mxb` command line, run by a person or a script.
     #[default]
     CommandLine,
-    /// An AI agent, through `mxb mcp`. Off until the user allows agents.
     Agent,
 }
 
@@ -44,7 +38,6 @@ pub struct HelloOutput {
     pub app_version: String,
 }
 
-/// What the app is doing right now: the first thing an agent asks.
 pub struct Status;
 
 impl Method for Status {
@@ -99,7 +92,6 @@ pub struct AppPaths {
     pub settings_file: String,
 }
 
-/// Shows and focuses the main window.
 pub struct ShowWindow;
 
 impl Method for ShowWindow {
@@ -108,8 +100,6 @@ impl Method for ShowWindow {
     type Output = Empty;
 }
 
-/// Pastes the next older clip into the focused app, like the
-/// "Paste history in order" shortcut.
 pub struct PasteNext;
 
 impl Method for PasteNext {

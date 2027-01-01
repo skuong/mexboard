@@ -1,11 +1,7 @@
-//! A key combination in Mexboard's way of writing it, such as `Meta+V`,
-//! parsed so each desktop's settings can write it their own way.
-
 use serde::Deserialize;
 
 use super::key_names::{accelerator_key_name, modifier_name, xkb_key_name};
 
-/// Named as COSMIC's RON writes them.
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Modifier {
     Ctrl,
@@ -16,15 +12,11 @@ pub enum Modifier {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Keys {
-    /// Sorted, each once.
     pub modifiers: Vec<Modifier>,
-    /// An xkb key name, such as `v` or `space`.
     pub key: String,
 }
 
 impl Keys {
-    /// From keys such as `Meta+V` or `Control+Alt+V`. A shortcut needs
-    /// Super, Ctrl or Alt, so it never takes a letter from typing.
     pub fn parse(accelerator: &str) -> Result<Self, String> {
         let mut modifiers = Vec::new();
         let mut key = None;
@@ -51,7 +43,6 @@ impl Keys {
         Ok(Self { modifiers, key })
     }
 
-    /// As people read keys on Linux, such as `Super+V` or `Ctrl+Alt+V`.
     pub fn to_display(&self) -> String {
         self.to_accelerator()
             .replace("Meta", "Super")

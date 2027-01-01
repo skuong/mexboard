@@ -1,11 +1,3 @@
-//! Widens the main window to make room for the clip preview pane, and narrows
-//! it back. The window only changes size: on Wayland an app can't move its
-//! own window, so the room is taken on the right, where the window grows.
-//!
-//! The width is pinned with a minimum and maximum as well as asked for, because
-//! some compositors (COSMIC among them) keep a floating window at the size they
-//! last gave it, and GTK only overrides that size to meet the window's limits.
-
 use serde::Serialize;
 use std::sync::Mutex;
 use tauri::{
@@ -15,19 +7,14 @@ use tauri::{
 
 const LIST_WIDTH: f64 = 400.0;
 const WIDTH_WITH_PREVIEW: f64 = 960.0;
-/// Room kept free around a widened window, so it never touches the screen edges.
 const SCREEN_MARGIN: f64 = 40.0;
 
-/// How far the window moved left to fit the pane, so closing it can move it back.
-/// Always 0 on Wayland, where the window can't move itself.
 static SHIFTED_LEFT_BY: Mutex<f64> = Mutex::new(0.0);
 
 #[derive(Serialize, specta::Type, Clone, Copy, PartialEq, Eq, Debug)]
 #[serde(rename_all = "camelCase")]
 pub enum PreviewLayout {
-    /// Beside the list, in a window widened for it.
     Beside,
-    /// Over the list, in the window as it is, because the screen is too narrow.
     Over,
 }
 
@@ -73,7 +60,6 @@ pub fn close_preview_space(app: AppHandle) -> Result<(), String> {
     Ok(())
 }
 
-/// Sets the window to `width` and holds it there, leaving its height free.
 fn pin_width(window: &WebviewWindow, scale: f64, width: f64) -> Result<(), String> {
     let pinned = Some(PixelUnit::Logical(LogicalUnit::new(width)));
     window
@@ -93,7 +79,6 @@ fn pin_width(window: &WebviewWindow, scale: f64, width: f64) -> Result<(), Strin
         .map_err(|e| e.to_string())
 }
 
-/// Moves the window left when the widened window would cross the screen's right edge.
 fn shift_left_to_fit(window: &WebviewWindow, scale: f64, screen_right: f64) -> Result<(), String> {
     let position = window
         .outer_position()

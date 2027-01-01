@@ -1,7 +1,3 @@
-//! Shortcuts in COSMIC's own keyboard settings, which run Mexboard's
-//! commands. COSMIC has no shortcuts portal, but it reloads this config as
-//! soon as it changes, so a shortcut Mexboard adds works at once.
-
 mod binding;
 mod config_files;
 mod raw_entries;
@@ -29,9 +25,6 @@ pub fn keys_for(subcommand: &str) -> Option<String> {
     entry.binding.to_accelerator()
 }
 
-/// Adds a custom shortcut that runs `command`, replacing one that already
-/// runs `mexboard <subcommand>`. Refuses keys another shortcut uses, since
-/// a custom shortcut would quietly take them over.
 pub fn add(
     app: &AppHandle,
     accelerator: &str,

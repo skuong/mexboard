@@ -15,7 +15,6 @@ pub struct InstalledFont {
     draws_latin: bool,
 }
 
-/// Every font family installed now, from A to Z.
 #[tauri::command]
 #[specta::specta]
 pub async fn list_installed_fonts(app: AppHandle) -> Result<Vec<InstalledFont>, String> {
@@ -49,7 +48,6 @@ fn installed_font(fonts: &Database, face: fontdb::ID, family: &str) -> Installed
     }
 }
 
-/// macOS keeps its own interface fonts under names like ".SF NS".
 fn is_hidden(family: &str) -> bool {
     family.is_empty() || family.starts_with('.')
 }

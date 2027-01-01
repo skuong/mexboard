@@ -63,7 +63,6 @@ async fn upload_file(
 }
 
 pub async fn end_upload(app: &AppHandle, api: &FileTransferApi, id: &str, stop: UploadStop) {
-    // Take back what was uploaded, so it doesn't wait on the server.
     if let Err(cancel_error) = api.cancel(id).await {
         log::debug!("Could not remove an unfinished upload: {cancel_error}");
     }

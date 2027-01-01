@@ -1,7 +1,6 @@
 use super::{saved_pause, MonitorState, SavingChange, SavingStatus};
 use tauri::{AppHandle, Emitter, Manager, Runtime};
 
-/// Sent to every window with the new `SavingStatus`.
 pub const SAVING_STATUS_CHANGED_EVENT: &str = "clipboard::saving-status-changed";
 
 pub fn change_saving<R: Runtime>(app: &AppHandle<R>, change: SavingChange) {

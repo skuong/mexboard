@@ -10,8 +10,6 @@ use crate::websocket::sync_device_id;
 pub const ASK_KIND: &str = "direct-files-ask";
 pub const DECLINE_KIND: &str = "direct-files-decline";
 
-/// Every message names both devices, since the server could pass it to or from
-/// another one.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Devices {

@@ -7,9 +7,6 @@ use super::names::{is_valid_slug, variant_file_name};
 
 const ICON_BASE_URL: &str = "https://thesvg.org/icons";
 
-/// Returns theSVG's catalog of brand icons. Uses the cached copy when it is
-/// less than a day old, and falls back to an older cached copy when the
-/// download fails, so the tab keeps working offline.
 #[tauri::command]
 #[specta::specta]
 pub async fn get_thesvg_icons(app: AppHandle) -> Result<Vec<ThesvgIcon>, String> {
@@ -40,8 +37,6 @@ pub async fn get_thesvg_icons(app: AppHandle) -> Result<Vec<ThesvgIcon>, String>
     }
 }
 
-/// Returns the SVG markup of one variant of a theSVG logo, downloading it the
-/// first time and reading it from the cache after that.
 #[tauri::command]
 #[specta::specta]
 pub async fn get_thesvg_icon_svg(

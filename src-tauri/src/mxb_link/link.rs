@@ -3,7 +3,6 @@ use std::fs;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
-/// Every Mac terminal looks in this folder, and `add_link.applescript` creates it.
 const LINK_PATH: &str = "/usr/local/bin/mxb";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, specta::Type)]
@@ -11,9 +10,7 @@ const LINK_PATH: &str = "/usr/local/bin/mxb";
 pub enum MxbLinkStatus {
     Ready,
     NotSetUp,
-    /// Something other than Mexboard put an `mxb` where the link goes.
     OtherProgram,
-    /// Mexboard runs from a place that goes away, such as its opened download.
     AppNotInstalled,
 }
 
@@ -23,7 +20,6 @@ pub struct MxbLink {
 }
 
 impl MxbLink {
-    /// `None` where no link is needed, or when this build has no `mxb` in it.
     pub fn for_this_app() -> Option<Self> {
         if !cfg!(target_os = "macos") {
             return None;
@@ -53,13 +49,10 @@ impl MxbLink {
     }
 }
 
-/// Such a link was made for a Mexboard that has since moved, so it can be replaced.
 fn is_in_a_mac_app(target: &Path) -> bool {
     target.ends_with("Contents/MacOS/mxb")
 }
 
-/// macOS runs an app opened straight from a download out of a random
-/// AppTranslocation folder, and an opened .dmg is under /Volumes.
 fn is_temporary(bundled_mxb: &Path) -> bool {
     bundled_mxb.starts_with("/Volumes")
         || bundled_mxb

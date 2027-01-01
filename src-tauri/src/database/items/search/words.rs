@@ -1,11 +1,5 @@
-/// The invisible space that the Khmer keyboard's Space key types between words.
-/// Some clips have it and some don't, so the search ignores it on both sides.
 pub(super) const ZERO_WIDTH_SPACE: &str = "\u{200b}";
 
-/// Splits what the user typed into words, dropping extra spaces, with English
-/// letters lowercased. Other letters are kept as typed, because SQLite's
-/// `LOWER`, which the search compares against, only lowercases English
-/// letters too. An item matches when it contains every one of these words.
 pub(super) fn search_words(query: &str) -> Vec<String> {
     query
         .replace(ZERO_WIDTH_SPACE, "")

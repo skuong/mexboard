@@ -1,6 +1,3 @@
-//! A RON map read entry by entry, each key and value kept as the text it was
-//! written in.
-
 use std::fmt;
 
 use ron::value::RawValue;

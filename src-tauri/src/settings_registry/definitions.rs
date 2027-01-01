@@ -4,8 +4,6 @@ use serde_json::{json, Value};
 
 use crate::shortcuts::GlobalShortcutAction;
 
-/// The choices for clips per page. Matches the frontend's
-/// `VITE_CLIPBOARD_PER_PAGE_LIMIT_OPTIONS` when that is set at build time.
 const PER_PAGE_OPTIONS: &str = match option_env!("VITE_CLIPBOARD_PER_PAGE_LIMIT_OPTIONS") {
     Some(options) => options,
     None => "15,20,50",
@@ -30,7 +28,6 @@ pub enum SettingKey {
     FileManagerMenu,
 }
 
-/// The choices for the theme. `system` follows the desktop's light or dark.
 pub const THEME_CHOICES: [&str; 3] = ["system", "light", "dark"];
 
 impl SettingKey {
@@ -52,7 +49,6 @@ impl SettingKey {
         Self::FileManagerMenu,
     ];
 
-    /// The settings that do something on this system.
     pub fn available() -> impl Iterator<Item = Self> {
         Self::ALL
             .into_iter()
@@ -145,11 +141,9 @@ impl SettingKey {
             | Self::FileManagerMenu => {
                 json!(true)
             }
-            // Listening makes Windows and macOS ask about their firewall.
             Self::ShareFilesDirectly => json!(cfg!(target_os = "linux")),
             Self::SaveDrawingsAutomatically => json!(false),
             Self::PastedClipsSeparator => json!(ClipSeparator::default().name()),
-            // Only the running app knows where the Downloads folder is.
             Self::DownloadFolder => Value::Null,
         }
     }
@@ -174,14 +168,10 @@ impl SettingKey {
         }
     }
 
-    /// Pausing the history lasts until the app restarts, which always saves.
     pub fn kept_after_restart(self) -> bool {
         self != Self::SavingNewCopies
     }
 
-    /// Whether an agent may change the setting. One that could weaken privacy,
-    /// such as saving passwords, or put received files somewhere they run,
-    /// answers false.
     pub fn agents_may_change(self) -> bool {
         match self {
             Self::ClipsPerPage

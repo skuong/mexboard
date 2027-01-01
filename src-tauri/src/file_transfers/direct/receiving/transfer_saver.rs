@@ -106,8 +106,6 @@ impl TransferSaver {
         remove_files(&partial_paths).await;
     }
 
-    /// A download of the same transfer from the server can start while this one
-    /// is being given up, so their partial files need different names.
     fn partial_path(&self, file_index: usize) -> PathBuf {
         let name = format!("direct-{}", self.transfer_id);
         partial_path_for(&self.folder, &name, file_index)

@@ -1,8 +1,3 @@
-//! Windows apps mark a copy with registered clipboard formats. The first two
-//! say "don't record this" by being there at all. The last two hold a number,
-//! and 0 means "keep it out of history" or "don't send it to other devices";
-//! clipboard managers such as CopyQ skip copies with either.
-
 use std::iter::once;
 use std::ptr::null_mut;
 use std::thread::sleep;
@@ -20,7 +15,6 @@ const PRESENCE_MARKS: [&str; 2] = [
 ];
 const ZERO_VALUE_MARKS: [&str; 2] = ["CanIncludeInClipboardHistory", "CanUploadToCloudClipboard"];
 
-/// The copying app may still hold the clipboard open for a moment.
 const OPEN_ATTEMPTS: u32 = 3;
 const OPEN_RETRY_DELAY: Duration = Duration::from_millis(10);
 

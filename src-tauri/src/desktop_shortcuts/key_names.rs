@@ -1,10 +1,5 @@
-//! Key names in xkb, as COSMIC and GNOME write them, and in the browser's
-//! `KeyboardEvent.key` style that Mexboard's settings use.
-
 use super::keys::Modifier;
 
-/// Letters are lower case in xkb (`V` is Shift+v). Named keys follow
-/// the browser's names that Mexboard's settings use.
 pub fn xkb_key_name(key: &str) -> Result<String, String> {
     let name = match key {
         "Space" => "space",
@@ -40,7 +35,6 @@ fn is_function_key(key: &str) -> bool {
         .is_some_and(|number| (1..=24).contains(&number))
 }
 
-/// As Mexboard's settings write it.
 pub fn modifier_name(modifier: Modifier) -> &'static str {
     match modifier {
         Modifier::Ctrl => "Control",

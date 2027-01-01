@@ -11,8 +11,6 @@ pub struct KeyedFile {
     pub key: FileKey,
 }
 
-/// Files ready to send: their description is sealed, and each has the key its
-/// chunks are sealed with on the way out.
 pub struct SealedTransfer {
     pub id: String,
     pub sealed_manifest: String,

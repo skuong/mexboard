@@ -20,7 +20,6 @@ fn drawing_hash(app: &AppHandle, file_name: &str) -> Result<String, String> {
     Ok(content_hash(&content))
 }
 
-/// The drawing's public deck, or None when it was never published.
 #[command]
 #[specta::specta]
 pub fn get_drawing_publication(
@@ -36,7 +35,6 @@ pub fn get_drawing_publication(
     }))
 }
 
-/// Notes that the drawing, as saved now, was just published as this deck.
 #[command]
 #[specta::specta]
 pub fn remember_drawing_publication(
@@ -55,7 +53,6 @@ pub fn remember_drawing_publication(
     )
 }
 
-/// Forgets the drawing's public deck, after it was unpublished.
 #[command]
 #[specta::specta]
 pub fn forget_drawing_publication(app: AppHandle, file_name: String) -> Result<(), String> {

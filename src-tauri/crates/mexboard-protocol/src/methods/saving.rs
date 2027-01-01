@@ -1,5 +1,3 @@
-//! Pausing and resuming the history. The app's windows use the same types.
-
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
@@ -38,7 +36,6 @@ impl SavingStatus {
         }
     }
 
-    /// Whether a new copy can be saved, the next one aside.
     pub fn is_saving(self) -> bool {
         matches!(self, Self::Saving | Self::SkippingNextCopy)
     }
@@ -48,7 +45,6 @@ impl SavingStatus {
     }
 }
 
-/// What the Settings row, the tray, `mexboard pause` and `mxb` can ask for.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "specta", derive(specta::Type))]

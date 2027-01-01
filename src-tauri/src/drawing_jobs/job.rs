@@ -1,6 +1,3 @@
-//! What the app asks a window to do with a drawing, and what it answers.
-//! Exported to TypeScript, so both sides use the same shapes.
-
 use mexboard_protocol::methods::drawing::GetDrawingParams;
 use mexboard_protocol::methods::drawing_changes::{
     AppliedOutline, ApplyOutlineParams, UpdateSlideParams, UpdatedSlide,
@@ -34,11 +31,9 @@ pub enum DrawingJob {
     ApplyOutline(ApplyOutlineParams),
     UpdateSlide(UpdateSlideParams),
     Render(RenderDrawingParams),
-    /// Only sent to the Draw window, once it shows the drawing.
     Present(PresentParams),
     FindIcons(FindIconsParams),
     FindLibraries(FindLibrariesParams),
-    /// Goes to the Draw window while it's open, which shows the new items at once.
     AddLibrary(AddLibraryParams),
     ListLibraryItems(ListLibraryItemsParams),
     RenderLibraryItems(RenderLibraryItemsParams),
@@ -53,7 +48,6 @@ pub struct PresentParams {
 }
 
 impl DrawingJob {
-    /// The drawing the job is about, or None for icons and libraries.
     pub fn drawing(&self) -> Option<&str> {
         match self {
             Self::Describe(params) => Some(&params.drawing),
@@ -69,7 +63,6 @@ impl DrawingJob {
         }
     }
 
-    /// The same job, naming the drawing by its checked file name.
     pub fn for_file(mut self, file_name: String) -> Self {
         match &mut self {
             Self::Describe(params) => params.drawing = file_name,

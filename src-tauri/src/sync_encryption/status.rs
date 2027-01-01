@@ -5,21 +5,14 @@ use super::state::{AccountEncryption, SyncEncryptionState};
 #[derive(Clone, Debug, Serialize, specta::Type, PartialEq, Eq)]
 #[serde(tag = "state", rename_all = "kebab-case")]
 pub enum SyncEncryptionStatus {
-    /// Not known yet: the app hasn't reached the server.
     Unknown,
     Off,
-    /// The server says encryption is off, but not because of a choice made
-    /// on this device. Nothing is sent until the user turns it off here too.
     TurnedOffElsewhere,
-    /// Clips are sealed with this key. `securityCode` is its id, shown in
-    /// groups so the user can compare it across devices.
     On {
         #[serde(rename = "securityCode")]
         security_code: String,
     },
     NeedsApproval,
-    /// Another device approved this one. Its key is used once the user checks
-    /// that `securityCode` matches a device that already had the key.
     CheckSecurityCode {
         #[serde(rename = "securityCode")]
         security_code: String,
@@ -46,8 +39,6 @@ impl SyncEncryptionStatus {
     }
 }
 
-/// The first 16 characters of the key id in groups of four, such as
-/// `JSBz · oTuK · 6TP0 · tbsA`. Every device with the key shows the same code.
 fn security_code(key_id: &str) -> String {
     let characters: Vec<char> = key_id.chars().take(16).collect();
     characters

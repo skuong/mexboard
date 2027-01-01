@@ -1,5 +1,3 @@
-//! `mxb settings`: read and change settings through the app's registry.
-
 use clap::Subcommand;
 use mexboard_protocol::methods::settings::{
     GetSetting, ListSettings, ResetSetting, SetSetting, SetSettingParams, SettingKeyParams,

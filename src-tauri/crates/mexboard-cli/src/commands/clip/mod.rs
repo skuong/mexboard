@@ -1,5 +1,3 @@
-//! `mxb clip`: the clipboard history.
-
 mod add;
 mod change;
 mod clear;
@@ -39,7 +37,6 @@ pub enum ClipCommand {
     Clear(clear::ClearArgs),
 }
 
-/// A command that acts on one clip.
 #[derive(Debug, Args)]
 pub struct OneClip {
     /// The clip's id, such as 412, or its place in the history, such as @1

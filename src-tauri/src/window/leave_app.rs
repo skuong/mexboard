@@ -8,8 +8,6 @@ pub enum AppExit {
     Restart,
 }
 
-/// Quits or restarts. An open Draw window is asked first, because it may hold
-/// unsaved work; it calls `leave_app` once that is saved or discarded.
 pub fn request_app_exit(app: &AppHandle, exit: AppExit) {
     let Some(draw_window) = app.get_webview_window("draw") else {
         return leave_app(app.clone(), exit);
@@ -21,7 +19,6 @@ pub fn request_app_exit(app: &AppHandle, exit: AppExit) {
     let _ = draw_window.set_focus();
 }
 
-/// Stops Mexboard now, without asking about unsaved work.
 #[tauri::command]
 #[specta::specta]
 pub fn leave_app(app: AppHandle, exit: AppExit) {

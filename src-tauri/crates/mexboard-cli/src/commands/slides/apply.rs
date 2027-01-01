@@ -66,7 +66,6 @@ fn read_outline(path: &PathBuf) -> CliResult<DeckOutline> {
     })
 }
 
-/// Such as "Roadmap.excalidraw: 2 slides made, 1 updated, 0 unchanged."
 fn summary(applied: &AppliedOutline) -> String {
     let count = |change| {
         applied

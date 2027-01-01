@@ -1,5 +1,3 @@
-//! `mxb icon`: names of Lucide icons, logos and library items for slides.
-
 use clap::{Args, Subcommand};
 use mexboard_protocol::methods::icons::{FindIcons, FindIconsParams, FoundIcons};
 

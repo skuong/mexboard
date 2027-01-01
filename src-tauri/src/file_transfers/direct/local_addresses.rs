@@ -1,6 +1,5 @@
 use std::net::Ipv4Addr;
 
-/// Only IPv4: a computer's IPv6 address can be reachable from the internet.
 pub fn local_addresses() -> Vec<Ipv4Addr> {
     let interfaces = if_addrs::get_if_addrs()
         .inspect_err(|error| log::warn!("Could not list this computer's addresses: {error}"))

@@ -8,7 +8,6 @@ use crate::sync_encryption::account_key_id::record_account_key_id;
 use crate::sync_encryption::commands::{publish_status, KeyRequestPrompt};
 use crate::sync_encryption::state::SyncEncryptionState;
 
-/// Awaited message by message, so each one is handled before the next.
 pub async fn handle_server_message(app: &AppHandle, frame: &str) {
     if let Ok(message) = serde_json::from_str::<FileMessage>(frame) {
         return handle_file_message(app, message);
@@ -31,8 +30,6 @@ pub async fn handle_server_message(app: &AppHandle, frame: &str) {
             let _ = app.emit("sync-encryption::clip-rejected", reason);
         }
         ServerMessage::KeyRequest { request } => {
-            // Only a device that holds the key can approve; that also keeps a
-            // device from being asked to approve its own request.
             let holds_key = app.state::<SyncEncryptionState>().usable_key().is_some();
             if holds_key {
                 if let Some(prompt) = KeyRequestPrompt::from_request(&request) {

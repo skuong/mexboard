@@ -1,6 +1,3 @@
-//! One key combination in COSMIC's shortcuts config (`Binding` in
-//! cosmic-settings-daemon).
-
 use serde::Deserialize;
 
 use crate::desktop_shortcuts::keys::{Keys, Modifier};
@@ -9,13 +6,10 @@ use crate::desktop_shortcuts::keys::{Keys, Modifier};
 pub struct Binding {
     #[serde(default)]
     pub modifiers: Vec<Modifier>,
-    /// An xkb key name, such as `v` or `space`. COSMIC writes it as a plain
-    /// string, not `Some("v")`.
     #[serde(default, deserialize_with = "plain_string")]
     pub key: Option<String>,
     #[serde(default)]
     pub keycode: Option<u32>,
-    /// The name COSMIC Settings shows for a custom shortcut.
     #[serde(default)]
     pub description: Option<String>,
 }
@@ -43,7 +37,6 @@ impl Binding {
         own == others && same_key
     }
 
-    /// The keys in Mexboard's way of writing them, such as `Meta+V`.
     pub fn to_accelerator(&self) -> Option<String> {
         let mut modifiers = self.modifiers.clone();
         modifiers.sort();

@@ -19,7 +19,6 @@ use tauri::{AppHandle, Emitter, Manager};
 use super::state::SyncEncryptionState;
 use super::status::SyncEncryptionStatus;
 
-/// Tells the window the encryption status changed, and returns it.
 pub(crate) fn publish_status(app: &AppHandle) -> SyncEncryptionStatus {
     let status = SyncEncryptionStatus::of(&app.state::<SyncEncryptionState>());
     let _ = app.emit("sync-encryption::status-changed", status.clone());

@@ -1,7 +1,3 @@
-//! Shows libraries.excalidraw.com in a Mexboard window for the drawing
-//! window's "Browse libraries". Only that site loads in the window; other
-//! links open in the system browser.
-
 use tauri::{
     webview::NewWindowResponse, AppHandle, Manager, Url, WebviewUrl, WebviewWindowBuilder,
 };
@@ -20,7 +16,6 @@ pub fn open_draw_window_link(app: &AppHandle, url: &Url) -> NewWindowResponse<ta
     NewWindowResponse::Deny
 }
 
-/// Closes the libraries window, which only makes sense beside a drawing window.
 pub fn close_library_window(app: &AppHandle) {
     if let Some(window) = app.get_webview_window(LIBRARY_WINDOW_LABEL) {
         let _ = window.close();
@@ -33,7 +28,6 @@ fn is_library_site(url: &Url) -> bool {
 
 fn show_library_window_later(app: &AppHandle, url: &Url) {
     let (app, url) = (app.clone(), url.clone());
-    // Making or changing a window inside a webview callback can deadlock.
     tauri::async_runtime::spawn(async move { show_library_window(&app, url) });
 }
 

@@ -5,8 +5,6 @@ use mexboard_protocol::ErrorCode;
 use crate::args::GlobalOptions;
 use crate::error::{CliError, CliResult};
 
-/// Asks a yes-or-no question on the terminal before something that can't be
-/// undone. Scripts and agents pass `--yes` instead, since they can't answer.
 pub fn ask_before(options: &GlobalOptions, question: &str, yes_flag: &str) -> CliResult<()> {
     if !can_ask(options) {
         return Err(CliError::new(
@@ -32,8 +30,6 @@ pub fn ask_before(options: &GlobalOptions, question: &str, yes_flag: &str) -> Cl
     }
 }
 
-/// For steps that only a person at a terminal may take, such as showing a
-/// secret clip. An agent's pipe never counts.
 pub fn require_terminal(options: &GlobalOptions, what: &str) -> CliResult<()> {
     if can_ask(options) {
         Ok(())

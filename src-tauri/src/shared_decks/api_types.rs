@@ -1,6 +1,3 @@
-//! What the server's shared-deck routes send and receive. Titles and keys are
-//! sealed text the server can't read.
-
 use serde::{Deserialize, Serialize};
 
 use super::sharing_key::SharingKeyPair;
@@ -10,9 +7,7 @@ use crate::sync_encryption::SyncKey;
 #[serde(rename_all = "lowercase")]
 pub enum ShareRole {
     Owner,
-    /// Open, present and save an editable copy.
     Copy,
-    /// Open and present.
     View,
 }
 
@@ -48,7 +43,6 @@ impl SharingKeyUpload {
 #[serde(rename_all = "camelCase")]
 pub struct LookedUpPerson {
     pub email: String,
-    /// Null when the email can't receive decks yet and gets an invite instead.
     pub public_key: Option<String>,
 }
 
@@ -58,7 +52,6 @@ pub struct DeckOwner {
     pub name: String,
 }
 
-/// A deck as the caller sees it, with their own sealed copy of the deck key.
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DeckSummary {
@@ -94,8 +87,6 @@ pub struct DeckDetailsResponse {
     pub members: Option<Vec<DeckMember>>,
 }
 
-/// The deck key sealed to one person, and which keys those were. All empty
-/// while the person can't receive it yet.
 #[derive(Clone, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SealedDeckKey {
@@ -113,22 +104,19 @@ pub struct MemberChange {
     pub sealed: SealedDeckKey,
 }
 
-/// What an invite email shows of the slides. It leaves this computer unsealed,
-/// so it holds only what the sharer saw and agreed to in the Share dialog.
+/// It leaves this computer unsealed, so it holds only what the sharer saw and
+/// agreed to in the Share dialog.
 #[derive(Clone, Debug, Deserialize, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct SlidesShownInInvite {
     pub title: String,
     pub slide_count: u32,
-    /// A small PNG as base64, or null when the slide can't be made small enough.
     pub first_slide: Option<String>,
 }
 
-/// Why some people were added without getting an email.
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, specta::Type, PartialEq, Eq)]
 #[serde(rename_all = "kebab-case")]
 pub enum NotEmailedReason {
-    /// The sharer hasn't confirmed their own email address yet.
     UnconfirmedAddress,
     DailyLimit,
     MailFailed,
@@ -145,8 +133,6 @@ pub struct InviteOutcome {
 #[serde(rename_all = "camelCase")]
 pub struct DeckList {
     pub decks: Vec<DeckSummary>,
-    /// False while the account still has to confirm its email address, which
-    /// it needs before it gets decks shared with that address.
     pub email_proven: bool,
 }
 

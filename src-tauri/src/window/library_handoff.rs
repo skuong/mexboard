@@ -1,17 +1,9 @@
-//! Hands a library picked in the libraries window to the drawing window.
-//!
-//! The site's "Add to Excalidraw" goes to the drawing window's return URL,
-//! `mexboard://draw/library#addLibrary=…`. That URL is never opened: the
-//! libraries window catches it, passes it on and closes.
-
 use tauri::{AppHandle, Emitter, Manager, Url};
 
 use super::library_window::close_library_window;
 
 const DRAW_WINDOW_LABEL: &str = "draw";
 
-/// If `url` is "Add to Excalidraw", gives it to the drawing window and closes
-/// the libraries window. Returns whether it was.
 pub fn hand_back_library(app: &AppHandle, url: &Url) -> bool {
     if !is_add_library_link(url) {
         return false;

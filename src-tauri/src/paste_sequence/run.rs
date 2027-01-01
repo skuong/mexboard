@@ -1,16 +1,10 @@
 use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
-/// A run starts over when the shortcut hasn't been pressed for this long.
 pub const IDLE_RESET: Duration = Duration::from_secs(10);
 
-/// Clips the user lined up wait this long for the next press, because finding
-/// and clicking the next field of a form takes a while.
 pub const LINED_UP_RESET: Duration = Duration::from_secs(5 * 60);
 
-/// A press that arrives this soon after Mexboard sent its own paste keys is
-/// taken as an echo of those keys and dropped, so a desktop that mixes held
-/// modifiers into the paste keys can't set off the shortcut in a loop.
 pub const ECHO_WINDOW: Duration = Duration::from_millis(250);
 
 pub type ContentHash = [u8; 32];
@@ -19,40 +13,23 @@ const OWN_WRITES_KEPT: usize = 2;
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum Observed {
-    /// Mexboard put this content there itself, to paste it during a run or
-    /// because another device sent it: leave the history order alone, so the
-    /// next press still pastes the next older item.
     OwnWrite,
-    /// The clipboard holds the same content as at the last read.
     Unchanged,
-    /// Something else put new content on the clipboard. Any run is over.
     Changed,
 }
 
-/// State of "paste history in order": which history items a run pastes, how
-/// far it got, and which clipboard contents Mexboard wrote itself.
-///
-/// Pure bookkeeping with the clock passed in, so it can be tested without a
-/// clipboard, a database or a keyboard.
 #[derive(Default)]
 pub struct RunState {
     run: Option<Run>,
-    /// Hashes of the last contents Mexboard wrote on its own: the newest,
-    /// and the one before it, which a read can still see while the newest
-    /// write lands. Older ones count as new copies, so copying an item the
-    /// run pasted earlier still ends the run.
     own_writes: VecDeque<ContentHash>,
     last_seen: Option<ContentHash>,
     last_paste_keys_at: Option<Instant>,
 }
 
 struct Run {
-    /// History ids in the order they get pasted: newest first, as they were
-    /// when the run started, or as the user lined them up.
     ids: Vec<u32>,
     next: usize,
     was_lined_up: bool,
-    /// When the shortcut was last pressed, or when the clips were lined up.
     last_active: Instant,
 }
 
@@ -69,10 +46,6 @@ impl Run {
 }
 
 impl RunState {
-    /// The id to paste for a press at `now`. Starts a new run from
-    /// `load_ids` (newest first) when none is going or the last press was
-    /// too long ago (see [`Run::is_live`]). `None` means the run has pasted every
-    /// item.
     pub fn next_id<E>(
         &mut self,
         now: Instant,
@@ -97,7 +70,6 @@ impl RunState {
         Ok(id)
     }
 
-    /// Replaces any run with one over `ids`, which the user lined up at `now`.
     pub fn line_up(&mut self, ids: Vec<u32>, now: Instant) {
         self.reset();
         self.run = Some(Run {
@@ -108,8 +80,6 @@ impl RunState {
         });
     }
 
-    /// Call before writing an item to the clipboard, so the monitor knows
-    /// the content is Mexboard's own.
     pub fn mark_written(&mut self, hash: ContentHash) {
         self.own_writes.retain(|own| *own != hash);
         self.own_writes.push_back(hash);
@@ -122,8 +92,6 @@ impl RunState {
         self.last_paste_keys_at = Some(now);
     }
 
-    /// Whether a press that arrived at `arrived` is an echo of Mexboard's
-    /// own paste keys.
     pub fn is_echo(&self, arrived: Instant) -> bool {
         self.last_paste_keys_at
             .is_some_and(|sent| arrived >= sent && arrived.duration_since(sent) < ECHO_WINDOW)
@@ -142,8 +110,6 @@ impl RunState {
         Observed::Changed
     }
 
-    /// Ends any run, e.g. when the user pastes or copies from Mexboard's
-    /// window. The next press starts again from the newest item.
     pub fn reset(&mut self) {
         self.run = None;
         self.own_writes.clear();
@@ -180,7 +146,6 @@ mod tests {
         assert_eq!(state.next_id(start, ids(&[3, 2, 1])), Ok(Some(3)));
         let later = start + Duration::from_secs(5);
         assert_eq!(state.next_id(later, ids(&[])), Ok(Some(2)));
-        // Idle time counts from the last press, not from the start.
         let still_live = later + IDLE_RESET;
         assert_eq!(state.next_id(still_live, ids(&[])), Ok(Some(1)));
         let idle = still_live + IDLE_RESET + Duration::from_millis(1);
@@ -192,7 +157,6 @@ mod tests {
         let mut state = RunState::default();
         let now = Instant::now();
         assert_eq!(state.next_id(now, ids(&[3, 2, 1])), Ok(Some(3)));
-        // The ids are only loaded when a run starts.
         assert_eq!(state.next_id(now, ids(&[2, 3, 1])), Ok(Some(2)));
     }
 
@@ -206,7 +170,6 @@ mod tests {
         assert_eq!(state.observe(hash(1)), Observed::OwnWrite);
         state.next_id(now, ids(&[])).unwrap();
         state.mark_written(hash(2));
-        // A read can still see the previous item before the new write lands.
         assert_eq!(state.observe(hash(1)), Observed::OwnWrite);
         assert_eq!(state.observe(hash(2)), Observed::OwnWrite);
         assert_eq!(state.observe(hash(2)), Observed::OwnWrite);
@@ -219,7 +182,6 @@ mod tests {
         let now = Instant::now();
         assert_eq!(state.observe(hash(1)), Observed::Changed);
         state.next_id(now, ids(&[1, 2])).unwrap();
-        // The monitor reads before the first write is marked.
         assert_eq!(state.observe(hash(1)), Observed::Unchanged);
         assert_eq!(state.next_id(now, ids(&[])), Ok(Some(2)));
     }
@@ -246,7 +208,6 @@ mod tests {
             state.mark_written(hash(byte));
             assert_eq!(state.observe(hash(byte)), Observed::OwnWrite);
         }
-        // The user copies the first item again.
         assert_eq!(state.observe(hash(1)), Observed::Changed);
         assert_eq!(state.next_id(now, ids(&[1, 3, 2, 4])), Ok(Some(1)));
     }
@@ -259,7 +220,6 @@ mod tests {
         state.mark_written(hash(1));
         assert_eq!(state.observe(hash(1)), Observed::OwnWrite);
         assert_eq!(state.observe(hash(7)), Observed::Changed);
-        // The old own write no longer counts once the run is over.
         assert_eq!(state.observe(hash(1)), Observed::Changed);
         assert_eq!(state.next_id(now, ids(&[7, 1, 2, 3])), Ok(Some(7)));
     }
@@ -283,7 +243,6 @@ mod tests {
         state.mark_paste_keys_sent(sent);
         assert!(state.is_echo(sent + Duration::from_millis(50)));
         assert!(!state.is_echo(sent + ECHO_WINDOW));
-        // A press queued before the keys went out is a real press.
         if let Some(earlier) = sent.checked_sub(Duration::from_millis(50)) {
             assert!(!state.is_echo(earlier));
         }
@@ -307,7 +266,6 @@ mod tests {
         let start = Instant::now();
         state.line_up(vec![2], start);
         assert_eq!(state.next_id(start, ids(&[9])), Ok(Some(2)));
-        // An extra press right away pastes nothing by mistake.
         assert_eq!(state.next_id(start, ids(&[9])), Ok(None));
         let later = start + IDLE_RESET + Duration::from_millis(1);
         assert_eq!(state.next_id(later, ids(&[9])), Ok(Some(9)));

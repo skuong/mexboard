@@ -19,8 +19,6 @@ use crate::control_server::notify_history_changed;
 use crate::crypto;
 use crate::database::Database;
 
-/// Saves the text first, then copies it. The clipboard monitor then finds it
-/// already saved, so it's shared with other devices once, from here.
 pub async fn add(app: &AppHandle, params: AddClipParams) -> Result<ClipSummary, ResponseError> {
     if params.text.is_empty() {
         return Err(ResponseError::new(
@@ -65,8 +63,6 @@ pub async fn paste(app: &AppHandle, params: ClipParams) -> Result<Empty, Respons
     Ok(Empty::default())
 }
 
-/// Pastes nothing when one of the clips isn't there, so a wrong id can't
-/// leave a gap in what's pasted.
 pub async fn paste_together(
     app: &AppHandle,
     params: PasteClipsParams,

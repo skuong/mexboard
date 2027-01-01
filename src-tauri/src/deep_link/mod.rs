@@ -16,8 +16,6 @@ pub fn handle_links(app: &AppHandle) {
         let urls = event.urls();
         log::info!("Deep links opened: {:?}", redacted(&urls));
         if urls.iter().any(is_sign_in_link) {
-            // The URL carries the sign-in token, so it must not be shown: the OS
-            // keeps notifications in its history.
             let _ = app_handle
                 .notification()
                 .builder()
@@ -26,7 +24,6 @@ pub fn handle_links(app: &AppHandle) {
                 .show();
         }
         if urls.iter().any(is_deck_link) {
-            // The main window shows the deck or asks about it, so it has to be seen.
             if let Some(window) = app_handle.get_webview_window("main") {
                 let _ = window.show();
                 let _ = window.set_focus();
@@ -48,19 +45,14 @@ pub fn register_all(app: &AppHandle) {
     let _ = app;
 }
 
-/// Sign-in links are mexboard://api/auth/…; deck links are handled by the window.
 fn is_sign_in_link(url: &Url) -> bool {
     url.host_str() == Some("api") && url.path().starts_with("/auth/")
 }
 
-/// "Copy into Mexboard" on a deck page opens mexboard://library/<deck id>, and
-/// "Open in Mexboard" on an invite page opens mexboard://shared/<deck id>.
 fn is_deck_link(url: &Url) -> bool {
     matches!(url.host_str(), Some("library" | "shared"))
 }
 
-/// A URL without its query and fragment, which may hold secrets such as the
-/// sign-in token, for logging.
 pub fn redact(url: &Url) -> String {
     let mut url = url.clone();
     url.set_query(None);

@@ -1,6 +1,3 @@
-//! Where COSMIC keeps its shortcuts, and writing the user's file safely. If
-//! that file stopped parsing, COSMIC would drop every custom shortcut in it.
-
 use std::fs;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
@@ -10,13 +7,9 @@ use tauri::{AppHandle, Manager};
 use super::shortcuts_file::ShortcutsFile;
 
 const SHORTCUTS_CONFIG: &str = "cosmic/com.system76.CosmicSettings.Shortcuts/v1";
-/// The shortcuts the user added, which COSMIC Settings also writes.
 const CUSTOM_FILE: &str = "custom";
-/// The desktop's own shortcuts, from the system or the user's own copy.
 const DEFAULTS_FILE: &str = "defaults";
-/// Written beside the custom file and renamed over it, so COSMIC never reads half of it.
 const NEW_CUSTOM_FILE: &str = "custom.mexboard-new";
-/// The custom file as it was before Mexboard last changed it, in Mexboard's data folder.
 const BACKUP_FILE: &str = "cosmic-custom-shortcuts.backup";
 
 pub fn read_custom() -> Result<ShortcutsFile, String> {
@@ -29,7 +22,6 @@ pub fn read_custom() -> Result<ShortcutsFile, String> {
     })
 }
 
-/// The user's copy wins over the system's, as in COSMIC itself.
 pub fn read_defaults() -> ShortcutsFile {
     let user_copy = user_config_folder()
         .ok()

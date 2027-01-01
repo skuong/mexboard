@@ -15,12 +15,10 @@ impl Method for PasteClips {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct PasteClipsParams {
     pub clips: Vec<ClipRef>,
-    /// The one last chosen in Mexboard's window when it's missing.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub separator: Option<ClipSeparator>,
 }
 
-/// What goes between text clips that are pasted together.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
@@ -36,7 +34,6 @@ pub enum ClipSeparator {
 impl ClipSeparator {
     pub const ALL: [Self; 4] = [Self::NewLine, Self::BlankLine, Self::Space, Self::Comma];
 
-    /// The name people type, such as `blank-line`.
     pub fn name(self) -> &'static str {
         match self {
             Self::NewLine => "new-line",

@@ -24,8 +24,6 @@ pub struct FileToReceive<'a> {
     pub offered: &'a OfferedFile,
 }
 
-/// Saves the file in `folder` and returns where. A file that is cancelled
-/// or fails part way is removed, so no partial file is left behind.
 pub async fn download_file(
     app: &AppHandle,
     api: &FileTransferApi,

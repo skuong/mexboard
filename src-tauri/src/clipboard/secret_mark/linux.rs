@@ -1,6 +1,3 @@
-//! Wayland lists the offered types through data-control, the same protocol
-//! that watches for copies. X11 answers a TARGETS request.
-
 mod x11_targets;
 
 use super::{includes_a_mark, LINUX_MARKS};

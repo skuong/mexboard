@@ -1,6 +1,5 @@
 use chrono::{DateTime, TimeZone, Utc};
 
-/// "2m ago" for people at a terminal.
 pub fn relative(milliseconds: i64, now: DateTime<Utc>) -> String {
     let seconds = (now.timestamp_millis() - milliseconds).max(0) / 1000;
     match seconds {
@@ -11,14 +10,12 @@ pub fn relative(milliseconds: i64, now: DateTime<Utc>) -> String {
     }
 }
 
-/// An RFC 3339 time such as `2026-12-18T15:05:00Z`, for scripts.
 pub fn iso(milliseconds: i64) -> String {
     DateTime::<Utc>::from_timestamp_millis(milliseconds)
         .map(|time| time.to_rfc3339_opts(chrono::SecondsFormat::Secs, true))
         .unwrap_or_default()
 }
 
-/// "10:45 PM", or "Dec 27, 2026, 10:45 PM" on another day than `now`.
 pub fn clock<Zone: TimeZone>(time: DateTime<Zone>, now: DateTime<Zone>) -> String
 where
     Zone::Offset: std::fmt::Display,

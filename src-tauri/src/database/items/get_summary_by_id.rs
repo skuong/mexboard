@@ -3,7 +3,6 @@ use crate::clipboard::PartialSelectClipboards;
 use drizzle::core::expr::eq;
 
 impl Database {
-    /// Leaves out the image bytes.
     pub fn get_summary_by_id(&self, id: u32) -> Result<Option<PartialSelectClipboards>> {
         let drizzle = self.lock()?;
         let clipboards = &drizzle.schema.clipboards;

@@ -50,8 +50,6 @@ pub fn saving_new_copies(app: &AppHandle) -> Check {
     }
 }
 
-/// A shortcut Mexboard registers works once the system takes it. One the
-/// desktop runs (Wayland) shows that it works only when it's pressed.
 pub fn shortcuts(app: &AppHandle) -> Vec<Check> {
     GlobalShortcutAction::ALL
         .into_iter()

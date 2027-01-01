@@ -1,19 +1,14 @@
-//! The `image://` routes that serve clipboard items' pictures to the webview.
-
 use super::image_protocol_handler::{image_response, query_param, status_response};
 use crate::clipboard::copied_file_details::{copied_file_paths, is_picture_file};
 use crate::database::Database;
 use tauri::{http::Response, http::StatusCode, Manager, UriSchemeResponder};
 
-/// Larger picture files are left out of the preview, so a huge file can't stall it.
 const MAX_COPIED_PICTURE_BYTES: u64 = 30 * 1024 * 1024;
 
-/// `/preview?id=<clipboard id>`: an image item's small preview, as WebP.
 pub fn clipboard_preview(app: &tauri::AppHandle, query: &str, responder: UriSchemeResponder) {
     respond_with_item_image(app, query, responder, Database::get_preview_by_id);
 }
 
-/// `/full?id=<clipboard id>`: an image item's whole stored picture, as WebP.
 pub fn clipboard_full_image(app: &tauri::AppHandle, query: &str, responder: UriSchemeResponder) {
     respond_with_item_image(app, query, responder, Database::get_image_by_id);
 }
@@ -39,8 +34,6 @@ fn respond_with_item_image(
     responder.respond(response);
 }
 
-/// `/copied-file?id=<clipboard id>&index=<n>`: the n-th file of a copied-files
-/// item, when it is a picture. Only paths kept in that item can be read.
 pub fn copied_picture_file(app: &tauri::AppHandle, query: &str, responder: UriSchemeResponder) {
     let (Some(id), Some(index)) = (query_number(query, "id"), query_number(query, "index")) else {
         responder.respond(status_response(StatusCode::BAD_REQUEST));

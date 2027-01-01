@@ -1,6 +1,3 @@
-//! Which local drawings are published, and as which public deck. Kept beside
-//! the drawings in a hidden file, like the drawings shared with accounts.
-
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -10,8 +7,6 @@ use crate::window::commands::drawings::{drawings_dir, write_atomically};
 
 const FILE_NAME: &str = ".public-decks.json";
 
-/// One published drawing: its public deck, and a hash of the drawing as it
-/// was when last published, so the app can tell when it has changed since.
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LocalPublication {

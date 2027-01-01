@@ -2,7 +2,6 @@ use dbus::{arg::Variant, blocking::Connection, message::MatchRule, Message};
 use std::time::Duration;
 use tauri::{AppHandle, Emitter, Manager};
 
-/// Matches SYSTEM_THEME_CHANGED_EVENT in src/hooks/use-system-theme.ts.
 const SYSTEM_THEME_CHANGED_EVENT: &str = "system-theme-changed";
 
 const DESTINATION: &str = "org.freedesktop.portal.Desktop";
@@ -66,8 +65,6 @@ fn changed_theme(setting_changed: &Message) -> Option<&'static str> {
     color_scheme_to_theme(value.0)
 }
 
-/// While every window is hidden the change is skipped: the webview reads the
-/// theme again when a window is shown and gains focus.
 fn tell_windows_if_any_is_visible(app: &AppHandle, theme: &str) {
     let is_any_window_visible = app
         .webview_windows()

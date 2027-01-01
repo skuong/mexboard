@@ -2,7 +2,6 @@ use serde::{Deserialize, Serialize};
 
 use super::names::is_valid_slug;
 
-/// One brand in theSVG's catalog, as shown in the Icons tab.
 #[derive(Debug, Clone, PartialEq, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct ThesvgIcon {
@@ -10,23 +9,16 @@ pub struct ThesvgIcon {
     pub title: String,
     pub aliases: Vec<String>,
     pub categories: Vec<String>,
-    /// The license theSVG records for the logo, such as "CC0-1.0" or
-    /// "brand-use". Empty when the catalog gives no license for it.
     pub license: Option<String>,
-    /// A link to the brand's own usage guidelines, when theSVG has one.
     pub guidelines_url: Option<String>,
-    /// Variant names such as "default", "mono" or "wordmarkLight".
     pub variants: Vec<String>,
 }
 
-/// The shape of theSVG's `registry.json`.
 #[derive(Deserialize)]
 struct CatalogFile {
     icons: Vec<serde_json::Value>,
 }
 
-/// Every field except the slug is optional so that one odd entry can't hide
-/// the whole catalog.
 #[derive(Deserialize)]
 struct CatalogEntry {
     slug: String,

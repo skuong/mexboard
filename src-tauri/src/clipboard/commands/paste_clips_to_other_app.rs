@@ -7,13 +7,8 @@ use mexboard_protocol::methods::paste_clips::ClipSeparator;
 use std::time::Duration;
 use tauri::{AppHandle, Manager};
 
-/// Gives the app underneath time to read one paste before the clipboard
-/// changes to the next.
 const DELAY_BETWEEN_PASTES: Duration = Duration::from_millis(300);
 
-/// Hides Mexboard and pastes these clips, in this order, into the app
-/// underneath. Text becomes one paste with `separator` between the clips.
-/// Images and files can't be joined, so they are pasted one after another.
 #[tauri::command]
 #[specta::specta]
 pub async fn paste_clips_to_other_app(
@@ -27,14 +22,12 @@ pub async fn paste_clips_to_other_app(
     }
 
     let sequence = app_handle.state::<PasteSequence>();
-    // Pasting from the window ends any "paste in order" run.
     sequence.reset();
     if let Some(window) = app_handle.get_webview_window("main") {
         let _ = window.hide();
     }
     let mut delay = FOCUS_DELAY;
     for content in join_neighboring_texts(contents, separator.text()) {
-        // Marked before writing, so the monitor doesn't save it as a new copy.
         sequence.mark_written(content.hash());
         content
             .write_to(&app_handle.state::<ClipboardManager>())
@@ -46,8 +39,6 @@ pub async fn paste_clips_to_other_app(
     Ok(())
 }
 
-/// The clips that can still be read. One deleted in the meantime, by `mxb`
-/// for example, doesn't hold back the others.
 fn load_clips(database: &Database, ids: &[u32]) -> Vec<HistoryContent> {
     ids.iter()
         .filter_map(|id| {

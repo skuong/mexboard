@@ -1,6 +1,3 @@
-//! What the preview pane shows about each copied file: whether it is still
-//! there, and its size and date. Read from disk when the pane asks.
-
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 
@@ -13,13 +10,10 @@ const PICTURE_EXTENSIONS: &[&str] = &["png", "jpg", "jpeg", "gif", "webp", "bmp"
 #[serde(rename_all = "camelCase")]
 pub struct CopiedFileDetails {
     pub path: String,
-    /// False when the file was moved or deleted after it was copied.
     pub exists: bool,
     pub is_folder: bool,
     pub is_picture: bool,
-    /// In bytes. `None` for folders and missing files.
     pub size: Option<f64>,
-    /// When the file last changed, as RFC 3339.
     pub modified_at: Option<String>,
 }
 

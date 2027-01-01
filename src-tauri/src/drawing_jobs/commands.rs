@@ -10,7 +10,6 @@ pub fn finish_drawing_job(jobs: State<'_, DrawingJobs>, job_id: u32, outcome: Dr
     jobs.finish(job_id, outcome);
 }
 
-/// The window's job runner is listening, so jobs can go to it.
 #[tauri::command]
 #[specta::specta]
 pub fn report_drawing_jobs_ready(jobs: State<'_, DrawingJobs>, window: WebviewWindow) {
@@ -21,7 +20,6 @@ pub fn report_drawing_jobs_ready(jobs: State<'_, DrawingJobs>, window: WebviewWi
     }
 }
 
-/// The drawing the Draw window shows, or None for a new, unsaved one.
 #[tauri::command]
 #[specta::specta]
 pub fn report_open_drawing(

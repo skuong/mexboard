@@ -1,6 +1,3 @@
-//! Keys as the portal's preferred trigger, in the format of the XDG
-//! shortcuts spec, such as `LOGO+v` or `CTRL+ALT+v`.
-
 use crate::desktop_shortcuts::keys::{Keys, Modifier};
 
 pub fn to_trigger(keys: &Keys) -> String {

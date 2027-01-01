@@ -2,8 +2,6 @@ use tauri::{command, AppHandle};
 
 use super::send_relay;
 
-/// Sends a message straight to the user's other connected devices, or to the
-/// chosen ones. `body` is JSON.
 #[command]
 #[specta::specta]
 pub async fn send_relay_message(

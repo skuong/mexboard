@@ -1,6 +1,3 @@
-//! Seals a deck's title and its chunks with the deck key. The associated data
-//! names the deck, version and place, so nothing can be swapped or cut off.
-
 use chacha20poly1305::aead::{rand_core::RngCore, Aead, KeyInit, OsRng, Payload};
 use chacha20poly1305::{XChaCha20Poly1305, XNonce};
 
@@ -30,7 +27,6 @@ impl ChunkPosition<'_> {
     }
 }
 
-/// Returns `nonce + ciphertext + tag`.
 pub fn seal_chunk(key: &DeckKey, position: ChunkPosition, plaintext: &[u8]) -> Vec<u8> {
     seal_bytes(key, &position.associated_data(), plaintext)
 }
@@ -43,7 +39,6 @@ pub fn open_chunk(
     open_bytes(key, &position.associated_data(), sealed)
 }
 
-/// Seals the title as `v1.<base64url>`, so the server can store it as text.
 pub fn seal_title(key: &DeckKey, deck_id: &str, title: &str) -> String {
     let sealed = seal_bytes(key, &title_associated_data(deck_id), title.as_bytes());
     format!("v1.{}", base64url::encode(&sealed))

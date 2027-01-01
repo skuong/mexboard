@@ -9,7 +9,6 @@ use super::app_call::call;
 use super::params::PauseSavingInput;
 use super::server::MexboardServer;
 
-/// An object around the status, because MCP clients expect objects as answers.
 #[derive(Debug, Serialize, JsonSchema)]
 struct ChangedSaving {
     saving: SavingStatus,

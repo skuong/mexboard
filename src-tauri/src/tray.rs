@@ -7,7 +7,6 @@ use tauri::{AppHandle, Manager, Runtime, Wry};
 const PAUSE_ITEM_ID: &str = "pause-saving";
 const TRAY_PAUSE_MINUTES: u32 = 60;
 
-/// The tray's pause item, kept so its label can follow the saving status.
 struct PauseItem(MenuItem<Wry>);
 
 pub fn setup(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>> {

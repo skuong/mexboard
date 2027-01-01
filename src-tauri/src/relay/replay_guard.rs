@@ -3,16 +3,12 @@ use std::sync::Mutex;
 
 use super::envelope::{RelayEnvelope, MAX_CLOCK_DIFFERENCE_MS};
 
-/// Remembers the relay messages seen lately, so one the server sends again
-/// is dropped. Messages older than the clock margin are dropped anyway, so
-/// ids are only kept that long.
 #[derive(Default)]
 pub struct RelayReplayGuard {
     seen: Mutex<HashMap<String, i64>>,
 }
 
 impl RelayReplayGuard {
-    /// True the first time a fresh message arrives; false for a replay.
     pub fn accept(&self, envelope: &RelayEnvelope, now: i64) -> bool {
         if !envelope.is_fresh(now) {
             return false;

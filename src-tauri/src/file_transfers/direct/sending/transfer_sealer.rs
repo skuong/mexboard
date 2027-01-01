@@ -11,7 +11,6 @@ pub enum SealError {
     FileChanged(#[from] FileChanged),
 }
 
-/// Seals a transfer's chunks as the phone asks for them, each once and in order.
 pub struct TransferSealer {
     transfer: Arc<SealedTransfer>,
     next_file_index: usize,

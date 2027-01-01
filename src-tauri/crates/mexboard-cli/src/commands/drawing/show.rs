@@ -56,7 +56,6 @@ fn print_slides(view: &DrawingView, context: &Context) {
         note.push_str(" · no slides yet");
     }
     context.output.note(&context.output.style.dim(&note));
-    // A pipe gets only the table; people also see what each slide says.
     if context.output.format == Format::Human {
         for slide in &view.slides {
             print_text(slide, context);
@@ -65,7 +64,6 @@ fn print_slides(view: &DrawingView, context: &Context) {
 }
 
 fn print_text(slide: &SlideView, context: &Context) {
-    // The title usually names the slide, so it's printed only when it doesn't.
     let title = slide.title.iter().filter(|title| **title != slide.name);
     let diagram = slide
         .diagram

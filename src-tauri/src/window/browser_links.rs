@@ -1,9 +1,3 @@
-//! Opens links in the system browser, such as ones a page wants in a new window.
-//!
-//! WebKitGTK drops such links when no handler is set, and the opener plugin
-//! only catches links whose target is `_blank`. Excalidraw's "Browse
-//! libraries" uses its own target, so without this it does nothing.
-
 use tauri::{webview::NewWindowResponse, AppHandle, Runtime, Url};
 use tauri_plugin_opener::OpenerExt;
 
@@ -15,7 +9,6 @@ pub fn open_new_window_in_browser<R: Runtime>(
     NewWindowResponse::Deny
 }
 
-/// Opens a web link in the system browser. Other links are dropped.
 pub fn open_in_browser<R: Runtime>(app: &AppHandle<R>, url: &Url) {
     if !is_web_link(url) {
         log::warn!("Blocked a link to {}", url.scheme());

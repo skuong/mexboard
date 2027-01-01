@@ -7,8 +7,6 @@ use wayland_client::EventQueue;
 
 use super::probe_state::ProbeState;
 
-/// Handles the compositor's events until `is_done` says so, or until
-/// `deadline`. Returns whether `is_done` was reached in time.
 pub fn dispatch_until(
     queue: &mut EventQueue<ProbeState>,
     state: &mut ProbeState,
@@ -27,8 +25,6 @@ pub fn dispatch_until(
         };
         queue.flush().map_err(|error| error.to_string())?;
 
-        // Another thread may be reading this connection's socket. Then the
-        // events land in the queue without a read here.
         let Some(read_guard) = queue.prepare_read() else {
             continue;
         };
@@ -41,7 +37,6 @@ pub fn dispatch_until(
         }
         match read_guard.read() {
             Ok(_) => {}
-            // Another reader got there first, or the wakeup held no whole message.
             Err(WaylandError::Io(error)) if error.kind() == ErrorKind::WouldBlock => {}
             Err(error) => return Err(error.to_string()),
         }

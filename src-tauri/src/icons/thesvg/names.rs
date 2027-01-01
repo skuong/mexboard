@@ -1,7 +1,5 @@
 const MAX_NAME_LENGTH: usize = 128;
 
-/// Slugs are used in URLs and folder names, so only lowercase letters, digits
-/// and dashes are allowed. (Some real slugs contain "---".)
 pub(super) fn is_valid_slug(slug: &str) -> bool {
     !slug.is_empty()
         && slug.len() <= MAX_NAME_LENGTH
@@ -11,8 +9,6 @@ pub(super) fn is_valid_slug(slug: &str) -> bool {
         })
 }
 
-/// theSVG names variants in camelCase ("wordmarkLight") but stores them as
-/// kebab-case files ("wordmark-light.svg").
 pub(super) fn variant_file_name(variant: &str) -> Result<String, String> {
     let is_valid = !variant.is_empty()
         && variant.len() <= MAX_NAME_LENGTH

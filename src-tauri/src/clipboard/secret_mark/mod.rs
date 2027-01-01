@@ -1,10 +1,3 @@
-//! Whether the app that made the copy marked it as a password or other secret.
-//!
-//! Password managers such as KeePassXC and Bitwarden's desktop app add an
-//! extra type to the copies they make, and clipboard managers leave those
-//! copies out of their history. Only the copying app can know a copy is a
-//! secret, so nothing here guesses from the text itself.
-
 #[cfg(target_os = "linux")]
 mod linux;
 #[cfg(target_os = "macos")]
@@ -12,11 +5,9 @@ mod macos;
 #[cfg(target_os = "windows")]
 mod windows;
 
-/// On Wayland and X11. Only the value `secret` is defined, so any value counts.
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 const LINUX_MARKS: &[&str] = &["x-kde-passwordManagerHint"];
 
-/// From nspasteboard.org, plus the older names apps used before it.
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
 const MACOS_MARKS: &[&str] = &[
     "org.nspasteboard.ConcealedType",
@@ -29,8 +20,6 @@ const MACOS_MARKS: &[&str] = &[
     "net.antelle.keeweb",
 ];
 
-/// Whether the copy on the clipboard now carries a secret mark. A clipboard
-/// that can't be read counts as unmarked, so ordinary copies still get saved.
 pub fn clipboard_has_secret_mark() -> bool {
     #[cfg(target_os = "linux")]
     return linux::clipboard_has_secret_mark();

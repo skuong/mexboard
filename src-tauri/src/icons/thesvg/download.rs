@@ -2,7 +2,6 @@ use std::time::Duration;
 
 pub(super) const CATALOG_URL: &str = "https://thesvg.org/api/registry.json";
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(20);
-/// Brand logos are a few kilobytes; anything far bigger is not a logo.
 const MAX_SVG_BYTES: usize = 1024 * 1024;
 
 pub(super) async fn download(url: &str) -> Result<Vec<u8>, String> {

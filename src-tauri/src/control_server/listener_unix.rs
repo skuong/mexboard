@@ -8,7 +8,6 @@ use tokio::net::{UnixListener, UnixStream};
 
 use super::connection;
 
-/// The group and everyone else may add or remove files.
 const OTHERS_MAY_WRITE: u32 = 0o022;
 
 pub async fn listen(app: AppHandle) -> Result<()> {
@@ -38,10 +37,6 @@ pub async fn listen(app: AppHandle) -> Result<()> {
     }
 }
 
-/// The socket's folder must belong to this user and be closed to others' writes,
-/// so nobody can put their own socket in its place. A new folder is made
-/// private, and a folder chosen with MEXBOARD_CONTROL_SOCKET is checked but
-/// left as it is.
 fn prepare_private_folder(socket: &Path) -> Result<()> {
     let folder = socket
         .parent()
@@ -66,8 +61,6 @@ fn prepare_private_folder(socket: &Path) -> Result<()> {
     Ok(())
 }
 
-/// A socket file left by a Mexboard that didn't exit cleanly is removed. One
-/// that still answers belongs to a running Mexboard, which is left alone.
 fn remove_stale_socket(socket: &Path) -> Result<()> {
     if !socket.exists() {
         return Ok(());

@@ -1,71 +1,45 @@
 use serde::{Deserialize, Serialize};
 
-/// Every error a Mexboard client can see. The docs list each one with its
-/// fix, at the address [`ErrorCode::docs_url`] returns.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum ErrorCode {
-    /// The request isn't valid JSON-RPC, or its parameters don't fit the method.
     InvalidRequest,
-    /// The app doesn't know the method, usually because it's older than the client.
     UnknownMethod,
-    /// The client and the app speak different protocol versions.
     ProtocolMismatch,
-    /// The app isn't running and the client may not start it.
     AppNotRunning,
-    /// The client started the app, but it didn't answer in time.
     AppStartFailed,
-    /// The app didn't answer within the timeout.
     Timeout,
     ClipNotFound,
     UnknownSetting,
     DrawingNotFound,
-    /// No slide in the drawing has that number, key or name.
     SlideNotFound,
-    /// The drawing changed after the revision the client read.
     DrawingChanged,
-    /// Another drawing already has the name.
     DrawingNameTaken,
-    /// A Mermaid diagram couldn't be read.
     DiagramNotUnderstood,
-    /// No Lucide icon, theSVG logo or library item has that name.
     IconNotFound,
-    /// No library on libraries.excalidraw.com has that name.
     LibraryNotFound,
-    /// A logo or an Excalidraw library couldn't be downloaded.
     DownloadFailed,
     InvalidSettingValue,
-    /// A shortcut is already taken by another action or app.
     ShortcutUnavailable,
-    /// Reading or writing the system clipboard failed.
     ClipboardFailed,
-    /// The step needs a yes, and there is no terminal to ask in.
     NeedsConfirmation,
-    /// Showing a secret clip needs an interactive terminal.
     NeedsTerminal,
-    /// An agent asked, but "Let agents use Mexboard" is off in Settings.
     AgentsTurnedOff,
-    /// An agent asked for a secret clip, which agents never see.
     SecretHidden,
-    /// Agents may not take this step, such as clearing the history.
     NotAllowedForAgents,
-    /// Something went wrong inside the app.
     Internal,
 }
 
 impl ErrorCode {
-    /// The JSON-RPC error code sent on the wire.
     pub fn json_rpc_code(self) -> i64 {
         match self {
             Self::InvalidRequest => -32602,
             Self::UnknownMethod => -32601,
             Self::Internal => -32603,
-            // Application errors use the range JSON-RPC leaves to servers.
             other => -32000 - other.exit_code() as i64,
         }
     }
 
-    /// The process exit code the CLI uses for this error.
     pub fn exit_code(self) -> u8 {
         match self {
             Self::InvalidRequest | Self::UnknownMethod => 2,
@@ -82,7 +56,6 @@ impl ErrorCode {
         }
     }
 
-    /// Where the docs explain this error and how to fix it.
     pub fn docs_url(self) -> String {
         let slug = serde_json::to_value(self)
             .ok()
