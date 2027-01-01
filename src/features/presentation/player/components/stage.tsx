@@ -37,7 +37,9 @@ export function Stage({
 	const viewport = useRef<HTMLDivElement>(null);
 	const screen = useRef<HTMLDivElement>(null);
 	const world = useRef<HTMLDivElement>(null);
-	const camera = useCamera({ viewport, screen, world });
+	const laserOverlay = useRef<HTMLDivElement>(null);
+	const blackCover = useRef<HTMLDivElement>(null);
+	const camera = useCamera({ viewport, screen, world, laserOverlay, blackCover });
 	useStagePlayback({
 		world,
 		camera,
@@ -76,13 +78,29 @@ export function Stage({
 					className="absolute inset-0 overflow-hidden"
 					style={{ background: show.background, filter: colorFilter }}
 				>
-					<div ref={world} className="absolute top-0 left-0 origin-top-left">
+					<div
+						ref={world}
+						className={cn(
+							'absolute top-0 left-0 origin-top-left',
+							animated && 'will-change-transform',
+						)}
+					>
 						<StageLayers layers={layers} />
 						{animated && <InkLayer />}
-						{animated && <LaserTrail />}
 					</div>
 				</div>
-				{animated && <LaserDot colorFilter={colorFilter} />}
+				{animated && (
+					<div ref={laserOverlay} className="pointer-events-none absolute inset-0">
+						<LaserTrail colorFilter={colorFilter} />
+						<LaserDot colorFilter={colorFilter} />
+					</div>
+				)}
+				{animated && (
+					<div
+						ref={blackCover}
+						className="pointer-events-none absolute inset-0 bg-black opacity-0 will-change-[opacity]"
+					/>
+				)}
 			</div>
 		</div>
 	);

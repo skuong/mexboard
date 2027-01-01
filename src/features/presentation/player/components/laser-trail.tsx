@@ -3,12 +3,13 @@ import {
 	type LaserPoint,
 	usePresentationSessionStore,
 } from '../../stores/presentation-session-store';
+import { laserTransform } from '../lib/laser-position';
 
 const TRAIL_MS = 220;
 const TRAIL_DOTS = 8;
 const DOT_SIZE_PX = 12;
 
-export function LaserTrail() {
+export function LaserTrail({ colorFilter }: { colorFilter?: string }) {
 	const laser = usePresentationSessionStore((state) => state.laser);
 	const laserOn = usePresentationSessionStore((state) => state.shared.laserOn);
 	const [trail, setTrail] = useState<LaserPoint[]>([]);
@@ -26,18 +27,17 @@ export function LaserTrail() {
 	const behind = trail.slice(0, -1);
 	return behind.map((point, index) => {
 		const strength = (index + 1) / (behind.length + 1);
-		const size = `calc(${DOT_SIZE_PX * (0.5 + strength / 2)}px / var(--stage-scale, 1))`;
+		const size = DOT_SIZE_PX * (0.5 + strength / 2);
 		return (
 			<div
 				key={point.at}
-				className="pointer-events-none absolute rounded-full bg-red-500"
+				className="absolute top-0 left-0 rounded-full bg-red-500"
 				style={{
-					left: point.x,
-					top: point.y,
 					width: size,
 					height: size,
 					opacity: strength * 0.6,
-					transform: 'translate(-50%, -50%)',
+					transform: laserTransform(point),
+					filter: colorFilter,
 				}}
 			/>
 		);

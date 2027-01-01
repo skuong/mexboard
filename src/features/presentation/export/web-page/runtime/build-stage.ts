@@ -6,7 +6,7 @@ export function buildStage(layers: readonly WebPageLayer[]): StageNodes {
 	const screen = requireElement('screen');
 	const world = requireElement('world');
 	for (const layer of layers) world.append(layerElement(layer));
-	return { viewport, screen, world };
+	return { viewport, screen, world, laserOverlay: null, blackCover: requireElement('black-cover') };
 }
 
 function layerElement({ frameId, stepId, morphId, rect, markup }: WebPageLayer): HTMLElement {

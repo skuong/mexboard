@@ -28,6 +28,15 @@ export function screenToScene(
 	return { x: camera.x + (point.x - screen.x) * scale, y: camera.y + (point.y - screen.y) * scale };
 }
 
+export function overlaps(one: SceneRect, other: SceneRect): boolean {
+	return (
+		one.x < other.x + other.width &&
+		other.x < one.x + one.width &&
+		one.y < other.y + other.height &&
+		other.y < one.y + one.height
+	);
+}
+
 const OVERVIEW_MARGIN = 0.08;
 
 export function overviewRect(from: SceneRect, to: SceneRect): SceneRect {
