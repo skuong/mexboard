@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 
 use super::chunk_compression::FileEncoding;
-use super::limits::{MAX_FILES_PER_TRANSFER, MAX_FILE_SIZE};
+use super::limits::{MAX_FILES_PER_TRANSFER, MAX_SERVER_FILE_SIZE};
 use super::mime_type::mime_type_of;
 
 pub struct FileToSend {
@@ -35,8 +35,8 @@ pub async fn files_to_send(paths: Vec<String>) -> Result<Vec<FileToSend>, String
                 "{name} is a folder. Only files can be sent for now."
             ));
         }
-        if metadata.len() > MAX_FILE_SIZE {
-            return Err(format!("{name} is over the 250 MB limit."));
+        if metadata.len() > MAX_SERVER_FILE_SIZE {
+            return Err(format!("{name} is over the 1 GB limit."));
         }
         files.push(FileToSend {
             mime_type: mime_type_of(&path),

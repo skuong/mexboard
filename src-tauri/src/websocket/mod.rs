@@ -1,6 +1,7 @@
 pub mod commands;
 pub use commands::*;
 
+mod daily_limit_notice;
 mod device_id;
 pub(crate) use device_id::sync_device_id;
 mod handle_server_message;
@@ -24,6 +25,7 @@ pub struct WebSocketState {
     writer: std::sync::Arc<Mutex<Option<Writer>>>,
     reader: Mutex<Option<JoinHandle<()>>>,
     newest_clip_at: AtomicI64,
+    daily_limit_notice: daily_limit_notice::DailyLimitNotice,
 }
 
 impl WebSocketState {

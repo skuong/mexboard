@@ -1,7 +1,9 @@
 use tauri::{AppHandle, Emitter, Manager};
 
+use super::daily_limit_notice::DAILY_LIMIT_REASON;
 use super::protocol::ServerMessage;
 use super::receive_clip::{receive_missed_clips, receive_new_clip};
+use super::WebSocketState;
 use crate::file_transfers::{handle_file_message, FileMessage};
 use crate::relay::receive_relay;
 use crate::sync_encryption::account_key_id::record_account_key_id;
@@ -25,6 +27,11 @@ pub async fn handle_server_message(app: &AppHandle, frame: &str) {
                 log::error!("Failed to record the account's encryption setting: {error}");
             }
             publish_status(app);
+        }
+        ServerMessage::ClipRejected { reason } if reason == DAILY_LIMIT_REASON => {
+            app.state::<WebSocketState>()
+                .daily_limit_notice
+                .show_once_a_day(app);
         }
         ServerMessage::ClipRejected { reason } => {
             let _ = app.emit("sync-encryption::clip-rejected", reason);
