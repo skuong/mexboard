@@ -1,26 +1,29 @@
 import type { SceneRect } from '@/features/presentation/model/deck';
 import type { PartRole } from '../outline-part';
+import type { ClickOrder } from '../slide-clicks';
 import { SLIDE_FONTS, type SlideFont } from '../theme/slide-font';
 import type { SlideShape } from './slide-shape';
 
 export type WrapText = (text: string, fontSize: number, maxWidth: number) => string[];
 
-export type PlacedText = {
+type InSlideOrder = ClickOrder & { group?: string };
+
+export type PlacedText = InSlideOrder & {
 	role: PartRole;
 	text: string;
 	fontSize: number;
 	x: number;
 	y: number;
 	centerIn: SceneRect | null;
-	item?: number;
+	rightEdge?: number;
 	font?: SlideFont;
 	color?: string;
 	wordsBeforeCapitals?: string;
 };
 
-export type PlacedIcon = { icon: string; area: SceneRect; item?: number };
+export type PlacedIcon = InSlideOrder & { icon: string; area: SceneRect };
 
-export type PlacedShape = { role: PartRole; shape: SlideShape; item?: number };
+export type PlacedShape = InSlideOrder & { role: PartRole; shape: SlideShape };
 
 export type PlacedParts = { texts: PlacedText[]; icons: PlacedIcon[]; shapes: PlacedShape[] };
 

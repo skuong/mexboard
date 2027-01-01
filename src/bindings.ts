@@ -247,15 +247,29 @@ export type ApplyOutlineParams_Serialize = {
 };
 
 export type BulletBuild = 
-/**  Every bullet or card shows when the slide does. */
+/**  Everything shows when the slide does. */
 "allAtOnce" | 
-/**  Each bullet or card appears on its own click. */
+/**
+ *  Each bullet, card, bar, line, side or step appears on its own
+ *  click.
+ */
 "eachBullet";
 
 export type BulletWithIcon = {
 	/**  Such as "lucide:zap", "thesvg:github" or "library:Cat". */
 	icon: string,
 	text: string,
+};
+
+export type ChartSeries = {
+	label: string,
+	/**  One number for each step. */
+	values: (number | null)[],
+};
+
+export type ChartValue = {
+	label: string,
+	value: number | null,
 };
 
 export type ClipSeparator = "newLine" | "blankLine" | "space" | "comma";
@@ -288,6 +302,24 @@ export type ClipboardImage = {
 export type ClipboardsResponse = {
 	items: Clipboard[],
 	total: number,
+};
+
+export type ComparedSide = ComparedSide_Serialize | ComparedSide_Deserialize;
+
+export type ComparedSide_Deserialize = {
+	title: string,
+	/**  The figure that decides it, such as "$62,000", drawn large. */
+	value?: string | null,
+	/**  Up to four short points, in the same order on every side. */
+	points?: string[],
+};
+
+export type ComparedSide_Serialize = {
+	title: string,
+	/**  The figure that decides it, such as "$62,000", drawn large. */
+	value?: string | null,
+	/**  Up to four short points, in the same order on every side. */
+	points?: string[],
 };
 
 export type CopiedFileDetails = {
@@ -363,7 +395,7 @@ export type DesignProblem_Serialize = {
 	advice: string,
 };
 
-export type DesignRule = "missingTitle" | "longTitle" | "topicTitle" | "tooManyBullets" | "longBullet" | "crowdedSlide" | "tooManyCards" | "mixedIcons" | "largeDiagram" | "smallText" | "textPastEdge" | "mostlyEmpty" | "tooManyClicks" | "missingNotes" | "unsourcedFigure" | "missingTitleSlide" | "repeatedTitle" | "repeatedLayout" | "tooMuchMotion";
+export type DesignRule = "missingTitle" | "longTitle" | "topicTitle" | "tooManyBullets" | "longBullet" | "crowdedSlide" | "tooManyCards" | "mixedIcons" | "crowdedChart" | "chartWithoutHighlight" | "unevenSides" | "tooManySteps" | "hiddenContent" | "largeDiagram" | "smallText" | "textPastEdge" | "mostlyEmpty" | "tooManyClicks" | "missingNotes" | "unsourcedFigure" | "missingTitleSlide" | "repeatedTitle" | "repeatedLayout" | "tooMuchMotion";
 
 export type DesktopShortcutSetup = "cosmic" | "portal" | "gnomeSettings" | "byHand";
 
@@ -839,6 +871,118 @@ export type OutlineCard_Serialize = {
 	text?: string | null,
 };
 
+export type OutlineChart = OutlineChart_Serialize | OutlineChart_Deserialize;
+
+export type OutlineChart_Deserialize = 
+/**  Compares amounts, one bar each, from zero. */
+({ kind: "bars"; 
+/**  In the order to show them, zero or more each. */
+values: ChartValue[]; 
+/**  Written with each number, such as "%", " ms" or "$". */
+unit?: string | null; 
+/**
+ *  The labels that prove the slide's point. Only these get the strong
+ *  color.
+ */
+highlight?: string[] }) & { series?: never; steps?: never } | 
+/**  Shows how a whole is shared, as a hundred squares. */
+({ kind: "parts"; 
+/**  Two to five parts that add up to the whole. */
+values: ChartValue[]; 
+/**  Written with each number, such as "%" or "$". */
+unit?: string | null; 
+/**
+ *  The labels that prove the slide's point. Only these get the strong
+ *  color.
+ */
+highlight?: string[] }) & { series?: never; steps?: never } | 
+/**  Shows change over time. */
+({ kind: "lines"; 
+/**  The names along the bottom, such as years or hours, evenly spaced. */
+steps: string[]; 
+/**  One line each, named where the line ends. */
+series: ChartSeries[]; 
+/**  Written with the numbers on the left, such as "%", " kW" or "$". */
+unit?: string | null; 
+/**  The labels of the lines that prove the slide's point. */
+highlight?: string[] }) & { values?: never };
+
+export type OutlineChart_Serialize = 
+/**  Compares amounts, one bar each, from zero. */
+({ kind: "bars"; 
+/**  In the order to show them, zero or more each. */
+values: ChartValue[]; 
+/**  Written with each number, such as "%", " ms" or "$". */
+unit?: string | null; 
+/**
+ *  The labels that prove the slide's point. Only these get the strong
+ *  color.
+ */
+highlight?: string[] }) & { series?: never; steps?: never } | 
+/**  Shows how a whole is shared, as a hundred squares. */
+({ kind: "parts"; 
+/**  Two to five parts that add up to the whole. */
+values: ChartValue[]; 
+/**  Written with each number, such as "%" or "$". */
+unit?: string | null; 
+/**
+ *  The labels that prove the slide's point. Only these get the strong
+ *  color.
+ */
+highlight?: string[] }) & { series?: never; steps?: never } | 
+/**  Shows change over time. */
+({ kind: "lines"; 
+/**  The names along the bottom, such as years or hours, evenly spaced. */
+steps: string[]; 
+/**  One line each, named where the line ends. */
+series: ChartSeries[]; 
+/**  Written with the numbers on the left, such as "%", " kW" or "$". */
+unit?: string | null; 
+/**  The labels of the lines that prove the slide's point. */
+highlight?: string[] }) & { values?: never };
+
+/**  Two or three choices side by side. */
+export type OutlineComparison = OutlineComparison_Serialize | OutlineComparison_Deserialize;
+
+/**  Two or three choices side by side. */
+export type OutlineComparison_Deserialize = {
+	/**  Two or three. */
+	sides: ComparedSide_Deserialize[],
+	/**  The title of the side the slide argues for. It gets the strong color. */
+	highlight?: string | null,
+};
+
+/**  Two or three choices side by side. */
+export type OutlineComparison_Serialize = {
+	/**  Two or three. */
+	sides: ComparedSide_Serialize[],
+	/**  The title of the side the slide argues for. It gets the strong color. */
+	highlight?: string | null,
+};
+
+/**  One number the slide is about, drawn very large. */
+export type OutlineNumber = OutlineNumber_Serialize | OutlineNumber_Deserialize;
+
+/**  One number the slide is about, drawn very large. */
+export type OutlineNumber_Deserialize = {
+	/**  The number as people read it, such as "$18,400" or "3 in 4". */
+	value: string,
+	/**  What it counts, in a few words. */
+	label: string,
+	/**  One short line that puts it in proportion, such as "Up 12% in one year". */
+	detail?: string | null,
+};
+
+/**  One number the slide is about, drawn very large. */
+export type OutlineNumber_Serialize = {
+	/**  The number as people read it, such as "$18,400" or "3 in 4". */
+	value: string,
+	/**  What it counts, in a few words. */
+	label: string,
+	/**  One short line that puts it in proportion, such as "Up 12% in one year". */
+	detail?: string | null,
+};
+
 export type OutlineSlide = OutlineSlide_Serialize | OutlineSlide_Deserialize;
 
 export type OutlineSlide_Deserialize = {
@@ -848,8 +992,8 @@ export type OutlineSlide_Deserialize = {
 	 */
 	key: string,
 	/**
-	 *  How the slide is laid out. Left out, it follows the content: a diagram,
-	 *  cards, bullets, or a title slide.
+	 *  How the slide is laid out. Left out, it follows the content: a chart,
+	 *  number, comparison, steps, diagram, cards, bullets, or a title slide.
 	 */
 	layout?: SlideLayout | null,
 	title?: string | null,
@@ -870,13 +1014,24 @@ export type OutlineSlide_Deserialize = {
 	 *  Flowcharts, sequence and class diagrams become shapes you can edit.
 	 */
 	diagram?: string | null,
+	/**  Numbers drawn as bars, lines or parts of a whole. */
+	chart?: OutlineChart_Deserialize | null,
+	/**  One number the slide is about. */
+	number?: OutlineNumber_Deserialize | null,
+	/**  Two or three choices side by side. */
+	compare?: OutlineComparison_Deserialize | null,
+	/**  Two to six steps in order, such as the dates of a plan. */
+	steps?: OutlineStep_Deserialize[],
 	/**  Speaker notes, shown to the presenter and on the phone remote. */
 	notes?: string | null,
 	/**  How the slide comes in from the one before it. Default fade. */
 	transition?: SlideTransition | null,
 	/**  Hidden slides stay in the drawing but are skipped when presenting. */
 	hidden?: boolean | null,
-	/**  Whether the bullets or cards appear one click at a time. Default all at once. */
+	/**
+	 *  Whether the bullets, cards, bars, lines, sides or steps appear one
+	 *  click at a time. Default all at once.
+	 */
 	build?: BulletBuild | null,
 };
 
@@ -887,8 +1042,8 @@ export type OutlineSlide_Serialize = {
 	 */
 	key: string,
 	/**
-	 *  How the slide is laid out. Left out, it follows the content: a diagram,
-	 *  cards, bullets, or a title slide.
+	 *  How the slide is laid out. Left out, it follows the content: a chart,
+	 *  number, comparison, steps, diagram, cards, bullets, or a title slide.
 	 */
 	layout?: SlideLayout | null,
 	title?: string | null,
@@ -909,14 +1064,44 @@ export type OutlineSlide_Serialize = {
 	 *  Flowcharts, sequence and class diagrams become shapes you can edit.
 	 */
 	diagram?: string | null,
+	/**  Numbers drawn as bars, lines or parts of a whole. */
+	chart?: OutlineChart_Serialize | null,
+	/**  One number the slide is about. */
+	number?: OutlineNumber_Serialize | null,
+	/**  Two or three choices side by side. */
+	compare?: OutlineComparison_Serialize | null,
+	/**  Two to six steps in order, such as the dates of a plan. */
+	steps?: OutlineStep_Serialize[],
 	/**  Speaker notes, shown to the presenter and on the phone remote. */
 	notes?: string | null,
 	/**  How the slide comes in from the one before it. Default fade. */
 	transition?: SlideTransition | null,
 	/**  Hidden slides stay in the drawing but are skipped when presenting. */
 	hidden?: boolean | null,
-	/**  Whether the bullets or cards appear one click at a time. Default all at once. */
+	/**
+	 *  Whether the bullets, cards, bars, lines, sides or steps appear one
+	 *  click at a time. Default all at once.
+	 */
 	build?: BulletBuild | null,
+};
+
+/**  One step of a plan or a story, in order. */
+export type OutlineStep = OutlineStep_Serialize | OutlineStep_Deserialize;
+
+/**  One step of a plan or a story, in order. */
+export type OutlineStep_Deserialize = {
+	/**  A date or a short name, such as "March" or "Check". */
+	title: string,
+	/**  What happens, in a few words. */
+	text?: string | null,
+};
+
+/**  One step of a plan or a story, in order. */
+export type OutlineStep_Serialize = {
+	/**  A date or a short name, such as "March" or "Check". */
+	title: string,
+	/**  What happens, in a few words. */
+	text?: string | null,
 };
 
 export type PastePermission = "notNeeded" | "granted" | "missing";
@@ -1114,7 +1299,15 @@ export type SlideLayout =
 /**  A title at the top and cards side by side under it. */
 "cards" | 
 /**  A title at the top and the diagram filling the rest. */
-"diagram";
+"diagram" | 
+/**  A title and a chart. */
+"chart" | 
+/**  A title and one very large number. */
+"number" | 
+/**  A title and two or three choices side by side. */
+"compare" | 
+/**  A title and steps in order. */
+"steps";
 
 /**  The fonts, colors and layout that every slide of a deck shares. */
 export type SlideTheme = 
@@ -1156,6 +1349,8 @@ export type SlideView_Deserialize = {
 	icons?: string[],
 	/**  The Mermaid source of the outline's diagram. */
 	diagram?: string | null,
+	/**  The words of the slide's chart, number, comparison or steps. */
+	contentText?: string[],
 	/**
 	 *  Text on the slide that an outline didn't make, such as a label a
 	 *  person drew.
@@ -1188,6 +1383,8 @@ export type SlideView_Serialize = {
 	icons?: string[],
 	/**  The Mermaid source of the outline's diagram. */
 	diagram?: string | null,
+	/**  The words of the slide's chart, number, comparison or steps. */
+	contentText?: string[],
 	/**
 	 *  Text on the slide that an outline didn't make, such as a label a
 	 *  person drew.

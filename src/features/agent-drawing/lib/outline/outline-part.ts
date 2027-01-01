@@ -14,7 +14,13 @@ export const PART_ROLES = [
 	'diagram',
 	'background',
 	'decoration',
+	'chart',
+	'number',
+	'side',
+	'step',
+	'stepNumber',
 ] as const;
+export const CONTENT_ROLES: readonly PartRole[] = ['chart', 'number', 'side', 'step'];
 export type PartRole = (typeof PART_ROLES)[number];
 
 export type OutlinePart = {
@@ -32,7 +38,19 @@ export type OutlinePart = {
 const outlinePartSchema = z.object({
 	slideKey: z.string().min(1),
 	role: z.enum(PART_ROLES),
-	layout: z.enum(['title', 'section', 'bullets', 'cards', 'diagram']).optional(),
+	layout: z
+		.enum([
+			'title',
+			'section',
+			'bullets',
+			'cards',
+			'diagram',
+			'chart',
+			'number',
+			'compare',
+			'steps',
+		])
+		.optional(),
 	theme: z.enum(['sketch', 'clean', 'night', 'poster']).optional(),
 	diagram: z.string().optional(),
 	fingerprint: z.string().optional(),
