@@ -3756,7 +3756,7 @@ dependencies = [
 
 [[package]]
 name = "mexboard"
-version = "1.44.0-beta.9"
+version = "1.44.0-beta.10"
 dependencies = [
  "apple-native-keyring-store",
  "arboard",
@@ -3839,7 +3839,7 @@ dependencies = [
 
 [[package]]
 name = "mexboard-cli"
-version = "1.44.0-beta.9"
+version = "1.44.0-beta.10"
 dependencies = [
  "base64 0.22.1",
  "chrono",
