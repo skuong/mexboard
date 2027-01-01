@@ -3,6 +3,7 @@ use std::path::PathBuf;
 
 use clap::Args;
 use mexboard_protocol::methods::deck_outline::DeckOutline;
+use mexboard_protocol::methods::design_check::DesignProblem;
 use mexboard_protocol::methods::drawing_changes::{
     AppliedOutline, ApplyOutline, ApplyOutlineParams, DrawingSave, SlideChange,
 };
@@ -11,14 +12,16 @@ use mexboard_protocol::ErrorCode;
 use crate::commands::drawing::DRAWING_TIMEOUT_SECONDS;
 use crate::commands::Context;
 use crate::error::{CliError, CliResult};
+use crate::output::serde_name;
 
 #[derive(Debug, Args)]
 #[command(after_help = "The outline is JSON such as:\n  \
     {\"slides\": [{\"key\": \"intro\", \"title\": \"Q1 roadmap\"},\n  \
-    {\"key\": \"goals\", \"title\": \"Goals\", \"bullets\": [\"Ship sync\"]}]}\n\n\
+    {\"key\": \"goals\", \"title\": \"Sync ships first\", \"bullets\": [\"Phone\"]}]}\n\n\
     A slide, bullet or card can have an icon, such as lucide:zap or thesvg:github.\n\
     Find icons with `mxb icon find`, and Excalidraw libraries with `mxb library find`.\n\n\
-    Applying again updates the slides with the same keys.\n\
+    Applying again updates the slides with the same keys. Mexboard checks the design each\n\
+    time and says what to fix. `mxb agent design` shows the rules.\n\
     Docs: https://mexboard.com/docs/drawing/deck-outline")]
 pub struct ApplyArgs {
     /// The drawing's name. A new drawing is made if none has it
@@ -45,6 +48,9 @@ pub fn run(args: &ApplyArgs, context: &Context) -> CliResult<()> {
             .print_json("mexboard.slides.apply/v1", &applied);
     } else {
         context.output.note(&summary(&applied));
+        for problem in &applied.design_problems {
+            context.output.note(&problem_line(problem));
+        }
     }
     Ok(())
 }
@@ -85,4 +91,40 @@ fn summary(applied: &AppliedOutline) -> String {
         text.push_str(" It's open with unsaved changes, so save it in the Draw window.");
     }
     text
+}
+
+fn problem_line(problem: &DesignProblem) -> String {
+    let place = problem.slide_key.as_deref().unwrap_or("whole deck");
+    format!(
+        "Fix {place}: {} ({})",
+        problem.advice,
+        serde_name(&problem.rule)
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mexboard_protocol::methods::design_check::DesignRule;
+
+    #[test]
+    fn says_which_slide_to_fix_or_that_it_is_about_the_deck() {
+        let on_a_slide = DesignProblem {
+            slide_key: Some("goals".to_string()),
+            rule: DesignRule::MissingNotes,
+            advice: "Add notes.".to_string(),
+        };
+        let on_the_deck = DesignProblem {
+            slide_key: None,
+            ..on_a_slide.clone()
+        };
+        assert_eq!(
+            problem_line(&on_a_slide),
+            "Fix goals: Add notes. (missingNotes)"
+        );
+        assert_eq!(
+            problem_line(&on_the_deck),
+            "Fix whole deck: Add notes. (missingNotes)"
+        );
+    }
 }
