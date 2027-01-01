@@ -38,6 +38,7 @@ A clip is named by its id, such as `42`, or by its place in the history, such as
 | `clipboard.skipPasswords` | Leave out copies that password managers mark. Only the person can change it |
 | `appearance.theme` | `system`, `light` or `dark` |
 | `drawings.saveAutomatically` | Save named drawings a moment after each change |
+| `agents.slideRules` | The person's own rules for slides that agents make. Only the person can change it |
 | `sync.connectAutomatically` | Connect to sync whenever the person is signed in |
 | `sync.copyReceivedClips` | Copy clips from the person's other devices as they arrive |
 | `files.autoDownloadSmall` | Download files under 25 MB from the person's devices on their own |
@@ -49,9 +50,10 @@ A clip is named by its id, such as `42`, or by its place in the history, such as
 
 ## Drawings and slides
 
-A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide. Don't write Excalidraw elements yourself: write a deck outline and let Mexboard lay the slides out, then fix slides by key. `mexboard://docs/deck-outline` describes the outline.
+A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide. Don't write Excalidraw elements yourself: write a deck outline and let Mexboard lay the slides out, then fix slides by key. `mexboard://docs/deck-outline` describes the outline, and `get_slide_guide` gives the design rules together with the person's own slide rules.
 
 - A slide is named by its number in deck order such as `2`, its outline key such as `goals`, or its name.
+- Applying an outline answers with `designProblems`, what to fix on each slide. Fix them and apply again until the list is empty.
 - Applying an outline again updates the slides with the same keys and adds no copies. Text and diagrams a person drew in a frame are left alone.
 - Every change can take `ifRevision`, the revision from your last read, so it can't overwrite a change you haven't seen. A refusal is `DRAWING_CHANGED`: read the drawing again.
 - If the person has the drawing open, your change shows on screen at once and they can undo it. When they have unsaved changes of their own, `saved` is `unsavedInOpenWindow` and the change waits for them to save.
@@ -109,12 +111,13 @@ An icon is named by its source and its name. Find the name first, then use it in
 
 ### Make a presentation from notes
 
-1. Read `mexboard://docs/deck-outline`.
-2. Plan the deck: a title slide, one idea per slide, at most five short bullets, a Mermaid diagram where a picture explains better than words, and speaker notes for each slide.
-3. Call `find_icons` once for the icons the deck needs, and leave out those that nothing in the answer fits.
-4. Call `apply_deck_outline` with a drawing name and the outline.
-5. Call `render_drawing` for each slide and look at it. Change the entries of crowded or unclear slides and apply the outline again.
-6. Tell the person the drawing's name. Open, present or rehearse it only when they ask, with `open_drawing`. Rename it with `rename_drawing` only when they ask; a taken name answers `DRAWING_NAME_TAKEN`.
+1. Call `get_slide_guide`, and read `mexboard://docs/deck-outline` for the format.
+2. Plan the deck: who it's for, the one thing to remember, then one title per slide that says its point.
+3. Check the facts at their sources, and put the sources in the notes.
+4. Call `find_icons` once for the icons the deck needs, and leave out those that nothing in the answer fits.
+5. Call `apply_deck_outline` with a drawing name and the outline. Fix what `designProblems` lists and apply it again.
+6. Call `render_drawing` for each slide and look at it. Change the entries of crowded or unclear slides and apply the outline again.
+7. Tell the person the drawing's name and any design problem you left. Open, present or rehearse it only when they ask, with `open_drawing`. Rename it with `rename_drawing` only when they ask; a taken name answers `DRAWING_NAME_TAKEN`.
 
 ### Use an Excalidraw library on slides
 
@@ -126,6 +129,6 @@ An icon is named by its source and its name. Find the name first, then use it in
 
 ## Without MCP
 
-Agents that only run shell commands can use `mxb` with `--json`. Every command prints one JSON object whose first field, `schema`, names its shape. Exit codes: 0 done, 1 something failed, 2 wrong usage, 3 not found, 4 the app can't be reached, 5 a yes or a terminal is needed, 6 a conflict such as a taken shortcut, a taken drawing name or a drawing that changed. The plain CLI acts for the person, so ask before you change or delete anything with it. `mxb pause --minutes 15`, `mxb resume` and `mxb skip-next` stop and start saving, for example around a password. `mxb icon find speed github` finds icons, `mxb library find`, `add`, `list` and `render` work with Excalidraw libraries, and `mxb slides apply` puts them on slides. `mxb send report.pdf` opens Mexboard's Send dialog with the file, and the person picks the devices there.
+Agents that only run shell commands can use `mxb` with `--json`. Every command prints one JSON object whose first field, `schema`, names its shape. Exit codes: 0 done, 1 something failed, 2 wrong usage, 3 not found, 4 the app can't be reached, 5 a yes or a terminal is needed, 6 a conflict such as a taken shortcut, a taken drawing name or a drawing that changed. The plain CLI acts for the person, so ask before you change or delete anything with it. `mxb pause --minutes 15`, `mxb resume` and `mxb skip-next` stop and start saving, for example around a password. `mxb icon find speed github` finds icons, `mxb library find`, `add`, `list` and `render` work with Excalidraw libraries, and `mxb slides apply` puts them on slides. `mxb agent design` prints the slide design guide. `mxb send report.pdf` opens Mexboard's Send dialog with the file, and the person picks the devices there.
 
 Docs: https://mexboard.com/docs
