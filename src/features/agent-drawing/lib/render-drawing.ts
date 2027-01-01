@@ -8,7 +8,6 @@ import type { DrawingScene } from './scene/drawing-scene';
 
 const DEFAULT_SIZE = 1200;
 
-/** A PNG of one slide, cut to its frame, or of the whole drawing, in the light theme. */
 export async function renderDrawing(
 	scene: DrawingScene,
 	{ slide, maxSize }: RenderDrawingParams_Serialize,
@@ -26,7 +25,6 @@ export async function renderDrawing(
 		appState: { ...scene.appState, exportBackground: true, exportWithDarkMode: false },
 		files: scene.files,
 		exportingFrame,
-		// A slide's picture is exactly its frame.
 		exportPadding: exportingFrame ? 0 : 10,
 		mimeType: 'image/png',
 		maxWidthOrHeight: Math.min(Math.max(maxSize ?? DEFAULT_SIZE, 200), 2400),

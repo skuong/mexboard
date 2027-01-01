@@ -1,5 +1,3 @@
-//! File messages from the sync connection.
-
 use serde::Deserialize;
 use std::sync::atomic::Ordering;
 use tauri::{AppHandle, Manager};
@@ -13,13 +11,10 @@ use super::views::{Delivery, IncomingStatus};
 #[derive(Deserialize)]
 #[serde(tag = "type")]
 pub enum FileMessage {
-    /// Another device sent this computer files.
     #[serde(rename = "file-offer")]
     Offer { offer: FileOffer },
-    /// The sender took the files back, or the server deleted them.
     #[serde(rename = "file-withdrawn", rename_all = "camelCase")]
     Withdrawn { transfer_id: String },
-    /// A device this computer sent files to received or declined them.
     #[serde(rename = "file-delivery", rename_all = "camelCase")]
     Delivery {
         transfer_id: String,

@@ -5,7 +5,6 @@ type TransferProgressProps = {
 	totalBytes: number | null;
 };
 
-/** A bar with "12 MB of 40 MB" under it, for a running upload or download. */
 export function TransferProgress({ doneBytes, totalBytes }: TransferProgressProps) {
 	const done = doneBytes ?? 0;
 	const total = totalBytes ?? 0;

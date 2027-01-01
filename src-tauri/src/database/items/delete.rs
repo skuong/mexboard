@@ -2,8 +2,6 @@ use super::super::{Database, Result};
 use drizzle::core::expr::eq;
 
 impl Database {
-    /// Deletes an item and its image. Deleting an item that doesn't exist is
-    /// not an error.
     pub fn delete(&self, id: u32) -> Result<()> {
         let drizzle = self.lock()?;
         let transaction = drizzle.db.conn().unchecked_transaction()?;

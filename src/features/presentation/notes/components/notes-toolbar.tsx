@@ -4,7 +4,6 @@ import { Separator } from '@/components/ui/separator';
 import { type FormatButtonSpec, LIST_BUTTONS, MARK_BUTTONS } from '../lib/format-buttons';
 import { NotesToolbarButton } from './notes-toolbar-button';
 
-/** The formatting buttons along the bottom of the notes card. */
 export function NotesToolbar({ editor }: { editor: Editor }) {
 	const pressed = useEditorState({
 		editor,

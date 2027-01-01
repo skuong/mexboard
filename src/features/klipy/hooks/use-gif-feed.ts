@@ -4,10 +4,9 @@ import { commands, type GifPage } from '@/bindings';
 import { isKlipyError } from '@/features/klipy/utils/gif-error-message';
 import { nextGifPage, uniqueBySlug } from '@/features/klipy/utils/gif-pages';
 
-/**
- * Trending GIFs while `searchQuery` is empty, search results otherwise. A new
- * search keeps showing the last results until its own arrive.
- */
+const TRENDING_STAYS_FRESH_MS = 5 * 60_000;
+const LEFT_SEARCH_STAYS_CACHED_MS = 60_000;
+
 export function useGifFeed(searchQuery: string) {
 	const query = searchQuery.trim();
 
@@ -23,11 +22,9 @@ export function useGifFeed(searchQuery: string) {
 		initialPageParam: 1,
 		getNextPageParam: nextGifPage,
 		placeholderData: keepPreviousData,
-		// Trending doesn't change by the minute; don't refetch every page each time the window opens.
-		staleTime: 5 * 60_000,
+		staleTime: TRENDING_STAYS_FRESH_MS,
 		refetchOnWindowFocus: false,
-		// Drop a search's results soon after leaving it rather than keeping every search around.
-		gcTime: 60_000,
+		gcTime: LEFT_SEARCH_STAYS_CACHED_MS,
 		retry: (failureCount, error) =>
 			failureCount < 2 && isKlipyError(error) && error.kind === 'network',
 	});
@@ -41,7 +38,6 @@ export function useGifFeed(searchQuery: string) {
 		isLoading: feed.isLoading,
 		isShowingPreviousResults,
 		error: feed.error,
-		// The previous search's pages aren't this search's to continue.
 		hasNextPage: feed.hasNextPage && !isShowingPreviousResults,
 		isFetchingNextPage: feed.isFetchingNextPage,
 		fetchNextPage: feed.fetchNextPage,

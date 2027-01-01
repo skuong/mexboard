@@ -1,9 +1,5 @@
 #!/usr/bin/env node
 
-/**
- * Syncs package, Cargo, and Tauri versions for release builds.
- */
-
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,9 +13,22 @@ const cargoTomlPath = join(rootDir, 'src-tauri', 'Cargo.toml');
 const cargoLockPath = join(rootDir, 'src-tauri', 'Cargo.lock');
 const tauriConfPath = join(rootDir, 'src-tauri', 'tauri.conf.json');
 
+const PACKAGES_SHARING_APP_VERSION = ['mexboard', 'mexboard-cli'];
+
+function setLockedVersion(cargoLock, packageName) {
+	const lockedVersion = new RegExp(`(?<=name = "${packageName}"\\nversion = ")[^"]+`);
+	return cargoLock.replace(lockedVersion, newVersion);
+}
+
+function withNumericPreReleaseForWindowsInstallers(version) {
+	const [baseVersion, ...preReleaseParts] = version.split('-');
+	if (preReleaseParts.length === 0) return version;
+	const numbers = preReleaseParts.join('-').match(/\d+/g) ?? ['0'];
+	return `${baseVersion}-${numbers.join('.')}`;
+}
+
 const requestedVersion = process.argv[2] || process.env.RELEASE_VERSION;
 
-// Read current version from package.json
 const packageJson = JSON.parse(readFileSync(packageJsonPath, 'utf-8'));
 const newVersion = requestedVersion || packageJson.version;
 
@@ -34,7 +43,6 @@ if (requestedVersion) {
 	console.log(`Updated package.json version to ${requestedVersion}`);
 }
 
-// Update Cargo.toml
 const cargoToml = readFileSync(cargoTomlPath, 'utf-8');
 const updatedCargoToml = cargoToml.replace(/^version = ".*"$/m, `version = "${newVersion}"`);
 writeFileSync(cargoTomlPath, updatedCargoToml, 'utf-8');
@@ -42,35 +50,15 @@ console.log(`Updated Cargo.toml version to ${newVersion}`);
 
 if (existsSync(cargoLockPath)) {
 	const cargoLock = readFileSync(cargoLockPath, 'utf-8');
-	const updatedCargoLock = cargoLock.replace(
-		/(\[\[package\]\]\nname = "mexboard"\nversion = ")[^"]+(")/,
-		`$1${newVersion}$2`,
-	);
+	const updatedCargoLock = PACKAGES_SHARING_APP_VERSION.reduce(setLockedVersion, cargoLock);
 
 	writeFileSync(cargoLockPath, updatedCargoLock, 'utf-8');
 	console.log(`Updated Cargo.lock version to ${newVersion}`);
 }
 
-// Update tauri.conf.json
 const tauriConf = JSON.parse(readFileSync(tauriConfPath, 'utf-8'));
 
-// Sanitize version for Tauri (especially Windows MSI/NSIS)
-// Windows requires numeric-only pre-release identifiers
-// 1.2.3-beta.1 -> 1.2.3-1
-let tauriVersion = newVersion;
-if (tauriVersion.includes('-')) {
-	const parts = tauriVersion.split('-');
-	const baseVersion = parts[0];
-	const preRelease = parts.slice(1).join('-');
-
-	const numericParts = preRelease.match(/\d+/g);
-	if (numericParts) {
-		tauriVersion = `${baseVersion}-${numericParts.join('.')}`;
-	} else {
-		tauriVersion = `${baseVersion}-0`;
-	}
-}
-
+const tauriVersion = withNumericPreReleaseForWindowsInstallers(newVersion);
 tauriConf.version = tauriVersion;
 writeFileSync(tauriConfPath, `${JSON.stringify(tauriConf, null, 2)}\n`, 'utf-8');
 console.log(`Updated tauri.conf.json version to ${tauriVersion} (sanitized from ${newVersion})`);

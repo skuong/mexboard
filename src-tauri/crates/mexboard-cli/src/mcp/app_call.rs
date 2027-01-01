@@ -1,15 +1,14 @@
 use mexboard_protocol::Method;
-use rmcp::{Peer, RoleServer};
+use rmcp::service::RequestContext;
+use rmcp::RoleServer;
 
 use crate::args::GlobalOptions;
 use crate::connection::{AppConnection, Client, WhenNotRunning};
 use crate::error::CliError;
 
-/// Calls one app method as an agent named after the MCP client, such as
-/// "claude-code". The app's answer, or its error as text the agent can act on.
 pub async fn call<M>(
     options: &GlobalOptions,
-    peer: &Peer<RoleServer>,
+    context: &RequestContext<RoleServer>,
     params: M::Params,
 ) -> Result<M::Output, String>
 where
@@ -17,7 +16,7 @@ where
     M::Params: Send + 'static,
     M::Output: Send + 'static,
 {
-    let client = Client::agent(&agent_name(peer));
+    let client = Client::agent(&agent_name(context));
     let options = options.clone();
     tokio::task::spawn_blocking(move || {
         AppConnection::open_as(&options, WhenNotRunning::StartIt, &client)?.call::<M>(&params)
@@ -27,13 +26,12 @@ where
     .map_err(|error| describe(&error))
 }
 
-fn agent_name(peer: &Peer<RoleServer>) -> String {
-    peer.peer_info()
-        .map(|info| info.client_info.name.clone())
-        .unwrap_or_else(|| "An agent".to_string())
+fn agent_name(context: &RequestContext<RoleServer>) -> String {
+    context
+        .client_info()
+        .map_or_else(|| "An agent".to_string(), |client| client.name)
 }
 
-/// Such as "AGENTS_TURNED_OFF: Agents can't use Mexboard right now. Turn on …"
 pub fn describe(error: &CliError) -> String {
     let code = serde_json::to_value(error.code)
         .ok()

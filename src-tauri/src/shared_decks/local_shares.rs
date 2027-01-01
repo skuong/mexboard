@@ -1,6 +1,3 @@
-//! Which local drawings are shared, and as which deck. Kept beside the
-//! drawings in a hidden file, so the `.excalidraw` files stay plain.
-
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -10,8 +7,6 @@ use crate::window::commands::drawings::{drawings_dir, write_atomically};
 
 const FILE_NAME: &str = ".shared-decks.json";
 
-/// One shared drawing: its deck, and a hash of what was last uploaded, so the
-/// app can tell when the owner has changes nobody has received yet.
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LocalShare {
@@ -56,7 +51,6 @@ pub fn forget_drawing(app: &AppHandle, file_name: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Keeps a renamed drawing's share.
 pub fn rename_drawing(app: &AppHandle, from: &str, to: &str) -> Result<(), String> {
     let mut shares = read_all(app)?;
     if let Some(share) = shares.remove(from) {
@@ -66,7 +60,6 @@ pub fn rename_drawing(app: &AppHandle, from: &str, to: &str) -> Result<(), Strin
     Ok(())
 }
 
-/// A short fingerprint of a drawing's contents.
 pub fn content_hash(content: &[u8]) -> String {
     blake3::hash(content).to_hex().to_string()
 }

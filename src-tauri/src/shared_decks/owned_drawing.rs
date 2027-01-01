@@ -1,5 +1,3 @@
-//! A local drawing being shared: its file, its share and its deck key.
-
 use tauri::AppHandle;
 
 use super::api_types::DeckDetailsResponse;
@@ -12,7 +10,6 @@ use crate::window::commands::drawings::{drawings_dir, safe_file_name};
 
 pub const NOT_SHARED: &str = "This drawing isn't shared.";
 
-/// The drawing's file name, its title and its saved contents.
 pub struct DrawingFile {
     pub file_name: String,
     pub title: String,
@@ -34,7 +31,6 @@ pub fn read_drawing_file(app: &AppHandle, file_name: &str) -> Result<DrawingFile
     })
 }
 
-/// The share of a drawing, its details from the server and its deck key.
 pub struct OwnedShare {
     pub local: LocalShare,
     pub details: DeckDetailsResponse,
@@ -56,7 +52,6 @@ pub async fn load_owned_share(
     })
 }
 
-/// The share as the Share dialog shows it.
 pub fn to_drawing_share(share: &OwnedShare, drawing: &DrawingFile) -> DrawingShare {
     let version = share.details.deck.current_version;
     let members = share.details.members.as_deref().unwrap_or_default();

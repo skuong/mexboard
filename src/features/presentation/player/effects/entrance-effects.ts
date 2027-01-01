@@ -1,12 +1,15 @@
 import type { BuildEffect } from '../../model/build-step';
 import { playSketchIn } from './sketch-in';
 
-export type EffectTiming = { durationMs: number; delayMs: number };
+export type EffectTiming = {
+	durationMs: number;
+	delayMs: number;
+	easing: string;
+};
 
-const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
-const POP_EASE = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
+const WIPED_IN = 'inset(-48px)';
+const WIPED_AWAY = 'inset(-48px calc(100% + 48px) -48px -48px)';
 
-/** Keyframes for the effects that move a whole layer at once. */
 const LAYER_KEYFRAMES: Record<Exclude<BuildEffect, 'sketchIn'>, Keyframe[]> = {
 	fade: [{ opacity: 0 }, { opacity: 1 }],
 	rise: [
@@ -22,15 +25,11 @@ const LAYER_KEYFRAMES: Record<Exclude<BuildEffect, 'sketchIn'>, Keyframe[]> = {
 		{ opacity: 1, transform: 'scale(1)' },
 	],
 	wipe: [
-		{ opacity: 1, clipPath: 'inset(-10% 110% -10% -10%)' },
-		{ opacity: 1, clipPath: 'inset(-10% -10% -10% -10%)' },
+		{ opacity: 1, clipPath: WIPED_AWAY },
+		{ opacity: 1, clipPath: WIPED_IN },
 	],
 };
 
-/**
- * Plays an entrance on a layer that is already shown in its final state.
- * The keyframes hold the start while the delay runs, so nothing flashes early.
- */
 export function playEntrance(layer: HTMLElement, effect: BuildEffect, timing: EffectTiming) {
 	if (effect === 'sketchIn') {
 		playSketchIn(layer, timing);
@@ -39,12 +38,11 @@ export function playEntrance(layer: HTMLElement, effect: BuildEffect, timing: Ef
 	layer.animate(LAYER_KEYFRAMES[effect], {
 		duration: timing.durationMs,
 		delay: timing.delayMs,
-		easing: effect === 'pop' ? POP_EASE : EASE_OUT,
+		easing: timing.easing,
 		fill: 'backwards',
 	});
 }
 
-/** Stops every animation on a layer and the shapes inside it, leaving its final state. */
 export function stopAnimations(layer: HTMLElement) {
 	for (const animation of layer.getAnimations({ subtree: true })) animation.cancel();
 }

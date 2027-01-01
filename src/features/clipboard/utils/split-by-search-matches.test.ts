@@ -22,6 +22,22 @@ describe('splitBySearchMatches', () => {
 		expect(splitBySearchMatches('hello', '  ')).toEqual([{ text: 'hello', isMatch: false }]);
 	});
 
+	it('marks a word that has invisible spaces between its letters', () => {
+		expect(splitBySearchMatches('ទៅភ្នំ\u200bពេញ', 'ភ្នំពេញ')).toEqual([
+			{ text: 'ទៅ', isMatch: false },
+			{ text: 'ភ្នំ\u200bពេញ', isMatch: true },
+		]);
+	});
+
+	it('takes symbols in the query as plain text', () => {
+		expect(splitBySearchMatches('a.b (c)', '. (c)')).toEqual([
+			{ text: 'a', isMatch: false },
+			{ text: '.', isMatch: true },
+			{ text: 'b ', isMatch: false },
+			{ text: '(c)', isMatch: true },
+		]);
+	});
+
 	it('matches letters outside English exactly, like the Rust search', () => {
 		expect(splitBySearchMatches('École', 'école')).toEqual([{ text: 'École', isMatch: false }]);
 		expect(splitBySearchMatches('សួស្តី ពិភពលោក', 'ពិភព')).toEqual([

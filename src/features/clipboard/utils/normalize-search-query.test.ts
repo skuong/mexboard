@@ -10,6 +10,11 @@ describe('normalizeSearchQuery', () => {
 		expect(normalizeSearchQuery(' \n\t ')).toBe('');
 	});
 
+	it('drops the invisible spaces Khmer keyboards type', () => {
+		expect(normalizeSearchQuery('ភ្នំ\u200bពេញ')).toBe('ភ្នំពេញ');
+		expect(normalizeSearchQuery('\u200b')).toBe('');
+	});
+
 	it('keeps case and punctuation', () => {
 		expect(normalizeSearchQuery('Hello, World!')).toBe('Hello, World!');
 	});

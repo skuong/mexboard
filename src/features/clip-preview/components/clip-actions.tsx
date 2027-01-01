@@ -2,10 +2,10 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Copy } from 'lucide-react';
 import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
+import { useIsPickingClips } from '@/features/clip-picking/stores/picked-clips-store';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 
-/** The pane's usual buttons: copy the clip, or paste it. */
 export function ClipActions() {
 	return (
 		<>
@@ -31,13 +31,14 @@ export function CopyClipButton() {
 	);
 }
 
-/** Pastes the clip into the app the user came from, as Enter does. */
 export function PasteClipButton() {
 	const item = useClipboardItem();
+	const isPicking = useIsPickingClips();
 
 	return (
 		<Button size="sm" onClick={() => void commands.pasteClipboardToOtherApp(item.id)}>
-			Paste <kbd className="font-sans text-xs font-normal opacity-70">Enter</kbd>
+			Paste
+			{!isPicking && <kbd className="font-sans text-xs font-normal opacity-70">Enter</kbd>}
 		</Button>
 	);
 }

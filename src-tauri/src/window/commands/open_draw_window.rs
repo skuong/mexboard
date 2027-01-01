@@ -2,12 +2,10 @@ use tauri::{AppHandle, Emitter, Manager};
 
 use super::draw_window_size::{opening_size, MIN_SIZE};
 
-/// What the drawing window should show.
 enum DrawWindowContent {
-    /// A local drawing, or a new one when None.
     Drawing(Option<String>),
-    /// A deck someone shared with this account, read-only.
     SharedDeck(String),
+    Templates,
 }
 
 #[tauri::command]
@@ -22,6 +20,12 @@ pub async fn open_shared_deck_window(app: AppHandle, deck_id: String) -> Result<
     show_draw_window(&app, DrawWindowContent::SharedDeck(deck_id))
 }
 
+#[tauri::command]
+#[specta::specta]
+pub async fn open_templates(app: AppHandle) -> Result<(), String> {
+    show_draw_window(&app, DrawWindowContent::Templates)
+}
+
 fn show_draw_window(app: &AppHandle, content: DrawWindowContent) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("draw") {
         match content {
@@ -31,6 +35,7 @@ fn show_draw_window(app: &AppHandle, content: DrawWindowContent) -> Result<(), S
             DrawWindowContent::SharedDeck(deck_id) => {
                 app.emit_to("draw", "drawing::open-shared-deck", deck_id)
             }
+            DrawWindowContent::Templates => app.emit_to("draw", "drawing::browse-templates", ()),
         }
         .map_err(|e| e.to_string())?;
         let _ = window.set_focus();
@@ -47,6 +52,7 @@ fn show_draw_window(app: &AppHandle, content: DrawWindowContent) -> Result<(), S
         DrawWindowContent::SharedDeck(deck_id) => {
             format!("index.html#/draw?shared_deck={}", encode(&deck_id))
         }
+        DrawWindowContent::Templates => "index.html#/draw?templates=true".to_string(),
     };
     let link_app = app.clone();
     let (width, height) = opening_size(app);

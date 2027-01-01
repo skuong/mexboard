@@ -8,7 +8,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useIconPreferencesStore } from '@/features/icons/stores/icon-preferences-store';
 
-/** Hides or shows logos whose license is brand-only, copyleft or unknown. */
 export function ThesvgLicenseFilter() {
 	const showRestrictedLogos = useIconPreferencesStore((state) => state.showRestrictedLogos);
 	const setShowRestrictedLogos = useIconPreferencesStore((state) => state.setShowRestrictedLogos);

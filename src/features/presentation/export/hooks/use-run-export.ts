@@ -3,7 +3,6 @@ import { runExport } from '../lib/run-export';
 import { saveExport } from '../lib/save-export';
 import { useExportDialogStore } from '../stores/export-dialog-store';
 
-/** Makes the export the dialog describes and saves it, keeping the footer up to date. */
 export function useRunExport() {
 	const setStatus = useExportDialogStore((state) => state.setStatus);
 

@@ -1,20 +1,26 @@
+import {
+	normalizeSearchQuery,
+	ZERO_WIDTH_SPACE,
+} from '@/features/clipboard/utils/normalize-search-query';
+
 export type TextPart = { text: string; isMatch: boolean };
 
-/**
- * Lowercases English letters only, the same way the Rust search does, so a
- * part is highlighted exactly when the search counted it as a match. Keeps
- * the length, so positions in the result are positions in `text`.
- */
 function lowercaseEnglishLetters(text: string): string {
 	return text.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
 }
 
-/** Start and end of every place where one of the words appears, merged where they overlap. */
+function toWordPattern(word: string): RegExp {
+	const letters = Array.from(word, (letter) => letter.replace(/[\\^$.*+?()[\]{}|]/, '\\$&'));
+	return new RegExp(letters.join(`${ZERO_WIDTH_SPACE}*`), 'g');
+}
+
 function findMatchRanges(text: string, words: string[]): [number, number][] {
 	const ranges: [number, number][] = [];
 	for (const word of words) {
-		for (let start = text.indexOf(word); start !== -1; start = text.indexOf(word, start + 1)) {
-			ranges.push([start, start + word.length]);
+		const pattern = toWordPattern(word);
+		for (let match = pattern.exec(text); match; match = pattern.exec(text)) {
+			ranges.push([match.index, match.index + match[0].length]);
+			pattern.lastIndex = match.index + 1;
 		}
 	}
 	ranges.sort((a, b) => a[0] - b[0]);
@@ -28,9 +34,10 @@ function findMatchRanges(text: string, words: string[]): [number, number][] {
 	return merged;
 }
 
-/** Splits `text` into the parts that match a word of `searchQuery` and the parts between them. */
 export function splitBySearchMatches(text: string, searchQuery: string): TextPart[] {
-	const words = lowercaseEnglishLetters(searchQuery).split(/\s+/).filter(Boolean);
+	const words = lowercaseEnglishLetters(normalizeSearchQuery(searchQuery))
+		.split(' ')
+		.filter(Boolean);
 	const ranges = findMatchRanges(lowercaseEnglishLetters(text), words);
 
 	const parts: TextPart[] = [];

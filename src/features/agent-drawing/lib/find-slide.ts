@@ -3,7 +3,6 @@ import type { DeckSlide } from '@/features/presentation/model/deck';
 import { DrawingJobFailure } from './job-failure';
 import { readOutlinePart } from './outline/outline-part';
 
-/** A slide named by its number in deck order, its outline key, or its name. */
 export function findSlide(
 	deck: readonly DeckSlide[],
 	elements: readonly ExcalidrawElement[],

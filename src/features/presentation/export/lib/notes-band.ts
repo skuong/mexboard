@@ -1,14 +1,9 @@
-/** Text size of the notes, as a share of the page's width. */
 const TEXT_SIZE_SHARE = 1 / 64;
 const LINE_HEIGHT = 1.4;
 const BAND_COLOR = '#ffffff';
 const RULE_COLOR = '#e4e4e7';
 const TEXT_COLOR = '#3f3f46';
 
-/**
- * Puts the speaker notes in a white band under a page's picture. The notes are
- * drawn with the system's fonts, so text in any language shows as typed.
- */
 export async function withNotesBand(picture: Blob, notes: string): Promise<Blob> {
 	const image = await createImageBitmap(picture);
 	const fontSize = Math.round(image.width * TEXT_SIZE_SHARE);
@@ -45,7 +40,6 @@ function canvasPng(canvas: HTMLCanvasElement): Promise<Blob> {
 	});
 }
 
-/** Breaks text into lines that fit a width, keeping the writer's own line breaks. */
 function wrapText(text: string, font: string, maxWidth: number): string[] {
 	const context = document.createElement('canvas').getContext('2d');
 	if (!context) return text.split('\n');
@@ -54,8 +48,6 @@ function wrapText(text: string, font: string, maxWidth: number): string[] {
 	return text.split('\n').flatMap((paragraph) => wrapParagraph(paragraph, fits));
 }
 
-// Words split where the language breaks them, which also works for languages
-// written without spaces. A word wider than the page splits between letters.
 const words = new Intl.Segmenter(undefined, { granularity: 'word' });
 const letters = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 

@@ -10,7 +10,6 @@ import { useReceivingDevices } from '@/features/file-transfers/hooks/use-receivi
 import { sendFilesFromMenu } from '@/features/file-transfers/lib/send-files';
 import { useSendFilesDialogStore } from '@/features/file-transfers/stores/send-files-dialog-store';
 
-/** "Send to" on a copied-files clip: one device, every device that can receive, or a choice. */
 export function SendToDevicesSubmenu({ paths }: { paths: string[] }) {
 	const { devices } = useReceivingDevices();
 	const openDialog = useSendFilesDialogStore((state) => state.open);

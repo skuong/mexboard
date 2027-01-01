@@ -13,17 +13,10 @@ const ACTION_BY_KEY: Record<string, () => void> = {
 	Backspace: presentationActions.previous,
 	Home: () => presentationActions.goToSlide(0),
 	End: () => presentationActions.goToSlide(Number.MAX_SAFE_INTEGER),
-	b: presentationActions.toggleBlackout,
 	'.': presentationActions.toggleBlackout,
-	l: presentationActions.toggleLaser,
-	p: presentationActions.openPresenter,
 	Escape: () => void presentationActions.end(),
 };
 
-/**
- * The keys a presenter or a clicker sends. Typing a slide number and Enter
- * jumps to that slide.
- */
 export function usePresentationKeys() {
 	useEffect(() => {
 		let typedNumber = '';
@@ -41,7 +34,7 @@ export function usePresentationKeys() {
 				return;
 			}
 			typedNumber = '';
-			const action = ACTION_BY_KEY[event.key.length === 1 ? event.key.toLowerCase() : event.key];
+			const action = ACTION_BY_KEY[event.key];
 			if (!action) return;
 			event.preventDefault();
 			action();

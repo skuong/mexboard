@@ -4,7 +4,6 @@ import { renderPageSvg } from '../lib/render-page';
 import type { ExportBackground } from '../model/export-options';
 import type { ExportPage } from '../model/export-pages';
 
-/** Draws a page as SVG into the returned element, again whenever the page or background changes. */
 export function usePageSvg(
 	scene: ExportScene | null,
 	page: ExportPage | undefined,

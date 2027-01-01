@@ -5,7 +5,6 @@ import { PreviewFrame } from '@/features/clip-preview/components/preview-frame';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 import { COLOR_FORMATS, convertColor } from '@/utils/color';
 
-/** A large swatch of the copied color, and the color in each format, ready to copy. */
 export function ColorPreview() {
 	const colorText = useClipboardItem().content ?? '';
 

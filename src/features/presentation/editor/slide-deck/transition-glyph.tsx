@@ -10,7 +10,6 @@ const GLYPHS: Record<SlideTransition, LucideIcon> = {
 	morph: ArrowRightLeft,
 };
 
-/** A small icon, and the word, for how a slide arrives. */
 export function TransitionGlyph({
 	transition,
 	withLabel = true,
@@ -27,7 +26,6 @@ export function TransitionGlyph({
 	);
 }
 
-/** One dot for each click the slide waits for. */
 export function ClickDots({ count }: { count: number }) {
 	if (count <= 0) return null;
 	return (

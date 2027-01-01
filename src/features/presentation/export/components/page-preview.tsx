@@ -5,7 +5,6 @@ import { usePreviewPages } from '../hooks/use-preview-pages';
 import { FORMAT_CAPABILITIES } from '../model/export-options';
 import { useExportDialogStore } from '../stores/export-dialog-store';
 
-/** The export's pages one at a time, as they will look, with arrows to look through them. */
 export function PagePreview() {
 	const scene = useExportDialogStore((state) => state.scene);
 	const { format, background } = useExportDialogStore((state) => state.options);

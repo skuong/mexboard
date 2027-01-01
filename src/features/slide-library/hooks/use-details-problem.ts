@@ -2,7 +2,6 @@ import { handleProblem } from '../lib/public-name-rules';
 import { usePublishDialogStore } from '../stores/publish-dialog-store';
 import { usePublicProfile } from './use-public-profile';
 
-/** What still stops the details step from moving on, or null when nothing does. */
 export function useDetailsProblem(): string | null {
 	const { data: profile, isPending } = usePublicProfile();
 	const title = usePublishDialogStore((state) => state.form.title.trim());

@@ -6,11 +6,9 @@ import { type TabSetting, toTabSettings } from '@/features/tab/lib/to-tab-settin
 export type { TabSetting };
 
 type TabSettingsState = {
-	/** Every tab, in the order the user chose. Hidden tabs follow the shown ones. */
 	tabs: TabSetting[];
 	load: () => Promise<void>;
 	setTabShown: (value: TabValue, isShown: boolean) => void;
-	/** Moves a tab to another place in the list, as when it is dragged. */
 	moveTab: (fromIndex: number, toIndex: number) => void;
 };
 
@@ -18,7 +16,6 @@ function saveShownTabs(tabs: TabSetting[]) {
 	void writeSavedTabs(tabs.filter((tab) => tab.isShown).map((tab) => tab.value));
 }
 
-/** Which tabs the tab bar shows and in what order, shared by the home screen and Settings. */
 export const useTabSettingsStore = create<TabSettingsState>()((set, get) => ({
 	tabs: toTabSettings([ALWAYS_ON_TAB]),
 

@@ -6,7 +6,6 @@ import { Input } from '@/components/ui/input';
 import { MAX_TAGS, normalizeTag } from '../../lib/public-name-rules';
 import { usePublishDialogStore } from '../../stores/publish-dialog-store';
 
-/** Up to five topic tags; Enter or a comma adds the typed one. */
 export function TagField() {
 	const tags = usePublishDialogStore((state) => state.form.tags);
 	const updateForm = usePublishDialogStore((state) => state.updateForm);

@@ -1,23 +1,19 @@
 import { type ClipboardsResponse, commands } from '@/bindings';
+import { runCommand } from '@/lib/run-command';
 
-type ClipboardPageRequest = {
-	limit: number;
-	offset: number;
-	/** Already normalized. An empty query lists the whole history. */
+export type ClipboardListFilter = {
 	searchQuery: string;
+	isPinnedOnly: boolean;
 };
 
-/** One page of the history, or of the search results when there is a query. */
-export async function fetchClipboardPage({
-	limit,
-	offset,
-	searchQuery,
-}: ClipboardPageRequest): Promise<ClipboardsResponse> {
-	const result = searchQuery
-		? await commands.searchClipboardItems(searchQuery, limit, offset)
-		: await commands.getAllClipboardItems(limit, offset);
+type ClipboardPageRequest = ClipboardListFilter & { limit: number; offset: number };
 
-	if (result.status === 'error') throw result.error;
+export function fetchClipboardPage(request: ClipboardPageRequest): Promise<ClipboardsResponse> {
+	return runCommand(requestPage(request));
+}
 
-	return result.data;
+function requestPage({ limit, offset, searchQuery, isPinnedOnly }: ClipboardPageRequest) {
+	if (searchQuery) return commands.searchClipboardItems(searchQuery, isPinnedOnly, limit, offset);
+	if (isPinnedOnly) return commands.getPinnedClipboardItems(limit, offset);
+	return commands.getAllClipboardItems(limit, offset);
 }

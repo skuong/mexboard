@@ -1,7 +1,3 @@
-//! Fixed inputs and outputs shared with the phone app's tests, so both apps
-//! seal and open exactly the same way. The expected values live in
-//! test-vectors.json; the phone app keeps a copy of that file.
-
 use serde::Deserialize;
 
 use super::key_transfer::{seal_key_deterministically, KeyRequestSecret};

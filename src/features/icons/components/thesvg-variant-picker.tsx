@@ -1,7 +1,7 @@
+import { cn } from 'cn';
 import type { ThesvgIcon } from '@/bindings';
 import { ThesvgVariantImage } from '@/features/icons/components/thesvg-variant-image';
 import { describeVariant } from '@/features/icons/thesvg/thesvg-icon-url';
-import { cn } from '@/utils/cn';
 
 type ThesvgVariantPickerProps = {
 	icon: ThesvgIcon;
@@ -9,7 +9,6 @@ type ThesvgVariantPickerProps = {
 	onChange: (variant: string) => void;
 };
 
-/** The logo's versions (default, mono, wordmark…) as thumbnails to pick from. */
 export function ThesvgVariantPicker({ icon, value, onChange }: ThesvgVariantPickerProps) {
 	if (icon.variants.length < 2) return null;
 

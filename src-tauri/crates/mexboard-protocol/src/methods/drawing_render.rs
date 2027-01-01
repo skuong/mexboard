@@ -1,5 +1,3 @@
-//! Pictures of a drawing, so an agent can look at what it made.
-
 use serde::{Deserialize, Serialize};
 
 use super::Method;
@@ -32,7 +30,6 @@ pub struct RenderDrawingParams {
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct RenderedDrawing {
-    /// A PNG image, base64-encoded.
     pub png_base64: String,
     pub width: u32,
     pub height: u32,

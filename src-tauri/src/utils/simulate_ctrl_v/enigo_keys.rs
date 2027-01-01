@@ -7,17 +7,17 @@ const PASTE_MODIFIER: Key = Key::Meta;
 #[cfg(not(target_os = "macos"))]
 const PASTE_MODIFIER: Key = Key::Control;
 
+#[cfg(target_os = "linux")]
+const DISPLAY_NAME_X11_REFUSES: &str = "";
+
 const KEY_DELAY: Duration = Duration::from_millis(20);
 
-/// Presses Ctrl+V (Cmd+V on macOS) through the system's input.
 pub async fn press_ctrl_v() -> Result<(), String> {
-    let mut keyboard = new_keyboard()?;
+    let mut keyboard = connect_to_one_input_backend()?;
     keyboard
         .key(PASTE_MODIFIER, Direction::Press)
         .map_err(|error| error.to_string())?;
 
-    // Once the modifier is down it must be released, even if pressing V
-    // failed, or it stays stuck for the rest of the session.
     sleep(KEY_DELAY).await;
     let v_key_result = keyboard.key(Key::Unicode('v'), Direction::Click);
     sleep(KEY_DELAY).await;
@@ -28,20 +28,11 @@ pub async fn press_ctrl_v() -> Result<(), String> {
         .map_err(|error| error.to_string())
 }
 
-/// Connects to the system's input.
-///
-/// On Linux, enigo sends every key through each backend that connected. In a
-/// Wayland session with XWayland both Wayland and X11 connect, so Ctrl+V lands
-/// twice (fixed for Wayland in October, back once X11 pasting was added). So
-/// in a Wayland session only Wayland is used, and X11 only when the compositor
-/// has no virtual keyboard.
-fn new_keyboard() -> Result<Enigo, String> {
+fn connect_to_one_input_backend() -> Result<Enigo, String> {
     #[cfg(target_os = "linux")]
     if std::env::var_os("WAYLAND_DISPLAY").is_some() {
-        // An empty display name is malformed, so the X11 connection fails at
-        // once without touching the network, and only Wayland is left.
         let wayland_only = Settings {
-            x11_display: Some(String::new()),
+            x11_display: Some(DISPLAY_NAME_X11_REFUSES.to_string()),
             ..Settings::default()
         };
         match Enigo::new(&wayland_only) {

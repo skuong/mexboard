@@ -46,12 +46,10 @@ pub fn saving_new_copies(app: &AppHandle) -> Check {
             CheckStatus::Warn,
             "The history is paused.",
         )
-        .with_fix("Run `mxb settings set clipboard.monitoring true`.")
+        .with_fix("Run `mxb resume`.")
     }
 }
 
-/// A shortcut Mexboard registers works once the system takes it. One the
-/// desktop runs (Wayland) shows that it works only when it's pressed.
 pub fn shortcuts(app: &AppHandle) -> Vec<Check> {
     GlobalShortcutAction::ALL
         .into_iter()

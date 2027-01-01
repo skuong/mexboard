@@ -1,4 +1,3 @@
-/// Why registering a shortcut usually fails, and what to do about it.
 #[cfg(target_os = "linux")]
 pub const CONFLICT_HINT: &str = "Another app or your desktop environment likely owns this combo. \
     Pick a different one in Preferences or free it in system settings.";
@@ -13,7 +12,5 @@ pub const CONFLICT_HINT: &str =
 #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
 pub const CONFLICT_HINT: &str = "";
 
-/// What to do on Wayland, where Mexboard can't register shortcuts itself.
-pub const WAYLAND_HINT: &str = "Wayland doesn't let apps set shortcuts that work everywhere. \
-    Add a shortcut in your desktop's keyboard settings that runs \
-    `mexboard show --from-shortcut` or `mexboard paste-next --from-shortcut`.";
+pub const WAYLAND_HINT: &str = "On Wayland your desktop runs Mexboard's shortcuts. \
+    Set them up in Mexboard, under Settings > Shortcuts.";

@@ -6,6 +6,7 @@ pub(crate) use device_id::sync_device_id;
 mod handle_server_message;
 mod protocol;
 pub(crate) use protocol::relay_frame;
+mod receive_clip;
 
 use futures_util::stream::SplitSink;
 use std::sync::atomic::{AtomicI64, Ordering};
@@ -18,19 +19,14 @@ use tokio_tungstenite::{MaybeTlsStream, WebSocketStream};
 type Socket = WebSocketStream<MaybeTlsStream<TcpStream>>;
 type Writer = SplitSink<Socket, Message>;
 
-/// The sync server connection, shared as Tauri state. `writer` is `Some`
-/// exactly while connected.
 #[derive(Default)]
 pub struct WebSocketState {
     writer: std::sync::Arc<Mutex<Option<Writer>>>,
     reader: Mutex<Option<JoinHandle<()>>>,
-    /// When the newest synced clip was sent (ms since the epoch), so a
-    /// reconnect asks only for the clips missed since then. 0 until the first.
     newest_clip_at: AtomicI64,
 }
 
 impl WebSocketState {
-    /// Stops the reader task and drops the connection.
     async fn close(&self) {
         if let Some(reader) = self.reader.lock().await.take() {
             reader.abort();
@@ -38,7 +34,6 @@ impl WebSocketState {
         *self.writer.lock().await = None;
     }
 
-    /// Sends one frame to the sync server, or fails when not connected.
     pub(crate) async fn send_frame(&self, frame: String) -> Result<(), String> {
         use futures_util::SinkExt;
         let mut writer = self.writer.lock().await;
@@ -49,7 +44,6 @@ impl WebSocketState {
             .map_err(|error| error.to_string())
     }
 
-    /// Whether sync is connected right now.
     pub async fn is_connected(&self) -> bool {
         self.writer.lock().await.is_some()
     }
@@ -58,8 +52,6 @@ impl WebSocketState {
         self.newest_clip_at.fetch_max(created_at, Ordering::Relaxed);
     }
 
-    /// Where to start the catch-up: the newest clip seen, or now on the first
-    /// connection, so starting the app doesn't re-import old clips.
     fn catch_up_since(&self) -> i64 {
         let now = chrono::Utc::now().timestamp_millis();
         let newest = self.newest_clip_at.load(Ordering::Relaxed);
@@ -68,5 +60,24 @@ impl WebSocketState {
             return now;
         }
         newest
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::WebSocketState;
+
+    #[test]
+    fn the_first_connection_brings_in_no_old_clips() {
+        let opened_at = chrono::Utc::now().timestamp_millis();
+        assert!(WebSocketState::default().catch_up_since() >= opened_at);
+    }
+
+    #[test]
+    fn a_reconnect_asks_for_clips_since_the_newest_one() {
+        let connection = WebSocketState::default();
+        connection.note_clip_received_at(200);
+        connection.note_clip_received_at(100);
+        assert_eq!(connection.catch_up_since(), 200);
     }
 }

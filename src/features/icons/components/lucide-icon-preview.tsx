@@ -1,6 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
 
-/** The icon drawn large on Lucide's 24-unit grid, like the preview on lucide.dev. */
 export function LucideIconPreview({
 	Component,
 	strokeWidth,

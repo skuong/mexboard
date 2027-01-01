@@ -8,10 +8,10 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { drawingName } from '@/features/drawing-files/lib/drawing-name';
 import { useReceivedDeckActions } from '../hooks/use-received-deck-actions';
 import { roleLabel } from '../lib/share-roles';
 
-/** One deck someone shared: open it, copy it when allowed, or leave it. */
 export function ReceivedDeckCard({ deck }: { deck: ReceivedDeck }) {
 	const { open, saveCopy, leave } = useReceivedDeckActions(deck.deckId);
 	const title = deck.title ?? 'Waiting for the key';
@@ -42,9 +42,7 @@ export function ReceivedDeckCard({ deck }: { deck: ReceivedDeck }) {
 							: `Unlocks when ${deck.ownerName}'s app is online`}
 					</span>
 					{saveCopy.data && (
-						<span className="text-xs font-normal">
-							Saved as {saveCopy.data.replace(/\.excalidraw$/i, '')}
-						</span>
+						<span className="text-xs font-normal">Saved as {drawingName(saveCopy.data)}</span>
 					)}
 					{error && <span className="text-xs font-normal text-destructive">{error}</span>}
 				</span>

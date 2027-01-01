@@ -1,6 +1,5 @@
 import { useSlidePreviewStore } from './slide-preview-store';
 
-/** The click of the slide playing in the preview right now, or null when the slide isn't previewing. */
 export function usePreviewedClick(frameId: string): number | null {
 	return useSlidePreviewStore((state) => {
 		const preview = state.preview;

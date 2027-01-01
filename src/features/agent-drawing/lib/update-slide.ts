@@ -15,7 +15,6 @@ import { checkRevision, drawingRevision } from './drawing-revision';
 import { findSlide } from './find-slide';
 import type { DrawingScene } from './scene/drawing-scene';
 
-/** Changes one slide's name or settings, or moves it to another place in the deck. */
 export async function updateSlide(
 	scene: DrawingScene,
 	{ slide: which, changes, ifRevision }: UpdateSlideParams_Serialize,
@@ -58,14 +57,11 @@ function settingChanges(changes: SlideChanges_Serialize): Partial<SlideSettings>
 	if (changes.notes != null) Object.assign(settings, { notes: changes.notes, richNotes: null });
 	if (changes.transition) settings.transition = changes.transition;
 	if (changes.transitionMs != null) settings.transitionMs = Math.min(5000, changes.transitionMs);
+	if (changes.transitionEasing) settings.transitionEasing = changes.transitionEasing;
 	if (changes.hidden != null) settings.hidden = changes.hidden;
 	return settings;
 }
 
-/**
- * Every slide's new place, with the target at `position` (from 1). Moving
- * saves the whole deck's order, as dragging in the slide rail does.
- */
 function movedOrder(deck: readonly DeckSlide[], target: DeckSlide, position: number) {
 	const order = deck.filter((slide) => slide !== target);
 	order.splice(Math.min(Math.max(position, 1), deck.length) - 1, 0, target);

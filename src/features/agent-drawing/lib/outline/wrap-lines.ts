@@ -1,4 +1,3 @@
-/** The font Excalidraw draws text in by default, for measuring. */
 const FONT_FAMILY = 'Excalifont, Xiaolai, sans-serif';
 
 let measuringContext: CanvasRenderingContext2D | null = null;
@@ -10,10 +9,6 @@ function textWidth(text: string, fontSize: number): number {
 	return measuringContext.measureText(text).width;
 }
 
-/**
- * Breaks text into lines no wider than `maxWidth`, at spaces. A word wider
- * than the line stays whole on its own line.
- */
 export function wrapLines(text: string, fontSize: number, maxWidth: number): string[] {
 	const lines: string[] = [];
 	for (const paragraph of text.split('\n')) {

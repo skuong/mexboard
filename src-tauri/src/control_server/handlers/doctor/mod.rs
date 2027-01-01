@@ -1,6 +1,3 @@
-//! `mxb doctor`: each check says what it found and, when it doesn't pass,
-//! what to do. Check ids are stable so scripts and agents can look for them.
-
 mod desktop_checks;
 mod sync_checks;
 

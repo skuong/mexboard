@@ -5,11 +5,6 @@ import { SettingsGroup } from '@/features/preferences/components/settings-group'
 import { EncryptionKeyRow } from '@/features/sync-encryption/components/encryption-key-row';
 import { toErrorMessage } from '@/features/sync-encryption/lib/to-error-message';
 
-/**
- * Another device approved this computer. The key came through the server, so
- * it is only used once the user sees the same encryption key on a device that already
- * had the key: a server that made up its own key would show a different one.
- */
 export function CheckEncryptionKeySection({ keyCode }: { keyCode: string }) {
 	const [problem, setProblem] = useState<string | null>(null);
 

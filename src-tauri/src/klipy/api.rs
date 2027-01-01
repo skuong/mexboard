@@ -1,8 +1,3 @@
-//! KLIPY's response format, and how it's turned into [`Gif`]s.
-//!
-//! Every field is optional so one odd item (or an ad mixed into the results)
-//! is skipped instead of failing the whole page.
-
 use super::gif::{Gif, GifPage};
 use super::paste_file::gif_file_to_paste;
 use serde::Deserialize;
@@ -33,7 +28,6 @@ pub struct Item {
     pub blur_preview: Option<String>,
 }
 
-/// The same GIF rendered at several sizes, from largest to smallest.
 #[derive(Debug, Default, Deserialize)]
 #[serde(default)]
 pub struct Sizes {
@@ -56,17 +50,13 @@ pub struct Rendition {
     pub url: String,
     pub width: u32,
     pub height: u32,
-    /// The file's size in bytes.
     #[serde(default)]
     pub size: Option<u64>,
 }
 
-/// The formats requested from KLIPY: only what [`Item::into_gif`] uses, which
-/// keeps responses small.
 pub const FORMAT_FILTER: &str = "gif,jpg,mp4";
 
 impl Response {
-    /// The page's GIFs, or `None` if KLIPY reported a failure.
     pub fn into_page(self, requested_page: u32) -> Option<GifPage> {
         if !self.result {
             return None;
@@ -81,9 +71,6 @@ impl Response {
 }
 
 impl Item {
-    /// Picks the small still and MP4 for the grid and, for pasting, the
-    /// largest GIF within chat apps' upload limits. Returns `None` for
-    /// anything that isn't a usable GIF.
     pub fn into_gif(self) -> Option<Gif> {
         if self.kind.as_deref().is_some_and(|kind| kind != "gif") {
             return None;
@@ -91,7 +78,6 @@ impl Item {
         let sizes = self.file?;
         let slug = self.slug.filter(|slug| !slug.is_empty())?;
 
-        // The smallest size that has a still, so its MP4 matches the still.
         let preview_size = [&sizes.sm, &sizes.xs, &sizes.md]
             .into_iter()
             .flatten()

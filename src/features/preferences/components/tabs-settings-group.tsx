@@ -6,7 +6,6 @@ import { SettingsGroup } from '@/features/preferences/components/settings-group'
 import { SortableTabRow } from '@/features/preferences/components/sortable-tab-row';
 import { useTabSettingsStore } from '@/features/tab/stores/tab-settings-store';
 
-/** Which tabs the tab bar shows, in an order the user changes by dragging. */
 export function TabsSettingsGroup() {
 	const tabs = useTabSettingsStore((state) => state.tabs);
 	const moveTab = useTabSettingsStore((state) => state.moveTab);

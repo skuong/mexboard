@@ -1,3 +1,178 @@
+# [1.44.0-beta.10](https://github.com/skuong/mexboard/compare/v1.44.0-beta.9...v1.44.0-beta.10) (2027-01-01)
+
+
+### Bug Fixes
+
+* **clipboard:** keep a clip's layout still when the keyboard selects it ([1e249b2](https://github.com/skuong/mexboard/commit/1e249b2c3a685b7173399814f6478497cd804f8a))
+
+# [1.44.0-beta.9](https://github.com/skuong/mexboard/compare/v1.44.0-beta.8...v1.44.0-beta.9) (2027-01-01)
+
+
+### Bug Fixes
+
+* **clip-preview:** copy colors as the OKLCH that browsers show ([d81194f](https://github.com/skuong/mexboard/commit/d81194fb322a494afcb2b0945366c696e4f1f3dc))
+
+
+### Features
+
+* **auth:** tell the server that someone agreed to the legal pages ([157986b](https://github.com/skuong/mexboard/commit/157986b14cf0e85cc60fc83426dd2eeef2113094))
+
+# [1.44.0-beta.8](https://github.com/skuong/mexboard/compare/v1.44.0-beta.7...v1.44.0-beta.8) (2026-12-29)
+
+
+### Bug Fixes
+
+* **clipboard:** say why the history can't be read, not that it's empty ([f2bc5ed](https://github.com/skuong/mexboard/commit/f2bc5ed0136c04d10c51bcb1ccefd434d47f19d2))
+* **clipboard:** stop at an error when older clips can't be read ([8608727](https://github.com/skuong/mexboard/commit/860872794eec58bf75f4e468b2c440de6a58b627))
+* **clipboard:** stop reading an unreadable history over and over ([cb464b5](https://github.com/skuong/mexboard/commit/cb464b5eb0bb22429aefec0fe1a0bbbd846d6b28))
+* **drawing:** break Khmer lines between words ([1e10ee0](https://github.com/skuong/mexboard/commit/1e10ee0c7cfef1fad8364ba5283665a37df3e9e9))
+* **drawing:** preview a font found while the list was still loading ([737b302](https://github.com/skuong/mexboard/commit/737b302db3394903957dd7b61e8eb9ded5230bfd))
+* **presentation:** keep panning when the slide bar is under the cursor ([6546891](https://github.com/skuong/mexboard/commit/654689171898cd71e299ad5580b64ecd62962b79))
+
+
+### Features
+
+* **agent-drawing:** let agents search, add and look at Excalidraw libraries ([c41e1d3](https://github.com/skuong/mexboard/commit/c41e1d38347ff8aa14073e810a87b7ec2d833403))
+* **agent-drawing:** put icons, logos and cards on slides ([9fab4a1](https://github.com/skuong/mexboard/commit/9fab4a16ee9f3a70ec22f1bc36571628c1def445))
+* **agents:** run icon and library jobs in the app's windows ([8c3460c](https://github.com/skuong/mexboard/commit/8c3460c01d812f25b8c6c21c71e38f2185572a99))
+* **cli:** add mxb icon and mxb library ([a735833](https://github.com/skuong/mexboard/commit/a73583370289631a6b5ad04465329ca817c417a5))
+* **drawing-library:** read the saved library and the public library list ([da5ad51](https://github.com/skuong/mexboard/commit/da5ad511472f8ee52f784eea33e2270b4bd67965))
+* **drawing:** let the app change how Excalidraw handles text ([90ccc09](https://github.com/skuong/mexboard/commit/90ccc0978433468765340a8207d6d516028e0eb8))
+* **drawing:** list the fonts installed on the computer ([924dc18](https://github.com/skuong/mexboard/commit/924dc1856c01f6288891a7863291212fbf9dca83))
+* **drawing:** use any installed font in drawings ([4e89473](https://github.com/skuong/mexboard/commit/4e8947373bc408977d67aad6047ff2ba571a6e3e))
+* **icons:** redraw Lucide icons as Excalidraw shapes ([c2e7b57](https://github.com/skuong/mexboard/commit/c2e7b5773a8627f5f261c7277f2543671e44228b))
+* **mcp:** tell agents about icons, logos and Excalidraw libraries ([f87e53e](https://github.com/skuong/mexboard/commit/f87e53ec9d41bc827d4020ebd09da47d4eda3605))
+* **protocol:** add icons, cards and Excalidraw libraries for agents ([d551596](https://github.com/skuong/mexboard/commit/d5515968acc014ac8a2f102e860146f9dae64699))
+
+
+### Performance Improvements
+
+* **presentation:** move the laser dot without drawing the slide again ([2a007a7](https://github.com/skuong/mexboard/commit/2a007a782c31db96ae0c2c70500ac5bbf2c48cb4))
+* **presentation:** send the phone remote a slide's picture only when it changes ([f16eee2](https://github.com/skuong/mexboard/commit/f16eee29390514d697fccf926d879b6f09f1a81b))
+
+# [1.44.0-beta.7](https://github.com/skuong/mexboard/compare/v1.44.0-beta.6...v1.44.0-beta.7) (2026-12-26)
+
+
+### Bug Fixes
+
+* **clipboard:** show placeholders until the clips load, not an empty history ([697bab5](https://github.com/skuong/mexboard/commit/697bab548ffd276292a8e7066cb8f50c6b59102e))
+* **presentation:** keep the step numbers under the Presentation panel ([8558edc](https://github.com/skuong/mexboard/commit/8558edc01016016572e75a00ae822ac737371482))
+* **sharing:** keep shared slides after a key reset ([d076e8f](https://github.com/skuong/mexboard/commit/d076e8febf264e023f1836ceedb4f97c719a16fa))
+* **slide-library:** enlarge the publish window and stop cutting off the chosen cover's outline ([3dc43ed](https://github.com/skuong/mexboard/commit/3dc43ed56959cd4ea95afe20eabec75f2ca1c491))
+
+
+### Features
+
+* **devices:** remove a device in Settings, under Cloud ([5f57fbd](https://github.com/skuong/mexboard/commit/5f57fbde719c16b5a2e220edc2d7e8fbf4f5764b))
+* **devices:** sign out and say so when this computer is removed ([29108fc](https://github.com/skuong/mexboard/commit/29108fc5d56ad70b66c8a99bcbb8ba54089a6fce))
+* **presentation:** show a slide's notes and animations in one panel ([80cc7b8](https://github.com/skuong/mexboard/commit/80cc7b82697f8ac629d2908a865a3b2f803a9d47))
+
+
+### Performance Improvements
+
+* **presentation:** keep typing notes fast beside the animations ([ddcafe5](https://github.com/skuong/mexboard/commit/ddcafe5dcecd7ba31b4696ec1752be3157110472))
+
+# [1.44.0-beta.6](https://github.com/skuong/mexboard/compare/v1.44.0-beta.5...v1.44.0-beta.6) (2026-12-26)
+
+
+### Bug Fixes
+
+* **memory:** give copied pictures' memory back to the system on Linux ([e5d9873](https://github.com/skuong/mexboard/commit/e5d9873e3fbd217916ceb713ca72ae1789ec3a5f))
+
+
+### Features
+
+* **agent-drawing:** hold drawing jobs while the main window reloads ([8dd79d2](https://github.com/skuong/mexboard/commit/8dd79d2278921af8d356cac88491f599ce592237))
+* **mxb:** link mxb into a Mac's terminals from the app ([6987d57](https://github.com/skuong/mexboard/commit/6987d5731f522494dc6cdaa2b70ae3345bd4c968))
+* **settings:** set up mxb on a Mac from a Command line row ([3479c2f](https://github.com/skuong/mexboard/commit/3479c2fcf8c07507401ea22d3d22d28f11656784))
+* **sync:** remember that sync was turned off when the page reloads ([c4f13b6](https://github.com/skuong/mexboard/commit/c4f13b6a5e81541fba203fa5a65b673a443b9f6e))
+
+
+### Performance Improvements
+
+* **window:** refresh the page after five minutes hidden to free its memory ([0340145](https://github.com/skuong/mexboard/commit/03401452dffbab957606694b564073e8f85e6ae1))
+
+# [1.44.0-beta.5](https://github.com/skuong/mexboard/compare/v1.44.0-beta.4...v1.44.0-beta.5) (2026-12-26)
+
+
+### Bug Fixes
+
+* **agents:** say in words when an agent renamed a drawing ([d8295f8](https://github.com/skuong/mexboard/commit/d8295f885de2883a2f9a31b633fe584f2f0cdcbd))
+* keep reading clips, drawings and settings while offline ([a6873d5](https://github.com/skuong/mexboard/commit/a6873d55ac35179e752d53bac9e65a688413c88f))
+* make selected text easy to see in light and dark ([5bc06dd](https://github.com/skuong/mexboard/commit/5bc06ddd8da28a28ff76c9c1826a15bdff256979))
+* **mcp:** name the agent when it speaks the 2026-07-28 protocol ([2393910](https://github.com/skuong/mexboard/commit/239391085270752d94adb2f422d204b2402802ae))
+* **mxb:** send people on Wayland to Settings to set up shortcuts ([b9443d4](https://github.com/skuong/mexboard/commit/b9443d42bd60dd9418d77bb3b4552c932fbf0d05))
+* **presentation:** export dark slides as dark on Linux and macOS ([1a1fe3f](https://github.com/skuong/mexboard/commit/1a1fe3fb94f8e66c66faf87762f5e921baedd7ac))
+* **tab:** drop the filled background behind the tab bar ([431a816](https://github.com/skuong/mexboard/commit/431a816c89a6383f1d530fa3377bd210ccee9087))
+
+
+### Features
+
+* **mcp:** let agents pause saving, resume it and skip the next copy ([c236521](https://github.com/skuong/mexboard/commit/c236521c4f2a085be8ea9f5d62ba767ec5b9ac9a))
+* **mxb:** change the download folder, paste separator and file manager menu ([40fac35](https://github.com/skuong/mexboard/commit/40fac35565d1b4b18e5a0f08a458962105e03e46))
+* **mxb:** open the Send dialog for files ([c511957](https://github.com/skuong/mexboard/commit/c511957015f438404f0b54a974916467d6bcf992))
+* **settings:** link the terms of use and privacy policy in About ([b2a5e10](https://github.com/skuong/mexboard/commit/b2a5e10abf0d62a5b1c110445f5dfe26a5592d33))
+* show the invite email in the Share dialog before it is sent ([12c95a8](https://github.com/skuong/mexboard/commit/12c95a89ff66d0e0b534ab131245bb623e4252d0))
+* unlock shared slides in the background, and open Shared with me from an invite ([aabac51](https://github.com/skuong/mexboard/commit/aabac512ca90679dedc9eb1b10d943493bf94863))
+
+# [1.44.0-beta.4](https://github.com/skuong/mexboard/compare/v1.44.0-beta.3...v1.44.0-beta.4) (2026-12-26)
+
+
+### Features
+
+* **installer:** let every Windows terminal find mxb ([b306e26](https://github.com/skuong/mexboard/commit/b306e26aa0a3019cb11eb89efdb3ad455ae7ad32))
+* **mxb:** add and remove mxb's folder in the Windows PATH ([3b1014c](https://github.com/skuong/mexboard/commit/3b1014cc15a8905bcfe622ec551ef6b345a40451))
+
+# [1.44.0-beta.3](https://github.com/skuong/mexboard/compare/v1.44.0-beta.2...v1.44.0-beta.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* **log:** keep a log in released builds ([1b4f772](https://github.com/skuong/mexboard/commit/1b4f7723753d197a529d4905597a39383b424761))
+* **mxb:** find the app when mxb is a link ([d1b12bb](https://github.com/skuong/mexboard/commit/d1b12bb1a892f54d997a4cc41a4f7d27e1b5cdaa))
+* **mxb:** keep Mexboard open when the script that started it stops ([f74daef](https://github.com/skuong/mexboard/commit/f74daef2b8139482c94c878b029e568fea05036e))
+* **mxb:** show the release mxb came from ([6ed2c2b](https://github.com/skuong/mexboard/commit/6ed2c2b56719cb1835555a4f10403c3c66854daf))
+
+
+### Features
+
+* **file-transfers:** take files straight from the phone on the same network ([4aa059f](https://github.com/skuong/mexboard/commit/4aa059f8c85903d1ad1ca36adaf75aa0c6ac7898))
+* **settings:** choose whether files come directly ([1498a7d](https://github.com/skuong/mexboard/commit/1498a7d182c4a201b9898f2d3b031a33e454f63e))
+
+# [1.44.0-beta.2](https://github.com/skuong/mexboard/compare/v1.44.0-beta.1...v1.44.0-beta.2) (2026-12-26)
+
+
+### Features
+
+* **draw:** add the standard and left-hand keys as a setting ([9632ca8](https://github.com/skuong/mexboard/commit/9632ca892180cfc46a5aa78ad33f281b6e206b9b))
+* **draw:** draw, zoom and change slides with the left hand ([252a8b7](https://github.com/skuong/mexboard/commit/252a8b75278860a8f440daa0858fd451319c870b))
+* **preferences:** change the drawing and presenting keys ([059b789](https://github.com/skuong/mexboard/commit/059b789d1f31452a7420e8b2bcca2c690608e50f))
+* **present:** present with keys that can be changed ([50348c8](https://github.com/skuong/mexboard/commit/50348c858579c29a18062d5d6408f73ca3ad1488))
+
+# [1.44.0-beta.1](https://github.com/skuong/mexboard/compare/v1.43.2-beta.1...v1.44.0-beta.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **search:** find Khmer text whatever invisible spaces it has ([4d1c3a7](https://github.com/skuong/mexboard/commit/4d1c3a7237aafe99ba75e05e02f4cf4cc331d3d8))
+
+
+### Features
+
+* **clipboard:** keep pinned clips when clearing the history ([5745adb](https://github.com/skuong/mexboard/commit/5745adbb61711bf2a9b909e60bbcec478b537d61))
+* **clipboard:** list pinned clips under the newest one ([ae034a3](https://github.com/skuong/mexboard/commit/ae034a31cf0b4b68ac365a8fa2130ace521849dc))
+* **clipboard:** make the pinned filter work ([d9f0273](https://github.com/skuong/mexboard/commit/d9f02737fb4c7261200adf791fa11a92e3bb331d))
+* **clipboard:** pin a clip from its card, its menu or with P ([1e38391](https://github.com/skuong/mexboard/commit/1e38391a5c360ba3ceb3329669c2484b5e144569))
+
+## [1.43.2-beta.1](https://github.com/skuong/mexboard/compare/v1.43.1...v1.43.2-beta.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **drawing:** keep the bar's buttons in view beside the open slides panel ([b1bacda](https://github.com/skuong/mexboard/commit/b1bacdabebdd39140fbb102523f7cce53579673a))
+* **presentation:** New slide adds a slide on a narrow window ([cf13a66](https://github.com/skuong/mexboard/commit/cf13a66a82bc4468eb4389619f2741b7d3fee63a))
+* **presentation:** New slide adds a slide on a narrow window ([3e44f5c](https://github.com/skuong/mexboard/commit/3e44f5c0455f085a0e29a3dd8120992450871dfe))
+
 ## [1.43.1](https://github.com/skuong/mexboard/compare/v1.43.0...v1.43.1) (2026-12-25)
 
 

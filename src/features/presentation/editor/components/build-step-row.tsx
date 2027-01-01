@@ -1,6 +1,6 @@
+import { cn } from 'cn';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import type { BuildStep } from '../../model/build-step';
 import type { DeckSlide } from '../../model/deck';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
@@ -16,7 +16,6 @@ type BuildStepRowProps = {
 	orderedStepIds: string[];
 };
 
-/** One step in the list. Pressing it selects its shapes, so the form above edits it. */
 export function BuildStepRow({
 	slide,
 	step,

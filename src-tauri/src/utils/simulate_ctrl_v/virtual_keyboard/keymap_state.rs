@@ -8,7 +8,6 @@ use wayland_protocols_misc::zwp_virtual_keyboard_v1::client::{
 
 use super::seat_keymap::SeatKeymap;
 
-/// Keeps the keymap the compositor sends for the seat's keyboard.
 #[derive(Default)]
 pub struct KeymapState {
     keymap: Option<SeatKeymap>,

@@ -10,19 +10,15 @@ export type LinkValue = { name: string; value: string; isSecret: boolean };
 export type LinkAnalysis = {
 	site: string;
 	isSecure: boolean;
-	/** The path, with parts that look like secrets left out. */
 	path: string;
-	/** Query and fragment values, each marked when it looks like a secret. */
 	values: LinkValue[];
 	hiddenCount: number;
-	/** A secret in a link to a sign-in, reset or invite page, or a password in the address. */
 	looksLikeSignIn: boolean;
 	youtubeVideoId: string | null;
 };
 
 const HIDDEN_PATH_PART = '•••';
 
-/** What the link says about itself, read on the device without visiting it. */
 export function analyzeLink(text: string): LinkAnalysis | null {
 	let url: URL;
 	try {
@@ -50,4 +46,11 @@ export function analyzeLink(text: string): LinkAnalysis | null {
 		looksLikeSignIn: hasCredentials || (hasSecret && hasSignInPathWord(url.pathname)),
 		youtubeVideoId: youtubeVideoIdOf(url),
 	};
+}
+
+export function mayLoadPreviewWithoutAsking(
+	link: LinkAnalysis,
+	alwaysLoadSites: string[],
+): boolean {
+	return alwaysLoadSites.includes(link.site) && !link.looksLikeSignIn && link.isSecure;
 }

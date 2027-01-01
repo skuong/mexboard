@@ -1,6 +1,5 @@
 use super::api::FileTransferApiError;
 
-/// Words the window can show for a failed request.
 pub fn describe_error(error: &FileTransferApiError) -> String {
     let FileTransferApiError::Refused { reason, .. } = error else {
         return "Mexboard couldn't reach the server. Check your connection and try again.".into();

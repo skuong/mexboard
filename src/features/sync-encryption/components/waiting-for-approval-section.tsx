@@ -12,16 +12,15 @@ import {
 } from '@/features/sync-encryption/hooks/use-seconds-left';
 import { useSyncKeyRequest } from '@/features/sync-encryption/hooks/use-sync-key-request';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
-import { runEncryptionCommand } from '@/features/sync-encryption/lib/run-encryption-command';
+import { runCommand } from '@/lib/run-command';
 
-/** This computer has no key yet: it shows a code to approve on another device. */
 export function WaitingForApprovalSection() {
 	const server = useSyncServer();
 	const { request, problem, askAgain } = useSyncKeyRequest();
 	const secondsLeft = useSecondsLeft(request?.expiresAt ?? null);
 	const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
 	const resetKey = async () => {
-		if (server) await runEncryptionCommand(commands.resetSyncKey(server));
+		if (server) await runCommand(commands.resetSyncKey(server));
 	};
 
 	return (

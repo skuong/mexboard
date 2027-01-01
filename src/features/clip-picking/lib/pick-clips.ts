@@ -1,0 +1,28 @@
+import { idsBetween } from '@/features/clip-picking/lib/ids-between';
+import { usePickedClipsStore } from '@/features/clip-picking/stores/picked-clips-store';
+import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
+import type { SelectionStep } from '@/features/clipboard/utils/step-selection';
+
+export function togglePick(id: number): void {
+	useSelectedClipboardItemStore.getState().select(id);
+	usePickedClipsStore.getState().togglePick(id);
+}
+
+export function toggleCurrentPick(): void {
+	const id = useSelectedClipboardItemStore.getState().getSelectedOrFirstId();
+	if (id !== null) togglePick(id);
+}
+
+export function pickUpTo(id: number): void {
+	const { listedIds, selectedId, select } = useSelectedClipboardItemStore.getState();
+	usePickedClipsStore.getState().addPicks(idsBetween(listedIds, selectedId, id));
+	select(id);
+}
+
+export function pickWhileStepping(step: SelectionStep): void {
+	const { selectedId, stepSelection } = useSelectedClipboardItemStore.getState();
+	stepSelection(step);
+	const reachedId = useSelectedClipboardItemStore.getState().selectedId;
+	const { addPicks } = usePickedClipsStore.getState();
+	addPicks([selectedId, reachedId].filter((id) => id !== null));
+}

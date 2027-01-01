@@ -1,11 +1,16 @@
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
+import { useRef } from 'react';
 import type { DeckSlide } from '../../model/deck';
+import { DARK_THEME_FILTER } from '../../player/lib/dark-theme-filter';
+import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { useSlideThumbnail } from '../hooks/use-slide-thumbnail';
 
-/** The slide drawn small, in its own shape, with a blank box while it draws. */
 export function SlideThumbnail({ slide, className }: { slide: DeckSlide; className?: string }) {
-	const markup = useSlideThumbnail(slide);
+	const imageRef = useRef<HTMLImageElement>(null);
+	const thumbnail = useSlideThumbnail(slide, imageRef);
+	const isDark = usePresentationEditorStore((state) => state.theme === 'dark');
 	const aspectRatio = `${Math.max(slide.rect.width, 1)} / ${Math.max(slide.rect.height, 1)}`;
+
 	return (
 		<div
 			className={cn(
@@ -14,11 +19,14 @@ export function SlideThumbnail({ slide, className }: { slide: DeckSlide; classNa
 			)}
 			style={{ aspectRatio }}
 		>
-			{markup && (
-				// The markup comes from Excalidraw's own export of this drawing.
-				// biome-ignore lint/security/noDangerouslySetInnerHtml: trusted export, see above.
-				<div className="size-full" dangerouslySetInnerHTML={{ __html: markup }} />
-			)}
+			<img
+				ref={imageRef}
+				src={thumbnail}
+				alt=""
+				draggable={false}
+				className="block size-full"
+				style={{ filter: isDark ? DARK_THEME_FILTER : undefined }}
+			/>
 		</div>
 	);
 }

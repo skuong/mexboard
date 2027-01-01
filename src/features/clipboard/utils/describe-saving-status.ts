@@ -1,7 +1,6 @@
 import { format, isToday } from 'date-fns';
 import type { SavingStatus } from '@/bindings';
 
-/** The line under "Pause saving" in Settings, such as "Paused until 10:45 PM". */
 export function describeSavingStatus(status: SavingStatus): string {
 	switch (status.kind) {
 		case 'saving':

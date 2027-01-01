@@ -44,6 +44,9 @@ jobs:
         # The extra config bundles the mxb command line beside the app.
         run: pnpm tauri build --config src-tauri/tauri.bundle-mxb.conf.json --bundles nsis msi
 
+      - name: Check mxb in each installer
+        run: node scripts/check-bundled-mxb.js "${{ inputs.version }}"
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v6
         with:

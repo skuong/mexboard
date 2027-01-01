@@ -1,6 +1,3 @@
-//! The only network requests a link preview makes. Each one is a plain GET
-//! with no cookies and no JavaScript, cut short by a time and size limit.
-
 use reqwest::{redirect, Client, Response, Url};
 use std::time::Duration;
 
@@ -25,7 +22,6 @@ pub fn client() -> Result<Client, String> {
         .map_err(|error| error.to_string())
 }
 
-/// Only https addresses are visited.
 pub fn secure_url(address: &str) -> Result<Url, String> {
     let url = Url::parse(address.trim()).map_err(|_| "That isn't a web address".to_string())?;
     if url.scheme() != "https" {
@@ -40,7 +36,6 @@ pub struct Download {
     pub bytes: Vec<u8>,
 }
 
-/// GETs `url` and keeps at most `max_bytes` of the body.
 pub async fn download(client: &Client, url: Url, max_bytes: usize) -> Result<Download, String> {
     let mut response = client.get(url).send().await.map_err(describe_error)?;
     if !response.status().is_success() {
@@ -77,5 +72,18 @@ fn describe_error(error: reqwest::Error) -> String {
         "The site took too long to answer".to_string()
     } else {
         format!("Couldn't reach the site: {error}")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::secure_url;
+
+    #[test]
+    fn visits_only_https_links() {
+        assert!(secure_url(" https://example.com/page ").is_ok());
+        for address in ["http://example.com", "file:///etc/passwd", "no address"] {
+            assert!(secure_url(address).is_err(), "{address}");
+        }
     }
 }

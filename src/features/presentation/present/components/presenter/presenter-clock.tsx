@@ -1,6 +1,6 @@
+import { cn } from 'cn';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import { elapsedMs, formatElapsed } from '../../../model/presentation-timer';
 import { usePresentationSessionStore } from '../../../stores/presentation-session-store';
 import { useWallClock } from '../../hooks/use-wall-clock';
@@ -8,7 +8,6 @@ import { presentationActions } from '../../lib/presentation-actions';
 import { usePresenterTargetStore } from '../../stores/presenter-target-store';
 import { TargetPicker } from './target-picker';
 
-/** The time of day, how long the talk has run against its target, and how far through the deck it is. */
 export function PresenterClock({ slideShare }: { slideShare: number }) {
 	const timer = usePresentationSessionStore((state) => state.shared.timer);
 	const targetMinutes = usePresenterTargetStore((state) => state.targetMinutes);

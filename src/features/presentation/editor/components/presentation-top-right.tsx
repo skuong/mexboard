@@ -8,10 +8,6 @@ import { PRESENTATION_SIDEBAR_NAME } from '../lib/sidebar-name';
 import { PresentButton } from './present-button';
 import { ShareMenu } from './share-menu';
 
-/**
- * The Share menu, the Export and Present buttons, and the button that opens the
- * presentation panel. A deck someone shared shows whose it is instead of Share.
- */
 export function PresentationTopRight() {
 	const hasSlides = usePresentationEditorStore((state) =>
 		state.slides.some((slide) => !slide.settings.hidden),

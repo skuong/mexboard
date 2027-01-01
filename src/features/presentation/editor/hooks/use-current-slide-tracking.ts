@@ -7,39 +7,29 @@ import {
 import { measureCanvasOffsets } from '../lib/editor-ui-offsets';
 import { selectedSlideId } from '../lib/selection-target';
 
-/**
- * The longest a picked slide waits for the camera. On a busy computer the
- * glide can take far longer than it should, so the pick waits until the slide
- * shows rather than for a fixed glide time, but not forever.
- */
 const LONGEST_GLIDE_MS = 3000;
 
 type EditorState = ReturnType<typeof usePresentationEditorStore.getState>;
 
-/**
- * Works out the current slide once a frame, when the deck, the selection, the
- * view or the pick changes, so the slide rail, the panel and the slide bar
- * read one answer instead of each measuring the canvas while you draw.
- */
 export function useCurrentSlideTracking() {
 	useEffect(() => {
 		let pendingFrame: number | null = null;
 		let giveUpTimer: number | undefined;
-		/** When the pick whose slide has come into view was made. */
-		let arrivedPickAt = 0;
+		let pickedAtOfArrivedSlide = 0;
 
 		const update = () => {
 			pendingFrame = null;
 			const state = usePresentationEditorStore.getState();
-			const view = visibleScene(state.viewport);
+			const view = sceneAreaClearOfPanels(state.viewport);
 			const picked = state.slides.find((slide) => slide.frameId === state.pickedSlideId);
-			if (picked && isShowingEnough(picked.rect, view)) arrivedPickAt = state.pickedAt;
+			if (picked && isShowingEnough(picked.rect, view)) pickedAtOfArrivedSlide = state.pickedAt;
 			const found = findCurrentSlideId({
 				slides: state.slides,
 				selectedSlideId: selectedSlideId(state.selectedElementIds, state.elements, state.slides),
 				pickedSlideId: state.pickedSlideId,
 				pickIsOnItsWay:
-					state.pickedAt !== arrivedPickAt && Date.now() - state.pickedAt < LONGEST_GLIDE_MS,
+					state.pickedAt !== pickedAtOfArrivedSlide &&
+					Date.now() - state.pickedAt < LONGEST_GLIDE_MS,
 				view,
 			});
 			if (found !== state.currentSlideId) state.setCurrentSlideId(found);
@@ -72,8 +62,7 @@ function affectsCurrentSlide(state: EditorState, previous: EditorState) {
 	);
 }
 
-/** The part of the canvas that no panel covers, in scene coordinates. */
-function visibleScene({ scrollX, scrollY, zoom, width, height }: EditorViewport) {
+function sceneAreaClearOfPanels({ scrollX, scrollY, zoom, width, height }: EditorViewport) {
 	const offsets = measureCanvasOffsets(width);
 	return {
 		x: offsets.left / zoom - scrollX,

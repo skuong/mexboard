@@ -1,11 +1,10 @@
+import { cn } from 'cn';
 import type { SharePerson } from '@/bindings';
-import { cn } from '@/lib/utils';
 import { useShareActions } from '../hooks/use-share-actions';
 import { useShareDialogFileName } from '../hooks/use-share-dialog-file-name';
 import { describeSharePerson } from '../lib/describe-share-person';
 import { RoleMenu } from './role-menu';
 
-/** One person with access: who they are, where they stand, and their role. */
 export function SharePersonRow({ person }: { person: SharePerson }) {
 	const { changeRole, removePerson } = useShareActions(useShareDialogFileName());
 	const busy = changeRole.isPending || removePerson.isPending;

@@ -1,16 +1,20 @@
-//! What the app asks a window to do with a drawing, and what it answers.
-//! Exported to TypeScript, so both sides use the same shapes.
-
 use mexboard_protocol::methods::drawing::GetDrawingParams;
 use mexboard_protocol::methods::drawing_changes::{
     AppliedOutline, ApplyOutlineParams, UpdateSlideParams, UpdatedSlide,
 };
 use mexboard_protocol::methods::drawing_render::{RenderDrawingParams, RenderedDrawing};
 use mexboard_protocol::methods::drawing_view::DrawingView;
-use mexboard_protocol::{ErrorCode, ResponseError};
+use mexboard_protocol::methods::icons::{FindIconsParams, FoundIcons};
+use mexboard_protocol::methods::library::{
+    AddLibraryParams, AddedLibrary, FindLibrariesParams, FoundLibraries,
+};
+use mexboard_protocol::methods::library_items::{
+    LibraryItemList, ListLibraryItemsParams, RenderLibraryItemsParams, RenderedLibraryItems,
+};
 use serde::{Deserialize, Serialize};
 
-/// Event that hands a job to a window.
+use super::job_error::DrawingJobError;
+
 pub const JOB_EVENT: &str = "agent-drawing::job";
 
 #[derive(Debug, Clone, Serialize, specta::Type)]
@@ -27,8 +31,12 @@ pub enum DrawingJob {
     ApplyOutline(ApplyOutlineParams),
     UpdateSlide(UpdateSlideParams),
     Render(RenderDrawingParams),
-    /// Only sent to the Draw window, once it shows the drawing.
     Present(PresentParams),
+    FindIcons(FindIconsParams),
+    FindLibraries(FindLibrariesParams),
+    AddLibrary(AddLibraryParams),
+    ListLibraryItems(ListLibraryItemsParams),
+    RenderLibraryItems(RenderLibraryItemsParams),
 }
 
 #[derive(Debug, Clone, Serialize, specta::Type)]
@@ -40,27 +48,34 @@ pub struct PresentParams {
 }
 
 impl DrawingJob {
-    /// The drawing the job is about, as the client named it.
-    pub fn drawing(&self) -> &str {
+    pub fn drawing(&self) -> Option<&str> {
         match self {
-            Self::Describe(params) => &params.drawing,
-            Self::ApplyOutline(params) => &params.drawing,
-            Self::UpdateSlide(params) => &params.drawing,
-            Self::Render(params) => &params.drawing,
-            Self::Present(params) => &params.drawing,
+            Self::Describe(params) => Some(&params.drawing),
+            Self::ApplyOutline(params) => Some(&params.drawing),
+            Self::UpdateSlide(params) => Some(&params.drawing),
+            Self::Render(params) => Some(&params.drawing),
+            Self::Present(params) => Some(&params.drawing),
+            Self::FindIcons(_)
+            | Self::FindLibraries(_)
+            | Self::AddLibrary(_)
+            | Self::ListLibraryItems(_)
+            | Self::RenderLibraryItems(_) => None,
         }
     }
 
-    /// The same job, naming the drawing by its checked file name.
     pub fn for_file(mut self, file_name: String) -> Self {
-        let drawing = match &mut self {
-            Self::Describe(params) => &mut params.drawing,
-            Self::ApplyOutline(params) => &mut params.drawing,
-            Self::UpdateSlide(params) => &mut params.drawing,
-            Self::Render(params) => &mut params.drawing,
-            Self::Present(params) => &mut params.drawing,
-        };
-        *drawing = file_name;
+        match &mut self {
+            Self::Describe(params) => params.drawing = file_name,
+            Self::ApplyOutline(params) => params.drawing = file_name,
+            Self::UpdateSlide(params) => params.drawing = file_name,
+            Self::Render(params) => params.drawing = file_name,
+            Self::Present(params) => params.drawing = file_name,
+            Self::FindIcons(_)
+            | Self::FindLibraries(_)
+            | Self::AddLibrary(_)
+            | Self::ListLibraryItems(_)
+            | Self::RenderLibraryItems(_) => {}
+        }
         self
     }
 }
@@ -77,45 +92,12 @@ pub enum DrawingJobOutcome {
 pub enum DrawingJobAnswer {
     Described(DrawingView),
     AppliedOutline(AppliedOutline),
-    UpdatedSlide(UpdatedSlide),
+    UpdatedSlide(Box<UpdatedSlide>),
     Rendered(RenderedDrawing),
     Presenting,
-}
-
-#[derive(Debug, Clone, Deserialize, specta::Type)]
-#[serde(rename_all = "camelCase")]
-pub struct DrawingJobError {
-    pub code: DrawingJobErrorCode,
-    pub message: String,
-    pub hint: Option<String>,
-}
-
-/// The errors a window may report. Each maps to one protocol error code.
-#[derive(Debug, Clone, Copy, Deserialize, specta::Type)]
-#[serde(rename_all = "camelCase")]
-pub enum DrawingJobErrorCode {
-    DrawingNotFound,
-    SlideNotFound,
-    DrawingChanged,
-    DiagramNotUnderstood,
-    InvalidRequest,
-    Internal,
-}
-
-impl From<DrawingJobError> for ResponseError {
-    fn from(error: DrawingJobError) -> Self {
-        let code = match error.code {
-            DrawingJobErrorCode::DrawingNotFound => ErrorCode::DrawingNotFound,
-            DrawingJobErrorCode::SlideNotFound => ErrorCode::SlideNotFound,
-            DrawingJobErrorCode::DrawingChanged => ErrorCode::DrawingChanged,
-            DrawingJobErrorCode::DiagramNotUnderstood => ErrorCode::DiagramNotUnderstood,
-            DrawingJobErrorCode::InvalidRequest => ErrorCode::InvalidRequest,
-            DrawingJobErrorCode::Internal => ErrorCode::Internal,
-        };
-        let response = ResponseError::new(code, error.message);
-        match error.hint {
-            Some(hint) => response.with_hint(hint),
-            None => response,
-        }
-    }
+    FoundIcons(FoundIcons),
+    FoundLibraries(FoundLibraries),
+    AddedLibrary(AddedLibrary),
+    ListedLibraryItems(LibraryItemList),
+    RenderedLibraryItems(RenderedLibraryItems),
 }

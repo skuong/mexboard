@@ -1,6 +1,3 @@
-//! Transfers since Mexboard opened, shared as Tauri state. Received file keys
-//! are kept here so the window never holds them.
-
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
@@ -8,9 +5,8 @@ use super::api::FileTransferApi;
 use super::chunk_cipher::FileKey;
 use super::chunk_compression::FileEncoding;
 use super::protocol::SealedFileSize;
-use super::views::{FileTransfers, IncomingTransfer, OutgoingTransfer};
+use super::views::{FileTransfers, IncomingStatus, IncomingTransfer, OutgoingTransfer};
 
-/// What's needed to download an offered file, beyond what the window sees.
 #[derive(Clone, Copy)]
 pub struct OfferedFile {
     pub key: FileKey,
@@ -31,13 +27,11 @@ pub struct OutgoingEntry {
 
 #[derive(Default)]
 pub struct FileTransfersState {
-    /// Set once sync connects, so offers can be fetched and downloaded.
     api: Mutex<Option<FileTransferApi>>,
     outgoing: Mutex<Vec<OutgoingEntry>>,
     incoming: Mutex<Vec<IncomingEntry>>,
 }
 
-/// A panic while a lock was held can't leave these lists invalid, only stale.
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
 }
@@ -68,7 +62,6 @@ impl FileTransfersState {
         lock(&self.outgoing).insert(0, entry);
     }
 
-    /// Adds an offer unless it's already listed. Returns whether it was added.
     pub fn add_incoming(&self, entry: IncomingEntry) -> bool {
         let mut incoming = lock(&self.incoming);
         if incoming.iter().any(|known| known.view.id == entry.view.id) {
@@ -78,7 +71,6 @@ impl FileTransfersState {
         true
     }
 
-    /// Changes an outgoing transfer, returning what `change` returns.
     pub fn update_outgoing<R>(
         &self,
         id: &str,
@@ -101,7 +93,12 @@ impl FileTransfersState {
             .map(change)
     }
 
-    /// Takes a finished transfer off the list, in either direction.
+    pub fn remove_unfinished_direct(&self, id: &str) {
+        lock(&self.incoming).retain(|IncomingEntry { view, .. }| {
+            view.id != id || !view.is_direct || view.status == IncomingStatus::Received
+        });
+    }
+
     pub fn remove(&self, id: &str) {
         lock(&self.outgoing).retain(|entry| entry.view.id != id);
         lock(&self.incoming).retain(|entry| entry.view.id != id);

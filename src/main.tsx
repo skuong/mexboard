@@ -1,8 +1,7 @@
-import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { focusManager, QueryClientProvider } from '@tanstack/react-query';
 import { createHashHistory, createRouter, RouterProvider } from '@tanstack/react-router';
 import type { UnlistenFn } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
-import { ThemeProvider } from 'next-themes';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { authClient } from '@/features/auth/lib/better-auth-client';
@@ -10,16 +9,12 @@ import {
 	authBearerTokenStore,
 	useAuthBearerTokenStore,
 } from '@/features/auth/stores/auth-bearer-token-store';
+import { refreshWhileHidden } from '@/features/hidden-refresh/lib/refresh-while-hidden';
+import { AppThemeProvider } from '@/features/kept-colors/components/app-theme-provider';
+import { createQueryClient } from '@/lib/query-client';
 import { routeTree } from './routeTree.gen';
 
-const queryClient = new QueryClient({
-	defaultOptions: {
-		queries: {
-			refetchOnWindowFocus: true,
-			retry: false,
-		},
-	},
-});
+const queryClient = createQueryClient();
 
 focusManager.setEventListener((handleFocus) => {
 	let unlisten: UnlistenFn | undefined;
@@ -30,6 +25,8 @@ focusManager.setEventListener((handleFocus) => {
 
 	return () => unlisten?.();
 });
+
+if (getCurrentWindow().label === 'main') refreshWhileHidden(queryClient);
 
 useAuthBearerTokenStore.subscribe((state, prev) => {
 	if (state.token !== prev.token) {
@@ -45,9 +42,9 @@ const router = createRouter({ routeTree, history: hashHistory });
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
 	<React.StrictMode>
 		<QueryClientProvider client={queryClient}>
-			<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+			<AppThemeProvider>
 				<RouterProvider router={router} />
-			</ThemeProvider>
+			</AppThemeProvider>
 		</QueryClientProvider>
 	</React.StrictMode>,
 );

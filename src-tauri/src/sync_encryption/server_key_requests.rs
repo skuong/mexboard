@@ -1,5 +1,3 @@
-//! The key request routes: a new device asks, another approves or denies.
-
 use reqwest::{Method, StatusCode};
 use serde::Deserialize;
 use serde_json::json;
@@ -47,7 +45,6 @@ impl SyncServer {
             .await
     }
 
-    /// None once the request has expired or its answer was already taken.
     pub async fn take_key_request_answer(
         &self,
         id: &str,

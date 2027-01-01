@@ -1,9 +1,5 @@
 use drizzle::sqlite::rusqlite::Drizzle;
 
-/// Older versions stored `created_at` / `updated_at` as RFC 3339 text
-/// ("2026-12-11T10:00:00.123+00:00"). Everything now uses milliseconds since
-/// the epoch, so rewrite any RFC 3339 values. Rows already in milliseconds
-/// don't match the pattern, so running this again changes nothing.
 const TIMESTAMPS_TO_MILLISECONDS: &str = "
     UPDATE clipboards
     SET created_at = CAST(CAST(ROUND((julianday(created_at) - 2440587.5) * 86400000) AS INTEGER) AS TEXT)
@@ -51,16 +47,13 @@ mod tests {
                 )
                 .unwrap();
             super::convert_to_milliseconds(&drizzle.db).unwrap();
-            // A second run must be a no-op.
             super::convert_to_milliseconds(&drizzle.db).unwrap();
         }
 
         assert_eq!(
             timestamps(&database),
             [
-                // 2026-12-11 10:00:00.123 UTC, and 12:00 at +02:00 is 10:00 UTC.
                 ("1796983200123".to_string(), "1796983200000".to_string()),
-                // Already in milliseconds: left alone.
                 ("1765447200000".to_string(), "1765447200000".to_string()),
             ]
         );

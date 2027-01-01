@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import { RECENTLY_USED_CATEGORY_INDEX } from '@/features/emoji/lib/with-recently-used';
 
-/** Icons for Emojibase's groups, by the group's number. */
 const ICON_BY_CATEGORY_INDEX: Record<number, LucideIcon> = {
 	[RECENTLY_USED_CATEGORY_INDEX]: Clock,
 	0: Smile,

@@ -1,5 +1,5 @@
+import { cn } from 'cn';
 import { useMemo, useRef } from 'react';
-import { cn } from '@/lib/utils';
 import type { DeckPosition } from '../../model/deck-position';
 import { useCamera } from '../hooks/use-camera';
 import { useLaserPointer } from '../hooks/use-laser-pointer';
@@ -16,20 +16,14 @@ import { StageLayers } from './stage-layers';
 type StageProps = {
 	show: PreparedShow;
 	position: DeckPosition;
-	/** False for previews: each position shows as it ends, with no motion. */
 	animated?: boolean;
-	/** True lets the mouse move the shared laser pointer while it is on. */
 	pointsLaser?: boolean;
-	/** True draws only the position's slide, which is lighter for small previews. */
 	slideOnly?: boolean;
-	/** True lets the presenter's pen and zoom tools act on this stage. */
 	takesPresenterTools?: boolean;
-	/** True outlines the slide, for a stage that sits on the app's background instead of black. */
 	framed?: boolean;
 	className?: string;
 };
 
-/** Plays the deck at a position, filling its box as far as the slide fits. */
 export function Stage({
 	show,
 	position,
@@ -61,6 +55,7 @@ export function Stage({
 		() => (slideOnly ? show.layers.filter((layer) => layer.frameId === frameId) : show.layers),
 		[show.layers, slideOnly, frameId],
 	);
+	const colorFilter = show.theme === 'dark' ? DARK_THEME_FILTER : undefined;
 
 	return (
 		<div
@@ -76,17 +71,18 @@ export function Stage({
 					'absolute overflow-hidden',
 					framed && 'rounded-md shadow-lg ring-1 ring-border',
 				)}
-				style={{
-					background: show.background,
-					filter: show.theme === 'dark' ? DARK_THEME_FILTER : undefined,
-				}}
 			>
-				<div ref={world} className="absolute top-0 left-0 origin-top-left">
-					<StageLayers layers={layers} />
-					{animated && <InkLayer />}
-					{animated && <LaserTrail />}
-					{animated && <LaserDot />}
+				<div
+					className="absolute inset-0 overflow-hidden"
+					style={{ background: show.background, filter: colorFilter }}
+				>
+					<div ref={world} className="absolute top-0 left-0 origin-top-left">
+						<StageLayers layers={layers} />
+						{animated && <InkLayer />}
+						{animated && <LaserTrail />}
+					</div>
 				</div>
+				{animated && <LaserDot colorFilter={colorFilter} />}
 			</div>
 		</div>
 	);

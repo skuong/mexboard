@@ -1,10 +1,7 @@
-//! Clips as clients see them, and the methods that read them.
-
 use serde::{Deserialize, Serialize};
 
 use super::Method;
 
-/// Names a clip: by its id, or by its place in the history (1 is the newest).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
@@ -45,7 +42,6 @@ pub struct ClipSummary {
     pub height: Option<u32>,
 }
 
-/// One page of the history, newest first.
 pub struct ListClips;
 
 impl Method for ListClips {
@@ -58,10 +54,8 @@ impl Method for ListClips {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase", default)]
 pub struct ListClipsParams {
-    /// 1 to 100. The app uses 20 when it's missing.
     pub limit: Option<u8>,
     pub offset: u32,
-    /// Keeps the clips whose text contains every word.
     pub search: Option<String>,
     pub favorites_only: bool,
 }
@@ -78,7 +72,6 @@ pub struct ClipPage {
     pub next_offset: Option<u32>,
 }
 
-/// One clip with its full content.
 pub struct GetClip;
 
 impl Method for GetClip {
@@ -92,7 +85,6 @@ impl Method for GetClip {
 #[serde(rename_all = "camelCase")]
 pub struct GetClipParams {
     pub clip: ClipRef,
-    /// Needed to read a secret clip.
     #[serde(default)]
     pub reveal: bool,
 }

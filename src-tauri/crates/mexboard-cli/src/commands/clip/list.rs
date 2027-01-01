@@ -19,9 +19,9 @@ pub struct ListArgs {
     /// Show only clips whose text contains every word
     #[arg(short, long)]
     pub search: Option<String>,
-    /// Show only favorites
-    #[arg(long)]
-    pub favorites: bool,
+    /// Show only pinned clips
+    #[arg(long, alias = "favorites")]
+    pub pinned: bool,
 }
 
 pub fn run(args: &ListArgs, context: &Context) -> CliResult<()> {
@@ -29,7 +29,7 @@ pub fn run(args: &ListArgs, context: &Context) -> CliResult<()> {
         limit: Some(args.limit),
         offset: args.offset,
         search: args.search.clone(),
-        favorites_only: args.favorites,
+        favorites_only: args.pinned,
     };
     let page = context.connect()?.call::<ListClips>(&params)?;
     if context.output.is_json() {

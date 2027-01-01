@@ -4,6 +4,7 @@ pub(crate) mod copied_file_details;
 pub(crate) mod copied_files;
 mod file_offer;
 pub(crate) mod history_item;
+pub(crate) mod last_chosen_separator;
 mod list_preview;
 mod mexboard;
 pub mod monitoring;
@@ -15,6 +16,7 @@ pub use mexboard::{ClipboardImage, ClipboardManager};
 use serde::{Deserialize, Serialize};
 
 pub(crate) use commands::paste_clipboard_to_other_app;
+pub(crate) use commands::paste_clips_to_other_app;
 pub(crate) use commands::write_clipboard_item_to_system_clipboard;
 pub(crate) use mexboard::{record_copied_files, record_copied_image, record_copied_text, Recorded};
 

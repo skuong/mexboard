@@ -1,21 +1,28 @@
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
+import { type AppExit, commands } from '@/bindings';
+import { useWindowEvent } from '@/hooks/use-window-event';
 import type { DrawingDocument } from './use-drawing-document';
 
-/** Something that would replace or close the drawing the window shows. */
 export type Departure =
 	| { type: 'close' }
+	| { type: 'leave-app'; exit: AppExit }
 	| { type: 'open'; fileName: string | null }
 	| { type: 'open-shared-deck'; deckId: string };
 
-/**
- * Closes the window or opens another drawing once the current one is safe:
- * a named drawing saves itself first, and an unnamed one with drawing on it
- * asks whether to save.
- */
-export function useLeaveGuard(drawing: DrawingDocument) {
-	const { isDirty, saveUnderCurrentName, loadDrawing, loadSharedDeck } = drawing;
+type LeaveGuardOptions = { drawing: DrawingDocument; savesAutomatically: boolean };
+
+const closeWithoutAskingAgain = () => getCurrentWindow().destroy();
+
+export function useLeaveGuard({ drawing, savesAutomatically }: LeaveGuardOptions) {
+	const {
+		isDirty,
+		hasUnsavedEdits,
+		isPreviewOutdated,
+		saveUnderCurrentName,
+		loadDrawing,
+		loadSharedDeck,
+	} = drawing;
 	const pendingRef = useRef<Departure | null>(null);
 	const [savePromptOpen, setSavePromptOpen] = useState(false);
 
@@ -24,8 +31,8 @@ export function useLeaveGuard(drawing: DrawingDocument) {
 		pendingRef.current = null;
 		setSavePromptOpen(false);
 		if (!departure) return;
-		// destroy() skips the close-requested handler, so it won't ask again.
-		if (departure.type === 'close') await getCurrentWindow().destroy();
+		if (departure.type === 'close') await closeWithoutAskingAgain();
+		else if (departure.type === 'leave-app') await commands.leaveApp(departure.exit);
 		else if (departure.type === 'open-shared-deck') await loadSharedDeck(departure.deckId);
 		else await loadDrawing(departure.fileName);
 	}, [loadDrawing, loadSharedDeck]);
@@ -33,15 +40,14 @@ export function useLeaveGuard(drawing: DrawingDocument) {
 	const requestDeparture = useCallback(
 		async (departure: Departure) => {
 			pendingRef.current = departure;
-			if (!isDirty()) return leave();
-			const named = usePresentationEditorStore.getState().drawingFileName !== null;
-			if (named && (await saveUnderCurrentName())) return leave();
+			if (!isDirty() && !isPreviewOutdated()) return leave();
+			const mustAsk = isDirty() && !(savesAutomatically && hasUnsavedEdits());
+			if (!mustAsk && (await saveUnderCurrentName())) return leave();
 			setSavePromptOpen(true);
 		},
-		[isDirty, leave, saveUnderCurrentName],
+		[hasUnsavedEdits, isDirty, isPreviewOutdated, leave, savesAutomatically, saveUnderCurrentName],
 	);
 
-	/** Saves the named drawing again after a failed save, then goes on. */
 	const saveAndLeave = useCallback(async () => {
 		if (await saveUnderCurrentName()) await leave();
 	}, [leave, saveUnderCurrentName]);
@@ -52,28 +58,28 @@ export function useLeaveGuard(drawing: DrawingDocument) {
 	}, []);
 
 	useEffect(() => {
-		const appWindow = getCurrentWindow();
-		const subscriptions = [
-			appWindow.onCloseRequested((event) => {
-				if (!isDirty()) return;
-				event.preventDefault();
-				void requestDeparture({ type: 'close' });
-			}),
-			appWindow.listen<string | null>('drawing::open', (event) => {
-				void requestDeparture({ type: 'open', fileName: event.payload });
-			}),
-			appWindow.listen<string>('drawing::open-shared-deck', (event) => {
-				void requestDeparture({ type: 'open-shared-deck', deckId: event.payload });
-			}),
-		];
+		const listening = getCurrentWindow().onCloseRequested((event) => {
+			if (!isDirty() && !isPreviewOutdated()) return;
+			event.preventDefault();
+			void requestDeparture({ type: 'close' });
+		});
 		return () => {
-			for (const subscription of subscriptions) void subscription.then((unlisten) => unlisten());
+			void listening.then((stopListening) => stopListening());
 		};
-	}, [isDirty, requestDeparture]);
+	}, [isDirty, isPreviewOutdated, requestDeparture]);
+
+	useWindowEvent<AppExit>('app::leaving', (exit) => {
+		void requestDeparture({ type: 'leave-app', exit });
+	});
+	useWindowEvent<string | null>('drawing::open', (fileName) => {
+		void requestDeparture({ type: 'open', fileName });
+	});
+	useWindowEvent<string>('drawing::open-shared-deck', (deckId) => {
+		void requestDeparture({ type: 'open-shared-deck', deckId });
+	});
 
 	return {
 		savePromptOpen,
-		/** Whether a close or an open is waiting on the save prompt. */
 		hasPendingDeparture: () => pendingRef.current !== null,
 		requestDeparture,
 		leave,

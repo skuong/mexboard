@@ -1,9 +1,5 @@
 import type { DeckSlide } from './deck';
 
-/**
- * Where a presentation is: which slide, and how many clicks into it.
- * Click 0 is the slide as it first appears, after its automatic steps.
- */
 export type DeckPosition = {
 	slideIndex: number;
 	clickIndex: number;

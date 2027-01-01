@@ -1,6 +1,5 @@
 use serde::Serialize;
 
-/// An image on the system clipboard, as raw RGBA8 pixels.
 #[derive(Debug, Clone, Serialize, specta::Type)]
 pub struct ClipboardImage {
     pub rgba: Vec<u8>,

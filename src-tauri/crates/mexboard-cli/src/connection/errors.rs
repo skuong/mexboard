@@ -1,5 +1,3 @@
-//! What mxb says when the connection to the app fails.
-
 use mexboard_protocol::ErrorCode;
 
 use crate::error::CliError;

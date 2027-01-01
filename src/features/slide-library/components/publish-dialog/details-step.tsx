@@ -7,16 +7,15 @@ import { CoverPicker } from './cover-picker';
 import { PublicNameFields } from './public-name-fields';
 import { TagField } from './tag-field';
 
-/** Step 1: the cover, title, description and tags people see in the library. */
 export function DetailsStep() {
 	const title = usePublishDialogStore((state) => state.form.title);
 	const description = usePublishDialogStore((state) => state.form.description);
 	const updateForm = usePublishDialogStore((state) => state.updateForm);
 
 	return (
-		<div className="grid gap-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+		<div className="grid gap-6 sm:h-full sm:grid-cols-2 sm:grid-rows-[minmax(0,1fr)]">
 			<CoverPicker />
-			<FieldGroup className="gap-4">
+			<FieldGroup className="gap-5">
 				<Field>
 					<FieldLabel htmlFor="publish-title">Title</FieldLabel>
 					<Input

@@ -9,7 +9,6 @@ import { deckPageUrl } from '../../lib/library-site';
 import { usePublishedPanelStore } from '../../stores/published-panel-store';
 import { UnpublishConfirmation } from './unpublish-confirmation';
 
-/** Publish a new version, open the deck's page, or take it down. */
 export function PublishedPanelActions() {
 	const { deck, hasUnpublishedChanges } = usePanelPublication();
 	const closePanel = usePublishedPanelStore((state) => state.closePanel);

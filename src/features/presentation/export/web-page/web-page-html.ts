@@ -13,11 +13,6 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 #counter.shown { opacity: 1; }
 `;
 
-/**
- * A complete web page that plays the deck offline: the deck saved as JSON,
- * the drawing's fonts, and the player script. Text from the drawing is escaped
- * so it can't end the tag it sits in.
- */
 export function webPageHtml(deck: WebPageDeck, playerScript: string): string {
 	const screenStyle = `background: ${cssColor(deck.background)};${
 		deck.theme === 'dark' ? ` filter: ${DARK_THEME_FILTER};` : ''
@@ -42,7 +37,6 @@ export function webPageHtml(deck: WebPageDeck, playerScript: string): string {
 `;
 }
 
-/** The colour as given when it looks like a CSS colour, so it can't add other rules. */
 function cssColor(color: string): string {
 	return /^[#\w(),.%\s-]+$/.test(color) ? color : '#ffffff';
 }
@@ -51,7 +45,6 @@ function escapeHtml(text: string): string {
 	return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-/** JSON with every "<" written as \u003c, which JSON.parse reads back unchanged. */
 function escapeJson(value: unknown): string {
 	return JSON.stringify(value).replace(/</g, '\\u003c');
 }

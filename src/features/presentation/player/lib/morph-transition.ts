@@ -1,30 +1,29 @@
 import type { DeckSlide, SceneRect } from '../../model/deck';
 import type { MorphPair } from '../../model/morph-pairs';
-import { type LayerBox, layerBox, mapRect, placeBox, transformBetween } from './layer-box';
+import { cssEasing, type EasedMotion } from './easing-curve';
+import {
+	type LayerBox,
+	layerBox,
+	mapRect,
+	placeBox,
+	sharpBox,
+	transformBetween,
+} from './layer-box';
 
-const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
-
-/** A morph that is playing; `cancel` ends it at once, leaving the new slide as it settled. */
 export type RunningMorph = { finished: Promise<void>; cancel: () => void };
 
-/**
- * Turns the slide before into the slide that arrives. The camera is already on
- * the new slide; copies of the old slide's layers are laid over it where they
- * sat on screen. Paired shapes move and resize into place while they
- * cross-fade, the old slide's other shapes fade out and the new ones fade in.
- */
 export function playMorph(
 	world: HTMLElement,
 	from: DeckSlide,
 	to: DeckSlide,
 	pairs: readonly MorphPair[],
-	durationMs: number,
+	{ durationMs, curve }: EasedMotion,
 ): RunningMorph {
 	const overlay = world.ownerDocument.createElement('div');
 	overlay.style.pointerEvents = 'none';
 	world.append(overlay);
 	const animations: Animation[] = [];
-	const timing = { duration: durationMs, easing: EASE };
+	const timing = { duration: durationMs, easing: cssEasing(curve) };
 	const onNewSlide = (rect: SceneRect) => mapRect(rect, from.rect, to.rect);
 
 	const fromLayers = slideLayers(world, from.frameId).filter((layer) => layer.opacity > 0);
@@ -57,22 +56,24 @@ export function playMorph(
 	for (const pair of moving) {
 		const start = onNewSlide(pair.from.rect);
 		const end = pair.to.rect;
-		const leaving = copyLayer(overlay, pair.from, start);
-		const arriving = copyLayer(overlay, pair.to, end);
+		const leavingBox = sharpBox(start, end);
+		const arrivingBox = sharpBox(end, start);
+		const leaving = copyLayer(overlay, pair.from, leavingBox);
+		const arriving = copyLayer(overlay, pair.to, arrivingBox);
 		const fade = pair.from.opacity;
 		animations.push(
 			leaving.animate(
 				[
-					{ opacity: fade, transform: 'none' },
+					{ opacity: fade, transform: transformBetween(leavingBox, start) },
 					{ opacity: fade, offset: 0.5 },
-					{ opacity: 0, transform: transformBetween(start, end) },
+					{ opacity: 0, transform: transformBetween(leavingBox, end) },
 				],
 				timing,
 			),
 			arriving.animate(
 				[
-					{ opacity: 0, transform: transformBetween(end, start) },
-					{ opacity: pair.to.opacity, transform: 'none' },
+					{ opacity: 0, transform: transformBetween(arrivingBox, start) },
+					{ opacity: pair.to.opacity, transform: transformBetween(arrivingBox, end) },
 				],
 				timing,
 			),
@@ -101,13 +102,13 @@ function byMorphId(layers: LayerBox[]) {
 	return new Map(layers.flatMap((layer) => (layer.morphId ? [[layer.morphId, layer]] : [])));
 }
 
-/** A copy of a layer's picture that playback can't mistake for the layer itself. */
 function copyLayer(overlay: HTMLElement, layer: LayerBox, rect: SceneRect): HTMLElement {
 	const copy = layer.node.cloneNode(true) as HTMLElement;
 	for (const name of ['data-frame-id', 'data-step-id', 'data-morph-id']) copy.removeAttribute(name);
 	copy.className = '';
 	copy.style.opacity = '0';
 	copy.style.transformOrigin = '0 0';
+	copy.querySelector('svg')?.setAttribute('preserveAspectRatio', 'none');
 	placeBox(copy, rect);
 	overlay.append(copy);
 	return copy;

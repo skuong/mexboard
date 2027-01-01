@@ -4,21 +4,19 @@ import { readClipboardImage } from '../lib/clipboard-image';
 import { isCanvasPaste, mayHideAnImage } from '../lib/paste-target';
 import { createReplayedPaste, isReplayedPaste, readPastedText } from '../lib/replayed-paste';
 
-function replayWithClipboardImage(event: ClipboardEvent) {
-	// Stop Excalidraw seeing the paste until the image, if any, has been read.
+function hideFromExcalidraw(event: ClipboardEvent) {
 	event.preventDefault();
 	event.stopImmediatePropagation();
+}
+
+function replayWithClipboardImage(event: ClipboardEvent) {
+	hideFromExcalidraw(event);
 	const text = readPastedText(event.clipboardData);
 	void readClipboardImage().then((image) => {
 		document.dispatchEvent(createReplayedPaste(text, image));
 	});
 }
 
-/**
- * Lets Ctrl+V paste images on Linux, where the paste event arrives without
- * them: the image is read from the system clipboard and pasted as Excalidraw
- * would have pasted it.
- */
 export function useImagePasteFromSystemClipboard() {
 	useEffect(() => {
 		if (platform() !== 'linux') return;

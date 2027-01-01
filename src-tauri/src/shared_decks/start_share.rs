@@ -1,5 +1,3 @@
-//! Starting to share a drawing that wasn't shared before.
-
 use tauri::AppHandle;
 
 use super::deck_key::DeckKey;
@@ -9,8 +7,6 @@ use super::member_keys::seal_to;
 use super::owned_drawing::DrawingFile;
 use super::sharing_context::SharingContext;
 
-/// Makes the deck, uploads its first version and seals its key to ourselves.
-/// A deck that fails halfway is deleted again, so no empty share is left.
 pub async fn start_sharing_drawing(
     app: &AppHandle,
     context: &SharingContext<'_>,

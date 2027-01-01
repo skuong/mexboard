@@ -3,11 +3,6 @@ import { type DeckSlide, effectiveBuildStep } from '../../model/deck';
 import { stepVisibilities, VISIBILITY_OPACITY } from '../../model/step-visibility';
 import type { ExportPage } from './export-pages';
 
-/**
- * What a page shows: the slide's frame and the shapes in it as they look at
- * the page's click. Shapes still to come or gone are left out; dimmed shapes
- * are drawn fainter.
- */
 export function pageElements(
 	elements: readonly ExcalidrawElement[],
 	slides: readonly DeckSlide[],

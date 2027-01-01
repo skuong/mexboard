@@ -1,5 +1,3 @@
-//! Calls to the server's /api/sharing-key and /api/sharing-keys routes.
-
 use reqwest::Method;
 use serde::Deserialize;
 use serde_json::json;

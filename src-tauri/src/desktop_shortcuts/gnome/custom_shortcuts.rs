@@ -1,6 +1,3 @@
-//! GNOME's custom shortcuts: a list of settings paths, each with a name,
-//! a command and a binding. GNOME Settings shows and edits the same list.
-
 use gio::prelude::*;
 
 const MEDIA_KEYS: &str = "org.gnome.settings-daemon.plugins.media-keys";
@@ -20,7 +17,6 @@ pub fn are_available() -> bool {
     })
 }
 
-/// Every custom shortcut, with the settings path that holds it.
 pub fn all() -> Vec<(String, CustomShortcut)> {
     let list = gio::Settings::new(MEDIA_KEYS).strv(LIST_KEY);
     list.iter()
@@ -28,12 +24,10 @@ pub fn all() -> Vec<(String, CustomShortcut)> {
         .collect()
 }
 
-/// Mexboard's own entry for a subcommand, such as `.../mexboard-show/`.
 pub fn mexboard_path(subcommand: &str) -> String {
     format!("{PATH_PREFIX}mexboard-{subcommand}/")
 }
 
-/// Writes the shortcut at `path` and adds the path to GNOME's list.
 pub fn write(path: &str, shortcut: &CustomShortcut) -> Result<(), String> {
     let settings = gio::Settings::with_path(CUSTOM_SHORTCUT, path);
     let fields = [
@@ -61,7 +55,6 @@ pub fn write(path: &str, shortcut: &CustomShortcut) -> Result<(), String> {
     Ok(())
 }
 
-/// Takes the path out of GNOME's list and clears what it held.
 pub fn remove(path: &str) -> Result<(), String> {
     let media_keys = gio::Settings::new(MEDIA_KEYS);
     let kept: Vec<String> = media_keys

@@ -1,5 +1,3 @@
-//! Which way this Linux desktop sets up its shortcuts, and doing it that way.
-
 use tauri::AppHandle;
 
 use super::AddShortcutError;
@@ -8,7 +6,6 @@ use crate::shortcuts::GlobalShortcutAction;
 
 use super::{cosmic, gnome, portal, DesktopShortcutSetup};
 
-/// Connects to the shortcuts portal where the desktop may have one.
 pub fn start(app: &AppHandle) {
     if crate::commands::is_wayland_session() && !cosmic::is_cosmic_session() {
         tauri::async_runtime::spawn(portal::connect(app.clone()));
@@ -27,7 +24,6 @@ pub fn setup() -> DesktopShortcutSetup {
     }
 }
 
-/// The keys of the desktop's shortcut, when Mexboard can read them.
 pub fn keys(action: GlobalShortcutAction) -> Option<String> {
     match setup() {
         DesktopShortcutSetup::Cosmic => cosmic::keys_for(action.subcommand()),
@@ -36,13 +32,10 @@ pub fn keys(action: GlobalShortcutAction) -> Option<String> {
     }
 }
 
-/// How the portal's desktop describes the keys it gave the shortcut.
 pub fn keys_description(action: GlobalShortcutAction) -> Option<String> {
     portal::keys_description(action)
 }
 
-/// With `take_keys`, a desktop shortcut that also uses the keys gives them
-/// up, where the desktop allows it.
 pub fn add(
     app: &AppHandle,
     action: GlobalShortcutAction,
@@ -71,10 +64,8 @@ pub fn remove(app: &AppHandle, action: GlobalShortcutAction) -> Result<(), Strin
     }
 }
 
-/// For desktops where the user adds the shortcut by hand.
 const CANT_ADD: &str = "Mexboard can't change this desktop's shortcuts";
 
-/// The name the desktop's settings show for the shortcut.
 fn shortcut_name(action: GlobalShortcutAction) -> &'static str {
     match action {
         GlobalShortcutAction::ToggleWindowVisibility => "Mexboard",

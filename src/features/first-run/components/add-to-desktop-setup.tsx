@@ -10,7 +10,6 @@ import { useAddDesktopShortcut } from '@/features/hotkey/hooks/use-add-desktop-s
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import type { DesktopShortcutPage } from '@/features/hotkey/lib/desktop-shortcut-pages';
 
-/** On COSMIC and older GNOME, Mexboard adds the shortcut to the desktop's settings when asked. */
 export function AddToDesktopSetup({
 	action,
 	status,

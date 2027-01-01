@@ -4,33 +4,20 @@ import { invoke as __TAURI_INVOKE } from "@tauri-apps/api/core";
 
 /** Commands */
 export const commands = {
-	/**
-	 *  Puts a history item on the clipboard, hides Mexboard and pastes into the
-	 *  app underneath.
-	 */
 	pasteClipboardToOtherApp: (id: number) => typedError<null, string>(__TAURI_INVOKE("paste_clipboard_to_other_app", { id })),
-	/**  Puts a history item back on the system clipboard. */
+	pasteClipsToOtherApp: (ids: number[], separator: ClipSeparator) => typedError<null, string>(__TAURI_INVOKE("paste_clips_to_other_app", { ids, separator })),
+	lineUpClipsToPaste: (ids: number[]) => __TAURI_INVOKE<void>("line_up_clips_to_paste", { ids }),
 	writeClipboardItemToSystemClipboard: (id: number) => typedError<null, string>(__TAURI_INVOKE("write_clipboard_item_to_system_clipboard", { id })),
 	openDrawWindow: (fileName: string | null) => typedError<null, string>(__TAURI_INVOKE("open_draw_window", { fileName })),
 	openSharedDeckWindow: (deckId: string) => typedError<null, string>(__TAURI_INVOKE("open_shared_deck_window", { deckId })),
+	openTemplates: () => typedError<null, string>(__TAURI_INVOKE("open_templates")),
 	listDrawings: () => typedError<DrawingFile[], string>(__TAURI_INVOKE("list_drawings")),
 	readDrawing: (fileName: string) => typedError<string, string>(__TAURI_INVOKE("read_drawing", { fileName })),
 	drawingExists: (fileName: string) => typedError<boolean, string>(__TAURI_INVOKE("drawing_exists", { fileName })),
-	/**
-	 *  Saves a drawing. `thumbnail` is a base64-encoded PNG preview; `None`
-	 *  (e.g. an empty canvas) removes any old preview.
-	 */
 	saveDrawing: (fileName: string, content: string, thumbnail: string | null) => typedError<null, string>(__TAURI_INVOKE("save_drawing", { fileName, content, thumbnail })),
-	/**
-	 *  Renames a drawing and returns its new file name. Fails if another drawing
-	 *  already uses the new name.
-	 */
+	saveDrawingContent: (fileName: string, content: string) => typedError<null, string>(__TAURI_INVOKE("save_drawing_content", { fileName, content })),
 	renameDrawing: (fileName: string, newName: string) => typedError<string, string>(__TAURI_INVOKE("rename_drawing", { fileName, newName })),
 	deleteDrawing: (fileName: string) => typedError<null, string>(__TAURI_INVOKE("delete_drawing", { fileName })),
-	/**
-	 *  Writes the export under a safe name no other file in the download folder
-	 *  has, and returns the path it was saved to. `contents` is the file, base64-encoded.
-	 */
 	savePresentationExport: (fileName: string, contents: string) => typedError<string, string>(__TAURI_INVOKE("save_presentation_export", { fileName, contents })),
 	readClipboard: () => typedError<string | null, string>(__TAURI_INVOKE("read_clipboard")),
 	readClipboardImage: () => typedError<{
@@ -39,314 +26,166 @@ export const commands = {
 	height: number,
 } | null, string>(__TAURI_INVOKE("read_clipboard_image")),
 	writeClipboard: (text: string) => typedError<null, string>(__TAURI_INVOKE("write_clipboard", { text })),
-	/**
-	 *  Puts files on the clipboard as a file manager's "Copy" would, so they can
-	 *  be pasted into a folder or a chat.
-	 */
 	writeFilesToClipboard: (paths: string[]) => typedError<null, string>(__TAURI_INVOKE("write_files_to_clipboard", { paths })),
 	pasteEmojiToOtherApp: (emoji: string) => typedError<null, string>(__TAURI_INVOKE("paste_emoji_to_other_app", { emoji })),
-	/**
-	 *  Puts the text on the clipboard, hides Mexboard and pastes the text into
-	 *  the app that was in front before Mexboard opened.
-	 */
 	pasteTextToOtherApp: (text: string) => typedError<null, string>(__TAURI_INVOKE("paste_text_to_other_app", { text })),
 	reinitializeClipboard: () => typedError<null, string>(__TAURI_INVOKE("reinitialize_clipboard")),
 	getSavingStatus: () => __TAURI_INVOKE<SavingStatus>("get_saving_status"),
-	/**  Pauses or resumes saving new copies. */
 	changeSaving: (change: SavingChange) => __TAURI_INVOKE<void>("change_saving", { change }),
-	/**  The agent steps Settings lists, newest first. */
 	getAgentActivity: () => __TAURI_INVOKE<AgentStep[]>("get_agent_activity"),
 	clearAgentActivity: () => __TAURI_INVOKE<void>("clear_agent_activity"),
-	/**  A window's answer to a job it was handed. */
 	finishDrawingJob: (jobId: number, outcome: DrawingJobOutcome_Deserialize) => __TAURI_INVOKE<void>("finish_drawing_job", { jobId, outcome }),
-	/**  The main window's job runner is listening, so jobs can go to it. */
 	reportDrawingJobsReady: () => __TAURI_INVOKE<void>("report_drawing_jobs_ready"),
-	/**  The drawing the Draw window shows, or None for a new, unsaved one. */
 	reportOpenDrawing: (fileName: string | null) => __TAURI_INVOKE<void>("report_open_drawing", { fileName }),
 	isWaylandSession: () => __TAURI_INVOKE<boolean>("is_wayland_session"),
 	isCosmicDataControlEnabled: () => __TAURI_INVOKE<boolean>("is_cosmic_data_control_enabled"),
-	/**  Restarts Mexboard, e.g. so an installed update takes effect. */
 	restartApp: () => __TAURI_INVOKE<void>("restart_app"),
-	/**
-	 *  The OS theme, `"dark"` or `"light"`, read fresh from the desktop. Returns
-	 *  `null` where the window theme API already works (macOS, Windows) or when
-	 *  the desktop has no preference, so the app falls back to that instead.
-	 */
+	leaveApp: (exit: AppExit) => __TAURI_INVOKE<void>("leave_app", { exit }),
+	refreshHiddenWindow: () => typedError<null, string>(__TAURI_INVOKE("refresh_hidden_window")),
 	getSystemTheme: () => __TAURI_INVOKE<string | null>("get_system_theme"),
-	/**
-	 *  Returns theSVG's catalog of brand icons. Uses the cached copy when it is
-	 *  less than a day old, and falls back to an older cached copy when the
-	 *  download fails, so the tab keeps working offline.
-	 */
+	listInstalledFonts: () => typedError<InstalledFont[], string>(__TAURI_INVOKE("list_installed_fonts")),
 	getThesvgIcons: () => typedError<ThesvgIcon[], string>(__TAURI_INVOKE("get_thesvg_icons")),
-	/**
-	 *  Returns the SVG markup of one variant of a theSVG logo, downloading it the
-	 *  first time and reading it from the cache after that.
-	 */
 	getThesvgIconSvg: (slug: string, variant: string) => typedError<string, string>(__TAURI_INVOKE("get_thesvg_icon_svg", { slug, variant })),
-	/**
-	 *  Downloads a media URL (once per URL) into the user's cache folder and makes
-	 *  a small PNG icon for the drag preview.
-	 * 
-	 *  `file_name` (such as a GIF's slug) names the file that people receive when
-	 *  it is pasted into a chat; without it a generic name is used.
-	 */
 	downloadMedia: (url: string, fileName: string | null) => typedError<DraggableMedia, string>(__TAURI_INVOKE("download_media", { url, fileName })),
-	/**  One page (counting from 1) of KLIPY's trending GIFs. */
 	getTrendingGifs: (page: number) => typedError<GifPage, KlipyError>(__TAURI_INVOKE("get_trending_gifs", { page })),
-	/**  One page (counting from 1) of KLIPY's GIFs matching `query`. */
 	searchGifs: (query: string, page: number) => typedError<GifPage, KlipyError>(__TAURI_INVOKE("search_gifs", { query, page })),
-	/**
-	 *  Downloads a GIF, puts the file on the clipboard, hides Mexboard and
-	 *  pastes it into the app underneath.
-	 */
 	pasteGifToOtherApp: (gif: Gif) => typedError<null, string>(__TAURI_INVOKE("paste_gif_to_other_app", { gif })),
-	/**  Registers `accelerator` as the system-wide shortcut for `action`. */
 	setGlobalShortcut: (action: GlobalShortcutAction, accelerator: string) => typedError<null, string>(__TAURI_INVOKE("set_global_shortcut", { action, accelerator })),
-	/**  Whether the system-wide shortcut for `action` works, and who owns it. */
 	getGlobalShortcutStatus: (action: GlobalShortcutAction) => __TAURI_INVOKE<GlobalShortcutStatus>("get_global_shortcut_status", { action }),
-	/**  Starts or ends the check, from the first-run setup. */
 	setShortcutPressCheck: (isChecking: boolean) => __TAURI_INVOKE<void>("set_shortcut_press_check", { isChecking }),
-	/**
-	 *  Adds a shortcut for `action` to the desktop's own keyboard settings, with
-	 *  these keys, such as `Meta+V`. With `take_keys`, a desktop shortcut that
-	 *  also uses them gives them up, which the user must have agreed to.
-	 */
 	addDesktopShortcut: (action: GlobalShortcutAction, accelerator: string, takeKeys: boolean) => typedError<null, AddShortcutError>(__TAURI_INVOKE("add_desktop_shortcut", { action, accelerator, takeKeys })),
-	/**  Takes the shortcut for `action` out of the desktop's keyboard settings. */
 	removeDesktopShortcut: (action: GlobalShortcutAction) => typedError<null, string>(__TAURI_INVOKE("remove_desktop_shortcut", { action })),
-	/**
-	 *  Asks for both shortcuts through the desktop's shortcuts portal, which
-	 *  shows its own dialog.
-	 */
 	bindPortalShortcuts: () => typedError<null, string>(__TAURI_INVOKE("bind_portal_shortcuts")),
-	/**  Opens the desktop's own page for changing the portal's shortcuts. */
 	configurePortalShortcuts: () => typedError<null, string>(__TAURI_INVOKE("configure_portal_shortcuts")),
 	getPastePermission: () => __TAURI_INVOKE<PastePermission>("get_paste_permission"),
-	/**  Asks for the permission and opens the settings page where it's granted. */
 	openPastePermissionSettings: () => typedError<null, string>(__TAURI_INVOKE("open_paste_permission_settings")),
 	getSessionToken: () => typedError<string | null, string>(__TAURI_INVOKE("get_session_token")),
 	saveSessionToken: (token: string) => typedError<null, string>(__TAURI_INVOKE("save_session_token", { token })),
 	deleteSessionToken: () => typedError<null, string>(__TAURI_INVOKE("delete_session_token")),
 	isWebsocketConnected: () => typedError<boolean, string>(__TAURI_INVOKE("is_websocket_connected")),
-	/**
-	 *  Connects to the sync server (`server_url` is its ws:// or wss:// base),
-	 *  replacing any existing connection. Uses the JSON protocol and says this
-	 *  app can open end-to-end encrypted clips.
-	 */
 	connectWebsocket: (serverUrl: string, bearerToken: string) => typedError<null, string>(__TAURI_INVOKE("connect_websocket", { serverUrl, bearerToken })),
 	disconnectWebsocket: () => typedError<null, string>(__TAURI_INVOKE("disconnect_websocket")),
-	/**
-	 *  Shares text with the user's other devices, sealed when encryption is on.
-	 *  Nothing is sent while this device waits for approval, as it has no key to
-	 *  seal with, and plain text goes out only if the user turned encryption off
-	 *  on this device: the server saying it is off isn't enough.
-	 */
 	sendTextViaWebsocket: (message: string) => typedError<null, string>(__TAURI_INVOKE("send_text_via_websocket", { message })),
-	/**
-	 *  Sends a message straight to the user's other connected devices, or to the
-	 *  chosen ones. `body` is JSON. It is always sealed, so nothing is sent while
-	 *  this device has no sync key.
-	 */
 	sendRelayMessage: (body: string, toDeviceIds: string[] | null) => typedError<null, string>(__TAURI_INVOKE("send_relay_message", { body, toDeviceIds })),
-	/**
-	 *  Run after signing in, before connecting to sync. Encryption is on by
-	 *  default: on first use, with no key in the keyring, this device makes a
-	 *  random key and turns encryption on. If another device already did, the
-	 *  new key is dropped and this device needs approval instead. A device that
-	 *  had a key, or that the user turned encryption off on, never makes one.
-	 */
 	prepareSyncEncryption: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("prepare_sync_encryption", { server })),
 	getSyncEncryptionStatus: () => __TAURI_INVOKE<SyncEncryptionStatus>("get_sync_encryption_status"),
-	/**
-	 *  Asks the user's other devices for the sync key, with a fresh one-time key
-	 *  pair. Replaces any request this device was already waiting on, here and
-	 *  on the server, which closes the old one when the same sign-in asks again.
-	 */
 	askForSyncKey: (server: SyncServer) => typedError<WaitingForApproval, string>(__TAURI_INVOKE("ask_for_sync_key", { server })),
-	/**
-	 *  The request this device is still waiting on, if it hasn't expired, so
-	 *  reopening the settings shows it again instead of asking a second time.
-	 */
 	currentSyncKeyRequest: () => __TAURI_INVOKE<{
 	pairingCode: string,
 	expiresAt: number | null,
 } | null>("current_sync_key_request"),
-	/**
-	 *  Checks whether the request was answered. On approval the key is opened and
-	 *  checked against the account's key id, then held until the user confirms
-	 *  its security code matches another device's: the server passed the key on,
-	 *  so only that check shows it came from one of the user's devices. The
-	 *  request stays in place while the check runs, so two checks at once can't
-	 *  lose it.
-	 */
 	checkSyncKeyRequest: (server: SyncServer) => typedError<KeyRequestOutcome, string>(__TAURI_INVOKE("check_sync_key_request", { server })),
-	/**
-	 *  The user saw that this device's security code matches one on a device
-	 *  that already had the key. The key is saved and clips start syncing.
-	 */
 	confirmApprovedSyncKey: () => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("confirm_approved_sync_key")),
-	/**
-	 *  The codes didn't match: the key may not have come from the user's own
-	 *  device. It is dropped, and this device can ask for the key again.
-	 */
 	rejectApprovedSyncKey: () => __TAURI_INVOKE<SyncEncryptionStatus>("reject_approved_sync_key"),
 	listSyncKeyRequests: (server: SyncServer) => typedError<KeyRequestPrompt[], string>(__TAURI_INVOKE("list_sync_key_requests", { server })),
-	/**
-	 *  Seals this device's key to the requesting device's public key. The request
-	 *  is fetched again, and its code must still be the one the user compared, so
-	 *  the server can't swap the public key between showing and approving.
-	 */
 	approveSyncKeyRequest: (server: SyncServer, requestId: string, pairingCodeShown: string) => typedError<null, string>(__TAURI_INVOKE("approve_sync_key_request", { server, requestId, pairingCodeShown })),
 	denySyncKeyRequest: (server: SyncServer, requestId: string) => typedError<null, string>(__TAURI_INVOKE("deny_sync_key_request", { server, requestId })),
-	/**
-	 *  Starts over with a new key, for when no device with the old one is left,
-	 *  or one was lost. Every other device then needs approval again.
-	 */
 	resetSyncKey: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("reset_sync_key", { server })),
-	/**
-	 *  Turns encryption off for the account, or, when another device already did,
-	 *  agrees to it on this one. Only after this does this device send plain text.
-	 *  The key stays in the keyring, and the choice is kept there too, so the next
-	 *  start doesn't turn encryption back on.
-	 */
 	turnOffSyncEncryption: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("turn_off_sync_encryption", { server })),
-	/**
-	 *  Adds this computer to the account's device list, or updates its entry,
-	 *  with its name and the sync key it holds. Run after connecting and whenever
-	 *  the encryption status changes.
-	 */
 	registerThisDevice: (server: SyncServer) => typedError<null, string>(__TAURI_INVOKE("register_this_device", { server })),
-	/**
-	 *  Run once sync connects: lets transfers reach the server, and fetches files
-	 *  sent while this computer was away.
-	 */
 	startFileTransfers: (server: SyncServer) => typedError<null, string>(__TAURI_INVOKE("start_file_transfers", { server })),
 	listFileTransfers: () => __TAURI_INVOKE<FileTransfers>("list_file_transfers"),
-	/**  Seals and uploads files for the chosen devices. Returns the transfer's id. */
 	sendFilesToDevices: (paths: string[], toDeviceIds: string[]) => typedError<string, string>(__TAURI_INVOKE("send_files_to_devices", { paths, toDeviceIds })),
-	/**
-	 *  Files another program asked to send, such as a file manager's
-	 *  "Send to device" menu, for the Send dialog. Each is handed over once.
-	 */
 	takeSendRequests: () => __TAURI_INVOKE<string[]>("take_send_requests"),
 	fileManagerMenuIsOn: () => __TAURI_INVOKE<boolean>("file_manager_menu_is_on"),
-	/**  Adds "Send to device" to file managers' menus, or takes it out. */
 	setFileManagerMenu: (isOn: boolean) => typedError<null, string>(__TAURI_INVOKE("set_file_manager_menu", { isOn })),
+	mxbLinkStatus: () => __TAURI_INVOKE<"ready" | "notSetUp" | "otherProgram" | "appNotInstalled" | null>("mxb_link_status"),
+	addMxbLink: () => typedError<"ready" | "notSetUp" | "otherProgram" | "appNotInstalled" | null, string>(__TAURI_INVOKE("add_mxb_link")),
+	removeMxbLink: () => typedError<"ready" | "notSetUp" | "otherProgram" | "appNotInstalled" | null, string>(__TAURI_INVOKE("remove_mxb_link")),
 	downloadOfferedFiles: (id: string) => typedError<null, string>(__TAURI_INVOKE("download_offered_files", { id })),
-	/**
-	 *  "Not now": the sender is told, and the server deletes the files once no
-	 *  other device is waiting for them.
-	 */
 	declineOfferedFiles: (id: string) => typedError<null, string>(__TAURI_INVOKE("decline_offered_files", { id })),
-	/**
-	 *  Stops an upload or download. Files already sent but not yet received are
-	 *  taken back from the server.
-	 */
 	cancelFileTransfer: (id: string) => typedError<null, string>(__TAURI_INVOKE("cancel_file_transfer", { id })),
-	/**  Takes a finished transfer off the list. Saved files stay where they are. */
 	dismissFileTransfer: (id: string) => __TAURI_INVOKE<void>("dismiss_file_transfer", { id }),
 	downloadFolder: () => typedError<DownloadFolder, string>(__TAURI_INVOKE("download_folder")),
-	/**  Opens the folder picker and saves the pick. `None` if the user cancels. */
 	chooseDownloadFolder: () => typedError<{
-	/**  The folder the user chose, or their Downloads folder. */
 	path: string,
-	/**  False until the user chooses a folder of their own. */
 	isChosen: boolean,
-	/**  The chosen folder was deleted or is on a drive that's gone. */
 	isMissing: boolean,
 } | null, string>(__TAURI_INVOKE("choose_download_folder")),
-	/**  Goes back to saving in the Downloads folder. */
 	resetDownloadFolder: () => typedError<DownloadFolder, string>(__TAURI_INVOKE("reset_download_folder")),
-	/**
-	 *  The drawing's share, or None when it isn't shared. Hands the deck key to
-	 *  anyone who has set up Mexboard since they were invited.
-	 */
 	getDrawingShare: (server: SyncServer, fileName: string) => typedError<{
 	deckId: string,
 	version: number | null,
 	hasUnsharedChanges: boolean,
 	people: SharePerson[],
 } | null, string>(__TAURI_INVOKE("get_drawing_share", { server, fileName })),
-	/**  Shares the drawing with these emails, starting a share when there is none. */
-	shareDrawing: (server: SyncServer, fileName: string, emails: string[], role: ShareRole) => typedError<DrawingShare, string>(__TAURI_INVOKE("share_drawing", { server, fileName, emails, role })),
-	/**  Uploads the drawing as saved now, so everyone gets the new version. */
+	shareDrawing: (server: SyncServer, fileName: string, emails: string[], role: ShareRole, shown: {
+	title: string,
+	slideCount: number,
+	firstSlide: string | null,
+} | null) => typedError<InviteResult, string>(__TAURI_INVOKE("share_drawing", { server, fileName, emails, role, shown })),
 	sendDrawingUpdate: (server: SyncServer, fileName: string) => typedError<DrawingShare, string>(__TAURI_INVOKE("send_drawing_update", { server, fileName })),
-	/**  Stops sharing: the server deletes the deck, and nobody can download it again. */
 	stopSharingDrawing: (server: SyncServer, fileName: string) => typedError<null, string>(__TAURI_INVOKE("stop_sharing_drawing", { server, fileName })),
-	/**  Changes one person between Can view and Can copy. */
 	changeShareRole: (server: SyncServer, fileName: string, memberId: string, role: ShareRole) => typedError<DrawingShare, string>(__TAURI_INVOKE("change_share_role", { server, fileName, memberId, role })),
-	/**
-	 *  Removes someone, then sends the drawing again under a new deck key, so
-	 *  later versions are out of their reach. Copies they already opened stay
-	 *  with them.
-	 */
 	removeSharePerson: (server: SyncServer, fileName: string, memberId: string) => typedError<DrawingShare, string>(__TAURI_INVOKE("remove_share_person", { server, fileName, memberId })),
-	/**
-	 *  Decks shared with this account, newest first. Also hands the deck key of
-	 *  this account's own decks to anyone who can take it now.
-	 */
-	listReceivedDecks: (server: SyncServer) => typedError<ReceivedDeck[], string>(__TAURI_INVOKE("list_received_decks", { server })),
-	/**  Downloads and opens a deck someone shared, to view or present it. */
+	listReceivedDecks: (server: SyncServer) => typedError<ReceivedDecks, string>(__TAURI_INVOKE("list_received_decks", { server })),
 	openReceivedDeck: (server: SyncServer, deckId: string) => typedError<OpenedSharedDeck, string>(__TAURI_INVOKE("open_received_deck", { server, deckId })),
-	/**  Saves an editable copy among this account's drawings, when the owner allows it. */
 	saveReceivedDeckCopy: (server: SyncServer, deckId: string) => typedError<string, string>(__TAURI_INVOKE("save_received_deck_copy", { server, deckId })),
-	/**  Leaves a deck someone shared, so it no longer shows here. */
 	leaveReceivedDeck: (server: SyncServer, deckId: string) => typedError<null, string>(__TAURI_INVOKE("leave_received_deck", { server, deckId })),
-	/**  The drawing's public deck, or None when it was never published. */
 	getDrawingPublication: (fileName: string) => typedError<{
 	deckId: string,
 	hasUnpublishedChanges: boolean,
 } | null, string>(__TAURI_INVOKE("get_drawing_publication", { fileName })),
-	/**  Notes that the drawing, as saved now, was just published as this deck. */
 	rememberDrawingPublication: (fileName: string, deckId: string) => typedError<null, string>(__TAURI_INVOKE("remember_drawing_publication", { fileName, deckId })),
-	/**  Forgets the drawing's public deck, after it was unpublished. */
 	forgetDrawingPublication: (fileName: string) => typedError<null, string>(__TAURI_INVOKE("forget_drawing_publication", { fileName })),
-	/**  Saves a library deck as "Copy of <title>" and returns the new drawing's file name. */
 	copyLibraryDeck: (server: SyncServer, deckId: string) => typedError<string, string>(__TAURI_INVOKE("copy_library_deck", { server, deckId })),
+	createDrawingFromTemplate: (template: TemplateSource) => typedError<string, string>(__TAURI_INVOKE("create_drawing_from_template", { template })),
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),
-	/**  One page of the history items whose text contains every word of `query`. */
-	searchClipboardItems: (query: string, limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("search_clipboard_items", { query, limit, offset })),
-	/**  Moves a clipboard item to the top of the history. */
+	getPinnedClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_pinned_clipboard_items", { limit, offset })),
+	searchClipboardItems: (query: string, pinnedOnly: boolean, limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("search_clipboard_items", { query, pinnedOnly, limit, offset })),
 	bumpClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("bump_clipboard_item", { id })),
 	clearClipboard: () => typedError<null, string>(__TAURI_INVOKE("clear_clipboard")),
 	deleteClipboardItem: (id: number) => typedError<null, string>(__TAURI_INVOKE("delete_clipboard_item", { id })),
-	/**
-	 *  One clip with its whole text, for the preview pane. The list only gets the
-	 *  start of long texts.
-	 */
 	getClipboardItem: (id: number) => typedError<Clipboard, string>(__TAURI_INVOKE("get_clipboard_item", { id })),
-	/**  Widens the main window for the preview pane when the screen has room. */
 	openPreviewSpace: () => typedError<PreviewLayout, string>(__TAURI_INVOKE("open_preview_space")),
-	/**  Narrows the main window back to the list's width. */
 	closePreviewSpace: () => typedError<null, string>(__TAURI_INVOKE("close_preview_space")),
-	/**  Details of each file in copied-files clip `id`. */
 	describeCopiedFiles: (id: number) => typedError<CopiedFileDetails[], string>(__TAURI_INVOKE("describe_copied_files", { id })),
-	/**  Visits `url` once and reads its title, description and preview picture. */
 	loadLinkPreview: (url: string) => typedError<LinkPreview, string>(__TAURI_INVOKE("load_link_preview", { url })),
 	toggleClipboardItemFavorite: (id: number) => typedError<boolean, string>(__TAURI_INVOKE("toggle_clipboard_item_favorite", { id })),
 };
 
 /* Types */
-/**  Why a shortcut couldn't be added to the desktop's settings. */
+export type AddLibraryParams = {
+	/**  A library's source from find_libraries, or its exact name. */
+	library: string,
+};
+
 export type AddShortcutError = {
 	message: string,
-	/**
-	 *  The desktop shortcut that uses the keys has other keys too, so it can
-	 *  give these up if the user agrees.
-	 */
 	canTakeKeys: boolean,
 };
 
-/**  One step an agent took. It names the step, never the clip or its text. */
+export type AddedLibrary = AddedLibrary_Serialize | AddedLibrary_Deserialize;
+
+export type AddedLibrary_Deserialize = {
+	name: string,
+	source: string,
+	/**  How many items were new. */
+	added: number,
+	/**  The first 30 new items, ready to use in an outline. */
+	addedItems: LibraryItemView_Deserialize[],
+	/**  Items the person's library already had. */
+	alreadyThere: number,
+};
+
+export type AddedLibrary_Serialize = {
+	name: string,
+	source: string,
+	/**  How many items were new. */
+	added: number,
+	/**  The first 30 new items, ready to use in an outline. */
+	addedItems: LibraryItemView_Serialize[],
+	/**  Items the person's library already had. */
+	alreadyThere: number,
+};
+
 export type AgentStep = {
-	/**  Such as `Claude Code (mxb mcp 0.1.0)`. */
 	agent: string,
-	/**  The socket method, such as `clip.list`. */
 	method: string,
-	/**  When, in RFC 3339, such as `2026-12-19T02:07:00Z`. */
 	at: string,
 };
+
+export type AppExit = "quit" | "restart";
 
 export type AppliedOutline = {
 	drawing: string,
@@ -394,10 +233,18 @@ export type ApplyOutlineParams_Serialize = {
 };
 
 export type BulletBuild = 
-/**  Every bullet shows when the slide does. */
+/**  Every bullet or card shows when the slide does. */
 "allAtOnce" | 
-/**  Each bullet appears on its own click. */
+/**  Each bullet or card appears on its own click. */
 "eachBullet";
+
+export type BulletWithIcon = {
+	/**  Such as "lucide:zap", "thesvg:github" or "library:Cat". */
+	icon: string,
+	text: string,
+};
+
+export type ClipSeparator = "newLine" | "blankLine" | "space" | "comma";
 
 export type Clipboard = {
 	id: number,
@@ -418,7 +265,6 @@ export type Clipboard = {
 	updated_at: string,
 };
 
-/**  An image on the system clipboard, as raw RGBA8 pixels. */
 export type ClipboardImage = {
 	rgba: number[],
 	width: number,
@@ -432,13 +278,10 @@ export type ClipboardsResponse = {
 
 export type CopiedFileDetails = {
 	path: string,
-	/**  False when the file was moved or deleted after it was copied. */
 	exists: boolean,
 	isFolder: boolean,
 	isPicture: boolean,
-	/**  In bytes. `None` for folders and missing files. */
 	size: number | null,
-	/**  When the file last changed, as RFC 3339. */
 	modifiedAt: string | null,
 };
 
@@ -450,6 +293,11 @@ export type DeckOutline_Deserialize = {
 	 *  the drawing keep their place; move one with update_slide.
 	 */
 	slides: OutlineSlide_Deserialize[],
+	/**
+	 *  The color of every Lucide icon in the outline. Default blue. Logos and
+	 *  library items keep their own colors.
+	 */
+	iconColor?: IconColor | null,
 };
 
 export type DeckOutline_Serialize = {
@@ -458,6 +306,11 @@ export type DeckOutline_Serialize = {
 	 *  the drawing keep their place; move one with update_slide.
 	 */
 	slides: OutlineSlide_Serialize[],
+	/**
+	 *  The color of every Lucide icon in the outline. Default blue. Logos and
+	 *  library items keep their own colors.
+	 */
+	iconColor?: IconColor | null,
 };
 
 export type Delivery = {
@@ -465,27 +318,14 @@ export type Delivery = {
 	outcome: FileOfferOutcome,
 };
 
-/**  How a desktop shortcut gets set up on this desktop. */
-export type DesktopShortcutSetup = 
-/**  Mexboard adds it to COSMIC's keyboard settings, after the user asks. */
-"cosmic" | 
-/**  The desktop's shortcuts portal asks the user, in its own dialog. */
-"portal" | 
-/**  Mexboard adds it to GNOME's custom shortcuts (GNOME 47 and older). */
-"gnomeSettings" | 
-/**  The user adds it in the desktop's settings, with the command Mexboard shows. */
-"byHand";
+export type DesktopShortcutSetup = "cosmic" | "portal" | "gnomeSettings" | "byHand";
 
 export type DownloadFolder = {
-	/**  The folder the user chose, or their Downloads folder. */
 	path: string,
-	/**  False until the user chooses a folder of their own. */
 	isChosen: boolean,
-	/**  The chosen folder was deleted or is on a drive that's gone. */
 	isMissing: boolean,
 };
 
-/**  A downloaded media file and the small icon shown while dragging it. */
 export type DraggableMedia = {
 	filePath: string,
 	iconPath: string,
@@ -500,9 +340,9 @@ export type DrawingJob = DrawingJob_Serialize | DrawingJob_Deserialize;
 
 export type DrawingJobAnswer = DrawingJobAnswer_Serialize | DrawingJobAnswer_Deserialize;
 
-export type DrawingJobAnswer_Deserialize = { kind: "described"; value: DrawingView_Deserialize } | { kind: "appliedOutline"; value: AppliedOutline } | { kind: "updatedSlide"; value: UpdatedSlide_Deserialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never };
+export type DrawingJobAnswer_Deserialize = { kind: "described"; value: DrawingView_Deserialize } | { kind: "appliedOutline"; value: AppliedOutline } | { kind: "updatedSlide"; value: UpdatedSlide_Deserialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never } | { kind: "foundIcons"; value: FoundIcons_Deserialize } | { kind: "foundLibraries"; value: FoundLibraries_Deserialize } | { kind: "addedLibrary"; value: AddedLibrary_Deserialize } | { kind: "listedLibraryItems"; value: LibraryItemList_Deserialize } | { kind: "renderedLibraryItems"; value: RenderedLibraryItems_Deserialize };
 
-export type DrawingJobAnswer_Serialize = { kind: "described"; value: DrawingView_Serialize } | { kind: "appliedOutline"; value: AppliedOutline } | { kind: "updatedSlide"; value: UpdatedSlide_Serialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never };
+export type DrawingJobAnswer_Serialize = { kind: "described"; value: DrawingView_Serialize } | { kind: "appliedOutline"; value: AppliedOutline } | { kind: "updatedSlide"; value: UpdatedSlide_Serialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never } | { kind: "foundIcons"; value: FoundIcons_Serialize } | { kind: "foundLibraries"; value: FoundLibraries_Serialize } | { kind: "addedLibrary"; value: AddedLibrary_Serialize } | { kind: "listedLibraryItems"; value: LibraryItemList_Serialize } | { kind: "renderedLibraryItems"; value: RenderedLibraryItems_Serialize };
 
 export type DrawingJobError = {
 	code: DrawingJobErrorCode,
@@ -510,8 +350,7 @@ export type DrawingJobError = {
 	hint: string | null,
 };
 
-/**  The errors a window may report. Each maps to one protocol error code. */
-export type DrawingJobErrorCode = "drawingNotFound" | "slideNotFound" | "drawingChanged" | "diagramNotUnderstood" | "invalidRequest" | "internal";
+export type DrawingJobErrorCode = "drawingNotFound" | "slideNotFound" | "drawingChanged" | "diagramNotUnderstood" | "iconNotFound" | "libraryNotFound" | "downloadFailed" | "invalidRequest" | "internal";
 
 export type DrawingJobOutcome = DrawingJobOutcome_Serialize | DrawingJobOutcome_Deserialize;
 
@@ -531,15 +370,10 @@ export type DrawingJobRequest_Serialize = {
 	job: DrawingJob_Serialize,
 };
 
-export type DrawingJob_Deserialize = { kind: "describe"; params: GetDrawingParams } | { kind: "applyOutline"; params: ApplyOutlineParams_Deserialize } | { kind: "updateSlide"; params: UpdateSlideParams_Deserialize } | { kind: "render"; params: RenderDrawingParams_Deserialize } | 
-/**  Only sent to the Draw window, once it shows the drawing. */
-{ kind: "present"; params: PresentParams };
+export type DrawingJob_Deserialize = { kind: "describe"; params: GetDrawingParams } | { kind: "applyOutline"; params: ApplyOutlineParams_Deserialize } | { kind: "updateSlide"; params: UpdateSlideParams_Deserialize } | { kind: "render"; params: RenderDrawingParams_Deserialize } | { kind: "present"; params: PresentParams } | { kind: "findIcons"; params: FindIconsParams_Deserialize } | { kind: "findLibraries"; params: FindLibrariesParams_Deserialize } | { kind: "addLibrary"; params: AddLibraryParams } | { kind: "listLibraryItems"; params: ListLibraryItemsParams_Deserialize } | { kind: "renderLibraryItems"; params: RenderLibraryItemsParams_Deserialize };
 
-export type DrawingJob_Serialize = { kind: "describe"; params: GetDrawingParams } | { kind: "applyOutline"; params: ApplyOutlineParams_Serialize } | { kind: "updateSlide"; params: UpdateSlideParams_Serialize } | { kind: "render"; params: RenderDrawingParams_Serialize } | 
-/**  Only sent to the Draw window, once it shows the drawing. */
-{ kind: "present"; params: PresentParams };
+export type DrawingJob_Serialize = { kind: "describe"; params: GetDrawingParams } | { kind: "applyOutline"; params: ApplyOutlineParams_Serialize } | { kind: "updateSlide"; params: UpdateSlideParams_Serialize } | { kind: "render"; params: RenderDrawingParams_Serialize } | { kind: "present"; params: PresentParams } | { kind: "findIcons"; params: FindIconsParams_Serialize } | { kind: "findLibraries"; params: FindLibrariesParams_Serialize } | { kind: "addLibrary"; params: AddLibraryParams } | { kind: "listLibraryItems"; params: ListLibraryItemsParams_Serialize } | { kind: "renderLibraryItems"; params: RenderLibraryItemsParams_Serialize };
 
-/**  A drawing's public deck, and whether the drawing changed since it was published. */
 export type DrawingPublication = {
 	deckId: string,
 	hasUnpublishedChanges: boolean,
@@ -553,7 +387,6 @@ export type DrawingSave = "saved" |
  */
 "unsavedInOpenWindow";
 
-/**  A drawing's share as its owner sees it in the Share dialog. */
 export type DrawingShare = {
 	deckId: string,
 	version: number | null,
@@ -619,13 +452,87 @@ export type ElementView_Serialize = {
 	height: number,
 };
 
-/**  How a device finished with an offer. */
 export type FileOfferOutcome = "received" | "declined";
 
-/**  Every transfer since Mexboard opened, newest first. */
 export type FileTransfers = {
 	outgoing: OutgoingTransfer[],
 	incoming: IncomingTransfer[],
+};
+
+export type FindIconsParams = FindIconsParams_Serialize | FindIconsParams_Deserialize;
+
+export type FindIconsParams_Deserialize = {
+	/**
+	 *  One entry for each icon you need, in one or two words, such as
+	 *  ["speed", "security", "github"].
+	 */
+	queries: string[],
+	/**
+	 *  The most Lucide icons, logos and library items for each query, 1 to 20.
+	 *  Default 5.
+	 */
+	limit?: number | null,
+};
+
+export type FindIconsParams_Serialize = {
+	/**
+	 *  One entry for each icon you need, in one or two words, such as
+	 *  ["speed", "security", "github"].
+	 */
+	queries: string[],
+	/**
+	 *  The most Lucide icons, logos and library items for each query, 1 to 20.
+	 *  Default 5.
+	 */
+	limit?: number | null,
+};
+
+export type FindLibrariesParams = FindLibrariesParams_Serialize | FindLibrariesParams_Deserialize;
+
+export type FindLibrariesParams_Deserialize = {
+	/**
+	 *  A few words about the shapes you need, such as "aws architecture" or
+	 *  "stick figures".
+	 */
+	query: string,
+	/**  The most libraries to return, 1 to 20. Default 5. */
+	limit?: number | null,
+};
+
+export type FindLibrariesParams_Serialize = {
+	/**
+	 *  A few words about the shapes you need, such as "aws architecture" or
+	 *  "stick figures".
+	 */
+	query: string,
+	/**  The most libraries to return, 1 to 20. Default 5. */
+	limit?: number | null,
+};
+
+export type FoundIcons = FoundIcons_Serialize | FoundIcons_Deserialize;
+
+export type FoundIcons_Deserialize = {
+	results: IconMatches_Deserialize[],
+	/**  Why logos are missing, such as no internet for theSVG's list. */
+	logosProblem?: string | null,
+};
+
+export type FoundIcons_Serialize = {
+	results: IconMatches_Serialize[],
+	/**  Why logos are missing, such as no internet for theSVG's list. */
+	logosProblem?: string | null,
+};
+
+export type FoundLibraries = FoundLibraries_Serialize | FoundLibraries_Deserialize;
+
+export type FoundLibraries_Deserialize = {
+	/**  Best match first. */
+	libraries: PublicLibrary_Deserialize[],
+};
+
+export type FoundLibraries_Serialize = {
+	/**  Best match first. */
+	libraries: PublicLibrary_Serialize[],
 };
 
 export type GetDrawingParams = {
@@ -635,68 +542,71 @@ export type GetDrawingParams = {
 	includeElements?: boolean,
 };
 
-/**
- *  One GIF, reduced to what the GIF tab needs.
- * 
- *  The grid shows `still_url` (a small JPEG, a few KB) and plays
- *  `preview_url` (a small MP4) only for the GIF the user points at. Animated
- *  GIF or WebP files are never shown in the grid, because the webview keeps
- *  every decoded frame of them in memory.
- */
 export type Gif = {
 	slug: string,
 	title: string,
-	/**  Size of the still, used to lay out the grid before anything loads. */
 	width: number,
 	height: number,
 	stillUrl: string,
-	/**  `None` when KLIPY has no MP4 for this GIF; the still is shown instead. */
 	previewUrl: string | null,
-	/**  The full GIF file that gets pasted or dragged into other apps. */
 	fileUrl: string,
-	/**  A tiny blurred image (data URL) to show while the still loads. */
 	blurPreview: string | null,
 };
 
-/**  One page of trending or search results. */
 export type GifPage = {
 	page: number,
 	hasNext: boolean,
 	gifs: Gif[],
 };
 
-/**  What a system-wide shortcut does. */
-export type GlobalShortcutAction = 
-/**  Shows Mexboard, or hides it when it's showing. */
-"toggleWindowVisibility" | 
-/**  Pastes the next older history item, starting from the newest. */
-"pasteHistoryInOrder";
+export type GlobalShortcutAction = "toggleWindowVisibility" | "pasteHistoryInOrder";
 
 export type GlobalShortcutStatus = {
 	owner: ShortcutOwner,
-	/**  How the desktop's shortcut gets set up, when the desktop is the owner. */
 	desktopSetup: DesktopShortcutSetup | null,
-	/**  The keys, when Mexboard registers them or can read them from the desktop. */
 	keys: string | null,
-	/**  The keys in the desktop's own words, when the shortcuts portal gave them. */
 	keysDescription: string | null,
-	/**  Whether the system took the keys. Always false when the desktop owns them. */
 	isRegistered: boolean,
-	/**  The command the desktop's shortcut should run, when it is the owner. */
 	desktopCommand: string | null,
-	/**  The day, as YYYY-MM-DD, the shortcut last reached Mexboard. */
 	lastUsedOn: string | null,
-	/**  Why the last press reached Mexboard but did nothing, in the user's words. */
 	lastPressFailure: string | null,
 };
 
-export type IncomingStatus = 
-/**  Waiting for the user to download or decline it. */
-"offered" | "downloading" | "received" | "failed" | 
-/**  The sender took it back, or the server deleted it. */
-"withdrawn";
+/**  Excalidraw's own stroke colors. */
+export type IconColor = "black" | "gray" | "red" | "pink" | "violet" | "blue" | "cyan" | "teal" | "green" | "orange";
 
-/**  Files another device sent to this computer. */
+export type IconMatches = IconMatches_Serialize | IconMatches_Deserialize;
+
+export type IconMatches_Deserialize = {
+	query: string,
+	/**  Names to use as they are, such as `lucide:gauge`, best match first. */
+	lucide?: string[],
+	logos?: LogoMatch_Deserialize[],
+	/**
+	 *  Logos that match but have brand-only or unclear license terms. The
+	 *  person shows them in Mexboard's Icons tab, under theSVG > Licenses.
+	 */
+	hiddenLogos?: string[],
+	/**  Items in the person's Excalidraw library, such as `library:Cat`. */
+	libraryItems?: string[],
+};
+
+export type IconMatches_Serialize = {
+	query: string,
+	/**  Names to use as they are, such as `lucide:gauge`, best match first. */
+	lucide?: string[],
+	logos?: LogoMatch_Serialize[],
+	/**
+	 *  Logos that match but have brand-only or unclear license terms. The
+	 *  person shows them in Mexboard's Icons tab, under theSVG > Licenses.
+	 */
+	hiddenLogos?: string[],
+	/**  Items in the person's Excalidraw library, such as `library:Cat`. */
+	libraryItems?: string[],
+};
+
+export type IncomingStatus = "offered" | "downloading" | "received" | "failed" | "withdrawn";
+
 export type IncomingTransfer = {
 	id: string,
 	fromDeviceId: string,
@@ -704,20 +614,27 @@ export type IncomingTransfer = {
 	totalBytes: number | null,
 	receivedBytes: number | null,
 	status: IncomingStatus,
-	/**  Where each received file was saved, in the order of `files`. */
+	isDirect: boolean,
 	savedPaths: string[],
 	error: string | null,
-	/**  Milliseconds since the epoch. */
 	sentAt: number | null,
-	/**  When the server deletes the files. */
 	expiresAt: number | null,
 };
 
-export type KeyRequestOutcome = "waiting" | "approved" | "denied" | 
-/**  Expired, or answered by a request this device no longer waits on. */
-"ended";
+export type InstalledFont = {
+	family: string,
+	drawsKhmer: boolean,
+	drawsLatin: boolean,
+};
 
-/**  A new device asking for the key, as this device shows it for approval. */
+export type InviteResult = {
+	share: DrawingShare,
+	notEmailed: string[],
+	reason: NotEmailedReason | null,
+};
+
+export type KeyRequestOutcome = "waiting" | "approved" | "denied" | "ended";
+
 export type KeyRequestPrompt = {
 	id: string,
 	deviceName: string,
@@ -725,23 +642,108 @@ export type KeyRequestPrompt = {
 	expiresAt: number | null,
 };
 
-/**
- *  What can go wrong when talking to KLIPY. Sent to the frontend tagged by
- *  `kind`, so the GIF tab can show a message that fits.
- */
 export type KlipyError = { kind: "missingApiKey" } | { kind: "invalidApiKey" } | { kind: "rateLimited" } | { kind: "network"; message: string } | { kind: "badResponse"; message: string };
+
+export type LibraryItemList = LibraryItemList_Serialize | LibraryItemList_Deserialize;
+
+export type LibraryItemList_Deserialize = {
+	items: LibraryItemView_Deserialize[],
+	/**  How many items match in all. */
+	total: number,
+};
+
+export type LibraryItemList_Serialize = {
+	items: LibraryItemView_Serialize[],
+	/**  How many items match in all. */
+	total: number,
+};
+
+export type LibraryItemView = LibraryItemView_Serialize | LibraryItemView_Deserialize;
+
+export type LibraryItemView_Deserialize = {
+	/**
+	 *  The name to use, such as `library:Cat`. An item without a name, or with
+	 *  the same name as another item, has its id here instead.
+	 */
+	icon: string,
+	name?: string | null,
+	/**  The words drawn in it. */
+	text?: string | null,
+	width: number,
+	height: number,
+};
+
+export type LibraryItemView_Serialize = {
+	/**
+	 *  The name to use, such as `library:Cat`. An item without a name, or with
+	 *  the same name as another item, has its id here instead.
+	 */
+	icon: string,
+	name?: string | null,
+	/**  The words drawn in it. */
+	text?: string | null,
+	width: number,
+	height: number,
+};
 
 export type LinkPreview = {
 	title: string | null,
 	description: string | null,
 	siteName: string | null,
-	/**  The channel or author, for videos. */
 	authorName: string | null,
-	/**  The preview picture as a `data:` URL, so the webview makes no request. */
 	imageDataUrl: string | null,
-	/**  Where the link led after redirects. */
 	finalUrl: string,
 };
+
+export type ListLibraryItemsParams = ListLibraryItemsParams_Serialize | ListLibraryItemsParams_Deserialize;
+
+export type ListLibraryItemsParams_Deserialize = {
+	/**  Only items whose name or text has these words. */
+	search?: string | null,
+	/**  How many items to return, 1 to 200. Default 50. */
+	limit?: number | null,
+	/**  How many items to skip, for the next page. */
+	offset?: number | null,
+};
+
+export type ListLibraryItemsParams_Serialize = {
+	/**  Only items whose name or text has these words. */
+	search?: string | null,
+	/**  How many items to return, 1 to 200. Default 50. */
+	limit?: number | null,
+	/**  How many items to skip, for the next page. */
+	offset?: number | null,
+};
+
+export type LogoMatch = LogoMatch_Serialize | LogoMatch_Deserialize;
+
+export type LogoMatch_Deserialize = {
+	/**  The name to use, such as `thesvg:github`. */
+	icon: string,
+	title: string,
+	/**  Other versions, used as `thesvg:github/wordmark`. */
+	versions?: string[],
+	/**  The license theSVG records for the logo. */
+	license?: string | null,
+	/**  The license asks for the author's credit, such as in the speaker notes. */
+	creditRequired?: boolean,
+};
+
+export type LogoMatch_Serialize = {
+	/**  The name to use, such as `thesvg:github`. */
+	icon: string,
+	title: string,
+	/**  Other versions, used as `thesvg:github/wordmark`. */
+	versions?: string[],
+	/**  The license theSVG records for the logo. */
+	license?: string | null,
+	/**  The license asks for the author's credit, such as in the speaker notes. */
+	creditRequired: boolean,
+};
+
+export type MxbLinkStatus = "ready" | "notSetUp" | "otherProgram" | "appNotInstalled";
+
+export type NotEmailedReason = "unconfirmed-address" | "daily-limit" | "mail-failed";
 
 export type OpenedSharedDeck = {
 	deckId: string,
@@ -749,13 +751,11 @@ export type OpenedSharedDeck = {
 	ownerName: string,
 	role: ShareRole,
 	version: number,
-	/**  The `.excalidraw` document. */
 	content: string,
 };
 
 export type OutgoingStatus = "uploading" | "sent" | "failed" | "cancelled";
 
-/**  Files this computer is sending. */
 export type OutgoingTransfer = {
 	id: string,
 	toDeviceIds: string[],
@@ -763,11 +763,33 @@ export type OutgoingTransfer = {
 	totalBytes: number | null,
 	sentBytes: number | null,
 	status: OutgoingStatus,
+	isDirect: boolean,
 	deliveries: Delivery[],
-	/**  Why it failed, in words the window can show. */
 	error: string | null,
-	/**  Milliseconds since the epoch. */
 	startedAt: number | null,
+};
+
+/**  A bullet's text, or its text with an icon in place of the dot. */
+export type OutlineBullet = string | BulletWithIcon;
+
+export type OutlineCard = OutlineCard_Serialize | OutlineCard_Deserialize;
+
+export type OutlineCard_Deserialize = {
+	/**  Such as "lucide:zap", "thesvg:github" or "library:Cat". */
+	icon?: string | null,
+	/**  A few words under the icon. */
+	title: string,
+	/**  One short sentence under the title. */
+	text?: string | null,
+};
+
+export type OutlineCard_Serialize = {
+	/**  Such as "lucide:zap", "thesvg:github" or "library:Cat". */
+	icon?: string | null,
+	/**  A few words under the icon. */
+	title: string,
+	/**  One short sentence under the title. */
+	text?: string | null,
 };
 
 export type OutlineSlide = OutlineSlide_Serialize | OutlineSlide_Deserialize;
@@ -780,14 +802,22 @@ export type OutlineSlide_Deserialize = {
 	key: string,
 	/**
 	 *  How the slide is laid out. Left out, it follows the content: a diagram,
-	 *  bullets, or a title slide.
+	 *  cards, bullets, or a title slide.
 	 */
 	layout?: SlideLayout | null,
 	title?: string | null,
 	/**  A line under the title, on title and section slides. */
 	subtitle?: string | null,
+	/**
+	 *  An icon above the title of a title or section slide, or beside the
+	 *  title of any other slide: "lucide:rocket", "thesvg:github" or
+	 *  "library:Cat". find_icons gives the names.
+	 */
+	icon?: string | null,
 	/**  One line each, shown under the title. Keep each under about 12 words. */
-	bullets?: string[],
+	bullets?: OutlineBullet[],
+	/**  Two to six short points side by side, each with a large icon. */
+	cards?: OutlineCard_Deserialize[],
 	/**
 	 *  A Mermaid diagram, such as "flowchart LR\n  A[Phone] --> B[Desktop]".
 	 *  Flowcharts, sequence and class diagrams become shapes you can edit.
@@ -799,7 +829,7 @@ export type OutlineSlide_Deserialize = {
 	transition?: SlideTransition | null,
 	/**  Hidden slides stay in the drawing but are skipped when presenting. */
 	hidden?: boolean | null,
-	/**  Whether the bullets appear one click at a time. Default all at once. */
+	/**  Whether the bullets or cards appear one click at a time. Default all at once. */
 	build?: BulletBuild | null,
 };
 
@@ -811,14 +841,22 @@ export type OutlineSlide_Serialize = {
 	key: string,
 	/**
 	 *  How the slide is laid out. Left out, it follows the content: a diagram,
-	 *  bullets, or a title slide.
+	 *  cards, bullets, or a title slide.
 	 */
 	layout?: SlideLayout | null,
 	title?: string | null,
 	/**  A line under the title, on title and section slides. */
 	subtitle?: string | null,
+	/**
+	 *  An icon above the title of a title or section slide, or beside the
+	 *  title of any other slide: "lucide:rocket", "thesvg:github" or
+	 *  "library:Cat". find_icons gives the names.
+	 */
+	icon?: string | null,
 	/**  One line each, shown under the title. Keep each under about 12 words. */
-	bullets?: string[],
+	bullets?: OutlineBullet[],
+	/**  Two to six short points side by side, each with a large icon. */
+	cards?: OutlineCard_Serialize[],
 	/**
 	 *  A Mermaid diagram, such as "flowchart LR\n  A[Phone] --> B[Desktop]".
 	 *  Flowcharts, sequence and class diagrams become shapes you can edit.
@@ -830,16 +868,11 @@ export type OutlineSlide_Serialize = {
 	transition?: SlideTransition | null,
 	/**  Hidden slides stay in the drawing but are skipped when presenting. */
 	hidden?: boolean | null,
-	/**  Whether the bullets appear one click at a time. Default all at once. */
+	/**  Whether the bullets or cards appear one click at a time. Default all at once. */
 	build?: BulletBuild | null,
 };
 
-/**  Whether Mexboard may press keys in other apps, which pasting needs. */
-export type PastePermission = 
-/**  This system asks for no permission. */
-"notNeeded" | "granted" | 
-/**  macOS: Mexboard isn't allowed under Privacy & Security > Accessibility. */
-"missing";
+export type PastePermission = "notNeeded" | "granted" | "missing";
 
 export type PresentParams = {
 	drawing: string,
@@ -847,17 +880,36 @@ export type PresentParams = {
 	rehearse: boolean,
 };
 
-/**  Where the preview pane shows. */
-export type PreviewLayout = 
-/**  Beside the list, in a window widened for it. */
-"beside" | 
-/**  Over the list, in the window as it is, because the screen is too narrow. */
-"over";
+export type PreviewLayout = "beside" | "over";
 
-/**  A deck someone shared with this account, for the Shared with me list. */
+export type PublicLibrary = PublicLibrary_Serialize | PublicLibrary_Deserialize;
+
+export type PublicLibrary_Deserialize = {
+	/**  What to pass to add_library, such as `youritjang/software-architecture.excalidrawlib`. */
+	source: string,
+	name: string,
+	description: string,
+	authors: string[],
+	/**  Some of its items' names. Older libraries don't name their items. */
+	itemNames?: string[],
+	/**  How many items it names in all. */
+	namedItems: number,
+};
+
+export type PublicLibrary_Serialize = {
+	/**  What to pass to add_library, such as `youritjang/software-architecture.excalidrawlib`. */
+	source: string,
+	name: string,
+	description: string,
+	authors: string[],
+	/**  Some of its items' names. Older libraries don't name their items. */
+	itemNames?: string[],
+	/**  How many items it names in all. */
+	namedItems: number,
+};
+
 export type ReceivedDeck = {
 	deckId: string,
-	/**  Null while the deck key hasn't reached this account yet. */
 	title: string | null,
 	ownerName: string,
 	role: ShareRole,
@@ -865,6 +917,11 @@ export type ReceivedDeck = {
 	isNewVersion: boolean,
 	canOpen: boolean,
 	updatedAt: number | null,
+};
+
+export type ReceivedDecks = {
+	decks: ReceivedDeck[],
+	emailProven: boolean,
 };
 
 export type RenderDrawingParams = RenderDrawingParams_Serialize | RenderDrawingParams_Deserialize;
@@ -891,14 +948,56 @@ export type RenderDrawingParams_Serialize = {
 	maxSize?: number | null,
 };
 
+export type RenderLibraryItemsParams = RenderLibraryItemsParams_Serialize | RenderLibraryItemsParams_Deserialize;
+
+export type RenderLibraryItemsParams_Deserialize = {
+	/**
+	 *  The items to show, such as ["library:Cat"]. Left out, the ones
+	 *  `search` and `offset` pick.
+	 */
+	items?: string[],
+	/**  Only items whose name or text has these words. */
+	search?: string | null,
+	/**  How many items to skip, for the next picture. */
+	offset?: number | null,
+};
+
+export type RenderLibraryItemsParams_Serialize = {
+	/**
+	 *  The items to show, such as ["library:Cat"]. Left out, the ones
+	 *  `search` and `offset` pick.
+	 */
+	items?: string[],
+	/**  Only items whose name or text has these words. */
+	search?: string | null,
+	/**  How many items to skip, for the next picture. */
+	offset?: number | null,
+};
+
 export type RenderedDrawing = {
-	/**  A PNG image, base64-encoded. */
 	pngBase64: string,
 	width: number,
 	height: number,
 };
 
-/**  What the Settings row, the tray, `mexboard pause` and `mxb` can ask for. */
+export type RenderedLibraryItems = RenderedLibraryItems_Serialize | RenderedLibraryItems_Deserialize;
+
+export type RenderedLibraryItems_Deserialize = {
+	pngBase64: string,
+	width: number,
+	height: number,
+	items: LibraryItemView_Deserialize[],
+	total: number,
+};
+
+export type RenderedLibraryItems_Serialize = {
+	pngBase64: string,
+	width: number,
+	height: number,
+	items: LibraryItemView_Serialize[],
+	total: number,
+};
+
 export type SavingChange = { kind: "resume" } | { kind: "pauseFor"; minutes: number } | { kind: "pauseUntilResumed" } | { kind: "skipNextCopy" };
 
 /**  Whether new copies go into the history right now. */
@@ -917,27 +1016,11 @@ export type SharePerson = {
 	hasOpenedCurrentVersion: boolean,
 };
 
-export type SharePersonState = 
-/**  Holds the current deck key and can open the slides. */
-"ready" | 
-/**  The email has no Mexboard account yet. */
-"waitingForAccount" | 
-/**  Has an account, but no sharing key yet, or a new one since. */
-"waitingForKey";
+export type SharePersonState = "ready" | "waitingForAccount" | "waitingForKey";
 
-/**  What someone may do with a shared deck. */
-export type ShareRole = "owner" | 
-/**  Open, present and save an editable copy. */
-"copy" | 
-/**  Open and present. */
-"view";
+export type ShareRole = "owner" | "copy" | "view";
 
-/**  Who turns the keys into a Mexboard action. */
-export type ShortcutOwner = 
-/**  Mexboard registers the keys with the system itself. */
-"mexboard" | 
-/**  The desktop's keyboard settings run a Mexboard command (Wayland). */
-"desktop";
+export type ShortcutOwner = "mexboard" | "desktop";
 
 export type SlideChange = "created" | "updated" | "unchanged";
 
@@ -952,6 +1035,8 @@ export type SlideChanges_Deserialize = {
 	transition?: SlideTransition | null,
 	/**  0 to 5000 milliseconds. */
 	transitionMs?: number | null,
+	/**  How the transition's speed changes. */
+	transitionEasing?: TransitionEasing | null,
 	hidden?: boolean | null,
 	/**  Move the slide to this place in the deck, from 1. */
 	position?: number | null,
@@ -965,6 +1050,8 @@ export type SlideChanges_Serialize = {
 	transition?: SlideTransition | null,
 	/**  0 to 5000 milliseconds. */
 	transitionMs?: number | null,
+	/**  How the transition's speed changes. */
+	transitionEasing?: TransitionEasing | null,
 	hidden?: boolean | null,
 	/**  Move the slide to this place in the deck, from 1. */
 	position?: number | null,
@@ -977,6 +1064,8 @@ export type SlideLayout =
 "section" | 
 /**  A title at the top and bullets under it. */
 "bullets" | 
+/**  A title at the top and cards side by side under it. */
+"cards" | 
 /**  A title at the top and the diagram filling the rest. */
 "diagram";
 
@@ -996,6 +1085,9 @@ export type SlideView_Deserialize = {
 	title?: string | null,
 	subtitle?: string | null,
 	bullets?: string[],
+	cards?: OutlineCard_Deserialize[],
+	/**  Every icon an outline put on the slide, such as `lucide:rocket`. */
+	icons?: string[],
 	/**  The Mermaid source of the outline's diagram. */
 	diagram?: string | null,
 	/**
@@ -1006,6 +1098,7 @@ export type SlideView_Deserialize = {
 	notes: string,
 	transition: SlideTransition,
 	transitionMs: number,
+	transitionEasing?: TransitionEasing,
 	hidden: boolean,
 	/**  Clicks it takes to show everything that animates in. */
 	clicks: number,
@@ -1022,6 +1115,9 @@ export type SlideView_Serialize = {
 	title?: string | null,
 	subtitle?: string | null,
 	bullets?: string[],
+	cards?: OutlineCard_Serialize[],
+	/**  Every icon an outline put on the slide, such as `lucide:rocket`. */
+	icons?: string[],
 	/**  The Mermaid source of the outline's diagram. */
 	diagram?: string | null,
 	/**
@@ -1032,65 +1128,63 @@ export type SlideView_Serialize = {
 	notes: string,
 	transition: SlideTransition,
 	transitionMs: number,
+	transitionEasing: TransitionEasing,
 	hidden: boolean,
 	/**  Clicks it takes to show everything that animates in. */
 	clicks: number,
 	elementCount: number,
 };
 
-/**  What the app shows about encryption. */
-export type SyncEncryptionStatus = 
-/**  Not known yet: the app hasn't reached the server. */
-{ state: "unknown" } | 
-/**  The user turned encryption off on this device. */
-{ state: "off" } | 
 /**
- *  The server says encryption is off, but not because of a choice made
- *  on this device. Nothing is sent until the user turns it off here too.
+ *  It leaves this computer unsealed, so it holds only what the sharer saw and
+ *  agreed to in the Share dialog.
  */
-{ state: "turned-off-elsewhere" } | 
-/**
- *  Clips are sealed with this key. `securityCode` is its id, shown in
- *  groups so the user can compare it across devices.
- */
-{ state: "on"; securityCode: string } | 
-/**  The account is encrypted but this device has no key yet. */
-{ state: "needs-approval" } | 
-/**
- *  Another device approved this one. Its key is used once the user checks
- *  that `securityCode` matches a device that already had the key.
- */
-{ state: "check-security-code"; securityCode: string };
+export type SlidesShownInInvite = {
+	title: string,
+	slideCount: number,
+	firstSlide: string | null,
+};
 
-/**  Where the sync server is and how to sign in to it, passed in by the app. */
+export type SyncEncryptionStatus = { state: "unknown" } | { state: "off" } | { state: "turned-off-elsewhere" } | { state: "on"; securityCode: string } | { state: "needs-approval" } | { state: "check-security-code"; securityCode: string };
+
 export type SyncServer = {
 	apiBaseUrl: string,
 	sessionToken: string,
 };
 
-/**  One brand in theSVG's catalog, as shown in the Icons tab. */
+export type TemplateSource = {
+	apiBaseUrl: string,
+	deckId: string,
+	coverUrl: string,
+};
+
 export type ThesvgIcon = {
 	slug: string,
 	title: string,
 	aliases: string[],
 	categories: string[],
-	/**
-	 *  The license theSVG records for the logo, such as "CC0-1.0" or
-	 *  "brand-use". Empty when the catalog gives no license for it.
-	 */
 	license: string | null,
-	/**  A link to the brand's own usage guidelines, when theSVG has one. */
 	guidelinesUrl: string | null,
-	/**  Variant names such as "default", "mono" or "wordmarkLight". */
 	variants: string[],
 };
 
-/**  One file of a transfer. Sizes are in bytes. */
 export type TransferFile = {
 	name: string,
 	size: number | null,
 	mimeType: string,
 };
+
+export type TransitionEasing = 
+/**  The curve that suits the transition. */
+"automatic" | 
+/**  Starts and ends slowly, for things that move from place to place. */
+"easeInOut" | 
+/**  Starts fast and slows down, for things that arrive. */
+"easeOut" | 
+/**  Starts slowly and speeds up, for things that leave. */
+"easeIn" | 
+/**  The same speed all the way. */
+"linear";
 
 export type UpdateSlideParams = UpdateSlideParams_Serialize | UpdateSlideParams_Deserialize;
 
@@ -1126,7 +1220,6 @@ export type UpdatedSlide_Serialize = {
 	saved: DrawingSave,
 };
 
-/**  What this device shows while it waits for another device to approve it. */
 export type WaitingForApproval = {
 	pairingCode: string,
 	expiresAt: number | null,

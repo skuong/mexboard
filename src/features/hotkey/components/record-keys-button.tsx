@@ -1,7 +1,6 @@
 import { type HotkeyChord, useHotkeyRecorder } from '@tanstack/react-hotkeys';
 import { Button } from '@/components/ui/button';
 
-/** Records the next keys pressed. Escape or a second click cancels. */
 export function RecordKeysButton({
 	label,
 	onRecord,

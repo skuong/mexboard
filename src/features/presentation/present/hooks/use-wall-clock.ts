@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 
-/** The current time, updated twice a second. */
 export function useWallClock(): number {
 	const [now, setNow] = useState(Date.now());
 	useEffect(() => {

@@ -1,4 +1,4 @@
-use super::{run_off_async_threads, KeyringError, KeyringItem};
+use super::{failed, run_off_async_threads, KeyringError, KeyringItem};
 
 #[test]
 fn a_panicking_keyring_call_becomes_an_error() {
@@ -21,4 +21,12 @@ fn keeps_the_accounts_that_earlier_versions_saved_under() {
     for (item, account) in saved_under {
         assert_eq!((item.service(), item.account()), ("com.mexboard", account));
     }
+}
+
+#[test]
+fn an_error_never_repeats_the_secrets_bytes() {
+    let unreadable_secret = b"my secret \xff".to_vec();
+    let message = failed(keyring_core::Error::BadEncoding(unreadable_secret)).to_string();
+    assert!(!message.contains("my secret"), "{message}");
+    assert!(!message.contains("109"), "{message}");
 }

@@ -7,7 +7,6 @@ import { readNotesDocument } from '../../notes/lib/notes-document';
 
 const FONT_SIZES_PX = [14, 16, 18, 22, 26, 32];
 
-/** The current slide's notes, with buttons to make the text larger or smaller. */
 export function PresenterNotes({ slide }: { slide: DeckSlide }) {
 	const [sizeIndex, setSizeIndex] = useState(2);
 	const { notes, richNotes } = slide.settings;

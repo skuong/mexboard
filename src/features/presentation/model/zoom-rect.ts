@@ -1,9 +1,7 @@
 import type { SceneRect } from './deck';
 
-/** How far a click with the zoom tool magnifies the slide. */
 export const ZOOM_FACTOR = 2;
 
-/** The part of the slide to zoom into around a point, kept inside the slide. */
 export function zoomRectAround(point: { x: number; y: number }, slide: SceneRect): SceneRect {
 	const width = slide.width / ZOOM_FACTOR;
 	const height = slide.height / ZOOM_FACTOR;

@@ -1,5 +1,18 @@
-/* The bar above the canvas shortens its buttons by the width Excalidraw leaves it,
-   which a docked sidebar narrows. */
 .excalidraw .layer-ui__wrapper {
 	container: canvas / inline-size;
+}
+
+@container canvas (max-width: 63rem) {
+	.excalidraw .App-menu_top {
+		grid-template-columns: auto 1fr;
+		row-gap: 0.5rem;
+	}
+
+	.excalidraw .App-menu_top > .layer-ui__wrapper__top-right {
+		grid-column: 1 / -1;
+	}
+
+	.excalidraw .App-menu_top .HintViewer {
+		margin-top: calc(var(--default-button-size) + 1rem);
+	}
 }

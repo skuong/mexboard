@@ -7,7 +7,6 @@ import { renderPagePng } from './render-page';
 
 type PagePictureOptions = { background: ExportBackground; includeNotes: boolean };
 
-/** A page's PNG picture, with the slide's speaker notes under it when asked for and written. */
 export async function pagePicture(
 	scene: ExportScene,
 	page: ExportPage,

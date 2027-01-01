@@ -6,10 +6,6 @@ import { newSlideRect } from '../../model/new-slide-rect';
 import { withSlideSettings } from '../../model/slide-settings';
 import { copySlideElements } from './copy-slide-elements';
 
-/**
- * Copies a slide right after itself in the deck, placed after the last slide
- * on the canvas. Returns the copy's frame id, for goToSlide to show.
- */
 export function duplicateSlide(
 	api: ExcalidrawImperativeAPI,
 	slides: readonly DeckSlide[],
@@ -21,7 +17,6 @@ export function duplicateSlide(
 	const frameCopy = copies[0];
 	if (!frameCopy) return null;
 
-	// The copy joins the deck right after its original, so every slide saves its place.
 	const order = slides.flatMap((slide) =>
 		slide.frameId === frameId ? [slide.frameId, frameCopy.id] : [slide.frameId],
 	);

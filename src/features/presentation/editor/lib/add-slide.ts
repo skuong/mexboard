@@ -4,7 +4,6 @@ import type { DeckSlide } from '../../model/deck';
 import { newSlideRect } from '../../model/new-slide-rect';
 import { withSlideSettings } from '../../model/slide-settings';
 
-/** Adds an empty frame after the last slide and returns its id, for goToSlide to show. */
 export function addSlide(api: ExcalidrawImperativeAPI, slides: readonly DeckSlide[]) {
 	const rect = newSlideRect(slides[slides.length - 1]?.rect);
 	const hasSavedOrder = slides.some((slide) => slide.settings.order !== null);
@@ -14,7 +13,6 @@ export function addSlide(api: ExcalidrawImperativeAPI, slides: readonly DeckSlid
 			children: [],
 			name: `Slide ${slides.length + 1}`,
 			...rect,
-			// Once the deck has a saved order, a new slide must join it at the end.
 			customData: hasSavedOrder ? withSlideSettings({}, { order: slides.length }) : undefined,
 		},
 	]);

@@ -1,6 +1,3 @@
-//! Drawings and slides. Listing and opening happen here; the rest is drawing
-//! work that a window does with Excalidraw, through `drawing_jobs`.
-
 use mexboard_protocol::methods::drawing::{
     DrawingList, DrawingSummary, GetDrawingParams, OpenDrawingParams, OpenedDrawing,
 };
@@ -54,7 +51,7 @@ pub async fn update_slide(
     params: UpdateSlideParams,
 ) -> Result<UpdatedSlide, ResponseError> {
     match run(app, DrawingJob::UpdateSlide(params)).await? {
-        DrawingJobAnswer::UpdatedSlide(updated) => Ok(updated),
+        DrawingJobAnswer::UpdatedSlide(updated) => Ok(*updated),
         other => Err(unexpected(other)),
     }
 }
@@ -69,7 +66,6 @@ pub async fn render(
     }
 }
 
-/// Shows the drawing in the Draw window, and starts presenting or rehearsing if asked.
 pub async fn open(
     app: &AppHandle,
     params: OpenDrawingParams,
@@ -94,7 +90,7 @@ pub async fn open(
     })
 }
 
-fn unexpected(answer: DrawingJobAnswer) -> ResponseError {
+pub(super) fn unexpected(answer: DrawingJobAnswer) -> ResponseError {
     internal(format!(
         "The window gave the wrong kind of answer: {answer:?}"
     ))

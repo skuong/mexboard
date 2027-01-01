@@ -1,6 +1,5 @@
 const DOT_COLOR = { good: 'bg-teal-400', waiting: 'bg-amber-500', off: 'bg-muted-foreground' };
 
-/** A small pill with a colored dot, such as "On" or "Waiting". */
 export function StatusBadge({
 	tone,
 	children,

@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import {
 	type EmojiPickerListCategoryHeaderProps,
 	type EmojiPickerListEmojiProps,
@@ -7,7 +8,6 @@ import {
 import { LoaderCircleIcon, SearchIcon } from 'lucide-react';
 import type * as React from 'react';
 import { InputGroup, InputGroupAddon } from '@/components/ui/input-group';
-import { cn } from '@/lib/utils';
 
 function EmojiPicker({
 	className,
@@ -22,7 +22,6 @@ function EmojiPicker({
 	);
 }
 
-/** The search field, styled like the other input groups. `children` go at its end. */
 function EmojiPickerSearch({
 	className,
 	children,
@@ -106,7 +105,6 @@ function EmojiPickerContent({
 	);
 }
 
-/** Names the emoji under the pointer or keyboard selection. `children` go at its end. */
 function EmojiPickerFooter({ className, children, ...props }: React.ComponentProps<'div'>) {
 	return (
 		<div

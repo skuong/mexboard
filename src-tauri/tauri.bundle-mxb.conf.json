@@ -4,6 +4,21 @@
 		"beforeBuildCommand": "pnpm build && node scripts/build-mxb.js"
 	},
 	"bundle": {
-		"externalBin": ["binaries/mxb"]
+		"externalBin": [
+			"binaries/mxb"
+		],
+		"windows": {
+			"nsis": {
+				"installerHooks": "windows/installer-hooks.nsh"
+			},
+			"wix": {
+				"fragmentPaths": [
+					"windows/mxb-path.wxs"
+				],
+				"componentRefs": [
+					"MxbPath"
+				]
+			}
+		}
 	}
 }

@@ -1,8 +1,4 @@
-//! A timed pause is kept in the settings file, so a restart before it ends
-//! doesn't quietly start saving again. "Until I turn it back on" isn't kept:
-//! a restart ends it, as it always has.
-
-use super::saving_status::SavingStatus;
+use super::SavingStatus;
 use serde_json::json;
 use tauri::{AppHandle, Runtime};
 use tauri_plugin_store::StoreExt;
@@ -24,7 +20,6 @@ pub fn save<R: Runtime>(app: &AppHandle<R>, status: SavingStatus) {
     }
 }
 
-/// The pause that was running when Mexboard quit, if it hasn't ended yet.
 pub fn read<R: Runtime>(app: &AppHandle<R>) -> Option<SavingStatus> {
     let until_ms = app
         .store(crate::settings::file_name())

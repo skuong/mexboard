@@ -5,7 +5,6 @@ use crate::clipboard::OnlyIdSelectClipboards;
 use crate::schema::InsertClipboards;
 
 impl Database {
-    /// Adds text to the top of the history and returns its id.
     pub fn insert_text(&self, params: InsertTextDbParams) -> Result<u32> {
         let drizzle = self.lock()?;
         let sort_order = sort_order_above_top(&drizzle)?;

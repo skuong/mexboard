@@ -1,17 +1,12 @@
-//! What the sharing commands return to the app's screens.
-
 use serde::Serialize;
 
-use super::api_types::{DeckMember, DeckSummary, ShareRole};
+use super::api_types::{DeckMember, DeckSummary, NotEmailedReason, ShareRole};
 
 #[derive(Clone, Copy, Debug, Serialize, specta::Type, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub enum SharePersonState {
-    /// Holds the current deck key and can open the slides.
     Ready,
-    /// The email has no Mexboard account yet.
     WaitingForAccount,
-    /// Has an account, but no sharing key yet, or a new one since.
     WaitingForKey,
 }
 
@@ -26,7 +21,6 @@ pub struct SharePerson {
     pub has_opened_current_version: bool,
 }
 
-/// A drawing's share as its owner sees it in the Share dialog.
 #[derive(Clone, Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct DrawingShare {
@@ -36,12 +30,25 @@ pub struct DrawingShare {
     pub people: Vec<SharePerson>,
 }
 
-/// A deck someone shared with this account, for the Shared with me list.
+#[derive(Clone, Debug, Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct InviteResult {
+    pub share: DrawingShare,
+    pub not_emailed: Vec<String>,
+    pub reason: Option<NotEmailedReason>,
+}
+
+#[derive(Clone, Debug, Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct ReceivedDecks {
+    pub decks: Vec<ReceivedDeck>,
+    pub email_proven: bool,
+}
+
 #[derive(Clone, Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct ReceivedDeck {
     pub deck_id: String,
-    /// Null while the deck key hasn't reached this account yet.
     pub title: Option<String>,
     pub owner_name: String,
     pub role: ShareRole,
@@ -59,7 +66,6 @@ pub struct OpenedSharedDeck {
     pub owner_name: String,
     pub role: ShareRole,
     pub version: u32,
-    /// The `.excalidraw` document.
     pub content: String,
 }
 

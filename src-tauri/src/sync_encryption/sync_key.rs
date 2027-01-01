@@ -10,9 +10,6 @@ const KEY_ID_LENGTH: usize = 16;
 const CLIP_KEY_INFO: &[u8] = b"mexboard/v1/clip-key";
 const KEY_ID_INFO: &[u8] = b"mexboard/v1/key-id";
 
-/// The 32-byte secret shared by all of a user's devices. Clips are sealed with
-/// a key derived from it, and its id lets devices and the server check that
-/// everyone holds the same one without revealing it.
 #[derive(Clone, PartialEq, Eq, Zeroize, ZeroizeOnDrop)]
 pub struct SyncKey([u8; SYNC_KEY_LENGTH]);
 
@@ -27,7 +24,6 @@ impl SyncKey {
         Self(bytes)
     }
 
-    /// Reads the form kept in the keyring.
     pub fn from_base64url(text: &str) -> Result<Self, SyncEncryptionError> {
         let bytes: [u8; SYNC_KEY_LENGTH] = base64url::decode(text)?
             .try_into()
@@ -43,14 +39,12 @@ impl SyncKey {
         &self.0
     }
 
-    /// A public fingerprint of the key: 16 derived bytes in base64url.
     pub fn key_id(&self) -> String {
         let mut id = [0u8; KEY_ID_LENGTH];
         self.derive(KEY_ID_INFO, &mut id);
         base64url::encode(&id)
     }
 
-    /// The XChaCha20-Poly1305 key that seals clips.
     pub fn clip_cipher_key(&self) -> [u8; 32] {
         let mut key = [0u8; 32];
         self.derive(CLIP_KEY_INFO, &mut key);

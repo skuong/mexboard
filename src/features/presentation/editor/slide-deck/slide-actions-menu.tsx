@@ -13,7 +13,6 @@ import { goToSlide } from '../lib/go-to-slide';
 import { updateSlideSettings } from '../lib/slide-edits';
 import { startPresentation } from '../lib/start-presentation';
 
-/** The less frequent things to do with one slide, behind its "…" button. */
 export function SlideActionsMenu({ slide }: { slide: DeckSlide }) {
 	const api = usePresentationEditorStore((state) => state.api);
 	const slides = usePresentationEditorStore((state) => state.slides);

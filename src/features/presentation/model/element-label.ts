@@ -13,7 +13,6 @@ const TYPE_NAMES: Partial<Record<ExcalidrawElement['type'], string>> = {
 	image: 'Image',
 };
 
-/** A short name for what a step animates, such as its text or the kind of shape. */
 export function stepLabel(elements: readonly ExcalidrawElement[]): string {
 	const text = elements.find((element) => element.type === 'text');
 	if (text && text.type === 'text' && text.text.trim()) return shorten(text.text);

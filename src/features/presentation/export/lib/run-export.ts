@@ -8,7 +8,6 @@ import type { ExportFile } from './export-file';
 import type { ExportScene } from './export-scene';
 import { exportFileName } from './file-names';
 
-/** Makes the export the options describe, ready to save. */
 export async function runExport(scene: ExportScene, chosen: ExportOptions): Promise<ExportFile> {
 	const options = optionsForFormat(chosen);
 	const pages = exportPages(scene.slides, options.pageMode);

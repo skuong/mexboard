@@ -1,6 +1,5 @@
 import type { ShareRole } from '@/bindings';
 
-/** Roles the owner can give someone, with how the Share dialog names them. */
 export const GRANTABLE_ROLES = [
 	{ role: 'view', label: 'Can view', description: 'Open and present' },
 	{ role: 'copy', label: 'Can copy', description: 'Also save an editable copy' },

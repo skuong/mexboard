@@ -2,18 +2,13 @@ import { useEffect } from 'react';
 import { beforePresentationEnds } from '../../present/lib/before-end';
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
 import { handlePhoneMessage } from '../lib/handle-phone-message';
+import { onPhoneViewChange } from '../lib/on-phone-view-change';
 import { listenForRelayMessages } from '../lib/relay';
 import { createRemoteBroadcaster } from '../lib/remote-broadcaster';
 import { phoneMessageSchema } from '../model/remote-messages';
 
-/** Sent again this often, so a phone knows the presentation is still on. */
 const HEARTBEAT_MS = 20_000;
 
-/**
- * Lets the user's Mexboard phone work as a remote: tells it where the deck is
- * on every change, and moves the deck or the laser when it asks. Runs in one
- * presentation window only, the audience's.
- */
 export function usePhoneRemote(enabled: boolean) {
 	const show = usePresentationSessionStore((state) => state.show);
 	const snapshot = usePresentationSessionStore((state) => state.snapshot);
@@ -25,9 +20,7 @@ export function usePhoneRemote(enabled: boolean) {
 		const sendState = () => void remote.sendState();
 
 		sendState();
-		const stopWatching = usePresentationSessionStore.subscribe((state, previous) => {
-			if (state.shared !== previous.shared) sendState();
-		});
+		const stopWatching = onPhoneViewChange(sendState);
 		const heartbeat = window.setInterval(sendState, HEARTBEAT_MS);
 		const listening = listenForRelayMessages(({ body }) => {
 			const message = phoneMessageSchema.safeParse(body);

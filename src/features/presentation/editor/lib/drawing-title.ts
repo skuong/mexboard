@@ -1,4 +1,5 @@
-/** A drawing's name as people see it: its file name without ".excalidraw". */
+import { drawingName } from '@/features/drawing-files/lib/drawing-name';
+
 export function drawingTitle(fileName: string | null): string {
-	return fileName?.replace(/\.excalidraw$/i, '').trim() || 'Untitled drawing';
+	return drawingName(fileName ?? '').trim() || 'Untitled drawing';
 }

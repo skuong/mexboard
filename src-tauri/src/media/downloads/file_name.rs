@@ -1,10 +1,7 @@
-/// Used when the URL doesn't end in a usable file extension.
 const DEFAULT_EXTENSION: &str = "gif";
 const DEFAULT_STEM: &str = "mexboard-media";
 const MAX_STEM_LENGTH: usize = 60;
 
-/// The extension of the URL's last path segment, lowercased, if it looks like
-/// one (short and alphanumeric); otherwise the default.
 pub fn file_extension(url: &url::Url) -> String {
     url.path_segments()
         .and_then(|mut segments| segments.next_back())
@@ -19,9 +16,6 @@ pub fn file_extension(url: &url::Url) -> String {
         .map_or_else(|| DEFAULT_EXTENSION.to_string(), str::to_ascii_lowercase)
 }
 
-/// A file name (without extension) that chat apps show to the people who
-/// receive the file, such as `happy-cat` for KLIPY's slug `happy-cat`. Only
-/// letters, digits, `-` and `_` are kept, so the name can't leave the folder.
 pub fn file_stem(name: Option<&str>) -> String {
     let stem: String = name
         .unwrap_or_default()

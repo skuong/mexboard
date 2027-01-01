@@ -1,6 +1,3 @@
-//! `mxb logs`: the newest lines of the app's log, without the app's help, so
-//! it works when the app won't start.
-
 mod log_folder;
 
 use std::fs::File;
@@ -14,7 +11,6 @@ use super::Context;
 use crate::args::LogsArgs;
 use crate::error::{CliError, CliResult};
 
-/// How far back from the end to look for the last lines.
 const TAIL_BYTES: u64 = 1024 * 1024;
 
 pub fn run(args: &LogsArgs, context: &Context) -> CliResult<()> {
@@ -41,7 +37,6 @@ pub fn run(args: &LogsArgs, context: &Context) -> CliResult<()> {
     Ok(())
 }
 
-/// Prints lines as they're written, until Ctrl+C.
 fn follow(log: &mut File) -> CliResult<()> {
     let mut stdout = std::io::stdout();
     let mut chunk = Vec::new();

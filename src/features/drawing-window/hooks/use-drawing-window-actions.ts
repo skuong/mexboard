@@ -8,11 +8,11 @@ import type { LeaveGuard } from './use-leave-guard';
 type ActionsOptions = {
 	drawing: DrawingDocument;
 	leaveGuard: LeaveGuard;
+	save: () => void;
 	askForName: () => void;
 };
 
-/** Lets the menu, name chip and start card act on the drawing without props passed down. */
-export function useDrawingWindowActions({ drawing, leaveGuard, askForName }: ActionsOptions) {
+export function useDrawingWindowActions({ drawing, leaveGuard, save, askForName }: ActionsOptions) {
 	const { saveAs } = drawing;
 	const { requestDeparture } = leaveGuard;
 
@@ -23,8 +23,9 @@ export function useDrawingWindowActions({ drawing, leaveGuard, askForName }: Act
 			const saved = await saveAs(toDrawingFileName(name) ?? name);
 			return saved ? null : "Couldn't save the drawing.";
 		};
-		const newDrawing = () => void requestDeparture({ type: 'open', fileName: null });
-		useDrawingWindowStore.getState().setActions({ newDrawing, nameDrawing, askForName });
+		const openDrawing = (fileName: string | null) =>
+			void requestDeparture({ type: 'open', fileName });
+		useDrawingWindowStore.getState().setActions({ openDrawing, nameDrawing, save, askForName });
 		return () => useDrawingWindowStore.getState().setActions(null);
-	}, [askForName, requestDeparture, saveAs]);
+	}, [askForName, requestDeparture, save, saveAs]);
 }

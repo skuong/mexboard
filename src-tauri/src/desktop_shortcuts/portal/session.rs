@@ -1,6 +1,3 @@
-//! One portal session for the app's lifetime, which holds Mexboard's
-//! shortcuts and the keys the desktop gave them.
-
 use std::sync::Mutex;
 
 use ashpd::desktop::global_shortcuts::{GlobalShortcuts, NewShortcut, Shortcut};
@@ -11,14 +8,10 @@ use super::triggers::to_trigger;
 use crate::desktop_shortcuts::keys::Keys;
 use crate::shortcuts::{load_accelerator, GlobalShortcutAction};
 
-/// Matches the Tauri identifier. Unsandboxed apps tell the portal who they
-/// are, so the desktop can show Mexboard's name in its settings.
 const APP_ID: &str = "com.mexboard";
 
 pub struct PortalSession {
     pub portal: GlobalShortcuts<'static>,
-    /// A session may ask for shortcuts only once, so asking again, after the
-    /// user cancelled the desktop's dialog, takes a new one.
     session: tokio::sync::Mutex<Session<'static, GlobalShortcuts<'static>>>,
     bound: Mutex<Vec<Shortcut>>,
 }
@@ -61,7 +54,6 @@ impl PortalSession {
         *self.bound.lock().unwrap_or_else(|error| error.into_inner()) = shortcuts;
     }
 
-    /// Both shortcuts go together, in a new session, since a session may ask only once.
     pub async fn bind(&self, app: &AppHandle) -> Result<(), String> {
         let shortcuts: Vec<NewShortcut> = GlobalShortcutAction::ALL
             .into_iter()
@@ -83,7 +75,6 @@ impl PortalSession {
         Ok(())
     }
 
-    /// Portals older than version 2 have no such page, and say so.
     pub async fn configure(&self) -> Result<(), String> {
         let session = self.session.lock().await;
         self.portal

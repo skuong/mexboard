@@ -13,7 +13,6 @@ const STEPS: { action: GlobalShortcutAction; next: string }[] = [
 	{ action: 'pasteHistoryInOrder', next: 'Done' },
 ];
 
-/** The setup Mexboard shows the first time it opens, so its shortcuts work from day one. */
 export function FirstRunOverlay() {
 	const { isShowing, finish } = useFirstRun();
 	if (!isShowing) return null;
@@ -31,7 +30,11 @@ function FirstRunSteps({ onFinish }: { onFinish: () => void }) {
 	const goToNextStep = () => (isLastStep ? onFinish() : setStepIndex(stepIndex + 1));
 
 	return (
-		<div className="absolute inset-0 z-50 flex flex-col gap-5 overflow-y-auto bg-background px-5 pt-6 pb-4">
+		<div
+			role="dialog"
+			aria-label="Set up Mexboard"
+			className="absolute inset-0 z-50 flex flex-col gap-5 overflow-y-auto bg-background px-5 pt-6 pb-4"
+		>
 			<StepDots current={stepIndex} total={STEPS.length} />
 			<div className="flex-1">
 				<ShortcutStep key={step.action} action={step.action} />
@@ -49,7 +52,6 @@ function FirstRunSteps({ onFinish }: { onFinish: () => void }) {
 	);
 }
 
-/** While the setup is open, the show-or-hide shortcut shows Mexboard and never hides it. */
 function useShowOnShortcutPress() {
 	useEffect(() => {
 		void commands.setShortcutPressCheck(true);

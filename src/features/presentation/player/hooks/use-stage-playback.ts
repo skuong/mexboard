@@ -11,11 +11,9 @@ type StagePlaybackOptions = {
 	slides: readonly DeckSlide[];
 	morphs: MorphPlans;
 	position: DeckPosition;
-	/** False shows each position as it ends, with no motion, as in a preview. */
 	animated: boolean;
 };
 
-/** Moves a React-rendered stage whenever its position changes. */
 export function useStagePlayback({
 	world,
 	camera,

@@ -5,7 +5,6 @@ import { fileNameOf } from '@/features/file-transfers/lib/copied-files';
 import { formatFileSize } from '@/features/file-transfers/lib/format-file-size';
 import { formatRelativeDate } from '@/utils/formatting';
 
-/** One copied file: its name, folder, size and date, or a note that it has gone. */
 export function CopiedFileRow({ file }: { file: CopiedFileDetails }) {
 	const name = fileNameOf(file.path);
 	const folder = file.path.slice(0, file.path.length - name.length);

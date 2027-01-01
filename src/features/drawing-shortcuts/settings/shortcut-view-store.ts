@@ -1,0 +1,16 @@
+import { create } from 'zustand';
+import type { CommandId } from '../commands';
+
+type ShortcutViewState = {
+	lastCommand: CommandId | null;
+	changeKeysOpen: boolean;
+	setLastCommand: (id: CommandId) => void;
+	setChangeKeysOpen: (open: boolean) => void;
+};
+
+export const useShortcutViewStore = create<ShortcutViewState>()((set) => ({
+	lastCommand: null,
+	changeKeysOpen: false,
+	setLastCommand: (lastCommand) => set({ lastCommand }),
+	setChangeKeysOpen: (changeKeysOpen) => set({ changeKeysOpen }),
+}));

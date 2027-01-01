@@ -9,7 +9,6 @@ import { BuildStepForm } from './build-step-form';
 import { Hint, Panel } from './editor-panel';
 import { MorphPairPanel } from './morph-pair-panel';
 
-/** Adds, changes or removes the animation of the selected shapes. */
 export function SelectionPanel() {
 	const api = usePresentationEditorStore((state) => state.api);
 	const elements = usePresentationEditorStore((state) => state.elements);

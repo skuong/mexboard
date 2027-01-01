@@ -1,12 +1,16 @@
 import type { DrawingJob_Serialize, DrawingJobAnswer_Deserialize } from '@/bindings';
 import { describeDrawing } from './describe/describe-drawing';
+import { findIcons } from './icons/find-icons';
+import { addLibrary } from './library/add-library';
+import { findLibraries } from './library/find-libraries';
+import { listLibraryItems } from './library/list-library-items';
+import { renderLibraryItems } from './library/render-library-items';
 import { applyOutline } from './outline/apply-outline';
 import { presentDrawing } from './present-drawing';
 import { renderDrawing } from './render-drawing';
 import { openScene } from './scene/open-scene';
 import { updateSlide } from './update-slide';
 
-/** Does one job the app handed this window and returns its answer. */
 export async function runJob(job: DrawingJob_Serialize): Promise<DrawingJobAnswer_Deserialize> {
 	switch (job.kind) {
 		case 'describe': {
@@ -31,5 +35,15 @@ export async function runJob(job: DrawingJob_Serialize): Promise<DrawingJobAnswe
 		case 'present':
 			await presentDrawing(job.params);
 			return { kind: 'presenting' };
+		case 'findIcons':
+			return { kind: 'foundIcons', value: await findIcons(job.params) };
+		case 'findLibraries':
+			return { kind: 'foundLibraries', value: await findLibraries(job.params) };
+		case 'addLibrary':
+			return { kind: 'addedLibrary', value: await addLibrary(job.params) };
+		case 'listLibraryItems':
+			return { kind: 'listedLibraryItems', value: await listLibraryItems(job.params) };
+		case 'renderLibraryItems':
+			return { kind: 'renderedLibraryItems', value: await renderLibraryItems(job.params) };
 	}
 }

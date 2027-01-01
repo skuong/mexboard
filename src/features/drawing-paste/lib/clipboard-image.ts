@@ -1,4 +1,3 @@
-/** Image types Excalidraw can place on the canvas, in the order a paste prefers them. */
 export const PASTEABLE_IMAGE_TYPES = [
 	'image/png',
 	'image/jpeg',
@@ -20,7 +19,6 @@ function preferredImageType(types: readonly string[]) {
 	return PASTEABLE_IMAGE_TYPES.find((type) => types.includes(type));
 }
 
-/** Reads the image the system clipboard holds, or null when it holds none. */
 export async function readClipboardImage(
 	clipboard: SystemClipboard = navigator.clipboard,
 ): Promise<File | null> {
@@ -33,12 +31,8 @@ export async function readClipboardImage(
 	for (const item of items) {
 		const type = preferredImageType(item.types.filter(isPasteableImageType));
 		if (!type) continue;
-		try {
-			const blob = await item.getType(type);
-			return new File([blob], 'pasted-image', { type });
-		} catch {
-			// The app that copied it may have stopped offering it; try the next item.
-		}
+		const blob = await item.getType(type).catch(() => null);
+		if (blob) return new File([blob], 'pasted-image', { type });
 	}
 	return null;
 }

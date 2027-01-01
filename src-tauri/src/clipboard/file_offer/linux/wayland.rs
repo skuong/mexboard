@@ -1,9 +1,6 @@
 use super::offered_types::OfferedType;
 use wl_clipboard_rs::copy::{MimeSource, MimeType, Options, Source};
 
-/// Becomes the Wayland clipboard's owner and offers every type in
-/// `offered_types`. A background thread answers paste requests until another
-/// app takes over the clipboard.
 pub fn copy(offered_types: Vec<OfferedType>) -> Result<(), String> {
     let sources = offered_types.into_iter().map(mime_source).collect();
     Options::new()

@@ -6,7 +6,6 @@ use crate::sync_encryption::pairing_code::pairing_code;
 use crate::sync_encryption::server_api::{KeyRequest, SyncServer};
 use crate::sync_encryption::state::SyncEncryptionState;
 
-/// A new device asking for the key, as this device shows it for approval.
 #[derive(Clone, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyRequestPrompt {
@@ -33,7 +32,6 @@ pub async fn list_sync_key_requests(
     state: State<'_, SyncEncryptionState>,
     server: SyncServer,
 ) -> Result<Vec<KeyRequestPrompt>, String> {
-    // Only a device that holds the key can approve, so others show nothing.
     if state.usable_key().is_none() {
         return Ok(Vec::new());
     }
@@ -44,9 +42,6 @@ pub async fn list_sync_key_requests(
         .collect())
 }
 
-/// Seals this device's key to the requesting device's public key. The request
-/// is fetched again, and its code must still be the one the user compared, so
-/// the server can't swap the public key between showing and approving.
 #[command]
 #[specta::specta]
 pub async fn approve_sync_key_request(

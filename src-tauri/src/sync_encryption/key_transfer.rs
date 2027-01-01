@@ -1,7 +1,3 @@
-//! Hands the sync key to a new device with X-Wing, a post-quantum key exchange
-//! (ML-KEM-768 + X25519). The new device makes a one-time key pair and shares
-//! the public half; an approving device seals the sync key to it.
-
 use chacha20poly1305::aead::{rand_core::RngCore, Aead, KeyInit, OsRng, Payload};
 use chacha20poly1305::{XChaCha20Poly1305, XNonce};
 use hkdf::Hkdf;
@@ -14,7 +10,6 @@ const TRANSFER_KEY_INFO: &[u8] = b"mexboard/v1/key-transfer";
 const ASSOCIATED_DATA: &[u8] = b"mexboard/v1/key-transfer";
 const NONCE_LENGTH: usize = 24;
 
-/// The private half a new device keeps while it waits for approval.
 pub struct KeyRequestSecret {
     decapsulation_key: DecapsulationKey,
 }
@@ -32,12 +27,10 @@ impl KeyRequestSecret {
         }
     }
 
-    /// The public key to send in the key request, in base64url.
     pub fn public_key(&self) -> String {
         base64url::encode(&self.decapsulation_key.encapsulation_key().to_bytes())
     }
 
-    /// Opens the sealed key an approving device sent.
     pub fn open_sealed_key(&self, sealed_key: &str) -> Result<SyncKey, SyncEncryptionError> {
         let body = base64url::decode(
             sealed_key
@@ -69,7 +62,6 @@ impl KeyRequestSecret {
     }
 }
 
-/// Seals the sync key to a new device's public key, as `v1.<base64url>`.
 pub fn seal_key_for(public_key: &str, key: &SyncKey) -> Result<String, SyncEncryptionError> {
     let mut randomness = [0u8; x_wing::ENCAPSULATION_RANDOMNESS_SIZE];
     let mut nonce = [0u8; NONCE_LENGTH];
@@ -78,7 +70,6 @@ pub fn seal_key_for(public_key: &str, key: &SyncKey) -> Result<String, SyncEncry
     seal_key_deterministically(public_key, key, &randomness, nonce)
 }
 
-/// Only for tests, which need fixed output: randomness must never be reused.
 pub(super) fn seal_key_deterministically(
     public_key: &str,
     key: &SyncKey,

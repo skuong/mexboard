@@ -6,15 +6,9 @@ import { pngSize } from '../lib/png-size';
 import type { ExportOptions } from '../model/export-options';
 import type { ExportPage } from '../model/export-pages';
 
-/** Slide width in inches, PowerPoint's own widescreen size. */
-const SLIDE_WIDTH = 13.333;
-/** What shows around a slide whose shape differs from the first, as in the app's player. */
+const SLIDE_WIDTH_INCHES = 13.333;
 const LETTERBOX_COLOR = '000000';
 
-/**
- * A PowerPoint file with each page as a picture, and each slide's speaker
- * notes in PowerPoint's own notes, where the presenter sees them.
- */
 export async function exportPowerPoint(
 	scene: ExportScene,
 	pages: readonly ExportPage[],
@@ -22,16 +16,14 @@ export async function exportPowerPoint(
 ): Promise<Uint8Array> {
 	const first = pages[0];
 	if (!first) throw new Error('There are no slides to export.');
-	// Loaded only when someone exports to PowerPoint, so the drawing window opens fast.
 	const { default: PptxGenJS } = await import('pptxgenjs');
 	const deck = new PptxGenJS();
-	const size = { width: SLIDE_WIDTH, height: SLIDE_WIDTH * aspect(first) };
+	const size = { width: SLIDE_WIDTH_INCHES, height: SLIDE_WIDTH_INCHES * aspect(first) };
 	deck.defineLayout({ name: 'MEXBOARD', ...size });
 	deck.layout = 'MEXBOARD';
 	deck.title = scene.title;
 
 	for (const page of pages) {
-		// Notes go in PowerPoint's notes, not under the picture.
 		const picture = await pagePicture(scene, page, { ...options, includeNotes: false });
 		const placed = fitRect(size, { x: 0, y: 0, ...pngSize(picture) });
 		const slide = deck.addSlide();

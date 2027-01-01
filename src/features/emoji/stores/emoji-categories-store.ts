@@ -4,7 +4,6 @@ import { create } from 'zustand';
 export type EmojiCategory = EmojiData['categories'][number];
 
 type EmojiCategoriesState = {
-	/** The groups the picker lists, in its order, for the category bar. */
 	listedCategories: EmojiCategory[];
 	setListedCategories: (data: EmojiData) => void;
 };

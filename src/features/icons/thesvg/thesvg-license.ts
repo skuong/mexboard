@@ -3,13 +3,7 @@
  * records for it. This is a guide for the picker, not legal advice: brand
  * logos are trademarks whatever their copyright license says.
  */
-export type ThesvgLicenseKind =
-	/** Public domain or a permissive license (CC0, MIT, Apache, BSD…). */
-	| 'open'
-	/** Free to reuse if the author is credited (CC BY). */
-	| 'credit-required'
-	/** Brand-only, proprietary, copyleft, no-derivatives or unknown terms. */
-	| 'restricted';
+export type ThesvgLicenseKind = 'open' | 'credit-required' | 'restricted';
 
 const OPEN_LICENSES = new Set([
 	'cc0-1.0',

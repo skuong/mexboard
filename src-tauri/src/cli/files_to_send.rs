@@ -1,15 +1,10 @@
-//! The files named by `mexboard send`, as absolute paths.
-
 use std::path::Path;
 
 use serde_json::Value;
 use tauri_plugin_cli::SubcommandMatches;
 
-/// Matches the `send` subcommand's argument in tauri.conf.json.
 const FILES_ARGUMENT: &str = "files";
 
-/// The files given to `mexboard send`. A relative path is taken from the
-/// folder `mexboard send` ran in, as a shell would.
 pub fn files_to_send(send: &SubcommandMatches, cwd: &Path) -> Vec<String> {
     let Some(argument) = send.matches.args.get(FILES_ARGUMENT) else {
         return Vec::new();

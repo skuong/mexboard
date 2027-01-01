@@ -1,8 +1,3 @@
-//! End-to-end encryption for clipboard sync. Clips are sealed with a sync key
-//! that only the user's devices hold; the server relays them without being
-//! able to read them. The phone app implements the same format; both test
-//! against test-vectors.json.
-
 pub mod account_key_id;
 pub mod base64url;
 pub mod commands;

@@ -1,16 +1,14 @@
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 import type { DeckSlide } from '../../model/deck';
 import { stepLabel } from '../../model/element-label';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { usePreviewedClick } from '../preview/use-previewed-click';
 import { BuildStepRow } from './build-step-row';
 
-/** The slide's animation steps, grouped by the click that plays them. */
 export function BuildStepList({ slide }: { slide: DeckSlide }) {
 	const elements = usePresentationEditorStore((state) => state.elements);
 	const byId = new Map(elements.map((element) => [element.id, element]));
 	const orderedStepIds = slide.clicks.flatMap((click) => click.steps.map(({ step }) => step.id));
-	// The click playing in the preview lights up, so the list and the canvas read together.
 	const previewedClick = usePreviewedClick(slide.frameId);
 
 	if (orderedStepIds.length === 0) {
@@ -25,7 +23,6 @@ export function BuildStepList({ slide }: { slide: DeckSlide }) {
 		<ol className="flex flex-col gap-3">
 			{slide.clicks.map((click, clickIndex) =>
 				click.steps.length === 0 ? null : (
-					// Clicks have no id of their own, so each is named by its first step.
 					<li
 						key={click.steps[0].step.id}
 						className={cn(

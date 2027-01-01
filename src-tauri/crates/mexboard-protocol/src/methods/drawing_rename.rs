@@ -1,5 +1,3 @@
-//! Renaming a drawing's file, as the name chip in the Draw window does.
-
 use serde::{Deserialize, Serialize};
 
 use super::Method;

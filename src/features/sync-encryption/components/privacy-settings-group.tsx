@@ -5,7 +5,6 @@ import { useSettingsViewStore } from '@/features/preferences/stores/settings-vie
 import { ENCRYPTION_STATE_LABEL } from '@/features/sync-encryption/lib/describe-encryption-state';
 import { useSyncEncryptionStore } from '@/features/sync-encryption/stores/sync-encryption-store';
 
-/** The end-to-end encryption row. Its details open on their own page. */
 export function PrivacySettingsGroup() {
 	const state = useSyncEncryptionStore((store) => store.status.state);
 	const openCloudPage = useSettingsViewStore((store) => store.openCloudPage);

@@ -9,7 +9,6 @@ type AudienceSwitchProps = {
 	onCheckedChange: (checked: boolean) => void;
 };
 
-/** A labelled on and off setting for what people get with the deck. */
 export function AudienceSwitch({
 	id,
 	title,

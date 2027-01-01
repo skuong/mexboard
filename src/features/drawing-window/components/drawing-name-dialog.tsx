@@ -15,12 +15,10 @@ type DrawingNameDialogProps = {
 	description: string;
 	initialName: string;
 	confirmLabel: string;
-	/** Resolves with why the name can't be used, or null once it is done. */
 	onConfirm: (name: string) => Promise<string | null>;
 	onClose: () => void;
 };
 
-/** Asks for a drawing name, for renaming or saving a copy. */
 export function DrawingNameDialog({
 	title,
 	description,

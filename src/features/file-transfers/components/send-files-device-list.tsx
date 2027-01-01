@@ -6,7 +6,6 @@ type SendFilesDeviceListProps = {
 	onChange: (pickedIds: string[]) => void;
 };
 
-/** The account's other devices as chips, with the picked ones marked. */
 export function SendFilesDeviceList({ pickedIds, onChange }: SendFilesDeviceListProps) {
 	const { devices, isLoading, isSignedIn } = useReceivingDevices();
 

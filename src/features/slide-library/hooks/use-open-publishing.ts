@@ -3,10 +3,6 @@ import { usePublishedPanelStore } from '../stores/published-panel-store';
 import { useDrawingPublication } from './use-drawing-publication';
 import { useOpenPublishDialog } from './use-open-publish-dialog';
 
-/**
- * What Share › Publish to slide library does: the published panel once the
- * drawing is published, the publish dialog before then.
- */
 export function useOpenPublishing() {
 	const fileName = usePresentationEditorStore((state) => state.drawingFileName);
 	const { data: publication, isPending } = useDrawingPublication(fileName);

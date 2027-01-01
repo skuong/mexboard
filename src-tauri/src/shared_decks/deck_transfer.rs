@@ -1,17 +1,12 @@
-//! Uploads a drawing as a new deck version, and downloads one, sealing and
-//! opening it chunk by chunk with the deck key.
-
 use super::api::SharedDecksApi;
 use super::api_types::{DeckSummary, VersionUpload};
 use super::deck_cipher::{open_chunk, seal_chunk, seal_title, ChunkPosition};
 use super::deck_key::DeckKey;
 
-/// How much of a deck goes in one sealed chunk; must match the server.
 pub const DECK_CHUNK_SIZE: usize = 4 * 1024 * 1024;
 const MAX_CHUNKS: usize = 8;
 pub const TOO_LARGE: &str = "This drawing is too large to share. The limit is 32 MB.";
 
-/// Seals and uploads the drawing, then makes it the version people get.
 pub async fn upload_version(
     api: &SharedDecksApi<'_>,
     deck_id: &str,
@@ -45,7 +40,6 @@ pub async fn upload_version(
     Ok(version)
 }
 
-/// Downloads and opens the deck's current version.
 pub async fn download_version(
     api: &SharedDecksApi<'_>,
     deck: &DeckSummary,

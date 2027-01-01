@@ -5,7 +5,6 @@ import { TransferProgress } from '@/features/file-transfers/components/transfer-
 import { useDeviceName } from '@/features/file-transfers/hooks/use-receiving-devices';
 import { listDeviceNames } from '@/features/file-transfers/lib/describe-files';
 
-/** Files this computer is sending: progress, then who has them. */
 export function OutgoingTransferCard({ transfer }: { transfer: OutgoingTransfer }) {
 	const deviceName = useDeviceName();
 	const recipients = listDeviceNames(transfer.toDeviceIds.map(deviceName));
@@ -14,8 +13,9 @@ export function OutgoingTransferCard({ transfer }: { transfer: OutgoingTransfer 
 	const dismiss = () => void commands.dismissFileTransfer(transfer.id);
 
 	if (transfer.status === 'uploading') {
+		const route = transfer.isDirect ? ' on your network' : '';
 		return (
-			<TransferCard files={transfer.files} summary={`Sending to ${recipients}`}>
+			<TransferCard files={transfer.files} summary={`Sending to ${recipients}${route}`}>
 				<TransferProgress doneBytes={transfer.sentBytes} totalBytes={transfer.totalBytes} />
 				<Button variant="outline" size="xs" className="self-end cursor-pointer" onClick={cancel}>
 					Cancel

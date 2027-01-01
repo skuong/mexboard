@@ -8,7 +8,6 @@ const NAME_GAP = 6;
 const NAME_HEIGHT = 16;
 export const THESVG_CARD_HEIGHT = THESVG_TILE_HEIGHT + NAME_GAP + NAME_HEIGHT;
 
-/** A logo tile with the brand's name under it. */
 export function ThesvgIconCell({ icon }: { icon: ThesvgIcon }) {
 	return (
 		<div className="flex size-full flex-col" style={{ gap: NAME_GAP }}>

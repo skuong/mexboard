@@ -4,9 +4,15 @@ use clap_complete::Shell;
 use crate::commands::agent::AgentCommand;
 use crate::commands::clip::ClipCommand;
 use crate::commands::drawing::{DrawingCommand, PresentArgs};
+use crate::commands::icon::IconCommand;
+use crate::commands::library::LibraryCommand;
 use crate::commands::mcp_install::InstallArgs;
+use crate::commands::saving::PauseArgs;
+use crate::commands::send::SendArgs;
 use crate::commands::settings::SettingsCommand;
 use crate::commands::slides::SlidesCommand;
+#[cfg(windows)]
+use crate::commands::windows_path::WindowsPathCommand;
 
 /// Use Mexboard, the clipboard manager, from a terminal, a script or an AI agent.
 #[derive(Debug, Parser)]
@@ -49,8 +55,6 @@ pub struct GlobalOptions {
 }
 
 impl GlobalOptions {
-    /// The same options with at least this timeout, for slow work such as
-    /// laying out slides.
     pub fn with_timeout_at_least(&self, seconds: u64) -> Self {
         Self {
             timeout: self.timeout.max(seconds),
@@ -75,6 +79,12 @@ pub enum Command {
     /// Make slides from an outline, and change one slide
     #[command(subcommand)]
     Slides(SlidesCommand),
+    /// Find Lucide icons and theSVG logos to use on slides
+    #[command(subcommand)]
+    Icon(IconCommand),
+    /// Find, add and list Excalidraw libraries, to use their items on slides
+    #[command(subcommand)]
+    Library(LibraryCommand),
     /// Present a drawing full screen, or rehearse it: `mxb present Roadmap --slide 2`
     Present(PresentArgs),
     /// Run every check and say how to fix what fails
@@ -85,6 +95,14 @@ pub enum Command {
     Show,
     /// Paste the next older clip into the focused app
     PasteNext,
+    /// Stop saving new copies until `mxb resume`, or for --minutes
+    Pause(PauseArgs),
+    /// Save new copies again after `mxb pause`
+    Resume,
+    /// Leave the next copy out of the history, such as a password
+    SkipNext,
+    /// Open Mexboard's Send dialog with these files, to pick their devices
+    Send(SendArgs),
     /// Let AI agents use Mexboard: runs the MCP server on stdin and stdout
     Mcp(McpArgs),
     /// Help for AI agents
@@ -97,6 +115,9 @@ pub enum Command {
     },
     /// Print the CLI, app and protocol versions
     Version,
+    #[cfg(windows)]
+    #[command(subcommand, hide = true)]
+    WindowsPath(WindowsPathCommand),
     /// Print a shell completion script
     Completions {
         #[arg(value_enum)]

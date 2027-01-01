@@ -3,7 +3,6 @@ import type { ExportBackground, ExportFormat, PageMode } from '../model/export-o
 
 type FormatLabel = { title: string; description: string; icon: LucideIcon };
 
-/** How each format is named and described in the Export dialog, in its list order. */
 export const FORMAT_LABELS: Record<ExportFormat, FormatLabel> = {
 	pdf: {
 		title: 'PDF',

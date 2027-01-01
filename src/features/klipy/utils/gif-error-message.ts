@@ -4,7 +4,6 @@ export function isKlipyError(error: unknown): error is KlipyError {
 	return typeof error === 'object' && error !== null && 'kind' in error;
 }
 
-/** A message for the GIF tab when loading GIFs failed. */
 export function gifErrorMessage(error: unknown): string {
 	if (!isKlipyError(error)) return 'Could not load GIFs.';
 	switch (error.kind) {

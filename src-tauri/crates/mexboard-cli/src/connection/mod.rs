@@ -1,5 +1,4 @@
-//! Talking to the running app over its control socket.
-
+mod app_binary;
 mod client;
 mod errors;
 mod start_app;
@@ -20,14 +19,12 @@ use self::errors::{is_timeout, lost_connection, no_answer_in_time, not_running_e
 use crate::args::GlobalOptions;
 use crate::error::{CliError, CliResult};
 
-/// Whether to start Mexboard when it isn't running.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WhenNotRunning {
     StartIt,
     Fail,
 }
 
-/// One connection to the app, after the version handshake.
 pub struct AppConnection {
     reader: BufReader<Box<dyn Read>>,
     writer: Box<dyn Write>,
@@ -37,13 +34,10 @@ pub struct AppConnection {
 }
 
 impl AppConnection {
-    /// Connects for the command line, starting the app first unless
-    /// `--no-start` or `policy` says not to.
     pub fn open(options: &GlobalOptions, policy: WhenNotRunning) -> CliResult<Self> {
         Self::open_as(options, policy, &Client::command_line())
     }
 
-    /// Connects on behalf of `client`, which the app may hold to tighter rules.
     pub fn open_as(
         options: &GlobalOptions,
         policy: WhenNotRunning,
@@ -70,7 +64,6 @@ impl AppConnection {
         Ok(connection)
     }
 
-    /// Calls one method and waits for its answer.
     pub fn call<M: Method>(&mut self, params: &M::Params) -> CliResult<M::Output> {
         let started = Instant::now();
         let id = self.next_id;

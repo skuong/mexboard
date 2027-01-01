@@ -1,4 +1,4 @@
-import { Clipboard, ImagePlay, type LucideIcon, Pencil, Shapes, Smile } from 'lucide-react';
+import { Clipboard, ImagePlay, type LucideIcon, PenTool, Shapes, Smile } from 'lucide-react';
 import type { HotkeyAction } from '@/features/hotkey/hotkey-actions';
 
 export type TabValue = 'clipboard' | 'emoji' | 'gif' | 'icons' | 'draw';
@@ -8,14 +8,11 @@ export type TabDefinition = {
 	label: string;
 	description: string;
 	Icon: LucideIcon;
-	/** The shortcut that opens this tab. */
 	hotkeyAction: HotkeyAction;
 };
 
-/** The tab that is always shown, so the window never has nothing to open. */
 export const ALWAYS_ON_TAB: TabValue = 'clipboard';
 
-/** Every tab Mexboard can show, in the order a new user sees them. */
 export const TAB_CATALOG: readonly TabDefinition[] = [
 	{
 		value: 'clipboard',
@@ -49,7 +46,7 @@ export const TAB_CATALOG: readonly TabDefinition[] = [
 		value: 'draw',
 		label: 'Drawing',
 		description: 'Sketch with Excalidraw',
-		Icon: Pencil,
+		Icon: PenTool,
 		hotkeyAction: 'openDrawingTab',
 	},
 ];

@@ -2,16 +2,13 @@ import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import { type BuildStep, readBuildStep } from '../../model/build-step';
 import { type DeckSlide, isFrameElement } from '../../model/deck';
 
-/** What the Animate tab can do with the current selection. */
 export type SelectionTarget =
 	| { kind: 'none' }
 	| { kind: 'outsideSlide' }
 	| { kind: 'elements'; slide: DeckSlide; elementIds: string[]; step: BuildStep | null }
 	| { kind: 'mixed'; slide: DeckSlide; elementIds: string[] }
-	/** One shape on each of two slides, which can be paired for Morph. */
 	| { kind: 'morphPair'; earlier: MorphEnd; later: MorphEnd };
 
-/** One shape of a hand-made Morph pair, with the slide it sits on. */
 export type MorphEnd = { element: ExcalidrawElement; slide: DeckSlide; slideIndex: number };
 
 export function selectionTarget(
@@ -21,7 +18,6 @@ export function selectionTarget(
 ): SelectionTarget {
 	const byId = new Map(elements.map((element) => [element.id, element]));
 	const selectedIdSet = new Set(selectedIds);
-	// A label goes with its shape, so it counts only when selected without it.
 	const selected = selectedIds
 		.map((id) => byId.get(id))
 		.filter((element): element is ExcalidrawElement => !!element && !isFrameElement(element))
@@ -42,7 +38,6 @@ export function selectionTarget(
 	return { kind: 'elements', slide, elementIds, step: readBuildStep(selected[0]) };
 }
 
-/** The slide the selection sits in: a selected frame, or the frame of a selected shape. */
 export function selectedSlideId(
 	selectedIds: readonly string[],
 	elements: readonly ExcalidrawElement[],

@@ -1,8 +1,6 @@
-//! The extra rules for agents. The app checks them, not `mxb`, so every
-//! client that says it is an agent meets the same limits.
-
 use mexboard_protocol::methods::app::{Hello, PasteNext};
 use mexboard_protocol::methods::clip_actions::{ClearClips, PasteClip};
+use mexboard_protocol::methods::paste_clips::PasteClips;
 use mexboard_protocol::methods::settings::{ResetSetting, SetSetting, SettingKeyParams};
 use mexboard_protocol::{ErrorCode, Method, ResponseError};
 use serde_json::Value;
@@ -12,11 +10,13 @@ use super::caller::Caller;
 use crate::agent_access;
 use crate::settings_registry::definitions::SettingKey;
 
-/// Steps agents never take: clearing the history, and pasting into
-/// whatever app happens to be focused.
-const NOT_FOR_AGENTS: [&str; 3] = [ClearClips::NAME, PasteClip::NAME, PasteNext::NAME];
+const NOT_FOR_AGENTS: [&str; 4] = [
+    ClearClips::NAME,
+    PasteClip::NAME,
+    PasteClips::NAME,
+    PasteNext::NAME,
+];
 
-/// Refuses what an agent may not do, and records what it may.
 pub fn check(
     app: &AppHandle,
     caller: &Caller,
@@ -52,4 +52,41 @@ fn changes_a_locked_setting(method: &str, params: &Value) -> bool {
         .ok()
         .and_then(|params| SettingKey::from_name(&params.key))
         .is_some_and(|key| !key.agents_may_change())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn agents_never_clear_the_history_or_paste_into_the_focused_app() {
+        for method in [
+            ClearClips::NAME,
+            PasteClip::NAME,
+            PasteClips::NAME,
+            PasteNext::NAME,
+        ] {
+            assert!(NOT_FOR_AGENTS.contains(&method), "{method}");
+        }
+    }
+
+    #[test]
+    fn agents_cannot_change_what_protects_privacy_or_decides_where_files_go() {
+        for key in [
+            SettingKey::SkipMarkedPasswords,
+            SettingKey::ShareFilesDirectly,
+            SettingKey::DownloadFolder,
+        ] {
+            let params = json!({ "key": key.name() });
+            assert!(changes_a_locked_setting(SetSetting::NAME, &params));
+            assert!(changes_a_locked_setting(ResetSetting::NAME, &params));
+        }
+    }
+
+    #[test]
+    fn agents_may_change_everyday_settings() {
+        let params = json!({ "key": SettingKey::Theme.name() });
+        assert!(!changes_a_locked_setting(SetSetting::NAME, &params));
+    }
 }

@@ -7,7 +7,6 @@ use crate::sync_encryption::pairing_code::pairing_code;
 use crate::sync_encryption::server_api::SyncServer;
 use crate::sync_encryption::state::{PendingKeyRequest, SyncEncryptionState};
 
-/// What this device shows while it waits for another device to approve it.
 #[derive(Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct WaitingForApproval {
@@ -15,9 +14,6 @@ pub struct WaitingForApproval {
     pub expires_at: f64,
 }
 
-/// Asks the user's other devices for the sync key, with a fresh one-time key
-/// pair. Replaces any request this device was already waiting on, here and
-/// on the server, which closes the old one when the same sign-in asks again.
 #[command]
 #[specta::specta]
 pub async fn ask_for_sync_key(

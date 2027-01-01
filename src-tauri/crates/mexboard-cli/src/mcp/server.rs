@@ -10,7 +10,6 @@ use rmcp::{tool_handler, ErrorData, RoleServer, ServerHandler};
 use super::{prompts, resources};
 use crate::args::GlobalOptions;
 
-/// The MCP server. Its tools live in the `tools_*` files beside it.
 #[derive(Clone)]
 pub struct MexboardServer {
     pub(super) options: GlobalOptions,
@@ -24,10 +23,13 @@ impl MexboardServer {
             tool_router: Self::app_tools()
                 + Self::clip_read_tools()
                 + Self::clip_change_tools()
+                + Self::saving_tools()
                 + Self::settings_tools()
                 + Self::drawing_tools()
                 + Self::drawing_name_tools()
-                + Self::slide_tools(),
+                + Self::slide_tools()
+                + Self::icon_tools()
+                + Self::library_tools(),
         }
     }
 }
@@ -79,10 +81,7 @@ impl ServerHandler for MexboardServer {
             return Ok(bundled.into());
         }
         match resources::drawing_name(&request.uri) {
-            Some(drawing) => {
-                self.read_drawing(&request.uri, drawing, &context.peer)
-                    .await
-            }
+            Some(drawing) => self.read_drawing(&request.uri, drawing, &context).await,
             None => Err(ErrorData::resource_not_found(
                 format!("No resource {}", request.uri),
                 None,

@@ -9,8 +9,6 @@ use super::probe_state::ProbeState;
 
 const BYTES_PER_PIXEL: i32 = 4;
 
-/// A 1×1 buffer with one fully transparent pixel. A surface needs a buffer
-/// before the compositor maps it and gives it the keyboard focus.
 pub fn transparent_pixel(shm: &WlShm, queue: &QueueHandle<ProbeState>) -> Result<WlBuffer, String> {
     let file = memfd_create("mexboard-key-watch", MemfdFlags::CLOEXEC)
         .map_err(|error| format!("No shared memory for the buffer: {error}"))?;
@@ -28,7 +26,6 @@ pub fn transparent_pixel(shm: &WlShm, queue: &QueueHandle<ProbeState>) -> Result
         queue,
         (),
     );
-    // The buffer keeps the memory alive on the compositor's side.
     pool.destroy();
     Ok(buffer)
 }

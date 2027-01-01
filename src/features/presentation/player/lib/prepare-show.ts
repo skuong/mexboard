@@ -1,3 +1,4 @@
+import { addSavedFonts } from '@/features/installed-fonts/lib/saved-fonts';
 import { buildDeck, type DeckSlide } from '../../model/deck';
 import { type DeckPosition, slideStartPosition } from '../../model/deck-position';
 import { type MorphPlans, morphingElementIds, planMorphs } from '../../model/morph-pairs';
@@ -6,9 +7,7 @@ import { planLayers } from './layer-plan';
 import { type RenderedLayer, renderLayers } from './render-layers';
 import { loadSceneFonts } from './scene-fonts';
 
-/** Everything a stage needs to play the deck, drawn once when the window opens. */
 export type PreparedShow = {
-	/** The slides that play, hidden ones left out. */
 	slides: DeckSlide[];
 	layers: RenderedLayer[];
 	morphs: MorphPlans;
@@ -20,6 +19,7 @@ export type PreparedShow = {
 export async function prepareShow(snapshot: PresentationSnapshot): Promise<PreparedShow> {
 	const allSlides = buildDeck(snapshot.elements);
 	const slides = allSlides.filter((slide) => !slide.settings.hidden);
+	await addSavedFonts(snapshot.elements);
 	await loadSceneFonts(snapshot.elements);
 	const morphs = planMorphs(snapshot.elements, slides);
 	const plans = planLayers(snapshot.elements, slides, morphingElementIds(morphs));
@@ -34,7 +34,6 @@ export async function prepareShow(snapshot: PresentationSnapshot): Promise<Prepa
 	};
 }
 
-/** The slide to start on. Starting from a hidden slide starts on the next one that plays. */
 function startIndex(allSlides: DeckSlide[], slides: DeckSlide[], startFrameId: string | null) {
 	const from = allSlides.findIndex((slide) => slide.frameId === startFrameId);
 	if (from < 0) return 0;

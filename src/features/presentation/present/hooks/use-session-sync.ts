@@ -10,7 +10,6 @@ import {
 	type StateMessage,
 } from '../lib/presentation-events';
 
-/** Keeps this window in step with the other presentation windows. */
 export function useSessionSync() {
 	const ready = usePresentationSessionStore((state) => state.show !== null);
 
@@ -36,7 +35,6 @@ export function useSessionSync() {
 				await appWindow.destroy();
 			}),
 		];
-		// A window opened partway through, like the presenter view, catches up.
 		void Promise.all(listening).then(() =>
 			emit(PresentationEvent.stateRequest, { from: appWindow.label }),
 		);

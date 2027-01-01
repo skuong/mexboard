@@ -8,9 +8,9 @@ use crate::error::CliResult;
 
 #[derive(Debug, Args)]
 pub struct ClearArgs {
-    /// Delete favorites too
-    #[arg(long)]
-    pub include_favorites: bool,
+    /// Delete pinned clips too
+    #[arg(long, alias = "include-favorites")]
+    pub include_pinned: bool,
     /// Say how many clips would be deleted, and delete nothing
     #[arg(long)]
     pub dry_run: bool,
@@ -30,12 +30,12 @@ pub fn run(args: &ClearArgs, context: &Context) -> CliResult<()> {
         return print_result(&count, context);
     }
     if !args.yes {
-        let favorites = if args.include_favorites {
-            "Favorites too."
+        let pinned = if args.include_pinned {
+            "Pinned ones too."
         } else {
-            "Favorites are kept."
+            "Pinned ones are kept."
         };
-        let question = format!("Delete {} clips? {favorites}", count.deleted);
+        let question = format!("Delete {} clips? {pinned}", count.deleted);
         ask_before(context.options, &question, "--yes")?;
     }
     let result = connection.call::<ClearClips>(&params(args, false))?;
@@ -44,7 +44,7 @@ pub fn run(args: &ClearArgs, context: &Context) -> CliResult<()> {
 
 fn params(args: &ClearArgs, dry_run: bool) -> ClearClipsParams {
     ClearClipsParams {
-        include_favorites: args.include_favorites,
+        include_favorites: args.include_pinned,
         dry_run,
     }
 }

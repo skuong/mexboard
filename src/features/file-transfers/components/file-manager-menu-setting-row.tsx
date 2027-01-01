@@ -7,7 +7,6 @@ import { SettingsRow } from '@/features/preferences/components/settings-row';
 
 const LABEL = 'Send to device in the file manager';
 
-/** Only COSMIC Files has the entry so far, so the row shows on Linux alone. */
 export function FileManagerMenuSettingRow() {
 	if (platform() !== 'linux') return null;
 	return <FileManagerMenuSwitchRow />;

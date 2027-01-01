@@ -1,6 +1,3 @@
-//! Waiting by reading the keyboard's state over and over, on systems that let
-//! any app read it: Windows and X11.
-
 use std::time::Duration;
 use tokio::time::{sleep, Instant};
 
@@ -20,7 +17,6 @@ pub async fn wait_until_released(timeout: Duration) -> KeyRelease {
     loop {
         match reader.any_held() {
             Some(true) => {}
-            // Up, or the state can't be read: don't hold the paste back.
             Some(false) | None => return KeyRelease::Released,
         }
         if Instant::now() >= deadline {

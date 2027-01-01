@@ -2,22 +2,23 @@ use mexboard_protocol::methods::clip::ClipSummary;
 use mexboard_protocol::methods::clip_actions::{
     AddClipParams, ClearClipsOutput, ClearClipsParams, ClipParams, SetFavoriteParams,
 };
+use mexboard_protocol::methods::paste_clips::PasteClipsParams;
 use mexboard_protocol::methods::Empty;
 use mexboard_protocol::{ErrorCode, ResponseError};
 use tauri::{AppHandle, Manager};
 
 use super::clip_lookup::{find, summarize};
 use super::errors::{clipboard_failed, from_database};
+use crate::clipboard::last_chosen_separator::last_chosen_separator;
 use crate::clipboard::monitoring::record_and_share_text;
 use crate::clipboard::paste_clipboard_to_other_app::paste_clipboard_to_other_app;
+use crate::clipboard::paste_clips_to_other_app::paste_clips_to_other_app;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::write_clipboard_item_to_system_clipboard;
 use crate::clipboard::ClipboardManager;
 use crate::control_server::notify_history_changed;
 use crate::crypto;
 use crate::database::Database;
 
-/// Saves the text first, then copies it. The clipboard monitor then finds it
-/// already saved, so it's shared with other devices once, from here.
 pub async fn add(app: &AppHandle, params: AddClipParams) -> Result<ClipSummary, ResponseError> {
     if params.text.is_empty() {
         return Err(ResponseError::new(
@@ -57,6 +58,27 @@ pub async fn copy(app: &AppHandle, params: ClipParams) -> Result<ClipSummary, Re
 pub async fn paste(app: &AppHandle, params: ClipParams) -> Result<Empty, ResponseError> {
     let item = find(&app.state::<Database>(), params.clip)?;
     paste_clipboard_to_other_app(item.id, app.clone())
+        .await
+        .map_err(clipboard_failed)?;
+    Ok(Empty::default())
+}
+
+pub async fn paste_together(
+    app: &AppHandle,
+    params: PasteClipsParams,
+) -> Result<Empty, ResponseError> {
+    let ids = {
+        let database = app.state::<Database>();
+        params
+            .clips
+            .into_iter()
+            .map(|clip| Ok(find(&database, clip)?.id))
+            .collect::<Result<Vec<u32>, ResponseError>>()?
+    };
+    let separator = params
+        .separator
+        .unwrap_or_else(|| last_chosen_separator(app));
+    paste_clips_to_other_app(ids, separator, app.clone())
         .await
         .map_err(clipboard_failed)?;
     Ok(Empty::default())

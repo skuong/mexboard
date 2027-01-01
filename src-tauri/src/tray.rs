@@ -1,13 +1,12 @@
 use crate::clipboard::monitoring::{change_saving, MonitorState, SavingChange, SavingStatus};
+use crate::window::{request_app_exit, AppExit};
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::TrayIconBuilder;
 use tauri::{AppHandle, Manager, Runtime, Wry};
 
 const PAUSE_ITEM_ID: &str = "pause-saving";
-/// How long the tray's pause lasts.
 const TRAY_PAUSE_MINUTES: u32 = 60;
 
-/// The tray's pause item, kept so its label can follow the saving status.
 struct PauseItem(MenuItem<Wry>);
 
 pub fn setup(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>> {
@@ -45,9 +44,7 @@ pub fn setup(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>> {
                 }
             }
             PAUSE_ITEM_ID => toggle_pause(app),
-            "quit" => {
-                app.exit(0);
-            }
+            "quit" => request_app_exit(app, AppExit::Quit),
             _ => {}
         })
         .build(app)?;
@@ -55,7 +52,6 @@ pub fn setup(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-/// Keeps the pause item's label in step with whether copies are being saved.
 pub fn show_saving_status<R: Runtime>(app: &AppHandle<R>, status: SavingStatus) {
     if let Some(item) = app.try_state::<PauseItem>() {
         let _ = item.0.set_text(pause_item_label(status));

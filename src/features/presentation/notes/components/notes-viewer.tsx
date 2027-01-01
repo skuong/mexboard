@@ -4,10 +4,6 @@ import { useEffect } from 'react';
 import { NOTES_EXTENSIONS } from '../lib/notes-extensions';
 import './notes-content.css';
 
-/**
- * Shows notes with their formatting, read only. It uses the same editor as
- * the Notes tab, so the notes look the same where they're written and shown.
- */
 export function NotesViewer({ content }: { content: JSONContent }) {
 	const editor = useEditor({
 		extensions: NOTES_EXTENSIONS,
@@ -17,7 +13,6 @@ export function NotesViewer({ content }: { content: JSONContent }) {
 		editorProps: { attributes: { class: 'notes-content' } },
 	});
 
-	// Notes edited in the drawing while presenting show here straight away.
 	useEffect(() => {
 		if (!editor.isDestroyed) editor.commands.setContent(content, { emitUpdate: false });
 	}, [editor, content]);

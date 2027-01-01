@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import { useEffect, useRef } from 'react';
 import type { Gif } from '@/bindings';
 import { GifCell } from '@/features/klipy/components/gif-cell';
@@ -5,16 +6,13 @@ import { useActiveGif } from '@/features/klipy/hooks/use-active-gif';
 import { GAP, useGifColumns } from '@/features/klipy/hooks/use-gif-columns';
 import { SHORTCUT_COUNT } from '@/features/klipy/hooks/use-gif-shortcuts';
 import { useIsWindowFocused } from '@/hooks/use-is-window-focused';
-import { cn } from '@/utils/cn';
 
-/** Start loading the next page once this few GIFs are left below the visible area. */
-const LOAD_MORE_WITHIN = 9;
+const GIFS_LEFT_WHEN_LOADING_MORE = 9;
 
 type GifGridProps = {
 	gifs: Gif[];
 	hasNextPage: boolean;
 	isFetchingNextPage: boolean;
-	/** The last search's GIFs, shown faded until the new search's arrive. */
 	isShowingPreviousResults: boolean;
 	onLoadMore: () => void;
 	onPick: (gif: Gif) => void;
@@ -22,11 +20,6 @@ type GifGridProps = {
 	showShortcutNumbers: boolean;
 };
 
-/**
- * The GIF grid. Only the cells near the visible area exist in the page, every
- * cell shows a still picture, and only the one pointed at plays. While the
- * window is hidden, no cells are rendered at all.
- */
 export function GifGrid({
 	gifs,
 	hasNextPage,
@@ -43,11 +36,10 @@ export function GifGrid({
 	const isWindowFocused = useIsWindowFocused();
 
 	const virtualItems = isWindowFocused && columnWidth > 0 ? virtualizer.getVirtualItems() : [];
-	// The visible range, not the rendered one: overscan alone shouldn't load the next page.
 	const lastVisibleIndex = virtualItems.length > 0 ? (virtualizer.range?.endIndex ?? -1) : -1;
 
 	useEffect(() => {
-		const isNearEnd = lastVisibleIndex >= gifs.length - LOAD_MORE_WITHIN;
+		const isNearEnd = lastVisibleIndex >= gifs.length - GIFS_LEFT_WHEN_LOADING_MORE;
 		if (isNearEnd && hasNextPage && !isFetchingNextPage) onLoadMore();
 	}, [lastVisibleIndex, gifs.length, hasNextPage, isFetchingNextPage, onLoadMore]);
 

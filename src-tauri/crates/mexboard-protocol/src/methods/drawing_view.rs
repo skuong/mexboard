@@ -1,9 +1,7 @@
-//! What a drawing holds, as an agent reads it: slides and their text, not
-//! raw Excalidraw elements.
-
 use serde::{Deserialize, Serialize};
 
-use super::deck_outline::{SlideLayout, SlideTransition};
+use super::deck_outline::{SlideLayout, SlideTransition, TransitionEasing};
+use super::outline_icons::OutlineCard;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -43,6 +41,11 @@ pub struct SlideView {
     pub subtitle: Option<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub bullets: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cards: Vec<OutlineCard>,
+    /// Every icon an outline put on the slide, such as `lucide:rocket`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub icons: Vec<String>,
     /// The Mermaid source of the outline's diagram.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub diagram: Option<String>,
@@ -53,6 +56,8 @@ pub struct SlideView {
     pub notes: String,
     pub transition: SlideTransition,
     pub transition_ms: u32,
+    #[serde(default)]
+    pub transition_easing: TransitionEasing,
     pub hidden: bool,
     /// Clicks it takes to show everything that animates in.
     pub clicks: u32,

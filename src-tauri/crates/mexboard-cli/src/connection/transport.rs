@@ -1,5 +1,3 @@
-//! The byte stream to the app: a Unix socket, or a named pipe on Windows.
-
 use std::io::{Read, Write};
 use std::time::Duration;
 
@@ -20,8 +18,6 @@ pub fn connect(address: &ControlSocketAddress, timeout: Duration) -> std::io::Re
     Ok((Box::new(stream.try_clone()?), Box::new(stream)))
 }
 
-/// Pipes have no read timeout, so a call can wait for as long as the app
-/// takes. The app answers every request, so this only matters if it hangs.
 #[cfg(windows)]
 pub fn connect(address: &ControlSocketAddress, _timeout: Duration) -> std::io::Result<Streams> {
     let ControlSocketAddress::NamedPipe(name) = address else {

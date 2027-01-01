@@ -110,15 +110,24 @@ jobs:
       needs.plan-release.outputs.current-version == needs.plan-release.outputs.version
     uses: ./.github/workflows/format.yml
 
+  run-tests:
+    needs: plan-release
+    if: |
+      needs.plan-release.outputs.released == 'true' &&
+      needs.plan-release.outputs.current-version == needs.plan-release.outputs.version
+    uses: ./.github/workflows/test.yml
+
   release-linux:
     name: Release Build (Linux)
     needs:
       - plan-release
       - check-format
+      - run-tests
     if: |
       needs.plan-release.outputs.released == 'true' &&
       needs.plan-release.outputs.current-version == needs.plan-release.outputs.version &&
-      needs.check-format.result == 'success'
+      needs.check-format.result == 'success' &&
+      needs.run-tests.result == 'success'
     uses: ./.github/workflows/build-linux.yml
     with:
       version: ${{ needs.plan-release.outputs.version }}
@@ -129,10 +138,12 @@ jobs:
     needs:
       - plan-release
       - check-format
+      - run-tests
     if: |
       needs.plan-release.outputs.released == 'true' &&
       needs.plan-release.outputs.current-version == needs.plan-release.outputs.version &&
-      needs.check-format.result == 'success'
+      needs.check-format.result == 'success' &&
+      needs.run-tests.result == 'success'
     uses: ./.github/workflows/build-windows.yml
     with:
       version: ${{ needs.plan-release.outputs.version }}
@@ -143,10 +154,12 @@ jobs:
     needs:
       - plan-release
       - check-format
+      - run-tests
     if: |
       needs.plan-release.outputs.released == 'true' &&
       needs.plan-release.outputs.current-version == needs.plan-release.outputs.version &&
-      needs.check-format.result == 'success'
+      needs.check-format.result == 'success' &&
+      needs.run-tests.result == 'success'
     uses: ./.github/workflows/build-macos.yml
     with:
       version: ${{ needs.plan-release.outputs.version }}
@@ -157,6 +170,7 @@ jobs:
     needs:
       - plan-release
       - check-format
+      - run-tests
       - release-linux
       - release-windows
       - release-macos
@@ -164,6 +178,7 @@ jobs:
       needs.plan-release.outputs.released == 'true' &&
       needs.plan-release.outputs.current-version == needs.plan-release.outputs.version &&
       needs.check-format.result == 'success' &&
+      needs.run-tests.result == 'success' &&
       needs.release-linux.result == 'success' &&
       needs.release-windows.result == 'success' &&
       needs.release-macos.result == 'success'

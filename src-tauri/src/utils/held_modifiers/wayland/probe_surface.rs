@@ -30,7 +30,6 @@ where
         .map_err(|_| format!("the desktop has no {name}"))
 }
 
-/// The invisible surface that takes the keyboard focus.
 pub struct FocusProbe {
     shm: WlShm,
     surface: WlSurface,
@@ -46,7 +45,6 @@ impl FocusProbe {
         seat.get_keyboard(handle, ());
 
         let surface = compositor.create_surface(handle, ());
-        // Clicks go through to whatever is underneath.
         let no_input = compositor.create_region(handle, ());
         surface.set_input_region(Some(&no_input));
         no_input.destroy();

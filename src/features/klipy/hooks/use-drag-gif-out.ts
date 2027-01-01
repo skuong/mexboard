@@ -2,16 +2,8 @@ import { startDrag } from '@crabnebula/tauri-plugin-drag';
 import { type PointerEvent, useRef } from 'react';
 import { commands, type Gif } from '@/bindings';
 
-/** How far (px) the pointer must move while pressed before it counts as a drag, not a click. */
-const DRAG_DISTANCE = 5;
+const DRAG_DISTANCE_PX = 5;
 
-/**
- * Lets a GIF be dragged into another app. The file is only downloaded once a
- * drag actually starts, not on hover, so browsing the grid downloads nothing.
- *
- * Spread `pointerHandlers` on the element and check `wasDragged()` in its
- * click handler, so releasing after a drag doesn't also paste.
- */
 export function useDragGifOut(gif: Gif) {
 	const pressedAt = useRef<{ x: number; y: number } | null>(null);
 	const dragged = useRef(false);
@@ -26,7 +18,7 @@ export function useDragGifOut(gif: Gif) {
 			const origin = pressedAt.current;
 			if (!origin) return;
 			const distance = Math.hypot(event.clientX - origin.x, event.clientY - origin.y);
-			if (distance < DRAG_DISTANCE) return;
+			if (distance < DRAG_DISTANCE_PX) return;
 
 			pressedAt.current = null;
 			dragged.current = true;

@@ -9,14 +9,9 @@ type IconGridProps<Icon> = {
 	emptyMessage: string;
 	minCellWidth: number;
 	gap: number;
-	/** Height of a row for a given cell width; square cells when left out. */
 	getRowHeight?: (cellWidth: number) => number;
 };
 
-/**
- * A scrolling grid of icon cells that only renders the rows on screen, so
- * thousands of icons cost no more memory than a screenful.
- */
 export function IconGrid<Icon>(props: IconGridProps<Icon>) {
 	const { icons, getKey, renderIcon, emptyMessage, minCellWidth, gap } = props;
 	const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -36,7 +31,6 @@ export function IconGrid<Icon>(props: IconGridProps<Icon>) {
 		rowVirtualizer.measure();
 	}, [rowHeight, rowVirtualizer]);
 
-	// A new search starts at the top of the results.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: scroll back up whenever the list of icons changes.
 	useEffect(() => {
 		scrollContainerRef.current?.scrollTo({ top: 0 });

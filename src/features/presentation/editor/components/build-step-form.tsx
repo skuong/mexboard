@@ -1,12 +1,16 @@
-import { BUILD_EXITS, BUILD_TRIGGERS, type BuildStep } from '../../model/build-step';
+import {
+	BUILD_EXITS,
+	BUILD_TRIGGERS,
+	type BuildStep,
+	easingsForEffect,
+} from '../../model/build-step';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { BuildEffectTiles } from '../effect-tiles/build-effect-tiles';
 import { updateBuildStep } from '../lib/build-step-edits';
-import { EXIT_LABELS, TRIGGER_LABELS } from '../lib/option-labels';
+import { EASING_LABELS, EXIT_LABELS, TRIGGER_LABELS } from '../lib/option-labels';
 import { FieldMilliseconds } from './field-milliseconds';
 import { FieldSelect } from './field-select';
 
-/** Every setting of one animation step. Each change is saved right away. */
 export function BuildStepForm({ step }: { step: BuildStep }) {
 	const api = usePresentationEditorStore((state) => state.api);
 	if (!api) return null;
@@ -16,7 +20,11 @@ export function BuildStepForm({ step }: { step: BuildStep }) {
 	return (
 		<div className="grid grid-cols-2 gap-3">
 			<div className="col-span-2">
-				<BuildEffectTiles value={step.effect} onChange={(effect) => change({ effect })} />
+				<BuildEffectTiles
+					value={step.effect}
+					easing={step.easing}
+					onChange={(effect) => change({ effect })}
+				/>
 			</div>
 			<FieldSelect
 				label="Starts"
@@ -34,6 +42,13 @@ export function BuildStepForm({ step }: { step: BuildStep }) {
 				label="Delay"
 				valueMs={step.delayMs}
 				onChange={(delayMs) => change({ delayMs })}
+			/>
+			<FieldSelect
+				label="Easing"
+				value={step.easing}
+				options={easingsForEffect(step.effect)}
+				optionLabels={EASING_LABELS}
+				onChange={(easing) => change({ easing })}
 			/>
 			<div className="col-span-2">
 				<FieldSelect

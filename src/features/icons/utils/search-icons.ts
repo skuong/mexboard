@@ -1,7 +1,3 @@
-/**
- * Keeps the icons whose search terms contain every word of the query, with
- * exact and prefix name matches first. An empty query keeps every icon.
- */
 export function searchIcons<Icon>(
 	icons: readonly Icon[],
 	query: string,
@@ -32,7 +28,6 @@ export function searchIcons<Icon>(
 	return [...exactMatches, ...prefixMatches, ...otherMatches];
 }
 
-/** Lowercases and treats dashes and underscores as spaces, so "arrow-up" matches "arrow up". */
 function normalize(text: string): string {
 	return text.toLocaleLowerCase().replace(/[-_]+/g, ' ').trim();
 }

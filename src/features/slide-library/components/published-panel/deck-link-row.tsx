@@ -5,7 +5,6 @@ import { useClipboard } from '@/hooks/use-clipboard';
 import { usePanelPublication } from '../../hooks/use-panel-publication';
 import { deckPageUrl } from '../../lib/library-site';
 
-/** The deck's address on mexboard.com, with a button to copy it. */
 export function DeckLinkRow() {
 	const { deck } = usePanelPublication();
 	const { writeTextToSystemClipboard } = useClipboard();

@@ -1,7 +1,3 @@
-//! Seals a short secret to someone's X-Wing public key (ML-KEM-768 + X25519),
-//! as `v1.<base64url of ciphertext + nonce + sealed bytes>`. Only the holder
-//! of the matching private key can open it.
-
 use chacha20poly1305::aead::{rand_core::RngCore, Aead, KeyInit, OsRng, Payload};
 use chacha20poly1305::{XChaCha20Poly1305, XNonce};
 use hkdf::Hkdf;
@@ -13,8 +9,6 @@ use crate::sync_encryption::{base64url, SyncEncryptionError};
 
 const NONCE_LENGTH: usize = 24;
 
-/// What a sealed secret is for: the HKDF info for its cipher key, and the
-/// associated data that ties it to one place, such as one deck.
 pub struct SealPurpose<'a> {
     pub cipher_info: &'a [u8],
     pub associated_data: &'a [u8],

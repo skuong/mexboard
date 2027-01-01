@@ -1,5 +1,3 @@
-//! Finding the clip a client names, and describing it the way clients see it.
-
 use mexboard_protocol::methods::clip::{ClipKind, ClipRef, ClipSummary};
 use mexboard_protocol::ResponseError;
 
@@ -8,10 +6,8 @@ use crate::clipboard::copied_files::{content_to_paths, COPIED_FILES_MIME};
 use crate::clipboard::PartialSelectClipboards;
 use crate::database::Database;
 
-/// The longest preview sent, so a list stays small even for long clips.
 const PREVIEW_CHARACTERS: usize = 200;
 
-/// The clip's row, by id or by its place in the history (1 is the newest).
 pub fn find(database: &Database, clip: ClipRef) -> Result<PartialSelectClipboards, ResponseError> {
     match clip {
         ClipRef::Id(id) => database
@@ -57,7 +53,6 @@ pub fn kind_of(item: &PartialSelectClipboards) -> ClipKind {
     }
 }
 
-/// The start of the text, or the copied files' names.
 fn preview(item: &PartialSelectClipboards, kind: ClipKind) -> Option<String> {
     let content = item.content.as_deref()?;
     let text = match kind {

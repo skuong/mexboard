@@ -1,6 +1,6 @@
 import { useSortable } from '@dnd-kit/react/sortable';
+import { cn } from 'cn';
 import { EyeOff } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import type { DeckSlide } from '../../model/deck';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { SlideThumbnail } from '../components/slide-thumbnail';
@@ -12,13 +12,11 @@ import { ClickDots, TransitionGlyph } from './transition-glyph';
 type SlideRailItemProps = {
 	slide: DeckSlide;
 	index: number;
-	/** The number it shows when presenting, or null when it is skipped. */
 	number: number | null;
 	isCurrent: boolean;
 	canReorder: boolean;
 };
 
-/** One slide in the rail. Drag it to move it in the deck; press it to go to it. */
 export function SlideRailItem({ slide, index, number, isCurrent, canReorder }: SlideRailItemProps) {
 	const api = usePresentationEditorStore((state) => state.api);
 	const { ref, isDragging } = useSortable({

@@ -4,7 +4,6 @@ import { skipMarkedPasswordsSetting } from '@/features/clipboard/settings/skip-m
 import { SettingsRow } from '@/features/preferences/components/settings-row';
 import { useStoredSetting } from '@/features/preferences/hooks/use-stored-setting';
 
-/** Copies that a password manager marks as passwords are neither saved nor sent to devices. */
 export function SkipPasswordsRow() {
 	const { value: isSkipping, setValue: setSkipping } = useStoredSetting(skipMarkedPasswordsSetting);
 

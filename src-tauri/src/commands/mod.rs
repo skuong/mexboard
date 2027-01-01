@@ -15,6 +15,7 @@ pub use system::*;
 use crate::agent_access::commands::*;
 use crate::clipboard::copied_file_details::*;
 use crate::clipboard::paste_clipboard_to_other_app::*;
+use crate::clipboard::paste_clips_to_other_app::*;
 use crate::clipboard::write_clipboard_item_to_system_clipboard::*;
 use crate::database::*;
 use crate::desktop_shortcuts::commands::*;
@@ -24,10 +25,14 @@ use crate::drawing_jobs::commands::*;
 use crate::file_manager_menus::commands::*;
 use crate::file_transfers::commands::*;
 use crate::icons::thesvg::*;
+use crate::installed_fonts::*;
 use crate::klipy::*;
 use crate::link_preview::*;
+use crate::mxb_link::commands::*;
+use crate::paste_sequence::commands::*;
 use crate::public_decks::library_copy::*;
 use crate::public_decks::publication_commands::*;
+use crate::public_decks::template_drawing::*;
 use crate::relay::commands::*;
 use crate::shared_decks::received_commands::*;
 use crate::shared_decks::share_commands::*;
@@ -43,13 +48,17 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
     Builder::new()
         .commands(collect_commands![
             paste_clipboard_to_other_app,
+            paste_clips_to_other_app,
+            line_up_clips_to_paste,
             write_clipboard_item_to_system_clipboard,
             open_draw_window,
             open_shared_deck_window,
+            open_templates,
             list_drawings,
             read_drawing,
             drawing_exists,
             save_drawing,
+            save_drawing_content,
             rename_drawing,
             delete_drawing,
             save_presentation_export,
@@ -70,7 +79,10 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             is_wayland_session,
             is_cosmic_data_control_enabled,
             restart_app,
+            leave_app,
+            refresh_hidden_window,
             get_system_theme,
+            list_installed_fonts,
             get_thesvg_icons,
             get_thesvg_icon_svg,
             download_media,
@@ -113,6 +125,9 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             take_send_requests,
             file_manager_menu_is_on,
             set_file_manager_menu,
+            mxb_link_status,
+            add_mxb_link,
+            remove_mxb_link,
             download_offered_files,
             decline_offered_files,
             cancel_file_transfer,
@@ -134,8 +149,9 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             remember_drawing_publication,
             forget_drawing_publication,
             copy_library_deck,
-            // Start: Database
+            create_drawing_from_template,
             get_all_clipboard_items,
+            get_pinned_clipboard_items,
             search_clipboard_items,
             bump_clipboard_item,
             clear_clipboard,
@@ -146,8 +162,6 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             describe_copied_files,
             load_link_preview,
             toggle_clipboard_item_favorite,
-            // End: Database
         ])
-        // Sent to the windows as events, so not named by any command.
         .typ::<crate::drawing_jobs::job::DrawingJobRequest>()
 }

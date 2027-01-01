@@ -1,7 +1,5 @@
 use mexboard_protocol::methods::clip::ClipRef;
 
-/// Reads a clip given on the command line: an id such as `412`, or a place
-/// in the history such as `@1` for the newest.
 pub fn parse_clip_ref(text: &str) -> Result<ClipRef, String> {
     if let Some(position) = text.strip_prefix('@') {
         return match position.parse::<u32>() {

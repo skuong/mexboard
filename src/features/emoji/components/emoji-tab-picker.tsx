@@ -22,7 +22,6 @@ import { useSearchBoxEscape } from '@/hooks/use-search-box-escape';
 
 const COLUMNS = 8;
 
-/** The Emoji tab: search, arrow keys and Enter, or a click, paste an emoji into the app in front. */
 export function EmojiTabPicker() {
 	const searchInputRef = useRef<HTMLInputElement>(null);
 	useFocusSearchShortcut(searchInputRef);
@@ -54,7 +53,6 @@ export function EmojiTabPicker() {
 
 	return (
 		<EmojiPicker
-			// The picker reads its emoji list once, so it starts over to show new recent emoji.
 			key={recentEmojis.join(' ')}
 			columns={COLUMNS}
 			skinTone={skinTone}

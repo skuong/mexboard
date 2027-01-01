@@ -1,5 +1,3 @@
-//! Sends the `drawing.*` methods to their handlers.
-
 use mexboard_protocol::methods::drawing::{GetDrawing, ListDrawings, OpenDrawing};
 use mexboard_protocol::methods::drawing_changes::{ApplyOutline, UpdateSlide};
 use mexboard_protocol::methods::drawing_rename::RenameDrawing;

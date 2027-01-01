@@ -1,8 +1,8 @@
 import { useSortable } from '@dnd-kit/react/sortable';
+import { cn } from 'cn';
 import { EyeOff } from 'lucide-react';
 import { motion } from 'motion/react';
 import { EASE } from '@/lib/motion-tokens';
-import { cn } from '@/lib/utils';
 import type { DeckSlide } from '../../model/deck';
 import { SlideThumbnail } from '../components/slide-thumbnail';
 import { TransitionGlyph } from './transition-glyph';
@@ -16,7 +16,6 @@ type SlideGridCardProps = {
 	onOpen: () => void;
 };
 
-/** One slide in the grid of all slides. Drag it to reorder; double-click to open it. */
 export function SlideGridCard({
 	slide,
 	index,

@@ -1,4 +1,5 @@
 import { useFormatForDisplay } from '@tanstack/react-hotkeys';
+import { cn } from 'cn';
 import { Search } from 'lucide-react';
 import { type ComponentProps, useEffect, useRef } from 'react';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
@@ -8,7 +9,6 @@ import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { useIconSearchQueryStore } from '@/features/icons/stores/icon-search-query-store';
 import { useDebouncedSearch } from '@/hooks/use-debounced-search';
 import { useSearchBoxEscape } from '@/hooks/use-search-box-escape';
-import { cn } from '@/utils/cn';
 
 const SEARCH_DELAY_MS = 150;
 
@@ -26,7 +26,6 @@ export function IconSearchBox({ className }: ComponentProps<'div'>) {
 	useFocusSearchShortcut(searchInputRef);
 	useSearchBoxEscape({ searchInputRef, hasText: typedQuery !== '', clearSearch });
 
-	// The box starts empty each time the tab opens, so the results should too.
 	useEffect(() => () => setSearchQuery(''), [setSearchQuery]);
 
 	return (

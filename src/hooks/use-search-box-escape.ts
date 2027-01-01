@@ -7,10 +7,6 @@ type SearchBoxEscapeOptions = {
 	clearSearch: () => void;
 };
 
-/**
- * Escape in a search box clears its text. On an empty box it leaves the box,
- * so the tab's own keys work again.
- */
 export function useSearchBoxEscape({
 	searchInputRef,
 	hasText,

@@ -4,7 +4,6 @@ use drizzle::core::expr::{alias, count, eq};
 use drizzle::sqlite::prelude::*;
 
 impl Database {
-    /// One page of the favorites, newest first, plus how many there are.
     pub fn get_favorites(
         &self,
         limit: u8,

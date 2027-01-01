@@ -1,6 +1,5 @@
 const UNITS = ['KB', 'MB', 'GB'];
 
-/** A size as people read it: 840 KB, 3.2 MB, 182 MB. Uses 1000s, as file managers do. */
 export function formatFileSize(bytes: number): string {
 	if (bytes < 1000) return `${bytes} B`;
 	let size = bytes;

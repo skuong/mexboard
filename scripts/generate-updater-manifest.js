@@ -1,16 +1,5 @@
 #!/usr/bin/env node
 
-/**
- * Writes the `latest.json` manifest that the Tauri updater reads.
- *
- * Run in the publish job after every build artifact has been downloaded into
- * one folder. It pairs each update bundle with the `.sig` file `tauri build`
- * wrote next to it, and points each platform at the asset URL the GitHub
- * release will have once semantic-release uploads the folder.
- *
- * Usage: node scripts/generate-updater-manifest.js <assets-dir> <tag> <version>
- */
-
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
@@ -22,16 +11,9 @@ if (!assetsDir || !tag || !version) {
 }
 
 const repository = process.env.GITHUB_REPOSITORY || 'skuong/mexboard';
-// upload-artifact keeps each bundle's subfolder (appimage/, nsis/, ...), so
-// look through the whole tree. Release assets are uploaded by file name only.
 const paths = readdirSync(assetsDir, { recursive: true }).map((path) => join(assetsDir, path));
 const files = paths.map((path) => basename(path));
 
-/**
- * Each update bundle the app can install itself. The updater looks up
- * `{os}-{arch}-{installer}` first and falls back to `{os}-{arch}`, so the
- * `fallback` bundle of each platform also fills the plain key.
- */
 const bundles = [
 	{
 		installer: 'appimage',

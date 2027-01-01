@@ -12,10 +12,6 @@ function getToggleWindowDefault(): HotkeyChord {
 	}
 }
 
-/**
- * Where a shortcut works: inside the Mexboard window, or in every app. `everywhere`
- * shortcuts are registered with the system by the Rust side.
- */
 export type HotkeyGroup = 'window' | 'openTab' | 'everywhere';
 
 export type HotkeyMeta = {
@@ -47,6 +43,20 @@ export const HOTKEY_META = {
 		description:
 			'Shows the selected clip in full beside the list. Space does the same in the list.',
 	},
+	togglePick: {
+		label: 'Select several clips',
+		defaultKey: 'X',
+		group: 'window',
+		description:
+			'Adds or removes the clip you are on. Shift+Enter does the same, also in the search box.',
+	},
+	togglePin: {
+		label: 'Pin or unpin clip',
+		defaultKey: 'P',
+		group: 'window',
+		description: 'The selected clip, or the top one when none is selected.',
+	},
+	togglePinnedOnly: { label: 'Show only pinned clips', defaultKey: 'Shift+P', group: 'window' },
 	openClipboardTab: { label: 'Open Clipboard', defaultKey: 'C', group: 'openTab' },
 	openEmojiTab: { label: 'Open Emoji', defaultKey: 'E', group: 'openTab' },
 	openGifTab: { label: 'Open GIFs', defaultKey: 'G', group: 'openTab' },
@@ -60,7 +70,6 @@ export const HOTKEY_META = {
 	},
 	pasteHistoryInOrder: {
 		label: 'Paste history in order',
-		// Control+Option+V on macOS. Must match DEFAULT_PASTE_IN_ORDER_ACCELERATOR in shortcuts.rs.
 		defaultKey: 'Control+Alt+V',
 		group: 'everywhere',
 		description:
@@ -81,7 +90,6 @@ export function getHotkeyActionsInGroup(group: HotkeyGroup): HotkeyAction[] {
 	return HOTKEY_ACTIONS.filter((action) => getHotkeyMeta(action).group === group);
 }
 
-/** The action's id on the Rust side, or `null` for a shortcut that only works in Mexboard. */
 export function toGlobalShortcutAction(action: HotkeyAction): GlobalShortcutAction | null {
 	return getHotkeyMeta(action).group === 'everywhere' ? (action as GlobalShortcutAction) : null;
 }

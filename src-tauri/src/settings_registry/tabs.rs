@@ -1,15 +1,9 @@
-//! The tab bar as the settings file saves it. Older versions wrote and still
-//! read `{ label, value, icon }` for each tab, so that shape is kept.
-
 use serde_json::{json, Value};
 
-/// Every tab, in the frontend's `TAB_CATALOG` order.
 pub const TAB_NAMES: [&str; 5] = ["clipboard", "emoji", "gif", "icons", "draw"];
 
-/// The tab that can't be hidden.
 pub const ALWAYS_SHOWN_TAB: &str = "clipboard";
 
-/// The label and the icon name older versions saved with each tab.
 fn label_and_icon(name: &str) -> (&'static str, &'static str) {
     match name {
         "emoji" => ("Emoji", "emoji"),
@@ -20,7 +14,6 @@ fn label_and_icon(name: &str) -> (&'static str, &'static str) {
     }
 }
 
-/// `["clipboard", "draw"]` as saved: `[{ "label": "Clipboard", ... }, ...]`.
 pub fn to_saved(names: &[String]) -> Value {
     let saved: Vec<Value> = names
         .iter()
@@ -32,7 +25,6 @@ pub fn to_saved(names: &[String]) -> Value {
     Value::Array(saved)
 }
 
-/// The tab names from the saved shape, leaving out any this version doesn't know.
 pub fn from_saved(saved: &Value) -> Option<Vec<String>> {
     let names: Vec<String> = saved
         .as_array()?

@@ -7,7 +7,6 @@ import { pickerViewportOf, scrollToCategory } from '@/features/emoji/lib/emoji-p
 import { useEmojiCategoriesStore } from '@/features/emoji/stores/emoji-categories-store';
 import { useEmojiSearchQueryStore } from '@/features/emoji/stores/emoji-search-query-store';
 
-/** Jumps to a group of emoji. Hidden while searching, since a search lists only matches. */
 export function EmojiCategoryBar() {
 	const barRef = useRef<HTMLDivElement>(null);
 	const listedCategories = useEmojiCategoriesStore((state) => state.listedCategories);

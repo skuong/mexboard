@@ -1,4 +1,5 @@
 import { useFormatForDisplay, useHotkeyRecorder } from '@tanstack/react-hotkeys';
+import { cn } from 'cn';
 import { RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
@@ -6,9 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 import { getHotkeyMeta, type HotkeyAction } from '@/features/hotkey/hotkey-actions';
 import { findHotkeyConflict } from '@/features/hotkey/lib/find-hotkey-conflict';
-import { cn } from '@/lib/utils';
 
-/** One shortcut in Settings. Click its keys, then press new ones; Escape cancels. */
 export function HotkeyRow({ action }: { action: HotkeyAction }) {
 	const { label, defaultKey, description } = getHotkeyMeta(action);
 	const { hotkeys, setHotkey, resetHotkey, error, clearError } = useHotkeysConfig();
@@ -16,10 +15,8 @@ export function HotkeyRow({ action }: { action: HotkeyAction }) {
 	const hotkey = hotkeys[action];
 	const isCustom = hotkey !== defaultKey;
 
-	// Why the last keys pressed weren't taken. Recording goes on, so the user can try others.
 	const [rejection, setRejection] = useState<string | null>(null);
 
-	// Starting one recorder cancels any other, so only one row records at a time.
 	const recorder = useHotkeyRecorder({
 		validate: (recorded) => {
 			const usedBy = findHotkeyConflict(hotkeys, action, recorded);

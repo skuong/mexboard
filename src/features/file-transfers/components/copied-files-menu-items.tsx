@@ -5,7 +5,6 @@ import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item'
 import { SendToDevicesSubmenu } from '@/features/file-transfers/components/send-to-devices-submenu';
 import { copiedFilePaths, isCopiedFiles } from '@/features/file-transfers/lib/copied-files';
 
-/** Extra menu items on a clip of copied files. Nothing for any other clip. */
 export function CopiedFilesMenuItems() {
 	const item = useClipboardItem();
 	if (!isCopiedFiles(item)) return null;

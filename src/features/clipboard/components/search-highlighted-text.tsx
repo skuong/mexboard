@@ -1,7 +1,6 @@
 import { useClipboardSearchQueryStore } from '@/features/clipboard/stores/clipboard-search-query-store';
 import { splitBySearchMatches } from '@/features/clipboard/utils/split-by-search-matches';
 
-/** Shows `text` with the words of the current clipboard search highlighted. */
 export function SearchHighlightedText({ text }: { text: string }) {
 	const searchQuery = useClipboardSearchQueryStore((state) => state.searchQuery);
 	if (!searchQuery.trim()) return text;

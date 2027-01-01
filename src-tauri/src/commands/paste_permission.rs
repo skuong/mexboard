@@ -1,15 +1,11 @@
 use serde::Serialize;
 
-/// Whether Mexboard may press keys in other apps, which pasting needs.
+#[allow(dead_code)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub enum PastePermission {
-    /// This system asks for no permission.
     NotNeeded,
-    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     Granted,
-    /// macOS: Mexboard isn't allowed under Privacy & Security > Accessibility.
-    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     Missing,
 }
 
@@ -19,7 +15,6 @@ pub fn get_paste_permission() -> PastePermission {
     platform::permission()
 }
 
-/// Asks for the permission and opens the settings page where it's granted.
 #[tauri::command]
 #[specta::specta]
 pub fn open_paste_permission_settings() -> Result<(), String> {
@@ -48,14 +43,16 @@ mod platform {
     }
 
     pub fn open_settings() -> Result<(), String> {
-        // Creating an enigo connection shows the system's own prompt, which
-        // also adds Mexboard to the Accessibility list.
-        let _ = enigo::Enigo::new(&enigo::Settings::default());
+        show_system_prompt_that_lists_mexboard();
         std::process::Command::new("open")
             .arg(ACCESSIBILITY_SETTINGS)
             .spawn()
             .map(|_| ())
             .map_err(|error| format!("Failed to open System Settings: {error}"))
+    }
+
+    fn show_system_prompt_that_lists_mexboard() {
+        let _ = enigo::Enigo::new(&enigo::Settings::default());
     }
 }
 

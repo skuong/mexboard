@@ -6,16 +6,13 @@ import { useDragGifOut } from '@/features/klipy/hooks/use-drag-gif-out';
 
 type GifCellProps = {
 	gif: Gif;
-	/** Pointed at or focused: plays its motion preview. */
 	isActive: boolean;
 	isPasting: boolean;
-	/** 1 to 9 when Mod+number pastes this GIF. */
 	shortcutNumber?: number;
 	onActiveChange: (slug: string, isActive: boolean) => void;
 	onPick: (gif: Gif) => void;
 };
 
-/** One GIF in the grid: a still picture that animates while pointed at. */
 export const GifCell = memo(function GifCell({
 	gif,
 	isActive,

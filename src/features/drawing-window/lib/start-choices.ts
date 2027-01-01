@@ -15,7 +15,6 @@ export type StartChoice = 'blank' | 'deck' | 'flowchart' | 'clipboard';
 const STARTER_FLOWCHART = 'flowchart LR\n  A[Idea] --> B[Plan] --> C[Ship]';
 const MAX_PASTED_CHARACTERS = 4000;
 
-/** Puts what the new drawing starts with on the canvas. */
 export async function applyStartChoice(api: ExcalidrawImperativeAPI, choice: StartChoice) {
 	if (choice === 'deck') startDeck(api);
 	if (choice === 'flowchart') await placeDiagram(api, STARTER_FLOWCHART);
@@ -44,7 +43,6 @@ async function placeClipboard(api: ExcalidrawImperativeAPI) {
 	addToScene(api, [element]);
 }
 
-/** Draws Mermaid as shapes in the middle of the view. Returns false when it isn't valid Mermaid. */
 async function placeDiagram(api: ExcalidrawImperativeAPI, source: string) {
 	try {
 		const { elements, files } = await mermaidDiagram(source, middleOfView(api));

@@ -1,13 +1,17 @@
-import { serializeAsJSON } from '@excalidraw/excalidraw';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { commands } from '@/bindings';
 import { createThumbnail } from '@/features/drawing-files/lib/create-thumbnail';
+import {
+	type DrawingContent,
+	serializeDrawing,
+} from '@/features/drawing-files/lib/serialize-drawing';
+import { useKeptColorsStore } from '@/features/kept-colors/stores/kept-colors-store';
+import { runCommand } from '@/lib/run-command';
 import { toDrawingFileName } from './drawing-file-name';
 
 export const NAME_NOT_ALLOWED = 'Use a name without / \\ : * ? " < > |.';
 export const NAME_TAKEN = 'A drawing with this name already exists.';
 
-/** Why a name can't be used for a new file, or null when it can. */
 export async function newFileNameProblem(name: string): Promise<string | null> {
 	const fileName = toDrawingFileName(name);
 	if (!fileName) return NAME_NOT_ALLOWED;
@@ -16,27 +20,35 @@ export async function newFileNameProblem(name: string): Promise<string | null> {
 	return exists.data ? NAME_TAKEN : null;
 }
 
-/**
- * Writes the canvas to a drawing file and returns the elements it wrote, so
- * edits made while saving still count as unsaved.
- */
-export async function writeDrawing(api: ExcalidrawImperativeAPI, fileName: string) {
-	const elements = api.getSceneElementsIncludingDeleted();
-	const appState = api.getAppState();
-	const files = api.getFiles();
-	const content = serializeAsJSON(elements, appState, files, 'local');
-	const thumbnail = await createThumbnail(elements, appState, files);
-	const result = await commands.saveDrawing(fileName, content, thumbnail);
-	if (result.status === 'error') throw new Error(result.error);
-	return elements;
+export function drawingOnCanvas(api: ExcalidrawImperativeAPI): DrawingContent {
+	const { keepsColors } = useKeptColorsStore.getState();
+	return {
+		elements: api.getSceneElementsIncludingDeleted(),
+		appState: api.getAppState(),
+		files: api.getFiles(),
+		settings: { keepsColors },
+	};
 }
 
-/** Saves the canvas as another drawing and keeps editing this one. */
+export async function writeDrawingWithPreview(api: ExcalidrawImperativeAPI, fileName: string) {
+	const drawing = drawingOnCanvas(api);
+	const content = serializeDrawing(drawing);
+	const thumbnail = await createThumbnail(drawing.elements, drawing.appState, drawing.files);
+	await runCommand(commands.saveDrawing(fileName, content, thumbnail));
+	return drawing;
+}
+
+export async function writeDrawingWithoutPreview(api: ExcalidrawImperativeAPI, fileName: string) {
+	const drawing = drawingOnCanvas(api);
+	await runCommand(commands.saveDrawingContent(fileName, serializeDrawing(drawing)));
+	return drawing;
+}
+
 export async function saveCopy(api: ExcalidrawImperativeAPI, name: string): Promise<string | null> {
 	const problem = await newFileNameProblem(name);
 	if (problem) return problem;
 	try {
-		await writeDrawing(api, toDrawingFileName(name) ?? name);
+		await writeDrawingWithPreview(api, toDrawingFileName(name) ?? name);
 		return null;
 	} catch (error) {
 		return errorMessage(error);
@@ -47,7 +59,6 @@ export function errorMessage(error: unknown): string {
 	return error instanceof Error ? error.message : String(error);
 }
 
-/** Renames the drawing's file; the app tells the window its new name. */
 export async function renameDrawing(fileName: string, newName: string): Promise<string | null> {
 	const target = toDrawingFileName(newName);
 	if (!target) return NAME_NOT_ALLOWED;

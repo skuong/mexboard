@@ -1,5 +1,3 @@
-//! `mxb drawing` and `mxb present`: the drawings in Mexboard's Draw window.
-
 mod list;
 mod open;
 mod rename;
@@ -13,7 +11,6 @@ use crate::error::CliResult;
 
 pub use open::{present, PresentArgs};
 
-/// Laying out slides and drawing pictures can take longer than other calls.
 pub const DRAWING_TIMEOUT_SECONDS: u64 = 60;
 
 #[derive(Debug, Subcommand)]

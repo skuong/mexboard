@@ -1,13 +1,7 @@
-//! Files that another program, such as a file manager's menu, asked Mexboard
-//! to send. They wait here until the window opens the Send dialog for them,
-//! so a request that starts Mexboard isn't lost while the window loads.
-//! Nothing is sent until the user picks devices in that dialog.
-
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use tauri::{AppHandle, Emitter, Manager, Runtime};
 
-/// Tells the window that files are waiting (use-send-requests.ts).
 const SEND_REQUESTED_EVENT: &str = "file-transfers::send-requested";
 
 #[derive(Default)]
@@ -31,21 +25,19 @@ impl SendRequests {
         }
     }
 
-    /// The waiting files, which are then no longer waiting.
     pub fn take(&self) -> Vec<String> {
         std::mem::take(&mut *self.waiting_paths())
     }
 }
 
-/// Queues the files, shows the window and asks it to open the Send dialog.
 pub fn request_send<R: Runtime>(app: &AppHandle<R>, paths: Vec<String>) {
     if paths.is_empty() {
         return;
     }
     app.state::<SendRequests>().add(paths);
     if let Some(window) = app.get_webview_window("main") {
-        // Opening the window ends any "paste in order" run, as the shortcut does.
-        app.state::<crate::paste_sequence::PasteSequence>().reset();
+        app.state::<crate::paste_sequence::PasteSequence>()
+            .end_run();
         let _ = window.show();
         let _ = window.set_focus();
     }

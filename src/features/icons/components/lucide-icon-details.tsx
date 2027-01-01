@@ -11,7 +11,6 @@ type LucideIconDetailsProps = {
 	strokeWidth: number;
 };
 
-/** The top of a Lucide icon's sheet: the large preview, its names and its tags. */
 export function LucideIconDetails({ icon, strokeWidth }: LucideIconDetailsProps) {
 	const { data: tags } = useLucideTags();
 	const iconTags = getLucideIconTags(tags, icon.componentName);

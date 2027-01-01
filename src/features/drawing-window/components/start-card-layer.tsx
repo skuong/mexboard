@@ -6,7 +6,6 @@ import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-de
 import { useDrawingWindowStore } from '../stores/drawing-window-store';
 import { StartCard } from './start-card';
 
-/** Shows the start card over an empty new drawing, and hides it once anything is drawn. */
 export function StartCardLayer() {
 	const api = usePresentationEditorStore((state) => state.api);
 	const open = useDrawingWindowStore((state) => state.startCardOpen);

@@ -6,7 +6,6 @@ import {
 	optionsForFormat,
 } from '../model/export-options';
 
-/** Where an export stands, as the dialog's footer shows it. */
 export type ExportStatus =
 	| { kind: 'ready' }
 	| { kind: 'exporting' }
@@ -14,7 +13,6 @@ export type ExportStatus =
 	| { kind: 'failed'; message: string };
 
 type ExportDialogState = {
-	/** The drawing as it was when the dialog opened; null while the dialog is closed. */
 	scene: ExportScene | null;
 	options: ExportOptions;
 	previewPageIndex: number;
@@ -26,7 +24,6 @@ type ExportDialogState = {
 	setStatus: (status: ExportStatus) => void;
 };
 
-/** The Export dialog. Its options stay as they were for the next export from this window. */
 export const useExportDialogStore = create<ExportDialogState>()((set) => ({
 	scene: null,
 	options: DEFAULT_EXPORT_OPTIONS,
@@ -37,7 +34,6 @@ export const useExportDialogStore = create<ExportDialogState>()((set) => ({
 	changeOptions: (changes) =>
 		set((state) => ({
 			options: optionsForFormat({ ...state.options, ...changes }),
-			// Pages change with the options, so the preview starts again from the first.
 			previewPageIndex: 0,
 			status: { kind: 'ready' },
 		})),

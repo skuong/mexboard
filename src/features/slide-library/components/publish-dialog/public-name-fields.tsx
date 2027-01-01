@@ -10,7 +10,6 @@ import { usePublicProfile } from '../../hooks/use-public-profile';
 import { handleProblem } from '../../lib/public-name-rules';
 import { usePublishDialogStore } from '../../stores/publish-dialog-store';
 
-/** The public name and handle, asked only before someone's first publish. */
 export function PublicNameFields() {
 	const { data: profile, isPending } = usePublicProfile();
 	const handle = usePublishDialogStore((state) => state.form.handle);

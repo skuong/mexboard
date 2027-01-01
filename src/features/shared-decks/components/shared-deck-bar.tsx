@@ -2,12 +2,12 @@ import { Copy, Users } from 'lucide-react';
 import { useState } from 'react';
 import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
+import { drawingName } from '@/features/drawing-files/lib/drawing-name';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
-import { runSharingCommand } from '../lib/run-sharing-command';
+import { runCommand } from '@/lib/run-command';
 import { roleLabel } from '../lib/share-roles';
 import { useSharedDeckViewStore } from '../stores/shared-deck-view-store';
 
-/** Says whose deck is open read-only, and offers a copy when the owner allows it. */
 export function SharedDeckBar() {
 	const deck = useSharedDeckViewStore((state) => state.openedDeck);
 	const server = useSyncServer();
@@ -19,7 +19,7 @@ export function SharedDeckBar() {
 		setError(null);
 		try {
 			if (!server) throw new Error('Sign in to save a copy.');
-			setSavedAs(await runSharingCommand(commands.saveReceivedDeckCopy(server, deck.deckId)));
+			setSavedAs(await runCommand(commands.saveReceivedDeckCopy(server, deck.deckId)));
 		} catch (failure) {
 			setError(failure instanceof Error ? failure.message : String(failure));
 		}
@@ -40,7 +40,7 @@ export function SharedDeckBar() {
 					onClick={() => void saveCopy()}
 				>
 					<Copy data-icon="inline-start" />
-					{savedAs ? `Saved as ${savedAs.replace(/\.excalidraw$/i, '')}` : 'Save a copy'}
+					{savedAs ? `Saved as ${drawingName(savedAs)}` : 'Save a copy'}
 				</Button>
 			)}
 			{error && <span className="text-destructive">{error}</span>}

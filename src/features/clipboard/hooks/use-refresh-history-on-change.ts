@@ -1,25 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
-import { useEffect } from 'react';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
+import { useWindowEvent } from '@/hooks/use-window-event';
 
 const HISTORY_CHANGED_BY_COPY_OR_MXB = 'clipboard::history-changed';
 const CLIP_RECEIVED_FROM_ANOTHER_DEVICE = 'ws::new-clipboard';
 
 export function useRefreshHistoryOnChange() {
 	const queryClient = useQueryClient();
+	const refreshHistory = () => queryClient.invalidateQueries({ queryKey: [QUERY_KEY.CLIPBOARDS] });
 
-	useEffect(() => {
-		const currentWindow = getCurrentWebviewWindow();
-		const refreshHistory = () =>
-			queryClient.invalidateQueries({ queryKey: [QUERY_KEY.CLIPBOARDS] });
-		const listeners = [HISTORY_CHANGED_BY_COPY_OR_MXB, CLIP_RECEIVED_FROM_ANOTHER_DEVICE].map(
-			(event) => currentWindow.listen(event, refreshHistory),
-		);
-		return () => {
-			for (const listener of listeners) {
-				void listener.then((unlisten) => unlisten());
-			}
-		};
-	}, [queryClient]);
+	useWindowEvent(HISTORY_CHANGED_BY_COPY_OR_MXB, refreshHistory);
+	useWindowEvent(CLIP_RECEIVED_FROM_ANOTHER_DEVICE, refreshHistory);
 }

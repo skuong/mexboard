@@ -6,12 +6,9 @@ use crate::schema::{InsertClipboardImages, InsertClipboards};
 use image::{DynamicImage, ImageFormat, RgbaImage};
 use std::io::Cursor;
 
-/// Longest side of the preview shown in the history list.
-const PREVIEW_SIZE: u32 = 400;
+const PREVIEW_LONGEST_SIDE: u32 = 400;
 
 impl Database {
-    /// Adds an image to the top of the history and returns its id. Stores the
-    /// image and a small preview as WebP.
     pub fn insert_image(&self, params: InsertImageDbParams) -> Result<u32> {
         let InsertImageDbParams {
             hash,
@@ -20,12 +17,12 @@ impl Database {
             height,
         } = params;
 
-        // Encode first: it's slow, and other database work shouldn't wait on it.
         let image = RgbaImage::from_raw(width, height, image)
             .map(DynamicImage::ImageRgba8)
             .ok_or(Error::ImageSize { width, height })?;
         let image_webp = encode_webp(&image)?;
-        let preview_webp = encode_webp(&image.thumbnail(PREVIEW_SIZE, PREVIEW_SIZE))?;
+        let preview_webp =
+            encode_webp(&image.thumbnail(PREVIEW_LONGEST_SIDE, PREVIEW_LONGEST_SIDE))?;
 
         let drizzle = self.lock()?;
         let transaction = drizzle.db.conn().unchecked_transaction()?;

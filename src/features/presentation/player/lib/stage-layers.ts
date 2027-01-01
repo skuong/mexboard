@@ -3,14 +3,13 @@ import type { DeckSlide } from '../../model/deck';
 import { type StepState, VISIBILITY_OPACITY, visibilityAtClick } from '../../model/step-visibility';
 import { playEntrance, stopAnimations } from '../effects/entrance-effects';
 import { playExit } from '../effects/exit-effects';
+import { cssEasing, effectCurve } from './easing-curve';
 
-/** Finds the layers a step draws on one slide. */
 function stepLayers(world: HTMLElement, frameId: string, stepId: string) {
 	const selector = `[data-frame-id="${CSS.escape(frameId)}"][data-step-id="${CSS.escape(stepId)}"]`;
 	return [...world.querySelectorAll<HTMLElement>(selector)];
 }
 
-/** Stops every animation and shows each step as it should look, at once. */
 export function settleLayers(world: HTMLElement, states: readonly StepState[]) {
 	for (const { frameId, stepId, visibility } of states) {
 		for (const layer of stepLayers(world, frameId, stepId)) {
@@ -20,7 +19,6 @@ export function settleLayers(world: HTMLElement, states: readonly StepState[]) {
 	}
 }
 
-/** Plays one click of a slide: what leaves from the click before, then what arrives. */
 export function playClick(world: HTMLElement, slide: DeckSlide, clickIndex: number) {
 	const previous = slide.clicks[clickIndex - 1];
 	for (const { step } of previous?.steps ?? []) {
@@ -36,5 +34,9 @@ export function playClick(world: HTMLElement, slide: DeckSlide, clickIndex: numb
 function enter(layer: HTMLElement, step: BuildStep, startMs: number) {
 	stopAnimations(layer);
 	layer.style.opacity = '1';
-	playEntrance(layer, step.effect, { durationMs: step.durationMs, delayMs: startMs });
+	playEntrance(layer, step.effect, {
+		durationMs: step.durationMs,
+		delayMs: startMs,
+		easing: cssEasing(effectCurve(step)),
+	});
 }

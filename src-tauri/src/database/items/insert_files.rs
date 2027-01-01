@@ -6,7 +6,6 @@ use crate::clipboard::OnlyIdSelectClipboards;
 use crate::schema::InsertClipboards;
 
 impl Database {
-    /// Adds copied files to the top of the history and returns the item's id.
     pub fn insert_files(&self, params: InsertFilesDbParams) -> Result<u32> {
         let drizzle = self.lock()?;
         let sort_order = sort_order_above_top(&drizzle)?;

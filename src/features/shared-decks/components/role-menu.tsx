@@ -13,11 +13,9 @@ type RoleMenuProps = {
 	role: GrantableRole;
 	disabled?: boolean;
 	onChange: (role: GrantableRole) => void;
-	/** Shows a Remove item under the roles, for people already on the deck. */
 	onRemove?: () => void;
 };
 
-/** Picks Can view or Can copy, and optionally removes the person. */
 export function RoleMenu({ role, disabled, onChange, onRemove }: RoleMenuProps) {
 	return (
 		<DropdownMenu>

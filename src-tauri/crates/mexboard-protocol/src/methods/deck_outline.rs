@@ -1,15 +1,19 @@
-//! The deck outline: the part an agent writes. Mexboard lays each slide out
-//! as a frame, so the agent never writes raw Excalidraw elements.
-
 use serde::{Deserialize, Serialize};
+
+use super::outline_icons::{IconColor, OutlineBullet, OutlineCard};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
+#[serde(rename_all = "camelCase")]
 pub struct DeckOutline {
     /// New slides go at the end of the deck, in this order. Slides already in
     /// the drawing keep their place; move one with update_slide.
     pub slides: Vec<OutlineSlide>,
+    /// The color of every Lucide icon in the outline. Default blue. Logos and
+    /// library items keep their own colors.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub icon_color: Option<IconColor>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -21,7 +25,7 @@ pub struct OutlineSlide {
     /// again updates the slide with the same key instead of adding a copy.
     pub key: String,
     /// How the slide is laid out. Left out, it follows the content: a diagram,
-    /// bullets, or a title slide.
+    /// cards, bullets, or a title slide.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub layout: Option<SlideLayout>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -29,9 +33,17 @@ pub struct OutlineSlide {
     /// A line under the title, on title and section slides.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub subtitle: Option<String>,
+    /// An icon above the title of a title or section slide, or beside the
+    /// title of any other slide: "lucide:rocket", "thesvg:github" or
+    /// "library:Cat". find_icons gives the names.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub icon: Option<String>,
     /// One line each, shown under the title. Keep each under about 12 words.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub bullets: Vec<String>,
+    pub bullets: Vec<OutlineBullet>,
+    /// Two to six short points side by side, each with a large icon.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cards: Vec<OutlineCard>,
     /// A Mermaid diagram, such as "flowchart LR\n  A[Phone] --> B[Desktop]".
     /// Flowcharts, sequence and class diagrams become shapes you can edit.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -45,7 +57,7 @@ pub struct OutlineSlide {
     /// Hidden slides stay in the drawing but are skipped when presenting.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hidden: Option<bool>,
-    /// Whether the bullets appear one click at a time. Default all at once.
+    /// Whether the bullets or cards appear one click at a time. Default all at once.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub build: Option<BulletBuild>,
 }
@@ -61,6 +73,8 @@ pub enum SlideLayout {
     Section,
     /// A title at the top and bullets under it.
     Bullets,
+    /// A title at the top and cards side by side under it.
+    Cards,
     /// A title at the top and the diagram filling the rest.
     Diagram,
 }
@@ -78,13 +92,31 @@ pub enum SlideTransition {
     Morph,
 }
 
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+#[serde(rename_all = "camelCase")]
+pub enum TransitionEasing {
+    /// The curve that suits the transition.
+    #[default]
+    Automatic,
+    /// Starts and ends slowly, for things that move from place to place.
+    EaseInOut,
+    /// Starts fast and slows down, for things that arrive.
+    EaseOut,
+    /// Starts slowly and speeds up, for things that leave.
+    EaseIn,
+    /// The same speed all the way.
+    Linear,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub enum BulletBuild {
-    /// Every bullet shows when the slide does.
+    /// Every bullet or card shows when the slide does.
     AllAtOnce,
-    /// Each bullet appears on its own click.
+    /// Each bullet or card appears on its own click.
     EachBullet,
 }

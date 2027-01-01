@@ -1,11 +1,8 @@
-//! Methods that change the clipboard or the history.
-
 use serde::{Deserialize, Serialize};
 
 use super::clip::{ClipRef, ClipSummary};
 use super::{Empty, Method};
 
-/// Copies text to the system clipboard and saves it in the history.
 pub struct AddClip;
 
 impl Method for AddClip {
@@ -20,14 +17,12 @@ pub struct AddClipParams {
     pub text: String,
 }
 
-/// Parameters for methods that act on one clip.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct ClipParams {
     pub clip: ClipRef,
 }
 
-/// Copies an older clip back to the system clipboard.
 pub struct CopyClip;
 
 impl Method for CopyClip {
@@ -36,7 +31,6 @@ impl Method for CopyClip {
     type Output = ClipSummary;
 }
 
-/// Copies a clip and pastes it into the focused app.
 pub struct PasteClip;
 
 impl Method for PasteClip {
@@ -45,7 +39,6 @@ impl Method for PasteClip {
     type Output = Empty;
 }
 
-/// Pins a clip as a favorite, or unpins it.
 pub struct SetFavorite;
 
 impl Method for SetFavorite {
@@ -70,7 +63,6 @@ impl Method for DeleteClip {
     type Output = ClipSummary;
 }
 
-/// Deletes the history, keeping favorites unless asked not to.
 pub struct ClearClips;
 
 impl Method for ClearClips {
@@ -84,7 +76,6 @@ impl Method for ClearClips {
 #[serde(rename_all = "camelCase", default)]
 pub struct ClearClipsParams {
     pub include_favorites: bool,
-    /// Counts what would be deleted without deleting it.
     pub dry_run: bool,
 }
 
@@ -92,7 +83,6 @@ pub struct ClearClipsParams {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct ClearClipsOutput {
-    /// Deleted, or that would be deleted on a dry run.
     pub deleted: u32,
     pub kept: u32,
     pub dry_run: bool,

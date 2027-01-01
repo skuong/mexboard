@@ -12,10 +12,6 @@ import {
 	magicLinkSignInSchema,
 } from '@/features/auth/schema/magic-link-sign-in-schema';
 
-/**
- * Asks for an email and sends a sign-in link to it, once the person has turned
- * on the switch that agrees to the Terms of use and Privacy policy.
- */
 export function MagicLinkSignInForm({ onLinkSent }: { onLinkSent: (email: string) => void }) {
 	const form = useForm<MagicLinkSignInSchema>({
 		resolver: zodResolver(magicLinkSignInSchema),
@@ -25,7 +21,7 @@ export function MagicLinkSignInForm({ onLinkSent }: { onLinkSent: (email: string
 
 	const onSubmit = async ({ email }: MagicLinkSignInSchema) => {
 		try {
-			await sendMagicLink(email);
+			await sendMagicLink({ email, hasAgreedToLegalPages });
 			onLinkSent(email);
 		} catch (error) {
 			form.setError('email', { message: error instanceof Error ? error.message : String(error) });

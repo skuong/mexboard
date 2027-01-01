@@ -1,6 +1,5 @@
 use super::{Format, Output};
 
-/// Rows printed as aligned columns for people, or tab-separated for pipes.
 pub struct Table {
     headers: Vec<&'static str>,
     rows: Vec<Vec<String>>,
@@ -50,7 +49,6 @@ impl Table {
     }
 }
 
-/// Pads every cell but the last, so long previews don't add trailing spaces.
 fn pad_row(cells: impl Iterator<Item = String>, widths: &[usize]) -> String {
     let cells: Vec<String> = cells.collect();
     let last = cells.len().saturating_sub(1);
@@ -67,4 +65,15 @@ fn pad_row(cells: impl Iterator<Item = String>, widths: &[usize]) -> String {
         })
         .collect::<Vec<_>>()
         .join("  ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::pad_row;
+
+    #[test]
+    fn a_long_last_column_adds_no_trailing_spaces() {
+        let row = pad_row(["12", "short"].map(String::from).into_iter(), &[5, 60]);
+        assert_eq!(row, "12     short");
+    }
 }

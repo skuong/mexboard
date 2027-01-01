@@ -1,6 +1,3 @@
-//! Windows and macOS let Mexboard register its own shortcuts, so no desktop
-//! settings are involved there.
-
 use tauri::AppHandle;
 
 use super::{AddShortcutError, DesktopShortcutSetup};

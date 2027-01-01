@@ -1,5 +1,3 @@
-//! Settings, read and changed through one registry with types and defaults.
-
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -18,6 +16,8 @@ pub enum SettingType {
     Tabs,
     /// A word from `allowedValues`, such as `dark`.
     Choice,
+    /// The absolute path of a folder.
+    Folder,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -78,12 +78,9 @@ impl Method for SetSetting {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct SetSettingParams {
     pub key: String,
-    /// A JSON value of the setting's type, or text such as `true` or
-    /// `clipboard,emoji` that the app reads as that type.
     pub value: Value,
 }
 
-/// Puts a setting back to its default.
 pub struct ResetSetting;
 
 impl Method for ResetSetting {

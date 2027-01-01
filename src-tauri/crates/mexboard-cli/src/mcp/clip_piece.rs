@@ -2,11 +2,8 @@ use mexboard_protocol::methods::clip::{ClipContent, ClipSummary, ClipWithContent
 use schemars::JsonSchema;
 use serde::Serialize;
 
-/// The most text an agent gets in one answer, so a huge clip can't flood it.
 const PIECE_CHARS: usize = 32 * 1024;
 
-/// One clip's content as an agent receives it: text in pieces, file paths,
-/// and no image pixels.
 #[derive(Debug, Serialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ClipPiece {

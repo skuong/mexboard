@@ -4,7 +4,6 @@ import { SLIDE_SETTINGS_KEY, type SlideSettings } from '../slide-settings';
 
 type FixtureFields = Record<string, unknown>;
 
-/** A minimal scene element for tests; only the fields the model reads are filled in. */
 export function element(id: string, fields: FixtureFields = {}): ExcalidrawElement {
 	return {
 		id,

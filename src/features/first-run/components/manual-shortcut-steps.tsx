@@ -3,7 +3,6 @@ import { CopyableCommand } from '@/features/preferences/components/copyable-comm
 
 type Step = { id: string; content: ReactNode };
 
-/** How to add the shortcut in the desktop's own settings, where Mexboard can't do it. */
 export function ManualShortcutSteps({
 	command,
 	settingsPath,

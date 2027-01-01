@@ -5,13 +5,11 @@ type RecentIconsRowProps<Icon> = {
 	icons: readonly Icon[];
 	getKey: (icon: Icon) => string;
 	renderIcon: (icon: Icon) => ReactNode;
-	/** The same sizes as the grid below, so the row lines up with it. */
 	minCellWidth: number;
 	gap: number;
 	rowHeight?: number;
 };
 
-/** One row of the icons used most recently, as many as fit across. */
 export function RecentIconsRow<Icon>(props: RecentIconsRowProps<Icon>) {
 	const { icons, getKey, renderIcon, minCellWidth, gap } = props;
 	const rowRef = useRef<HTMLUListElement>(null);

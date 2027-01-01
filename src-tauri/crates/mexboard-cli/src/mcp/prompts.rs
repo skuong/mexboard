@@ -53,10 +53,12 @@ fn presentation_steps(topic: &str, drawing: Option<&str>) -> String {
          2. Plan 5 to 10 slides: a title slide, one idea per slide, at most five short \
          bullets, a Mermaid diagram where a picture explains better than words, and \
          speaker notes for each slide.\n\
-         3. Call apply_deck_outline with the drawing named {drawing}.\n\
-         4. Call render_drawing for each slide and look at it. Fix crowded or unclear \
+         3. Call find_icons once for the icons that would help, and leave out any that \
+         nothing in the answer fits.\n\
+         4. Call apply_deck_outline with the drawing named {drawing}.\n\
+         5. Call render_drawing for each slide and look at it. Fix crowded or unclear \
          slides by changing their entries and applying the outline again.\n\
-         5. Tell me the drawing's name and what's on each slide. Open or present it only \
+         6. Tell me the drawing's name and what's on each slide. Open or present it only \
          when I ask."
     )
 }

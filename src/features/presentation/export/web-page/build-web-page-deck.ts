@@ -5,7 +5,6 @@ import { sceneFontFaces } from '../../player/lib/scene-fonts';
 import type { ExportScene } from '../lib/export-scene';
 import type { WebPageDeck } from './web-page-deck';
 
-/** Draws the deck's pictures the way the app's player does, to save in a web page. */
 export async function buildWebPageDeck(scene: ExportScene): Promise<WebPageDeck> {
 	const slides = [...scene.slides];
 	const morphs = planMorphs(scene.elements, slides);

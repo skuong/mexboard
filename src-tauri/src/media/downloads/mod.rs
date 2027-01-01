@@ -1,6 +1,3 @@
-//! Media (GIFs from the GIF tab) downloaded so they can be pasted or dragged
-//! into other apps as files.
-
 mod drag_icon;
 mod fetch;
 mod file_name;

@@ -6,8 +6,6 @@ use tokio::net::windows::named_pipe::{NamedPipeServer, ServerOptions};
 
 use super::connection;
 
-/// A named pipe for each connection. Remote clients are refused; the pipe
-/// name carries the user name and Windows gives only its creator write access.
 pub async fn listen(app: AppHandle) -> Result<()> {
     let ControlSocketAddress::NamedPipe(name) = control_socket_address() else {
         return Err(Error::new(ErrorKind::InvalidInput, "expected a pipe name"));

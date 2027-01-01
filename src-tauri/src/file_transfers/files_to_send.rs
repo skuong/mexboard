@@ -1,5 +1,3 @@
-//! Checks the files the user picked before anything is sealed or uploaded.
-
 use std::path::PathBuf;
 
 use super::chunk_compression::FileEncoding;
@@ -11,12 +9,9 @@ pub struct FileToSend {
     pub name: String,
     pub size: u64,
     pub mime_type: &'static str,
-    /// Chosen once the devices it goes to are known. `None` sends it as it is.
     pub encoding: Option<FileEncoding>,
 }
 
-/// Reads each file's name and size. Fails, in words the window can show,
-/// when a path isn't a file or the files are too many or too large.
 pub async fn files_to_send(paths: Vec<String>) -> Result<Vec<FileToSend>, String> {
     if paths.is_empty() {
         return Err("Pick at least one file to send.".into());

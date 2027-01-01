@@ -1,6 +1,3 @@
-//! Drawings: the `.excalidraw` files in the app's drawings folder. Each frame
-//! in a drawing is a slide.
-
 use serde::{Deserialize, Serialize};
 
 use super::drawing_view::DrawingView;

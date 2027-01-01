@@ -1,5 +1,3 @@
-//! The server's file transfer routes, one method each.
-
 use reqwest::Method;
 use serde::Deserialize;
 use serde_json::json;
@@ -47,7 +45,6 @@ impl FileTransferApi {
         Self::send(request).await.map(drop)
     }
 
-    /// Offers the uploaded files to the chosen devices.
     pub async fn complete(&self, transfer_id: &str) -> Result<(), FileTransferApiError> {
         let path = format!("/{transfer_id}/complete");
         self.send_json(Method::POST, &path, json!({}))
@@ -55,14 +52,12 @@ impl FileTransferApi {
             .map(drop)
     }
 
-    /// Stops an upload, or takes back files the devices haven't received yet.
     pub async fn cancel(&self, transfer_id: &str) -> Result<(), FileTransferApiError> {
         Self::send(self.request(Method::DELETE, &format!("/{transfer_id}")))
             .await
             .map(drop)
     }
 
-    /// Files sent to this computer that it hasn't received or declined yet.
     pub async fn list_offers(&self) -> Result<Vec<FileOffer>, FileTransferApiError> {
         let response = Self::send(self.request(Method::GET, "")).await?;
         let text = response
@@ -104,7 +99,6 @@ impl FileTransferApi {
     }
 }
 
-/// Transfer ids are UUIDs, so they need no escaping in a path.
 fn chunk_path(transfer_id: &str, file_index: usize, chunk_index: u64) -> String {
     format!("/{transfer_id}/files/{file_index}/chunks/{chunk_index}")
 }

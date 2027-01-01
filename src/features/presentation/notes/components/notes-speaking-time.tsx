@@ -2,7 +2,6 @@ import type { Editor } from '@tiptap/core';
 import { useEditorState } from '@tiptap/react';
 import { countWords, speakingTimeLabel } from '../lib/speaking-time';
 
-/** How many words the notes have and roughly how long they take to say. */
 export function NotesSpeakingTime({ editor }: { editor: Editor }) {
 	const words = useEditorState({
 		editor,

@@ -6,8 +6,6 @@ use crate::settings;
 
 const STORE_KEY: &str = "fileManagerSendToDevice";
 
-/// Whether file managers' menus offer "Send to device". On unless the user
-/// turned it off.
 pub fn is_on(app: &AppHandle) -> bool {
     let Ok(store) = app.store(settings::file_name()) else {
         return true;

@@ -1,6 +1,3 @@
-//! How results are printed: aligned text in a terminal, tab-separated lines
-//! in a pipe, and JSON with `--json`. Data goes to stdout, the rest to stderr.
-
 pub mod style;
 pub mod table;
 pub mod time;
@@ -16,9 +13,7 @@ use style::Style;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Format {
-    /// Aligned tables and relative times, for a person at a terminal.
     Human,
-    /// Tab-separated lines with no header, for a pipe.
     Plain,
     Json,
 }
@@ -29,7 +24,6 @@ pub struct Output {
     quiet: bool,
 }
 
-/// A value's name as it appears in JSON, such as `fade` for a transition.
 pub fn serde_name(value: &impl Serialize) -> String {
     match serde_json::to_value(value) {
         Ok(Value::String(name)) => name,
@@ -58,7 +52,6 @@ impl Output {
         self.format == Format::Json
     }
 
-    /// Prints a result as JSON, named by `schema` such as `mexboard.clip.list/v1`.
     pub fn print_json(&self, schema: &str, value: &impl Serialize) {
         let value = serde_json::to_value(value).unwrap_or(Value::Null);
         let document = match value {
@@ -76,8 +69,6 @@ impl Output {
         );
     }
 
-    /// A confirmation such as "Copied clip 412", on stderr. Left out with
-    /// `--quiet` and `--json`.
     pub fn note(&self, message: &str) {
         if !self.quiet && !self.is_json() {
             eprintln!("{message}");

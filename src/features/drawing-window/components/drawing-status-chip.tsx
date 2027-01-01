@@ -1,8 +1,8 @@
+import { cn } from 'cn';
 import { useState } from 'react';
 import { drawingTitle } from '@/features/presentation/editor/lib/drawing-title';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
 import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-deck-view-store';
-import { cn } from '@/lib/utils';
 import { renameDrawing } from '../lib/drawing-files';
 import { type SaveStatus, useDrawingWindowStore } from '../stores/drawing-window-store';
 import { DrawingNameDialog } from './drawing-name-dialog';
@@ -10,7 +10,7 @@ import { DrawingNameDialog } from './drawing-name-dialog';
 const STATUS_LABEL: Record<SaveStatus, string> = {
 	unnamed: 'Not saved yet',
 	saved: 'Saved',
-	edited: 'Edited',
+	edited: 'Unsaved changes',
 	saving: 'Saving…',
 	failed: "Couldn't save",
 };
@@ -23,10 +23,6 @@ const STATUS_DOT: Record<SaveStatus, string> = {
 	failed: 'bg-destructive',
 };
 
-/**
- * The drawing's name and where its save stands, in the canvas footer. Pressing
- * it names an unnamed drawing, or renames a named one.
- */
 export function DrawingStatusChip() {
 	const fileName = usePresentationEditorStore((state) => state.drawingFileName);
 	const saveStatus = useDrawingWindowStore((state) => state.saveStatus);

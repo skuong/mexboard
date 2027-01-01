@@ -1,6 +1,3 @@
-//! Calls to the server's /api/shared-decks routes, and what every call shares.
-//! Sharing keys are in api_sharing_keys.rs, versions and members in api_versions.rs.
-
 use reqwest::{Method, RequestBuilder, Response};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
@@ -11,7 +8,6 @@ use std::time::Duration;
 use super::api_types::*;
 use crate::sync_encryption::server_api::SyncServer;
 
-/// A chunk is up to 4 MiB, so allow far longer than small JSON calls need.
 static HTTP: LazyLock<reqwest::Client> = LazyLock::new(|| {
     reqwest::Client::builder()
         .timeout(Duration::from_secs(120))
@@ -69,16 +65,8 @@ impl SharedDecksApi<'_> {
             .ok_or_else(|| "The server sent no deck id".into())
     }
 
-    pub async fn list_decks(&self) -> Result<Vec<DeckSummary>, String> {
-        #[derive(Deserialize)]
-        struct Body {
-            decks: Vec<DeckSummary>,
-        }
-        Ok(
-            Self::json::<Body>(self.request(Method::GET, "/shared-decks"))
-                .await?
-                .decks,
-        )
+    pub async fn list_decks(&self) -> Result<DeckList, String> {
+        Self::json(self.request(Method::GET, "/shared-decks")).await
     }
 
     pub async fn deck_details(&self, deck_id: &str) -> Result<DeckDetailsResponse, String> {
@@ -91,7 +79,6 @@ impl SharedDecksApi<'_> {
             .map(drop)
     }
 
-    /// Deletes the deck when the caller owns it; otherwise the caller leaves it.
     pub async fn delete_or_leave(&self, deck_id: &str) -> Result<(), String> {
         Self::send(self.request(Method::DELETE, &format!("/shared-decks/{deck_id}")))
             .await
@@ -99,7 +86,6 @@ impl SharedDecksApi<'_> {
     }
 }
 
-/// Attaches a JSON body. reqwest's own `json` needs a feature this app leaves off.
 pub(super) fn with_json(request: RequestBuilder, body: &impl Serialize) -> RequestBuilder {
     let text = serde_json::to_string(body).expect("these request bodies always serialize");
     request

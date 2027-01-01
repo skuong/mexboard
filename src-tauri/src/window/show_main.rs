@@ -1,7 +1,5 @@
 use tauri::{AppHandle, Manager, WebviewWindow};
 
-/// Shows and focuses the main window. `activation_token` is the Wayland
-/// desktop's permission to take focus, from the shortcut that asked.
 pub fn show_main(app: &AppHandle, activation_token: Option<&str>) {
     let Some(window) = app.get_webview_window("main") else {
         return;
@@ -15,8 +13,6 @@ pub fn show_main(app: &AppHandle, activation_token: Option<&str>) {
     }
 }
 
-/// GTK hands the token to the compositor through xdg-activation, which then
-/// raises the window and gives it focus.
 #[cfg(target_os = "linux")]
 fn activate_with_token(window: &WebviewWindow, token: &str) {
     use gtk::prelude::WidgetExt;

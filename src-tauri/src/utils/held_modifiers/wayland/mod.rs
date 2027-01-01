@@ -1,11 +1,3 @@
-//! Wayland lets an app read the keyboard only while it has the keyboard focus.
-//! So Mexboard shows an invisible 1×1 surface that takes the focus, reads which
-//! modifiers are held from the keyboard events it then gets, and closes it once
-//! they are up. The desktop then gives the focus back to the app underneath.
-//!
-//! This needs the layer shell, which COSMIC, KDE, sway and Hyprland offer.
-//! Without it there is no way to tell, and the paste isn't held back.
-
 mod blank_buffer;
 mod focus_probe;
 mod probe_state;

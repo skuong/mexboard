@@ -6,7 +6,6 @@ import { usePublishDialogStore } from '../../stores/publish-dialog-store';
 import { AudienceSwitch } from './audience-switch';
 import { VisibilityChoice } from './visibility-choice';
 
-/** Step 2: who can find the deck, and what people can do with it. */
 export function AudienceStep() {
 	const visibility = usePublishDialogStore((state) => state.form.visibility);
 	const allowCopy = usePublishDialogStore((state) => state.form.allowCopy);
@@ -15,10 +14,10 @@ export function AudienceStep() {
 	const chooseVisibility = (choice: DeckVisibility) => updateForm({ visibility: choice });
 
 	return (
-		<FieldGroup className="gap-4">
+		<FieldGroup className="gap-6">
 			<FieldSet className="gap-2">
 				<FieldLegend variant="label">Who can find it</FieldLegend>
-				<div className="grid gap-2 sm:grid-cols-2">
+				<div className="grid gap-3 sm:grid-cols-2">
 					<VisibilityChoice
 						icon={<Globe />}
 						title="Slide library"

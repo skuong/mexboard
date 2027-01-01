@@ -11,12 +11,10 @@ const PREFERENCES_SETTING_KEY = 'iconTabPreferences';
 type IconPreferences = {
 	provider: IconProviderId;
 	lucideStyle: LucideIconStyle;
-	/** Show theSVG logos whose license is brand-only, copyleft or unknown. */
 	showRestrictedLogos: boolean;
 };
 
 type IconPreferencesState = IconPreferences & {
-	/** False until the saved preferences have been read, so the tab doesn't flash the defaults. */
 	hasLoadedSavedPreferences: boolean;
 	loadSavedPreferences: () => Promise<void>;
 	setProvider: (provider: IconProviderId) => void;
@@ -42,15 +40,9 @@ export const useIconPreferencesStore = create<IconPreferencesState>()((set, get)
 		hasLoadedSavedPreferences: false,
 
 		loadSavedPreferences: async () => {
-			// Later visits keep what is in memory, which is never older than the file.
 			if (get().hasLoadedSavedPreferences) return;
-			try {
-				set(parsePreferences(await readIconSetting(PREFERENCES_SETTING_KEY)));
-			} catch {
-				// Keep the defaults if the settings file can't be read.
-			} finally {
-				set({ hasLoadedSavedPreferences: true });
-			}
+			const saved = await readIconSetting(PREFERENCES_SETTING_KEY).catch(() => null);
+			set({ ...parsePreferences(saved), hasLoadedSavedPreferences: true });
 		},
 		setProvider: (provider) => update({ provider }),
 		setLucideStyle: (lucideStyle) => update({ lucideStyle }),
@@ -58,7 +50,10 @@ export const useIconPreferencesStore = create<IconPreferencesState>()((set, get)
 	};
 });
 
-/** Saved settings come from disk, so check each field instead of trusting the shape. */
+export async function areRestrictedLogosShown(): Promise<boolean> {
+	return parsePreferences(await readIconSetting(PREFERENCES_SETTING_KEY)).showRestrictedLogos;
+}
+
 function parsePreferences(saved: unknown): IconPreferences {
 	if (typeof saved !== 'object' || saved === null) return DEFAULT_PREFERENCES;
 	const { provider, lucideStyle, showRestrictedLogos } = saved as Record<string, unknown>;

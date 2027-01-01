@@ -7,7 +7,7 @@ import { ConfirmDialog } from '@/features/sync-encryption/components/confirm-dia
 import { EncryptionKeyRow } from '@/features/sync-encryption/components/encryption-key-row';
 import { StatusBadge } from '@/features/sync-encryption/components/status-badge';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
-import { runEncryptionCommand } from '@/features/sync-encryption/lib/run-encryption-command';
+import { runCommand } from '@/lib/run-command';
 
 type PendingChange = 'reset-key' | 'turn-off' | null;
 
@@ -16,10 +16,10 @@ export function EncryptionOnSection({ keyCode }: { keyCode: string }) {
 	const [pendingChange, setPendingChange] = useState<PendingChange>(null);
 	const closeDialog = () => setPendingChange(null);
 	const resetKey = async () => {
-		if (server) await runEncryptionCommand(commands.resetSyncKey(server));
+		if (server) await runCommand(commands.resetSyncKey(server));
 	};
 	const turnOff = async () => {
-		if (server) await runEncryptionCommand(commands.turnOffSyncEncryption(server));
+		if (server) await runCommand(commands.turnOffSyncEncryption(server));
 	};
 
 	return (

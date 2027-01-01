@@ -2,7 +2,6 @@ import { formatElapsed } from '../../../model/presentation-timer';
 import type { RehearsalTimings } from '../../../model/rehearsal-timings';
 import type { PreparedShow } from '../../../player/lib/prepare-show';
 
-/** After a rehearsal: how long each slide took, longest marked, to see where the time went. */
 export function RehearsalSummary({
 	show,
 	timings,

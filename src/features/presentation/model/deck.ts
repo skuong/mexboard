@@ -15,7 +15,6 @@ export type DeckSlide = {
 	rect: SceneRect;
 	settings: SlideSettings;
 	clicks: SlideClick[];
-	/** Every element inside the frame, in z-order. */
 	elementIds: string[];
 };
 
@@ -23,7 +22,6 @@ export function isFrameElement(element: ExcalidrawElement): element is Excalidra
 	return element.type === 'frame' || element.type === 'magicframe';
 }
 
-/** Turns the scene into slides, one per frame, in deck order. Hidden slides are included. */
 export function buildDeck(elements: readonly ExcalidrawElement[]): DeckSlide[] {
 	const visible = elements.filter((element) => !element.isDeleted);
 	const byId = new Map(visible.map((element) => [element.id, element]));
@@ -42,10 +40,6 @@ export function buildDeck(elements: readonly ExcalidrawElement[]): DeckSlide[] {
 	});
 }
 
-/**
- * The animation an element plays: its own, or for a label inside a shape,
- * the shape's, so the label moves with it.
- */
 export function effectiveBuildStep(
 	element: ExcalidrawElement,
 	byId: ReadonlyMap<string, ExcalidrawElement>,
@@ -68,6 +62,5 @@ function groupSteps(
 		if (group) group.elementIds.push(element.id);
 		else groups.set(step.id, { step, elementIds: [element.id] });
 	}
-	// Map keeps first-seen order, which breaks ties between equal orders.
 	return [...groups.values()].sort((a, b) => a.step.order - b.step.order);
 }

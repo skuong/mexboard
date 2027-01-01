@@ -6,7 +6,6 @@ import { useDownloadFolder } from '@/features/downloads/hooks/use-download-folde
 import { SettingsGroup } from '@/features/preferences/components/settings-group';
 import { SettingsButtonRow, SettingsRow } from '@/features/preferences/components/settings-row';
 
-/** Settings > General > Downloads: where received files and exports are saved. */
 export function DownloadsSettingsGroup() {
 	const { folder, errorMessage, isChanging, chooseFolder, goBackToDownloads } = useDownloadFolder();
 

@@ -16,6 +16,8 @@ use crate::error::{CliError, CliResult};
 #[command(after_help = "The outline is JSON such as:\n  \
     {\"slides\": [{\"key\": \"intro\", \"title\": \"Q1 roadmap\"},\n  \
     {\"key\": \"goals\", \"title\": \"Goals\", \"bullets\": [\"Ship sync\"]}]}\n\n\
+    A slide, bullet or card can have an icon, such as lucide:zap or thesvg:github.\n\
+    Find icons with `mxb icon find`, and Excalidraw libraries with `mxb library find`.\n\n\
     Applying again updates the slides with the same keys.\n\
     Docs: https://mexboard.com/docs/drawing/deck-outline")]
 pub struct ApplyArgs {
@@ -64,7 +66,6 @@ fn read_outline(path: &PathBuf) -> CliResult<DeckOutline> {
     })
 }
 
-/// Such as "Roadmap.excalidraw: 2 slides made, 1 updated, 0 unchanged."
 fn summary(applied: &AppliedOutline) -> String {
     let count = |change| {
         applied

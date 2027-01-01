@@ -1,6 +1,6 @@
 [package]
 name = "mexboard"
-version = "1.43.1"
+version.workspace = true
 description = "Clipboard manager with symbols/emojis selection and customizable features"
 authors = ["Sokhuong"]
 edition = "2021"
@@ -10,6 +10,9 @@ license = "MIT"
 
 [workspace]
 members = ["crates/mexboard-protocol", "crates/mexboard-cli"]
+
+[workspace.package]
+version = "1.44.0-beta.10"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
@@ -36,6 +39,12 @@ base64 = "0.22"
 dotenvy = "0.15"
 reqwest = { version = "0.12", features = ["rustls-tls"], default-features = false }
 url = "2"
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["server", "server-graceful", "http1", "tokio"] }
+http-body-util = "0.1"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rcgen = { version = "0.14", default-features = false, features = ["ring"] }
+if-addrs = "0.15"
 chrono = "0.4"
 sha2 = "0.10"
 zstd = "0.13"
@@ -63,6 +72,11 @@ x-wing = { version = "0.1.1", features = ["getrandom", "hazmat", "zeroize"] }
 chacha20poly1305 = "0.10"
 hkdf = "0.12"
 zeroize = { version = "1", features = ["derive"] }
+fontdb = "0.24.0"
+ttf-parser = "0.25.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
@@ -79,6 +93,7 @@ tauri-plugin-single-instance = { version = "2.0.0", features = ["deep-link"] }
 dbus = "0.9"
 # The same GTK as Tauri's, to pass a Wayland activation token to the window.
 gtk = "0.18"
+webkit2gtk = { version = "2.0.2", features = ["v2_34"] }
 x11rb = { version = "0.13", features = ["xfixes"] }
 wayland-client = "0.31"
 wayland-protocols = { version = "0.32", features = ["client", "staging"] }

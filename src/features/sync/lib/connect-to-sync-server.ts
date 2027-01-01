@@ -1,11 +1,6 @@
 import { commands } from '@/bindings';
 import { getSyncServer } from '@/features/sync-encryption/lib/sync-server';
 
-/**
- * Opens the live sync connection. Encryption is prepared first, so a
- * first-time user has it turned on before anything is synced.
- * Returns whether the connection opened.
- */
 export async function connectToSyncServer(sessionToken: string): Promise<boolean> {
 	const encryption = await commands.prepareSyncEncryption(getSyncServer(sessionToken));
 	if (encryption.status === 'error') {

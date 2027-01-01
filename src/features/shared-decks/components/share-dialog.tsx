@@ -8,6 +8,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from '@/components/ui/dialog';
+import { drawingName } from '@/features/drawing-files/lib/drawing-name';
 import { useDrawingShare } from '../hooks/use-drawing-share';
 import { useShareActions } from '../hooks/use-share-actions';
 import { useShareDialogFileName } from '../hooks/use-share-dialog-file-name';
@@ -16,9 +17,6 @@ import { ShareInviteForm } from './share-invite-form';
 import { SharePeopleList } from './share-people-list';
 import { UnsharedChangesNotice } from './unshared-changes-notice';
 
-const displayName = (fileName: string) => fileName.replace(/\.excalidraw$/i, '');
-
-/** Shares the open drawing with other Mexboard accounts. */
 export function ShareDialog() {
 	const fileName = useShareDialogStore((state) => state.fileName);
 	const closeDialog = useShareDialogStore((state) => state.closeDialog);
@@ -29,9 +27,9 @@ export function ShareDialog() {
 				{fileName && (
 					<>
 						<DialogHeader>
-							<DialogTitle>Share “{displayName(fileName)}”</DialogTitle>
+							<DialogTitle>Share “{drawingName(fileName)}”</DialogTitle>
 							<DialogDescription>
-								People you add get it in Mexboard, under Drawing.
+								People you add get an email, and open the slides in Mexboard.
 							</DialogDescription>
 						</DialogHeader>
 						<ShareInviteForm />
@@ -64,7 +62,6 @@ function ShareDialogFooter() {
 	);
 }
 
-/** Asks once more, because stopping takes the deck away from everyone. */
 function StopSharingConfirmation({ onCancel }: { onCancel: () => void }) {
 	const { stopSharing } = useShareActions(useShareDialogFileName());
 	return (

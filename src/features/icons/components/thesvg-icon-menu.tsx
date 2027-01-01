@@ -11,7 +11,6 @@ import { getThesvgCopyFormats } from '@/features/icons/thesvg/thesvg-copy-format
 import { describeThesvgLicense } from '@/features/icons/thesvg/thesvg-license';
 import { copyToClipboard } from '@/features/icons/utils/icon-clipboard';
 
-/** The right-click shortcut on a logo: copy its default version without opening the sheet. */
 export function ThesvgIconMenu({ icon }: { icon: ThesvgIcon }) {
 	const addRecentIcon = useRecentIconsStore((state) => state.addRecentIcon);
 

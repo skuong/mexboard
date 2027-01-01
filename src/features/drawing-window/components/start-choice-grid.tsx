@@ -1,5 +1,5 @@
+import { cn } from 'cn';
 import { ClipboardPaste, GitFork, type LucideIcon, Presentation, Square } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import type { StartChoice } from '../lib/start-choices';
 
 const CHOICES = [
@@ -21,7 +21,6 @@ const CHOICES = [
 
 type StartChoiceGridProps = { disabled: boolean; onPick: (choice: StartChoice) => void };
 
-/** What a new drawing can start as: blank, a slide deck, a flowchart or what's on the clipboard. */
 export function StartChoiceGrid({ disabled, onPick }: StartChoiceGridProps) {
 	return (
 		<div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">

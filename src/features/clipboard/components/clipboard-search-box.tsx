@@ -1,12 +1,14 @@
 import { useDebouncer } from '@tanstack/react-pacer';
+import { cn } from 'cn';
 import { type ComponentProps, useCallback, useRef } from 'react';
-import { ClipboardFilterMenu } from '@/components/clipboard-filter-menu';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
+import { usePickedClipsStore } from '@/features/clip-picking/stores/picked-clips-store';
+import { PinnedFilterToggle } from '@/features/clipboard/components/pinned-filter-toggle';
 import { useClearSearchWhenWindowHides } from '@/features/clipboard/hooks/use-clear-search-when-window-hides';
 import { useClipboardSearchKeys } from '@/features/clipboard/hooks/use-clipboard-search-keys';
 import { useClipboardSearchQueryStore } from '@/features/clipboard/stores/clipboard-search-query-store';
+import { usePinnedFilterStore } from '@/features/clipboard/stores/pinned-filter-store';
 import { useFocusSearchShortcut } from '@/features/hotkey/hooks/use-focus-search-shortcut';
-import { cn } from '@/utils/cn';
 
 const SEARCH_DELAY_MS = 150;
 
@@ -22,12 +24,18 @@ export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 		searchQueryDebouncer.maybeExecute(query);
 	};
 
-	// Drop a search still waiting on the delay, so it can't bring old text back.
 	const clearSearchNow = useCallback(() => {
 		searchQueryDebouncer.cancel();
 		clearSearch();
 	}, [searchQueryDebouncer, clearSearch]);
-	useClearSearchWhenWindowHides(clearSearchNow);
+	const setPinnedOnly = usePinnedFilterStore((state) => state.setPinnedOnly);
+	const clearPicks = usePickedClipsStore((state) => state.clearPicks);
+	const resetList = useCallback(() => {
+		clearSearchNow();
+		setPinnedOnly(false);
+		clearPicks();
+	}, [clearSearchNow, setPinnedOnly, clearPicks]);
+	useClearSearchWhenWindowHides(resetList);
 
 	useClipboardSearchKeys({ searchInputRef, typedQuery, clearSearch: clearSearchNow });
 
@@ -45,7 +53,7 @@ export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 				/>
 
 				<InputGroupAddon align="inline-end">
-					<ClipboardFilterMenu />
+					<PinnedFilterToggle />
 				</InputGroupAddon>
 			</InputGroup>
 		</div>

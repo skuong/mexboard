@@ -3,7 +3,6 @@ import { Stage } from '../../../player/components/stage';
 import type { PreparedShow } from '../../../player/lib/prepare-show';
 import { usePresentationSessionStore } from '../../../stores/presentation-session-store';
 
-/** What the next press shows: the next click, the next slide or the end screen. */
 export function NextUp({ show }: { show: PreparedShow }) {
 	const { position, ended } = usePresentationSessionStore((state) => state.shared);
 	const upNext = nextPosition(show.slides, position);

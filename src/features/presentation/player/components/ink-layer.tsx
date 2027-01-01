@@ -1,6 +1,5 @@
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
 
-/** The presenter's pen lines, drawn in scene coordinates over the slide in every window. */
 export function InkLayer() {
 	const ink = usePresentationSessionStore((state) => state.shared.ink);
 	if (ink.length === 0) return null;
@@ -11,8 +10,7 @@ export function InkLayer() {
 		>
 			{ink.map((stroke, index) => (
 				<polyline
-					// Lines are only ever added at the end or all cleared, so their place names them.
-					// biome-ignore lint/suspicious/noArrayIndexKey: see above.
+					// biome-ignore lint/suspicious/noArrayIndexKey: lines are only added at the end or all cleared
 					key={index}
 					points={stroke.points.map(([x, y]) => `${x},${y}`).join(' ')}
 					fill="none"

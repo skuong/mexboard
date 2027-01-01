@@ -1,6 +1,3 @@
-//! GNOME's own shortcuts, so Mexboard never takes keys that one of them
-//! uses. Each is a list of accelerators in one of these schemas.
-
 use gio::prelude::*;
 
 use super::accelerators::from_gnome;
@@ -14,7 +11,6 @@ const SCHEMAS: [&str; 5] = [
     "org.gnome.mutter.wayland.keybindings",
 ];
 
-/// A GNOME shortcut that uses some keys.
 pub struct GnomeShortcut {
     schema: &'static str,
     name: String,
@@ -22,19 +18,16 @@ pub struct GnomeShortcut {
 }
 
 impl GnomeShortcut {
-    /// The setting's name, such as `toggle-message-tray`.
     pub fn name(&self) -> &str {
         &self.name
     }
 
-    /// Whether it keeps other keys once these are taken off it.
     pub fn has_other_keys(&self, keys: &Keys) -> bool {
         self.accelerators
             .iter()
             .any(|accelerator| !uses(accelerator, keys))
     }
 
-    /// Takes these keys off the shortcut and leaves its other keys.
     pub fn stop_using(&self, keys: &Keys) -> Result<(), String> {
         let kept: Vec<&str> = self
             .accelerators
@@ -51,7 +44,6 @@ impl GnomeShortcut {
     }
 }
 
-/// The GNOME shortcut that uses these keys, if one does.
 pub fn shortcut_using(keys: &Keys) -> Option<GnomeShortcut> {
     let source = gio::SettingsSchemaSource::default()?;
     SCHEMAS.into_iter().find_map(|schema_id| {

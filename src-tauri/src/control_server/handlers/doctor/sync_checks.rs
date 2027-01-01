@@ -7,8 +7,6 @@ use crate::sync_encryption::status::SyncEncryptionStatus;
 use crate::sync_encryption::SyncEncryptionState;
 use crate::websocket::WebSocketState;
 
-/// Sign-in, connection and encryption. Each later check is skipped when an
-/// earlier one explains why it can't run.
 pub async fn all(app: &AppHandle) -> Vec<Check> {
     match is_signed_in().await {
         Ok(true) => {}
@@ -55,7 +53,6 @@ fn keyring_unreadable(error: &KeyringError) -> Check {
     .with_fix("Check that your system keyring is unlocked, then try again.")
 }
 
-/// Never shows or changes the Encryption key; only says what to do in the app.
 fn encryption(app: &AppHandle) -> Check {
     let id = "sync.encryption";
     let title = "Clips are encrypted";

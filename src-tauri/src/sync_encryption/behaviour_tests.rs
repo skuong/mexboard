@@ -1,5 +1,3 @@
-//! How sealing and the key transfer behave with fresh random keys.
-
 use super::key_transfer::{seal_key_for, KeyRequestSecret};
 use super::pairing_code::pairing_code;
 use super::sealed_clip::{open_clip, seal_clip, MAX_CLIP_BYTES};
@@ -26,8 +24,6 @@ fn refuses_a_clip_sealed_with_another_key() {
 fn refuses_a_clip_that_was_changed() {
     let key = SyncKey::generate();
     let sealed = seal_clip(&key, "secret").unwrap();
-    // Change a character inside the tag, not the last one: the last character
-    // carries spare bits, so changing it can make the text not decode at all.
     let position = sealed.len() - 5;
     let changed = if &sealed[position..=position] == "A" {
         "B"

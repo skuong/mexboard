@@ -2,7 +2,6 @@ import { IncomingTransferCard } from '@/features/file-transfers/components/incom
 import { OutgoingTransferCard } from '@/features/file-transfers/components/outgoing-transfer-card';
 import { useFileTransfersStore } from '@/features/file-transfers/stores/file-transfers-store';
 
-/** Files being sent or received, above the clipboard list. Hidden when there are none. */
 export function FileTransfersSection() {
 	const { outgoing, incoming } = useFileTransfersStore();
 	if (outgoing.length === 0 && incoming.length === 0) return null;

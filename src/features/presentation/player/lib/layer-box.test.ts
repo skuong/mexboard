@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mapRect, transformBetween } from './layer-box';
+import { boxAround, mapRect, sharpBox, transformBetween } from './layer-box';
 
 describe('layer boxes', () => {
 	it('lays a shape of one slide over the same spot of another', () => {
@@ -24,5 +24,29 @@ describe('layer boxes', () => {
 		expect(transformBetween(line, { x: 0, y: 0, width: 50, height: 0 })).toBe(
 			'translate(0px, 0px) scale(0.5, 1)',
 		);
+	});
+
+	it('draws a shape that grows at its largest size', () => {
+		const dot = { x: 100, y: 100, width: 4, height: 4 };
+		const giant = { x: 0, y: 0, width: 800, height: 800 };
+		const box = sharpBox(dot, giant);
+		expect(box).toEqual({ x: 100, y: 100, width: 800, height: 800 });
+		expect(transformBetween(box, dot)).toBe('translate(0px, 0px) scale(0.005, 0.005)');
+		expect(transformBetween(box, giant)).toBe('translate(-100px, -100px) scale(1, 1)');
+	});
+
+	it('leaves a shape that shrinks at its own size', () => {
+		const giant = { x: 0, y: 0, width: 800, height: 800 };
+		expect(sharpBox(giant, { x: 9, y: 9, width: 4, height: 4 })).toEqual(giant);
+	});
+
+	it('gives a straight line a side to be drawn in', () => {
+		expect(boxAround([10, 20, 110, 20])).toEqual({ x: 10, y: 20, width: 100, height: 1 });
+	});
+
+	it('never stretches the thickness of a straight line', () => {
+		const line = { x: 0, y: 0, width: 100, height: 1 };
+		const slanted = { x: 0, y: 0, width: 200, height: 60 };
+		expect(sharpBox(line, slanted)).toEqual({ x: 0, y: 0, width: 200, height: 1 });
 	});
 });

@@ -1,6 +1,6 @@
+import { cn } from 'cn';
 import { getVariantBackdrop } from '@/features/icons/thesvg/thesvg-backdrop';
 import { toSvgDataUri, useThesvgSvg } from '@/features/icons/thesvg/use-thesvg-svg';
-import { cn } from '@/utils/cn';
 
 const BACKDROP_CLASSES = {
 	dark: 'bg-neutral-900 ring-white/10',
@@ -11,12 +11,10 @@ const BACKDROP_CLASSES = {
 type ThesvgVariantImageProps = {
 	slug: string;
 	variant: string;
-	/** Size and shape of the backdrop. */
 	className?: string;
 	imageClassName?: string;
 };
 
-/** One logo version exactly as it will be pasted, on a background it reads well on. */
 export function ThesvgVariantImage({
 	slug,
 	variant,

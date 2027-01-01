@@ -1,16 +1,13 @@
-//! What the server's shared-deck routes send and receive. Titles and keys are
-//! sealed text the server can't read.
-
 use serde::{Deserialize, Serialize};
 
-/// What someone may do with a shared deck.
+use super::sharing_key::SharingKeyPair;
+use crate::sync_encryption::SyncKey;
+
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, specta::Type, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum ShareRole {
     Owner,
-    /// Open, present and save an editable copy.
     Copy,
-    /// Open and present.
     View,
 }
 
@@ -31,12 +28,21 @@ pub struct SharingKeyUpload {
     pub sync_key_id: String,
 }
 
-/// One looked-up email.
+impl SharingKeyUpload {
+    pub fn new(pair: &SharingKeyPair, sync_key: &SyncKey) -> Self {
+        Self {
+            public_key: pair.public_key(),
+            sealed_private_key: pair.seal_private_key(sync_key),
+            key_id: pair.key_id(),
+            sync_key_id: sync_key.key_id(),
+        }
+    }
+}
+
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LookedUpPerson {
     pub email: String,
-    /// Null when the email can't receive decks yet and gets an invite instead.
     pub public_key: Option<String>,
 }
 
@@ -46,7 +52,6 @@ pub struct DeckOwner {
     pub name: String,
 }
 
-/// A deck as the caller sees it, with their own sealed copy of the deck key.
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DeckSummary {
@@ -63,7 +68,6 @@ pub struct DeckSummary {
     pub updated_at: f64,
 }
 
-/// Someone a deck is shared with, as the owner sees them.
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DeckMember {
@@ -83,8 +87,6 @@ pub struct DeckDetailsResponse {
     pub members: Option<Vec<DeckMember>>,
 }
 
-/// The deck key sealed to one person, and which keys those were. All empty
-/// while the person can't receive it yet.
 #[derive(Clone, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SealedDeckKey {
@@ -93,7 +95,6 @@ pub struct SealedDeckKey {
     pub sealed_for_key_id: Option<String>,
 }
 
-/// A person to add or update.
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MemberChange {
@@ -101,6 +102,38 @@ pub struct MemberChange {
     pub role: ShareRole,
     #[serde(flatten)]
     pub sealed: SealedDeckKey,
+}
+
+/// It leaves this computer unsealed, so it holds only what the sharer saw and
+/// agreed to in the Share dialog.
+#[derive(Clone, Debug, Deserialize, Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct SlidesShownInInvite {
+    pub title: String,
+    pub slide_count: u32,
+    pub first_slide: Option<String>,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, specta::Type, PartialEq, Eq)]
+#[serde(rename_all = "kebab-case")]
+pub enum NotEmailedReason {
+    UnconfirmedAddress,
+    DailyLimit,
+    MailFailed,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct InviteOutcome {
+    pub not_emailed: Vec<String>,
+    pub reason: Option<NotEmailedReason>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeckList {
+    pub decks: Vec<DeckSummary>,
+    pub email_proven: bool,
 }
 
 #[derive(Serialize)]

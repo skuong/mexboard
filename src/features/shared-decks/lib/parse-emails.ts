@@ -2,7 +2,6 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export type ParsedEmails = { emails: string[]; invalid: string[] };
 
-/** Splits what the user typed into emails, by commas, semicolons or spaces. */
 export function parseEmails(input: string): ParsedEmails {
 	const parts = input
 		.split(/[\s,;]+/)

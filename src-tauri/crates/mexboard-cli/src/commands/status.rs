@@ -1,6 +1,7 @@
 use mexboard_protocol::methods::app::{AppStatus, Status};
 use mexboard_protocol::methods::Empty;
 
+use super::saving::describe;
 use super::Context;
 use crate::error::CliResult;
 use crate::output::Format;
@@ -66,10 +67,10 @@ fn encryption_line(status: &AppStatus) -> String {
 }
 
 fn history_line(status: &AppStatus) -> String {
-    let saving = if status.monitoring {
-        "saving new copies"
-    } else {
-        "paused"
+    let saving = match status.saving {
+        Some(saving) => describe(saving),
+        None if status.monitoring => "saving new copies".to_string(),
+        None => "paused".to_string(),
     };
     format!("{} clips, {saving}", status.clip_count)
 }

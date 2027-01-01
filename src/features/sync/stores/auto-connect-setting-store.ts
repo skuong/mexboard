@@ -4,7 +4,6 @@ import { create } from 'zustand';
 const SETTING_KEY = 'syncConnectAutomatically';
 
 type AutoConnectSettingState = {
-	/** On by default: the app connects to sync whenever the user is signed in. */
 	connectAutomatically: boolean;
 	loaded: boolean;
 	load: () => Promise<void>;

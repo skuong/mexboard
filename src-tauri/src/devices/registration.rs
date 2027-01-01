@@ -2,16 +2,11 @@ use serde_json::{json, Value};
 
 use crate::sync_encryption::state::{AccountEncryption, SyncEncryptionState};
 
-/// Which sync key this computer holds, as reported to the server.
 #[derive(Debug, PartialEq)]
 enum HeldSyncKey {
-    /// The account's encryption isn't known yet, so the key may not be loaded.
-    /// Nothing is reported, and the server keeps what it had.
     NotKnownYet,
     NoKey,
-    Key {
-        key_id: String,
-    },
+    Key { key_id: String },
 }
 
 impl HeldSyncKey {
@@ -28,7 +23,6 @@ impl HeldSyncKey {
     }
 }
 
-/// The body of `PUT /api/devices/{id}`. A computer gets no push messages.
 pub fn registration_body(name: &str, encryption: &SyncEncryptionState) -> Value {
     let mut body = json!({
         "name": name,

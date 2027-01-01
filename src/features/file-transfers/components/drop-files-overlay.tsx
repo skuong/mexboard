@@ -1,6 +1,5 @@
 import { Send } from 'lucide-react';
 
-/** Covers the window while files are dragged over it. Dropping opens the send dialog. */
 export function DropFilesOverlay({ draggedCount }: { draggedCount: number }) {
 	if (draggedCount === 0) return null;
 

@@ -1,15 +1,20 @@
 import { CaptureUpdateAction, restore } from '@excalidraw/excalidraw';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
+import { addSavedFonts } from '@/features/installed-fonts/lib/saved-fonts';
+import { drawingSettingsOf } from '@/features/kept-colors/lib/drawing-settings';
+import { useKeptColorsStore } from '@/features/kept-colors/stores/kept-colors-store';
 
-/** Replaces the canvas with an `.excalidraw` document, keeping the app's theme. */
-export function applySceneDocument(api: ExcalidrawImperativeAPI, document: string) {
-	const data = restore(JSON.parse(document), null, null);
+export async function applySceneDocument(api: ExcalidrawImperativeAPI, document: string) {
+	const drawingFile = JSON.parse(document);
+	const data = restore(drawingFile, null, null);
+	await addSavedFonts(data.elements);
+	const { theme: _themeItWasDrawnIn, ...appState } = data.appState;
+	useKeptColorsStore.getState().setKeepsColors(drawingSettingsOf(drawingFile).keepsColors);
 	api.resetScene();
 	api.addFiles(Object.values(data.files));
 	api.updateScene({
 		elements: data.elements,
-		// Keep the app's theme; a saved file carries the theme it was drawn in.
-		appState: { ...data.appState, theme: api.getAppState().theme },
+		appState,
 		captureUpdate: CaptureUpdateAction.NEVER,
 	});
 }

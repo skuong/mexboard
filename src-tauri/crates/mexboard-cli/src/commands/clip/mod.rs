@@ -1,10 +1,9 @@
-//! `mxb clip`: the clipboard history.
-
 mod add;
 mod change;
 mod clear;
 mod get;
 mod list;
+mod paste;
 mod summary;
 
 use clap::{Args, Subcommand};
@@ -25,20 +24,19 @@ pub enum ClipCommand {
     Add(add::AddArgs),
     /// Copy an older clip back to the clipboard
     Copy(OneClip),
-    /// Copy a clip and paste it into the focused app
-    Paste(OneClip),
-    /// Pin a clip as a favorite, so clearing the history keeps it
+    /// Paste one or more clips into the focused app, in the order given
+    Paste(paste::PasteArgs),
+    /// Pin a clip, so clearing the history keeps it
     Pin(OneClip),
-    /// Unpin a favorite
+    /// Unpin a clip
     Unpin(OneClip),
     /// Delete one clip
     #[command(visible_alias = "rm")]
     Delete(OneClip),
-    /// Delete the history. Favorites are kept unless you add --include-favorites
+    /// Delete the history. Pinned clips are kept unless you add --include-pinned
     Clear(clear::ClearArgs),
 }
 
-/// A command that acts on one clip.
 #[derive(Debug, Args)]
 pub struct OneClip {
     /// The clip's id, such as 412, or its place in the history, such as @1
@@ -52,7 +50,7 @@ pub fn run(command: ClipCommand, context: &Context) -> CliResult<()> {
         ClipCommand::Get(args) => get::run(&args, context),
         ClipCommand::Add(args) => add::add(&args, context),
         ClipCommand::Copy(one) => change::copy(one.clip, context),
-        ClipCommand::Paste(one) => change::paste(one.clip, context),
+        ClipCommand::Paste(args) => paste::run(&args, context),
         ClipCommand::Pin(one) => change::set_favorite(one.clip, true, context),
         ClipCommand::Unpin(one) => change::set_favorite(one.clip, false, context),
         ClipCommand::Delete(one) => change::delete(one.clip, context),

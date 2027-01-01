@@ -12,7 +12,6 @@ import { useCopyLibraryDeck } from '../hooks/use-copy-library-deck';
 import { useLibraryCopyLinks } from '../hooks/use-library-copy-links';
 import { useLibraryCopyStore } from '../stores/library-copy-store';
 
-/** Asks before saving a deck that a "Copy into Mexboard" link asked for. */
 export function LibraryCopyDialog() {
 	useLibraryCopyLinks();
 	const deckId = useLibraryCopyStore((state) => state.requestedDeckId);

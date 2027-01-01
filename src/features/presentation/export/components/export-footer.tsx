@@ -8,7 +8,6 @@ import { FORMAT_LABELS } from '../lib/format-labels';
 import { FORMAT_CAPABILITIES } from '../model/export-options';
 import { type ExportStatus, useExportDialogStore } from '../stores/export-dialog-store';
 
-/** What the export will make or has made, and the buttons to export or close. */
 export function ExportFooter() {
 	const format = useExportDialogStore((state) => state.options.format);
 	const status = useExportDialogStore((state) => state.status);
@@ -67,7 +66,6 @@ function fileNameOf(path: string): string {
 	return path.split(/[\\/]/).pop() ?? path;
 }
 
-/** The name of the folder the file was saved in, such as Downloads. */
 function folderNameOf(path: string): string {
 	const parts = path.split(/[\\/]/);
 	return parts[parts.length - 2] || 'your download folder';

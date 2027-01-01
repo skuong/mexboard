@@ -26,7 +26,6 @@ const STEP_TEXT: Record<
 	},
 };
 
-/** One shortcut's setup, done the way this system allows. */
 export function ShortcutStep({ action }: { action: GlobalShortcutAction }) {
 	const { data: status } = useGlobalShortcutStatus(action);
 	const { icon: Icon, title, description } = STEP_TEXT[action];

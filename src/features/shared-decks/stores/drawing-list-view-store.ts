@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 
-/** Which drawings the Drawing tab lists: this account's own, or shared ones. */
 export type DrawingListView = 'mine' | 'shared-with-me';
 
 type DrawingListViewState = {

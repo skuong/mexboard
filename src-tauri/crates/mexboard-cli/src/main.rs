@@ -1,8 +1,3 @@
-//! `mxb`: use Mexboard from a terminal, a script or an AI agent.
-//!
-//! The app owns every clip and setting. `mxb` only asks it, over the control
-//! socket, so the two can never disagree about what's stored.
-
 mod args;
 mod clip_ref;
 mod commands;

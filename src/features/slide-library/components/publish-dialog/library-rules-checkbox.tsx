@@ -1,9 +1,8 @@
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { Checkbox } from '@/components/ui/checkbox';
-import { LIBRARY_RULES_URL } from '../../lib/library-site';
+import { LIBRARY_RULES_URL } from '@/features/auth/legal-pages';
 import { usePublishDialogStore } from '../../stores/publish-dialog-store';
 
-/** The author's own statement that the slides follow the rules; publishing waits for it. */
 export function LibraryRulesCheckbox() {
 	const accepted = usePublishDialogStore((state) => state.form.acceptedLibraryRules);
 	const updateForm = usePublishDialogStore((state) => state.updateForm);

@@ -17,7 +17,7 @@ const SingleSkeleton = () => (
 );
 
 export const ClipboardItemSkeletonList = ({ count = 6 }: { count?: number }) => (
-	<ul className="grid grid-cols-1 gap-3 p-4 @3xl:grid-cols-2">
+	<ul className="grid grid-cols-1 gap-3 px-4 pt-1 @3xl:grid-cols-2">
 		{Array.from({ length: count }, (_, i) => (
 			// biome-ignore lint/suspicious/noArrayIndexKey: It's a skeleton
 			<li key={i} className="list-none">

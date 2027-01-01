@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { cn } from 'cn';
 import { ChevronLeft } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -11,7 +12,6 @@ import {
 	useSettingsViewStore,
 } from '@/features/preferences/stores/settings-view-store';
 import { CloudSettings } from '@/features/sync/components/cloud-settings';
-import { cn } from '@/lib/utils';
 
 const SECTIONS: { value: SettingsSection; label: string }[] = [
 	{ value: 'general', label: 'General' },
@@ -22,10 +22,10 @@ const SECTIONS: { value: SettingsSection; label: string }[] = [
 
 const SECTION_CONTENT_CLASS_NAME = 'flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-3 pb-4';
 
-/** Settings fills the window and covers the tabs until the user goes back or presses Escape. */
 export function SettingsPage() {
 	const section = useSettingsViewStore((state) => state.section);
 	const openSection = useSettingsViewStore((state) => state.openSection);
+	const shortcutsPage = useSettingsViewStore((state) => state.shortcutsPage);
 	useCloseSettingsOnEscape();
 
 	return (
@@ -71,7 +71,7 @@ export function SettingsPage() {
 				>
 					<CloudSettings />
 				</TabsContent>
-				<TabsContent value="shortcuts" className={SECTION_CONTENT_CLASS_NAME}>
+				<TabsContent key={shortcutsPage} value="shortcuts" className={SECTION_CONTENT_CLASS_NAME}>
 					<ShortcutsSettings />
 				</TabsContent>
 				<TabsContent value="about" className={SECTION_CONTENT_CLASS_NAME}>

@@ -1,7 +1,6 @@
 import { usePresentationSessionStore } from '../../stores/presentation-session-store';
 import { presentationActions } from '../lib/presentation-actions';
 
-/** Shown while the drawing is loading, or why it could not be shown. */
 export function PresentationStatus() {
 	const loadError = usePresentationSessionStore((state) => state.loadError);
 	return (

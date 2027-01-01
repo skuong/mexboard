@@ -16,7 +16,6 @@ import {
 } from '@/features/icons/lucide/lucide-icon-style';
 import { useIconPreferencesStore } from '@/features/icons/stores/icon-preferences-store';
 
-/** Chooses the size and stroke width used when Lucide icons are pasted or copied. */
 export function LucideStylePicker() {
 	const lucideStyle = useIconPreferencesStore((state) => state.lucideStyle);
 	const setLucideStyle = useIconPreferencesStore((state) => state.setLucideStyle);

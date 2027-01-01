@@ -2,18 +2,14 @@ use std::os::fd::OwnedFd;
 
 use xkbcommon::xkb;
 
-/// Linux input keycodes are xkb keycodes minus this.
 const XKB_KEYCODE_OFFSET: u32 = 8;
 
-/// The seat's keymap, as `wl_keyboard.keymap` handed it over.
 pub struct SeatKeymap {
     pub format: u32,
     pub file: OwnedFd,
     pub size: u32,
 }
 
-/// The Linux input keycodes that type Ctrl and V in the seat's keymap, and
-/// Ctrl's bit in its modifier masks.
 pub struct PasteKeys {
     pub ctrl: u32,
     pub v: u32,
@@ -43,16 +39,14 @@ impl PasteKeys {
             return Err("the desktop's keymap has no Ctrl".into());
         }
         Ok(Self {
-            ctrl: keycode_for(&parsed, xkb::keysyms::KEY_Control_L)?,
-            v: keycode_for(&parsed, xkb::keysyms::KEY_v)?,
+            ctrl: keycode_typing_without_shift(&parsed, xkb::keysyms::KEY_Control_L)?,
+            v: keycode_typing_without_shift(&parsed, xkb::keysyms::KEY_v)?,
             ctrl_mask: 1 << ctrl_index,
         })
     }
 }
 
-/// The first key that types `keysym` without Shift, looking through the
-/// layouts in order, so V is the Latin V even while a Khmer layout is on.
-fn keycode_for(keymap: &xkb::Keymap, keysym: u32) -> Result<u32, String> {
+fn keycode_typing_without_shift(keymap: &xkb::Keymap, keysym: u32) -> Result<u32, String> {
     let keycodes = keymap.min_keycode().raw()..=keymap.max_keycode().raw();
     (0..keymap.num_layouts())
         .find_map(|layout| {
@@ -65,4 +59,32 @@ fn keycode_for(keymap: &xkb::Keymap, keysym: u32) -> Result<u32, String> {
         })
         .map(|keycode| keycode - XKB_KEYCODE_OFFSET)
         .ok_or_else(|| format!("no key in the desktop's keymap types keysym {keysym:#x}"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{keycode_typing_without_shift, xkb};
+
+    const KEY_V: u32 = 47;
+
+    fn keymap_with_layouts(layouts: &str) -> xkb::Keymap {
+        let context = xkb::Context::new(xkb::CONTEXT_NO_FLAGS);
+        let flags = xkb::KEYMAP_COMPILE_NO_FLAGS;
+        xkb::Keymap::new_from_names(&context, "", "", layouts, "", None, flags).unwrap()
+    }
+
+    #[test]
+    fn finds_the_latin_v_while_a_khmer_layout_comes_first() {
+        let keymap = keymap_with_layouts("kh,us");
+        assert_eq!(
+            keycode_typing_without_shift(&keymap, xkb::keysyms::KEY_v),
+            Ok(KEY_V)
+        );
+    }
+
+    #[test]
+    fn says_so_when_no_layout_has_a_v() {
+        let keymap = keymap_with_layouts("kh");
+        assert!(keycode_typing_without_shift(&keymap, xkb::keysyms::KEY_v).is_err());
+    }
 }

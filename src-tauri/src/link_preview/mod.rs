@@ -17,15 +17,11 @@ pub struct LinkPreview {
     pub title: Option<String>,
     pub description: Option<String>,
     pub site_name: Option<String>,
-    /// The channel or author, for videos.
     pub author_name: Option<String>,
-    /// The preview picture as a `data:` URL, so the webview makes no request.
     pub image_data_url: Option<String>,
-    /// Where the link led after redirects.
     pub final_url: String,
 }
 
-/// Visits `url` once and reads its title, description and preview picture.
 #[tauri::command]
 #[specta::specta]
 pub async fn load_link_preview(url: String) -> Result<LinkPreview, String> {
@@ -42,7 +38,6 @@ pub async fn load_link_preview(url: String) -> Result<LinkPreview, String> {
     Ok(preview)
 }
 
-/// A preview without its picture yet, and the address of that picture.
 type PreviewAndPictureAddress = (LinkPreview, Option<String>);
 
 async fn page_preview(client: &Client, url: Url) -> Result<PreviewAndPictureAddress, String> {
@@ -85,7 +80,6 @@ async fn video_preview(client: &Client, url: &Url) -> Result<PreviewAndPictureAd
     Ok((preview, details.thumbnail_url))
 }
 
-/// The picture at `address` as a `data:` URL, or `None` when it can't be had.
 async fn picture_data_url(client: &Client, address: &str) -> Option<String> {
     let picture = download(client, secure_url(address).ok()?, MAX_IMAGE_BYTES)
         .await

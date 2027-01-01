@@ -1,7 +1,3 @@
-//! Shortcuts in COSMIC's own keyboard settings, which run Mexboard's
-//! commands. COSMIC has no shortcuts portal, but it reloads this config as
-//! soon as it changes, so a shortcut Mexboard adds works at once.
-
 mod binding;
 mod config_files;
 mod raw_entries;
@@ -13,7 +9,6 @@ use super::keys::Keys;
 use binding::Binding;
 use shortcuts_file::ShortcutsFile;
 
-/// Whether this session runs the COSMIC desktop.
 pub fn is_cosmic_session() -> bool {
     std::env::var("XDG_CURRENT_DESKTOP").is_ok_and(|desktops| {
         desktops
@@ -22,7 +17,6 @@ pub fn is_cosmic_session() -> bool {
     })
 }
 
-/// The keys of the custom shortcut that runs `mexboard <subcommand>`, if any.
 pub fn keys_for(subcommand: &str) -> Option<String> {
     let custom = config_files::read_custom().ok()?;
     let entry = custom
@@ -31,9 +25,6 @@ pub fn keys_for(subcommand: &str) -> Option<String> {
     entry.binding.to_accelerator()
 }
 
-/// Adds a custom shortcut that runs `command`, replacing one that already
-/// runs `mexboard <subcommand>`. Refuses keys another shortcut uses, since
-/// a custom shortcut would quietly take them over.
 pub fn add(
     app: &AppHandle,
     accelerator: &str,
@@ -66,7 +57,6 @@ pub fn remove(app: &AppHandle, subcommand: &str) -> Result<(), String> {
     config_files::write_custom(app, &custom.without_mexboard(subcommand))
 }
 
-/// What the shortcut that already uses these keys is called, if one does.
 fn shortcut_using(binding: &Binding, file: &ShortcutsFile, subcommand: &str) -> Option<String> {
     let entry = file
         .entries()

@@ -1,4 +1,3 @@
-// Prevents additional console window on Windows in release, DO NOT REMOVE!!
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod agent_access;
@@ -15,11 +14,16 @@ mod downloads;
 mod drawing_jobs;
 mod file_manager_menus;
 mod file_transfers;
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+mod freed_memory;
 mod icons;
+mod installed_fonts;
 mod keyring;
 mod klipy;
 mod link_preview;
+mod logging;
 mod media;
+mod mxb_link;
 mod paste_sequence;
 mod public_decks;
 mod relay;
@@ -47,6 +51,9 @@ fn main() {
     #[cfg(target_os = "linux")]
     cli::activation_token::pass_on_as_argument();
 
+    #[cfg(all(target_os = "linux", target_env = "gnu"))]
+    freed_memory::give_large_blocks_back_when_freed();
+
     dotenvy::from_path(".env").ok();
 
     let command_builder = create_command_builder();
@@ -59,19 +66,17 @@ fn main() {
         )
         .expect("failed to export specta bindings");
 
-    let log_level = if cfg!(debug_assertions) {
-        tauri_plugin_log::log::LevelFilter::Debug
-    } else {
-        tauri_plugin_log::log::LevelFilter::Off
-    };
-
     tauri::Builder::default()
         .plugin(tauri_plugin_updater::Builder::new().build())
         .register_asynchronous_uri_scheme_protocol("image", |context, request, responder| {
             image_protocol_handler(context, request, responder);
         })
+        .register_asynchronous_uri_scheme_protocol(
+            "installed-font",
+            installed_fonts::font_file_protocol_handler,
+        )
         .plugin(tauri_plugin_cli::init())
-        .plugin(tauri_plugin_log::Builder::new().level(log_level).build())
+        .plugin(logging::plugin())
         .plugin(tauri_plugin_store::Builder::default().build())
         .plugin(tauri_plugin_single_instance::init(|app, args, cwd| {
             cli::handle_cli_args(app, Some(args), Path::new(&cwd));
@@ -94,11 +99,13 @@ fn main() {
         .manage(clipboard::monitoring::MonitorState::default())
         .manage(agent_access::activity::AgentActivity::default())
         .manage(drawing_jobs::DrawingJobs::default())
+        .manage(installed_fonts::InstalledFonts::default())
         .manage(shortcuts::RegisteredShortcuts::default())
         .manage(paste_sequence::PasteSequence::default())
         .manage(WebSocketState::default())
         .manage(sync_encryption::SyncEncryptionState::default())
         .manage(file_transfers::FileTransfersState::default())
+        .manage(file_transfers::OpenOffers::default())
         .manage(file_transfers::SendRequests::default())
         .manage(relay::RelayReplayGuard::default())
         .setup(move |app| {

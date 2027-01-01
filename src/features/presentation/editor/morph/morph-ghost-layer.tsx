@@ -8,26 +8,19 @@ import {
 import { useCurrentSlide } from '../hooks/use-current-slide';
 import { useSlidePreviewStore } from '../preview/slide-preview-store';
 
-/**
- * While the Animate tab is open on a slide that arrives by Morph: a dashed
- * outline where each carried shape sat on the slide before, and an arrow to
- * where it goes.
- */
 export function MorphGhostLayer() {
 	const slide = useCurrentSlide();
 	const elements = usePresentationEditorStore((state) => state.elements);
 	const slides = usePresentationEditorStore((state) => state.slides);
 	const viewport = usePresentationEditorStore((state) => state.viewport);
-	const animateTabOpen = usePresentationEditorStore(
-		(state) => state.sidebarOpen && state.activeTab === 'animate',
-	);
+	const panelOpen = usePresentationEditorStore((state) => state.sidebarOpen);
 	const previewing = useSlidePreviewStore((state) => state.preview !== null);
 	const morphs = slide?.settings.transition === 'morph';
 	const ghosts = useMemo(
 		() => (slide && morphs ? morphGhosts(elements, slides, slide.frameId) : []),
 		[elements, slides, slide, morphs],
 	);
-	if (!animateTabOpen || previewing || ghosts.length === 0) return null;
+	if (!panelOpen || previewing || ghosts.length === 0) return null;
 	const onScreen = (rect: SceneRect) => toScreen(rect, viewport);
 
 	return (
@@ -49,8 +42,7 @@ export function MorphGhostLayer() {
 				const ghost = onScreen(from);
 				const target = onScreen(to);
 				return (
-					// The pairs never reorder while they show, so their place names them.
-					// biome-ignore lint/suspicious/noArrayIndexKey: see above.
+					// biome-ignore lint/suspicious/noArrayIndexKey: the pairs never reorder while they show
 					<g key={index}>
 						<rect
 							{...ghost}

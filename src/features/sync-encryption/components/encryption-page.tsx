@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button';
 import { useSettingsViewStore } from '@/features/preferences/stores/settings-view-store';
 import { EncryptionSettingsSection } from '@/features/sync-encryption/components/encryption-settings-section';
 
-/** Settings > Cloud > End-to-end encryption. */
 export function EncryptionPage() {
 	const openCloudPage = useSettingsViewStore((state) => state.openCloudPage);
 

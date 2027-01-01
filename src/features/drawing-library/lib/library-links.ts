@@ -1,26 +1,15 @@
 const LIBRARY_SITE_HOST = 'libraries.excalidraw.com';
-/** Library files live here; the app may only download from this folder. */
+export const LIBRARY_SITE_URL = `https://${LIBRARY_SITE_HOST}`;
 const LIBRARY_FILES_PATH = '/libraries/';
+export const LIBRARY_FILES_URL = `${LIBRARY_SITE_URL}${LIBRARY_FILES_PATH}`;
 
-/**
- * Where the libraries site sends "Add to Excalidraw". It's never opened: the
- * libraries window catches it and hands it to this window.
- */
 export const LIBRARY_RETURN_URL = `${import.meta.env.VITE_TAURI_APP_SCHEME}://draw/library`;
 
 export type LibraryRequest = {
-	/** The `.excalidrawlib` file to download. */
 	fileUrl: string;
-	/** The drawing window's id when it opened the site, or null if missing. */
 	token: string | null;
 };
 
-/**
- * Reads an "Add to Excalidraw" link, such as
- * `mexboard://draw/library#addLibrary=<file url>&token=<id>`.
- * Returns null for any other link, or for a file that isn't in the libraries
- * site's library folder.
- */
 export function parseLibraryRequest(link: string): LibraryRequest | null {
 	const prefix = `${LIBRARY_RETURN_URL}#`;
 	if (!link.startsWith(prefix)) return null;
@@ -30,6 +19,10 @@ export function parseLibraryRequest(link: string): LibraryRequest | null {
 	if (!fileUrl) return null;
 
 	return { fileUrl, token: params.get('token') };
+}
+
+export function libraryFileUrl(source: string): string | null {
+	return toLibrarySiteUrl(`${LIBRARY_FILES_URL}${source}`);
 }
 
 function toLibrarySiteUrl(value: string | null): string | null {

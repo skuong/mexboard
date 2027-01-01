@@ -1,6 +1,3 @@
-//! Calls to the sync server's end-to-end encryption routes. The server only
-//! ever sees key ids, public keys and sealed keys, never the sync key.
-
 use reqwest::{Method, StatusCode};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -14,7 +11,6 @@ static HTTP: LazyLock<reqwest::Client> = LazyLock::new(|| {
         .expect("a client with only a timeout set always builds")
 });
 
-/// Where the sync server is and how to sign in to it, passed in by the app.
 #[derive(Clone, Deserialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct SyncServer {
@@ -45,7 +41,6 @@ pub struct KeyRequest {
 }
 
 impl SyncServer {
-    /// Sends a request and returns the status with the parsed body, if any.
     pub async fn call<T: DeserializeOwned>(
         &self,
         method: Method,
@@ -75,8 +70,6 @@ impl SyncServer {
         }
     }
 
-    /// Turns encryption on with this key id unless another device already did.
-    /// Returns the account's key id either way.
     pub async fn turn_on_encryption_if_off(&self, key_id: &str) -> Result<String, String> {
         let body = Some(json!({ "keyId": key_id }));
         let (status, response) = self

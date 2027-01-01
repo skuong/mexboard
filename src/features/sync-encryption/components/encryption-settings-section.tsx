@@ -5,7 +5,6 @@ import { TurnedOffElsewhereSection } from '@/features/sync-encryption/components
 import { WaitingForApprovalSection } from '@/features/sync-encryption/components/waiting-for-approval-section';
 import { useSyncEncryptionStore } from '@/features/sync-encryption/stores/sync-encryption-store';
 
-/** The encryption part of Settings > Cloud. Its state is only known once sync has reached the server. */
 export function EncryptionSettingsSection() {
 	const status = useSyncEncryptionStore((state) => state.status);
 

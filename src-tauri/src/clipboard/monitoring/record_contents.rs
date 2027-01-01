@@ -22,17 +22,14 @@ pub enum ReadOutcome {
 
 pub async fn record_clipboard_contents(app: &AppHandle) -> ReadOutcome {
     if is_marked_password(app) {
-        // Neither saved nor sent to other devices. Its text isn't even read.
         log::info!("Left out a copy that its app marked as a password");
-        // It's the copy "Skip the next copy" was most likely asked for.
-        skips_this_copy(app);
+        take_skip_next_copy(app);
         return ReadOutcome::Finished;
     }
 
     let clipboard = app.state::<ClipboardManager>();
     let database = app.state::<Database>();
 
-    // Copied files come first: a file manager also offers their paths as text.
     match clipboard.read_file_list().await {
         Ok(Some(paths)) => {
             if record_new_files(app, &database, &paths).is_some() {
@@ -45,13 +42,13 @@ pub async fn record_clipboard_contents(app: &AppHandle) -> ReadOutcome {
     }
 
     match clipboard.read_text().await {
-        Ok(Some(text)) if !is_new_content(app, text.as_bytes()) || skips_this_copy(app) => {}
+        Ok(Some(text)) if !is_new_content(app, text.as_bytes()) || take_skip_next_copy(app) => {}
         Ok(Some(text)) => match record_and_share_text(app, text).await {
             Ok(_) => notify_history_changed(app),
             Err(error) => log::error!("Failed to save copied text: {error}"),
         },
         Ok(None) => match clipboard.read_image().await {
-            Ok(Some(image)) if !is_new_content(app, &image.rgba) || skips_this_copy(app) => {}
+            Ok(Some(image)) if !is_new_content(app, &image.rgba) || take_skip_next_copy(app) => {}
             Ok(Some(image)) => match record_copied_image(image, &database) {
                 Ok(_) => notify_history_changed(app),
                 Err(error) => log::error!("Failed to save copied image: {error}"),
@@ -74,8 +71,7 @@ fn is_marked_password(app: &AppHandle) -> bool {
     settings_registry::is_on(app, SettingKey::SkipMarkedPasswords) && clipboard_has_secret_mark()
 }
 
-/// Uses up "Skip the next copy" on this new copy, if it was asked for.
-fn skips_this_copy(app: &AppHandle) -> bool {
+fn take_skip_next_copy(app: &AppHandle) -> bool {
     let is_skipping = app.state::<MonitorState>().status() == SavingStatus::SkippingNextCopy;
     if is_skipping {
         log::info!("Left out the copy that \"Skip the next copy\" was asked for");
@@ -84,8 +80,6 @@ fn skips_this_copy(app: &AppHandle) -> bool {
     is_skipping
 }
 
-/// Saves copied text in the history and, when it's new, sends it to the
-/// user's other devices. Re-copies aren't sent: the other side has them.
 pub async fn record_and_share_text(app: &AppHandle, text: String) -> database::Result<Recorded> {
     let recorded = record_copied_text(text.clone(), &app.state::<Database>())?;
     if recorded == Recorded::Added {
@@ -102,15 +96,13 @@ pub async fn record_and_share_text(app: &AppHandle, text: String) -> database::R
     Ok(recorded)
 }
 
-/// Copied files stay on this computer: only their paths are kept, and they
-/// aren't synced. "Send to" on the clip sends the files themselves.
 fn record_new_files(
     app: &AppHandle,
     database: &Database,
     paths: &[std::path::PathBuf],
 ) -> Option<Recorded> {
     let hash = *copied_files_hash(paths).as_bytes();
-    if !should_record(paths) || !is_new_content_hash(app, hash) || skips_this_copy(app) {
+    if !should_record(paths) || !is_new_content_hash(app, hash) || take_skip_next_copy(app) {
         return None;
     }
     record_copied_files(paths, database)
@@ -118,10 +110,6 @@ fn record_new_files(
         .ok()
 }
 
-/// Whether the clipboard holds something to record: content that changed
-/// since the last read and that "paste history in order" didn't put there.
-/// That feature's items stay where they are in the history, so the next press
-/// still pastes the next older one.
 fn is_new_content(app: &AppHandle, content: &[u8]) -> bool {
     is_new_content_hash(app, *crypto::hash_bytes::hash(content).as_bytes())
 }

@@ -8,18 +8,12 @@ import { usePublishDialogStore } from '../stores/publish-dialog-store';
 import { usePublishedPanelStore } from '../stores/published-panel-store';
 import { drawingPublicationKey } from './use-drawing-publication';
 
-/** The drawing's public deck if it has one on the server, or a new draft. */
 async function findOrCreateDeck(server: SyncServer, fileName: string, title: string) {
 	const local = await runCommand(commands.getDrawingPublication(fileName));
 	const existing = local && (await api.fetchOwnedDeck(server, local.deckId));
 	return existing ? existing.id : api.createPublicDeck(server, title);
 }
 
-/**
- * Publishes the dialog's drawing: saves the public name the first time,
- * uploads the deck, cover and (when copies are allowed) the drawing file,
- * then publishes and opens the published panel.
- */
 export function usePublishDrawing() {
 	const server = useSyncServer();
 	const queryClient = useQueryClient();

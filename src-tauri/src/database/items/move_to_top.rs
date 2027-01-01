@@ -4,8 +4,6 @@ use crate::schema::UpdateClipboards;
 use drizzle::core::expr::eq;
 
 impl Database {
-    /// Moves an item above all others. Returns `false` without writing when it
-    /// is already on top, so re-reading an unchanged clipboard costs no write.
     pub fn move_to_top(&self, id: u32) -> Result<bool> {
         let drizzle = self.lock()?;
         let top = top_item(&drizzle)?;
@@ -70,7 +68,6 @@ mod tests {
         assert!(database.move_to_top(first).unwrap());
         assert_eq!(ids_top_first(&database), [first, second]);
 
-        // Already on top: no write.
         assert!(!database.move_to_top(first).unwrap());
         assert_eq!(ids_top_first(&database), [first, second]);
     }

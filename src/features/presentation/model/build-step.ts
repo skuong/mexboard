@@ -1,6 +1,6 @@
 import { z } from 'zod';
+import { EASINGS, type Easing, SETTLING_EASINGS } from './easing';
 
-/** Key under an element's `customData` that holds its animation. */
 export const BUILD_STEP_KEY = 'mexboardBuild';
 
 export const BUILD_EFFECTS = ['sketchIn', 'fade', 'rise', 'zoom', 'pop', 'wipe'] as const;
@@ -9,18 +9,17 @@ export type BuildEffect = (typeof BUILD_EFFECTS)[number];
 export const BUILD_TRIGGERS = ['click', 'withPrevious', 'afterPrevious'] as const;
 export type BuildTrigger = (typeof BUILD_TRIGGERS)[number];
 
-/** What happens to the element on the click after it appears. */
 export const BUILD_EXITS = ['stay', 'fadeOut', 'dim'] as const;
 export type BuildExit = (typeof BUILD_EXITS)[number];
 
 export type BuildStep = {
-	/** Shared by every element that animates together, such as a selection. */
 	id: string;
 	order: number;
 	trigger: BuildTrigger;
 	effect: BuildEffect;
 	durationMs: number;
 	delayMs: number;
+	easing: Easing;
 	exit: BuildExit;
 };
 
@@ -29,6 +28,7 @@ export const DEFAULT_BUILD_STEP: Omit<BuildStep, 'id' | 'order'> = {
 	effect: 'sketchIn',
 	durationMs: 800,
 	delayMs: 0,
+	easing: 'automatic',
 	exit: 'stay',
 };
 
@@ -39,18 +39,26 @@ const buildStepSchema = z.object({
 	effect: z.enum(BUILD_EFFECTS).catch(DEFAULT_BUILD_STEP.effect),
 	durationMs: z.number().min(0).max(10000).catch(DEFAULT_BUILD_STEP.durationMs),
 	delayMs: z.number().min(0).max(10000).catch(DEFAULT_BUILD_STEP.delayMs),
+	easing: z.enum(EASINGS).catch(DEFAULT_BUILD_STEP.easing),
 	exit: z.enum(BUILD_EXITS).catch(DEFAULT_BUILD_STEP.exit),
 });
 
-type WithCustomData = { customData?: Record<string, unknown> };
+const EFFECTS_THAT_CAN_SPRING: readonly BuildEffect[] = ['rise', 'zoom', 'pop'];
 
-/** The element's own animation, or null when it has none or it can't be read. */
-export function readBuildStep(element: WithCustomData): BuildStep | null {
-	const result = buildStepSchema.safeParse(element.customData?.[BUILD_STEP_KEY]);
-	return result.success ? result.data : null;
+export function easingsForEffect(effect: BuildEffect): readonly Easing[] {
+	return EFFECTS_THAT_CAN_SPRING.includes(effect) ? EASINGS : SETTLING_EASINGS;
 }
 
-/** Returns the element's `customData` with the animation set, or removed when null. */
+type WithCustomData = { customData?: Record<string, unknown> };
+
+export function readBuildStep(element: WithCustomData): BuildStep | null {
+	const result = buildStepSchema.safeParse(element.customData?.[BUILD_STEP_KEY]);
+	if (!result.success) return null;
+	const step = result.data;
+	const easing = easingsForEffect(step.effect).includes(step.easing) ? step.easing : 'automatic';
+	return { ...step, easing };
+}
+
 export function withBuildStep(
 	element: WithCustomData,
 	step: BuildStep | null,

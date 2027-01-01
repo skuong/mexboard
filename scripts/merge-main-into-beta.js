@@ -1,13 +1,7 @@
 #!/usr/bin/env node
 
-// Runs after a stable release on main. semantic-release numbers a beta from
-// the newest release it can reach from the beta branch, so beta has to
-// contain main's release commit; otherwise the next beta after 1.37.0 would
-// be numbered 1.37.0-beta.1 instead of 1.38.0-beta.1.
-
 import { execFileSync } from 'node:child_process';
 
-/** Files every release rewrites. Beta keeps its own copy; its next release sets them again. */
 const RELEASE_FILES = [
 	'CHANGELOG.md',
 	'package.json',

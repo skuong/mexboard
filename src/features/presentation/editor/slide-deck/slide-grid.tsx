@@ -1,7 +1,7 @@
 import { DragDropProvider } from '@dnd-kit/react';
+import { useHotkey } from '@tanstack/react-hotkeys';
 import { Plus, X } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { revealTransition } from '@/lib/motion-tokens';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
@@ -13,7 +13,6 @@ import { SLIDE_DRAG_SENSORS } from './slide-drag-sensors';
 import { SlideGridCard } from './slide-grid-card';
 import { presentedNumbers } from './slide-numbers';
 
-/** Every slide at once over the canvas, to see the whole story and reorder it. */
 export function SlideGrid({ readOnly }: { readOnly: boolean }) {
 	const api = usePresentationEditorStore((state) => state.api);
 	const slides = usePresentationEditorStore((state) => state.slides);
@@ -26,11 +25,7 @@ export function SlideGrid({ readOnly }: { readOnly: boolean }) {
 		if (api) goToSlide(api, frameId);
 	};
 
-	useEffect(() => {
-		const closeOnEscape = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
-		window.addEventListener('keydown', closeOnEscape);
-		return () => window.removeEventListener('keydown', closeOnEscape);
-	}, [setOpen]);
+	useHotkey('Escape', close);
 
 	return (
 		<motion.div
