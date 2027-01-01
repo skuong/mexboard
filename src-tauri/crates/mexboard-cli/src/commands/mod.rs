@@ -22,9 +22,10 @@ pub mod windows_path;
 use clap::CommandFactory;
 use mexboard_protocol::methods::saving::SavingChange;
 
-use crate::args::{CliArgs, Command, GlobalOptions, McpArgs, McpCommand};
+use crate::args::{CliArgs, Command, McpArgs, McpCommand};
 use crate::connection::{AppConnection, WhenNotRunning};
 use crate::error::CliResult;
+use crate::global_options::GlobalOptions;
 use crate::output::Output;
 
 pub struct Context<'a> {

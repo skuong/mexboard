@@ -4,6 +4,7 @@ mod commands;
 mod confirm;
 mod connection;
 mod error;
+mod global_options;
 mod mcp;
 mod output;
 

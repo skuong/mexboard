@@ -16,8 +16,8 @@ use mexboard_protocol::{
 };
 
 use self::errors::{is_timeout, lost_connection, no_answer_in_time, not_running_error};
-use crate::args::GlobalOptions;
 use crate::error::{CliError, CliResult};
+use crate::global_options::GlobalOptions;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WhenNotRunning {

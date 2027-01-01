@@ -7,8 +7,8 @@ use std::io::IsTerminal;
 use serde::Serialize;
 use serde_json::{json, Value};
 
-use crate::args::GlobalOptions;
 use crate::error::CliError;
+use crate::global_options::GlobalOptions;
 use style::Style;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

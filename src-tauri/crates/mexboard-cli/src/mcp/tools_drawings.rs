@@ -96,7 +96,7 @@ impl MexboardServer {
 }
 
 impl MexboardServer {
-    pub(super) fn slow_options(&self) -> crate::args::GlobalOptions {
+    pub(super) fn slow_options(&self) -> crate::global_options::GlobalOptions {
         self.options.with_timeout_at_least(DRAWING_TIMEOUT_SECONDS)
     }
 }

@@ -2,9 +2,9 @@ use mexboard_protocol::Method;
 use rmcp::service::RequestContext;
 use rmcp::RoleServer;
 
-use crate::args::GlobalOptions;
 use crate::connection::{AppConnection, Client, WhenNotRunning};
 use crate::error::CliError;
+use crate::global_options::GlobalOptions;
 
 pub async fn call<M>(
     options: &GlobalOptions,

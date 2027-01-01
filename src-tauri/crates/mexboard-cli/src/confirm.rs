@@ -2,8 +2,8 @@ use std::io::{BufRead, IsTerminal, Write};
 
 use mexboard_protocol::ErrorCode;
 
-use crate::args::GlobalOptions;
 use crate::error::{CliError, CliResult};
+use crate::global_options::GlobalOptions;
 
 pub fn ask_before(options: &GlobalOptions, question: &str, yes_flag: &str) -> CliResult<()> {
     if !can_ask(options) {
