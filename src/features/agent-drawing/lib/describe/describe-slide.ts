@@ -3,6 +3,7 @@ import type { SlideView_Deserialize } from '@/bindings';
 import type { DeckSlide } from '@/features/presentation/model/deck';
 import { CONTENT_ROLES, type OutlinePart, readOutlinePart } from '../outline/outline-part';
 import { describeCards } from './describe-cards';
+import { outlineEntryNow } from './outline-entry-now';
 import { readOutlineText } from './read-text';
 
 type SlidePiece = { element: ExcalidrawElement; part: OutlinePart | null };
@@ -11,6 +12,7 @@ export function describeSlide(
 	slide: DeckSlide,
 	number: number,
 	byId: ReadonlyMap<string, ExcalidrawElement>,
+	includeOutline: boolean,
 ): SlideView_Deserialize {
 	const frame = byId.get(slide.frameId);
 	const outline = frame ? readOutlinePart(frame) : null;
@@ -48,13 +50,14 @@ export function describeSlide(
 		hidden: slide.settings.hidden,
 		clicks: Math.max(0, slide.clicks.length - 1),
 		elementCount: slide.elementIds.length,
+		outline: includeOutline ? outlineEntryNow(outline, slide.settings) : null,
 	};
 }
 
 function iconNames(pieces: readonly SlidePiece[]): string[] {
-	const namesByGroup = new Map<string | undefined, string>();
+	const namesByGroup = new Map<string, string>();
 	for (const { element, part } of pieces) {
-		if (part?.role === 'icon' && part.icon) namesByGroup.set(element.groupIds.at(-1), part.icon);
+		if (part?.icon) namesByGroup.set(element.groupIds.join(' '), part.icon);
 	}
 	return [...namesByGroup.values()];
 }

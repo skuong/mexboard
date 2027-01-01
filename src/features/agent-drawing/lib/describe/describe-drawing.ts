@@ -19,7 +19,7 @@ export function describeDrawing(
 		drawing: scene.fileName,
 		revision: drawingRevision(scene.elements),
 		openInWindow: scene.openInWindow,
-		slides: deck.map((slide, index) => describeSlide(slide, index + 1, byId)),
+		slides: deck.map((slide, index) => describeSlide(slide, index + 1, byId, includeElements)),
 		elementsOutsideSlides: outside.length,
 		elements: includeElements ? visible.map((element) => elementView(element, slideNumbers)) : null,
 	};
