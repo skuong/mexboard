@@ -1,3 +1,29 @@
+# [1.46.0-beta.1](https://github.com/skuong/mexboard/compare/v1.45.0...v1.46.0-beta.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **presentation:** keep shapes that don't change in place during Morph ([9b48d6a](https://github.com/skuong/mexboard/commit/9b48d6ae77d1000d6cab8f284d06e9f1be74ce09))
+* **slides:** draw a label from its part to its words ([6167784](https://github.com/skuong/mexboard/commit/61677841c72d5917bd2f99526fc56e958fda98e9))
+* **slides:** keep compared sides and chart names evenly spaced ([05b2eae](https://github.com/skuong/mexboard/commit/05b2eaec34928fbf3d385d53c8fa77e4a29b028f))
+* **slides:** wait for each font before measuring text ([3f2c49f](https://github.com/skuong/mexboard/commit/3f2c49fc355043f40f64374e7652562a644eba87))
+
+
+### Features
+
+* **mcp:** give agents a slide design guide with the person's rules ([56d758d](https://github.com/skuong/mexboard/commit/56d758d3b9880023e6a69e3042ee7bcdc2295df5))
+* **settings:** describe Focus by its higher limits ([7a99b44](https://github.com/skuong/mexboard/commit/7a99b44e9c334bc9f859afbd12d345cdeebc9499))
+* **settings:** let people write their own rules for agents' slides ([ae11bce](https://github.com/skuong/mexboard/commit/ae11bced55430f20749027cc42d73eb6ef0f6944))
+* **settings:** show how much of the plan is used ([d0b2317](https://github.com/skuong/mexboard/commit/d0b23174abc674e734f0e32d4bc70c471440e41e))
+* **slides:** check overlapping text, contrast and labels in free drawings ([22746d2](https://github.com/skuong/mexboard/commit/22746d2158194db9c79d7dd92276bbffb62cbe20))
+* **slides:** draw agents' slides in four themes ([6a23fd4](https://github.com/skuong/mexboard/commit/6a23fd41598ec133e5f218126ba21c38d98c2c63))
+* **slides:** draw charts, big numbers, two sides and steps from an outline ([1345045](https://github.com/skuong/mexboard/commit/1345045f0e5aa8faf4977b5f142a1e8b581dc59c))
+* **slides:** draw pictures with lines from their parts to their names ([1577678](https://github.com/skuong/mexboard/commit/15776789c7c3599483499c61154416eb380567fc))
+* **slides:** give agents back the outline entry of each slide ([943fbdc](https://github.com/skuong/mexboard/commit/943fbdcbeb3affbf62f6a46a4b7fe9e1ec197089))
+* **slides:** let agents place their own shapes, text and arrows ([f2be3ad](https://github.com/skuong/mexboard/commit/f2be3ad8d40fc7c3518e6433956674c7c4f7ad16))
+* **slides:** tell agents what to fix on the slides they make ([7c13030](https://github.com/skuong/mexboard/commit/7c13030f9a5943d37be046679d6a87c65f059ba5))
+* **sync:** follow the plan's limits for clips and files ([774eccd](https://github.com/skuong/mexboard/commit/774eccd4bc6e0f78f0a3393b36526e84e4bd3e19))
+
 # [1.45.0-beta.1](https://github.com/skuong/mexboard/compare/v1.44.1...v1.45.0-beta.1) (2027-01-01)
 
 
