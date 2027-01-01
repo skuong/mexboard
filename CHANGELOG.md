@@ -1,3 +1,12 @@
+# [1.45.0-beta.1](https://github.com/skuong/mexboard/compare/v1.44.1...v1.45.0-beta.1) (2027-01-01)
+
+
+### Features
+
+* **mcp:** give agents a slide design guide with the person's rules ([56d758d](https://github.com/skuong/mexboard/commit/56d758d3b9880023e6a69e3042ee7bcdc2295df5))
+* **settings:** let people write their own rules for agents' slides ([ae11bce](https://github.com/skuong/mexboard/commit/ae11bced55430f20749027cc42d73eb6ef0f6944))
+* **slides:** tell agents what to fix on the slides they make ([7c13030](https://github.com/skuong/mexboard/commit/7c13030f9a5943d37be046679d6a87c65f059ba5))
+
 ## [1.44.1](https://github.com/skuong/mexboard/compare/v1.44.0...v1.44.1) (2027-01-01)
 
 
