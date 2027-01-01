@@ -1,7 +1,7 @@
 import { MOST_DIAGRAM_SHAPES } from '../design-limits';
 import type { DrawnSlide, SlideProblem } from '../drawn-slide';
 
-export function pictureProblems({ outline, diagramShapeCount }: DrawnSlide): SlideProblem[] {
+export function iconAndDiagramProblems({ outline, diagramShapeCount }: DrawnSlide): SlideProblem[] {
 	const { bullets = [], cards = [] } = outline;
 	const problems: SlideProblem[] = [];
 	const bulletsHaveIcons = bullets.map((bullet) => typeof bullet !== 'string');

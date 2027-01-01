@@ -1,7 +1,7 @@
 import type { OutlineSlide_Serialize, SlideLayout } from '@/bindings';
 
 export function itemsShownByClick(
-	{ bullets = [], cards = [], chart, compare, steps = [] }: OutlineSlide_Serialize,
+	{ bullets = [], cards = [], chart, compare, steps = [], picture }: OutlineSlide_Serialize,
 	layout: SlideLayout,
 ): number {
 	switch (layout) {
@@ -15,6 +15,8 @@ export function itemsShownByClick(
 			return compare?.sides.length ?? 0;
 		case 'steps':
 			return steps.length;
+		case 'picture':
+			return picture?.labels?.length ?? 0;
 		default:
 			return 0;
 	}

@@ -1,9 +1,11 @@
+import type { SlideLayout } from '@/bindings';
 import { countWords } from '@/features/presentation/notes/lib/speaking-time';
 import { isTitleBesideContent } from '../../outline/slide-layout';
 import { THEME_STYLES } from '../../outline/theme/slide-themes';
 import {
 	MOST_TITLE_LINES,
 	MOST_TITLE_LINES_BESIDE_CONTENT,
+	MOST_TITLE_LINES_BESIDE_PICTURE,
 	MOST_WORDS_IN_A_TOPIC,
 } from '../design-limits';
 import type { DrawnSlide, SlideProblem } from '../drawn-slide';
@@ -21,22 +23,31 @@ export function titleProblems({ outline, layout, theme, texts }: DrawnSlide): Sl
 	const problems: SlideProblem[] = [];
 	const drawnTitle = texts.find(({ role }) => role === 'title')?.text ?? '';
 	const lineCount = drawnTitle.split('\n').length;
-	const mostLines = isTitleBesideContent(layout, THEME_STYLES[theme])
-		? MOST_TITLE_LINES_BESIDE_CONTENT
-		: MOST_TITLE_LINES;
+	const mostLines = mostTitleLines({ outline, layout, theme });
 	if (lineCount > mostLines) {
 		problems.push({
 			rule: 'longTitle',
 			advice: `The title takes ${lineCount} lines. Shorten it to ${mostLines} at most.`,
 		});
 	}
-	const startsAPart = layout === 'title' || layout === 'section';
 	const asksAQuestion = /[?？]$/.test(title);
-	if (!startsAPart && !asksAQuestion && countWords(title) <= MOST_WORDS_IN_A_TOPIC) {
+	if (!startsAPart(layout) && !asksAQuestion && countWords(title) <= MOST_WORDS_IN_A_TOPIC) {
 		problems.push({
 			rule: 'topicTitle',
 			advice: `"${title}" names a topic. Write what the slide says about it, such as "Sync now takes one second" in place of "Sync".`,
 		});
 	}
 	return problems;
+}
+
+const startsAPart = (layout: SlideLayout) => layout === 'title' || layout === 'section';
+
+function mostTitleLines({
+	outline,
+	layout,
+	theme,
+}: Pick<DrawnSlide, 'outline' | 'layout' | 'theme'>): number {
+	if (startsAPart(layout) && outline.picture) return MOST_TITLE_LINES_BESIDE_PICTURE;
+	if (isTitleBesideContent(layout, THEME_STYLES[theme])) return MOST_TITLE_LINES_BESIDE_CONTENT;
+	return MOST_TITLE_LINES;
 }

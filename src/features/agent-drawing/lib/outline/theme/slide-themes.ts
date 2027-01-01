@@ -74,7 +74,7 @@ export const THEME_STYLES: Record<SlideTheme, ThemeStyle> = {
 		onAccent: '#10182b',
 		soft: '#2a3a61',
 		paper: '#1a2542',
-		deep: '#070b16',
+		deep: '#8294c4',
 		quiet: '#4a5a82',
 		partColors: ['#dfe4f0', '#8fa0c9', '#4a5a82', '#2a3a61'],
 		titleFont: 'sans',
