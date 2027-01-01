@@ -34,7 +34,7 @@ const scene = [
 
 describe('describeSlide', () => {
 	const byId = new Map(scene.map((shape) => [shape.id, shape]));
-	const slide = describeSlide(buildDeck(scene)[0], 1, byId);
+	const slide = describeSlide(buildDeck(scene)[0], 1, byId, false);
 
 	it('gives texts back as the outline wrote them, without the lines and dots Mexboard added', () => {
 		expect(slide.title).toBe('Our plan');
@@ -46,7 +46,7 @@ describe('describeSlide', () => {
 			const title = text('title', words, part({ role: 'title', wordsBeforeCapitals: 'Our plan' }));
 			const poster = [title, ...scene.slice(1)];
 			const posterById = new Map(poster.map((shape) => [shape.id, shape]));
-			return describeSlide(buildDeck(poster)[0], 1, posterById).title;
+			return describeSlide(buildDeck(poster)[0], 1, posterById, false).title;
 		};
 		expect(titleReadFrom('OUR PLAN')).toBe('Our plan');
 		expect(titleReadFrom('OUR NEW PLAN')).toBe('OUR NEW PLAN');

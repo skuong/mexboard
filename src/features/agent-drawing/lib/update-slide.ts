@@ -72,5 +72,5 @@ function viewOf(elements: readonly ExcalidrawElement[], target: DeckSlide) {
 	const deck = buildDeck(elements);
 	const index = deck.findIndex((slide) => slide.frameId === target.frameId);
 	const byId = new Map(elements.map((element) => [element.id, element]));
-	return describeSlide(deck[index], index + 1, byId);
+	return describeSlide(deck[index], index + 1, byId, false);
 }
