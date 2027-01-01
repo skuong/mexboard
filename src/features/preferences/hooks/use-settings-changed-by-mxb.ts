@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
 import { useEffect } from 'react';
+import { slideRulesSetting } from '@/features/agents/settings/slide-rules-setting';
 import { themeSetting } from '@/features/appearance/theme-setting';
 import { clipSeparatorSetting } from '@/features/clip-picking/lib/clip-separator';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
@@ -66,6 +67,9 @@ export function useSettingsChangedByMxb() {
 					return;
 				case 'drawings.saveAutomatically':
 					void announceStoredSettingChange(saveDrawingsAutomaticallySetting.fileKey);
+					return;
+				case 'agents.slideRules':
+					void announceStoredSettingChange(slideRulesSetting.fileKey);
 					return;
 				case 'shortcuts.toggleWindow':
 				case 'shortcuts.pasteInOrder':

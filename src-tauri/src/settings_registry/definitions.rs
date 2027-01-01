@@ -26,12 +26,13 @@ pub enum SettingKey {
     PastedClipsSeparator,
     DownloadFolder,
     FileManagerMenu,
+    SlideRules,
 }
 
 pub const THEME_CHOICES: [&str; 3] = ["system", "light", "dark"];
 
 impl SettingKey {
-    const ALL: [Self; 15] = [
+    const ALL: [Self; 16] = [
         Self::ClipsPerPage,
         Self::SavingNewCopies,
         Self::ShownTabs,
@@ -47,6 +48,7 @@ impl SettingKey {
         Self::PastedClipsSeparator,
         Self::DownloadFolder,
         Self::FileManagerMenu,
+        Self::SlideRules,
     ];
 
     pub fn available() -> impl Iterator<Item = Self> {
@@ -72,6 +74,7 @@ impl SettingKey {
             Self::PastedClipsSeparator => "clipboard.pasteSeparator",
             Self::DownloadFolder => "files.downloadFolder",
             Self::FileManagerMenu => "files.fileManagerMenu",
+            Self::SlideRules => "agents.slideRules",
         }
     }
 
@@ -102,6 +105,7 @@ impl SettingKey {
             Self::PastedClipsSeparator => "What goes between texts pasted together",
             Self::DownloadFolder => "Folder for files from your devices and for exports",
             Self::FileManagerMenu => "Send to device in COSMIC Files' right-click menu",
+            Self::SlideRules => "Your own rules for slides that agents make",
         }
     }
 
@@ -112,6 +116,7 @@ impl SettingKey {
             Self::ToggleWindowShortcut | Self::PasteInOrderShortcut => SettingType::Shortcut,
             Self::Theme | Self::PastedClipsSeparator => SettingType::Choice,
             Self::DownloadFolder => SettingType::Folder,
+            Self::SlideRules => SettingType::Text,
             Self::SavingNewCopies
             | Self::ConnectSyncAutomatically
             | Self::CopyReceivedClips
@@ -145,6 +150,7 @@ impl SettingKey {
             Self::SaveDrawingsAutomatically => json!(false),
             Self::PastedClipsSeparator => json!(ClipSeparator::default().name()),
             Self::DownloadFolder => Value::Null,
+            Self::SlideRules => json!(""),
         }
     }
 
@@ -186,7 +192,10 @@ impl SettingKey {
             | Self::SaveDrawingsAutomatically
             | Self::PastedClipsSeparator
             | Self::FileManagerMenu => true,
-            Self::SkipMarkedPasswords | Self::ShareFilesDirectly | Self::DownloadFolder => false,
+            Self::SkipMarkedPasswords
+            | Self::ShareFilesDirectly
+            | Self::DownloadFolder
+            | Self::SlideRules => false,
         }
     }
 
