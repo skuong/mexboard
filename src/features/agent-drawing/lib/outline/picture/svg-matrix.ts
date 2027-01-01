@@ -47,8 +47,10 @@ function matrixOf(name: string, values: readonly number[]): SvgMatrix {
 			return [1, 0, Math.tan(toRadians(first)), 1, 0, 0];
 		case 'skewY':
 			return [1, Math.tan(toRadians(first)), 0, 1, 0, 0];
-		case 'matrix':
-			return [0, 1, 2, 3, 4, 5].map((index) => values[index] ?? 0) as unknown as SvgMatrix;
+		case 'matrix': {
+			const [a = 1, b = 0, c = 0, d = 1, e = 0, f = 0] = values;
+			return [a, b, c, d, e, f];
+		}
 		default:
 			throw new PictureProblem(`the picture uses an unknown transform, "${name}".`);
 	}
