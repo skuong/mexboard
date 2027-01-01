@@ -7,6 +7,8 @@ use serde_json::{json, Value};
 use super::definitions::{per_page_options, SettingKey};
 use super::tabs::{ALWAYS_SHOWN_TAB, TAB_NAMES};
 
+const LONGEST_TEXT: usize = 4000;
+
 pub fn parse(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
     match key.value_type() {
         SettingType::Boolean => parse_boolean(raw)
@@ -17,6 +19,7 @@ pub fn parse(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
         SettingType::Tabs => parse_tabs(key, raw),
         SettingType::Choice => parse_choice(key, raw),
         SettingType::Folder => parse_folder(key, raw),
+        SettingType::Text => parse_text(key, raw),
     }
 }
 
@@ -125,6 +128,18 @@ fn parse_folder(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
     }
 }
 
+fn parse_text(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
+    let text = raw
+        .as_str()
+        .map(str::trim)
+        .ok_or_else(|| invalid(key, "isn't text").with_hint("Put the text in quotes."))?;
+    if text.chars().count() > LONGEST_TEXT {
+        return Err(invalid(key, "is too long")
+            .with_hint(format!("Use at most {LONGEST_TEXT} characters.")));
+    }
+    Ok(json!(text))
+}
+
 fn invalid(key: SettingKey, problem: &str) -> ResponseError {
     ResponseError::new(
         ErrorCode::InvalidSettingValue,
@@ -181,6 +196,20 @@ mod tests {
             json!(folder)
         );
         assert!(parse(SettingKey::DownloadFolder, &json!("Videos")).is_err());
+    }
+
+    #[test]
+    fn accepts_slide_rules_on_several_lines_up_to_a_length() {
+        assert_eq!(
+            parse(
+                SettingKey::SlideRules,
+                &json!(" Use our words.\nNo icons.\n")
+            )
+            .unwrap(),
+            json!("Use our words.\nNo icons.")
+        );
+        assert!(parse(SettingKey::SlideRules, &json!("a".repeat(LONGEST_TEXT + 1))).is_err());
+        assert!(parse(SettingKey::SlideRules, &json!(true)).is_err());
     }
 
     #[test]

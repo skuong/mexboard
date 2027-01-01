@@ -9,8 +9,8 @@ pub(super) fn print_table(settings: &[SettingInfo], context: &Context) {
     for setting in settings {
         table.add_row(vec![
             setting.key.clone(),
-            display_value(&setting.value),
-            display_value(&setting.default_value),
+            first_line(&display_value(&setting.value)),
+            first_line(&display_value(&setting.default_value)),
             setting.description.clone(),
         ]);
     }
@@ -43,6 +43,13 @@ pub(super) fn print_changed(setting: &SettingInfo, verb: &str, context: &Context
         context
             .output
             .note("This one goes back to its default when Mexboard restarts.");
+    }
+}
+
+fn first_line(text: &str) -> String {
+    match text.split_once('\n') {
+        Some((line, _)) => format!("{line}…"),
+        None => text.to_string(),
     }
 }
 

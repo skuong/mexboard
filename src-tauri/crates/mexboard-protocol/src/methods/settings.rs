@@ -18,6 +18,8 @@ pub enum SettingType {
     Choice,
     /// The absolute path of a folder.
     Folder,
+    /// Any text, on one line or more.
+    Text,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
