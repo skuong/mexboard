@@ -1,25 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { usePresentationEditorStore } from '@/features/presentation/stores/presentation-editor-store';
-import { openNewDrawing, press, WIDE_WINDOW } from '@/test/browser/draw-window';
-import { addSlide } from '../lib/add-slide';
+import { press } from '@/test/browser/draw-window';
+import { openDrawingWithSlide } from '@/test/browser/open-drawing-with-slide';
 
 const SCROLL_DOWN = { delta: { y: 40 } };
 
 const viewport = () => usePresentationEditorStore.getState().viewport;
 const transitionPicker = () => page.getByRole('button', { name: /^Arrives with/ });
 
-async function openDrawingWithSlide() {
-	await openNewDrawing(WIDE_WINDOW);
-	const { api, slides } = usePresentationEditorStore.getState();
-	if (!api) throw new Error('The canvas is not ready');
-	addSlide(api, slides);
+async function openDrawingWithSlideBar() {
+	await openDrawingWithSlide();
 	await expect.element(transitionPicker()).toBeVisible();
 }
 
 describe('scrolling with the cursor over the slide bar', () => {
 	it('pans the canvas', async () => {
-		await openDrawingWithSlide();
+		await openDrawingWithSlideBar();
 		const { scrollY, zoom } = viewport();
 
 		await userEvent.wheel(transitionPicker(), SCROLL_DOWN);
@@ -28,7 +25,7 @@ describe('scrolling with the cursor over the slide bar', () => {
 	});
 
 	it('zooms the canvas while Ctrl is held', async () => {
-		await openDrawingWithSlide();
+		await openDrawingWithSlideBar();
 		const { zoom } = viewport();
 
 		await userEvent.keyboard('{Control>}');
@@ -39,7 +36,7 @@ describe('scrolling with the cursor over the slide bar', () => {
 	});
 
 	it('leaves the canvas still over the open transition menu', async () => {
-		await openDrawingWithSlide();
+		await openDrawingWithSlideBar();
 		await press(transitionPicker());
 		const menuItem = page.getByRole('menuitemradio', { name: 'Cut' });
 		await expect.element(menuItem).toBeVisible();
