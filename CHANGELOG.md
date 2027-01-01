@@ -1,3 +1,10 @@
+# [1.44.0-beta.10](https://github.com/skuong/mexboard/compare/v1.44.0-beta.9...v1.44.0-beta.10) (2027-01-01)
+
+
+### Bug Fixes
+
+* **clipboard:** keep a clip's layout still when the keyboard selects it ([1e249b2](https://github.com/skuong/mexboard/commit/1e249b2c3a685b7173399814f6478497cd804f8a))
+
 # [1.44.0-beta.9](https://github.com/skuong/mexboard/compare/v1.44.0-beta.8...v1.44.0-beta.9) (2027-01-01)
 
 
