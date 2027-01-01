@@ -8,12 +8,15 @@ import { chartProblems } from './rules/chart-problems';
 import { comparisonProblems } from './rules/comparison-problems';
 import { contentProblems } from './rules/content-problems';
 import { deckProblems } from './rules/deck-problems';
-import { freeDrawingProblems } from './rules/free-drawing-problems';
 import { hiddenContentProblems } from './rules/hidden-content-problems';
 import { iconAndDiagramProblems } from './rules/icon-and-diagram-problems';
 import { labelProblems } from './rules/label-problems';
+import { lowContrastProblems } from './rules/low-contrast-problems';
 import { notesProblems } from './rules/notes-problems';
+import { overlappingTextProblems } from './rules/overlapping-text-problems';
+import { smallDrawnTextProblems } from './rules/small-drawn-text-problems';
 import { spaceProblems } from './rules/space-problems';
+import { textPastShapeProblems } from './rules/text-past-shape-problems';
 import { titleProblems } from './rules/title-problems';
 
 const SLIDE_RULES: readonly ((slide: DrawnSlide) => SlideProblem[])[] = [
@@ -24,7 +27,10 @@ const SLIDE_RULES: readonly ((slide: DrawnSlide) => SlideProblem[])[] = [
 	comparisonProblems,
 	iconAndDiagramProblems,
 	labelProblems,
-	freeDrawingProblems,
+	smallDrawnTextProblems,
+	overlappingTextProblems,
+	textPastShapeProblems,
+	lowContrastProblems,
 	spaceProblems,
 	notesProblems,
 ];
