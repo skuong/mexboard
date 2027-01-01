@@ -1,3 +1,10 @@
+# [1.44.0-beta.9](https://github.com/skuong/mexboard/compare/v1.44.0-beta.8...v1.44.0-beta.9) (2027-01-01)
+
+
+### Bug Fixes
+
+* **clip-preview:** copy colors as the OKLCH that browsers show ([d81194f](https://github.com/skuong/mexboard/commit/d81194fb322a494afcb2b0945366c696e4f1f3dc))
+
 # [1.44.0-beta.8](https://github.com/skuong/mexboard/compare/v1.44.0-beta.7...v1.44.0-beta.8) (2026-12-29)
 
 
