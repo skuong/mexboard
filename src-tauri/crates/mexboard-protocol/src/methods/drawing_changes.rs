@@ -1,8 +1,9 @@
 use serde::{Deserialize, Serialize};
 
-use super::deck_outline::{DeckOutline, SlideTransition, TransitionEasing};
+use super::deck_outline::DeckOutline;
 use super::design_check::DesignProblem;
 use super::drawing_view::SlideView;
+use super::slide_transition::{SlideTransition, TransitionEasing};
 use super::Method;
 
 pub struct ApplyOutline;

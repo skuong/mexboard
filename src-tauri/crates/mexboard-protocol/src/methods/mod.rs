@@ -10,6 +10,8 @@ pub mod drawing_rename;
 pub mod drawing_render;
 pub mod drawing_view;
 pub mod drawn_shape;
+pub mod drawn_shape_kind;
+pub mod drawn_shape_style;
 pub mod icons;
 pub mod library;
 pub mod library_items;
@@ -21,7 +23,9 @@ pub mod paste_clips;
 pub mod saving;
 pub mod send_files;
 pub mod settings;
+pub mod slide_layout;
 pub mod slide_theme;
+pub mod slide_transition;
 
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};

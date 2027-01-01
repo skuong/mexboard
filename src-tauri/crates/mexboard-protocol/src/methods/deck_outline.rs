@@ -5,7 +5,9 @@ use super::outline_blocks::{OutlineComparison, OutlineNumber, OutlineStep};
 use super::outline_chart::OutlineChart;
 use super::outline_icons::{IconColor, OutlineBullet, OutlineCard};
 use super::outline_picture::OutlinePicture;
+use super::slide_layout::{BulletBuild, SlideLayout};
 use super::slide_theme::SlideTheme;
+use super::slide_transition::SlideTransition;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -92,76 +94,4 @@ pub struct OutlineSlide {
     /// one click at a time. Default all at once.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub build: Option<BulletBuild>,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "specta", derive(specta::Type))]
-#[serde(rename_all = "camelCase")]
-pub enum SlideLayout {
-    /// A large title in the middle, with an optional subtitle.
-    Title,
-    /// A title that starts a part of the talk, with an optional subtitle.
-    Section,
-    /// A title at the top and bullets under it.
-    Bullets,
-    /// A title at the top and cards side by side under it.
-    Cards,
-    /// A title at the top and the diagram filling the rest.
-    Diagram,
-    /// A title and a chart.
-    Chart,
-    /// A title and one very large number.
-    Number,
-    /// A title and two or three choices side by side.
-    Compare,
-    /// A title and steps in order.
-    Steps,
-    /// A title and a drawing with its parts named.
-    Picture,
-    /// Only the shapes you place, under the title.
-    Free,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "specta", derive(specta::Type))]
-#[serde(rename_all = "camelCase")]
-pub enum SlideTransition {
-    Cut,
-    Fade,
-    Fly,
-    Zoom,
-    /// Moves shapes that appear on both slides to their new place.
-    Morph,
-}
-
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "specta", derive(specta::Type))]
-#[serde(rename_all = "camelCase")]
-pub enum TransitionEasing {
-    /// The curve that suits the transition.
-    #[default]
-    Automatic,
-    /// Starts and ends slowly, for things that move from place to place.
-    EaseInOut,
-    /// Starts fast and slows down, for things that arrive.
-    EaseOut,
-    /// Starts slowly and speeds up, for things that leave.
-    EaseIn,
-    /// The same speed all the way.
-    Linear,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "specta", derive(specta::Type))]
-#[serde(rename_all = "camelCase")]
-pub enum BulletBuild {
-    /// Everything shows when the slide does.
-    AllAtOnce,
-    /// Each bullet, card, bar, line, side, step or label appears on its own
-    /// click.
-    EachBullet,
 }

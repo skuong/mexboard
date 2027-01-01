@@ -1,5 +1,8 @@
 use serde::{Deserialize, Serialize};
 
+use super::drawn_shape_kind::DrawnShapeKind;
+use super::drawn_shape_style::{DrawnAlign, DrawnEffect, DrawnFont};
+
 /// One thing an agent places on a slide itself. A slide is 1600 wide and 900
 /// high, and x and y count from its top left corner. Shapes later in the list
 /// lie on top.
@@ -94,67 +97,6 @@ pub struct DrawnShape {
     /// rest fades in.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub effect: Option<DrawnEffect>,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "specta", derive(specta::Type))]
-#[serde(rename_all = "camelCase")]
-pub enum DrawnShapeKind {
-    Rectangle,
-    Ellipse,
-    Diamond,
-    /// Needs points. With a fill, it's closed into a shape.
-    Line,
-    /// Needs points, or from and to.
-    Arrow,
-    /// Needs x, y and text.
-    Text,
-    /// Puts the slide's own title here, in place of where Mexboard would draw
-    /// it.
-    Title,
-    /// Needs an area and a drawing.
-    Picture,
-    /// Needs x, y, width and an icon.
-    Icon,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "specta", derive(specta::Type))]
-#[serde(rename_all = "camelCase")]
-pub enum DrawnFont {
-    Hand,
-    Sans,
-    /// Heavy, for a few large words.
-    Display,
-    /// Every letter has the same width, for code.
-    Code,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "specta", derive(specta::Type))]
-#[serde(rename_all = "camelCase")]
-pub enum DrawnAlign {
-    Left,
-    Center,
-    Right,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "specta", derive(specta::Type))]
-#[serde(rename_all = "camelCase")]
-pub enum DrawnEffect {
-    /// Draws the line from its first point to its last.
-    SketchIn,
-    Fade,
-    Rise,
-    Zoom,
-    Pop,
-    /// Uncovers it from left to right.
-    Wipe,
 }
 
 fn is_false(value: &bool) -> bool {
