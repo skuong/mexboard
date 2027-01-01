@@ -10,7 +10,7 @@ The person's own slide rules come first. `get_slide_guide` returns them with thi
 - Write the titles first. Each title says the slide's point as a short claim: "Sync now takes one second", not "Sync" (`topicTitle`). Someone who reads only the titles should get the whole story.
 - Give each slide one idea. Two ideas are two slides.
 - Open with a title slide (`missingTitleSlide`), and end with the thing to remember or to do, not with "Thank you".
-- Each title is different (`repeatedTitle`) and fits on two lines (`longTitle`). Every slide has one (`missingTitle`).
+- Each title is different (`repeatedTitle`) and fits on two lines, or three beside a picture (`longTitle`). Every slide has one (`missingTitle`).
 
 ## 2. Say less on the slide, more in the notes
 
@@ -21,24 +21,45 @@ The person's own slide rules come first. `get_slide_guide` returns them with thi
 
 ## 3. Show it when you can
 
-- How things connect or what happens in order is a diagram. Two to four points of equal weight are cards. A real list is bullets.
+Ask what the title claims, and show the proof of that:
+
+| The title is about | Show |
+| --- | --- |
+| How much, or which is the largest | `chart` with `bars` |
+| How something changed over time | `chart` with `lines` |
+| How a whole is divided | `chart` with `parts` |
+| One number that says it all | `number` |
+| A choice between two or three things | `compare` |
+| What happens first, next and last | `steps` |
+| What a thing is made of | `picture` with labels |
+| How things connect | `diagram` |
+| Two to four points of equal weight | `cards` |
+| A real list | `bullets` |
+
+- A slide shows one kind of content, so anything else in its entry stays hidden (`hiddenContent`).
 - Two or three short bullets leave the slide mostly empty (`mostlyEmpty`). Show them as cards with icons, and don't add words to fill the space.
 - Change the layout when the content changes. Three slides in a row with the same bullets or cards feel like one long slide (`repeatedLayout`).
+- A chart proves the title, so name the bar, line or part that proves it in `highlight` (`chartWithoutHighlight`). Keep to seven bars, five parts or three lines (`crowdedChart`).
+- Charts are honest: bars start at zero, the numbers are real, and the unit is on the slide.
+- Compare the same things on every side, with as many points on each (`unevenSides`). At most six steps (`tooManySteps`), with a few words in each.
+- Draw a picture with a few large, simple shapes that people recognize from the back of the room. If you can't draw the thing well, use a diagram or cards. Name only the parts that the title needs, six at most (`crowdedPicture`).
 - Keep a diagram to 12 shapes (`largeDiagram`), and use `flowchart LR` so that it fills a wide slide. Split a bigger one into an overview and its parts.
 - At most four cards (`tooManyCards`), with a few words in each.
 - Use an icon when it names something people recognize. Give every bullet or card on a slide an icon, or none (`mixedIcons`).
 
 ## 4. Keep it easy to read and calm
 
+- Pick one theme for the deck, for the room and the subject: `sketch` for ideas and lessons, `clean` for reports and work, `night` for a dark room or a screen, `poster` for a talk that should feel lively. Follow the person if their rules name one. Don't change the theme of a deck they already have unless they ask.
+- The theme brings its own colors and fonts. Leave `iconColor` out, so that the icons match.
 - Text that Mexboard had to shrink can't be read from the back of a room (`smallText`), and text past the edge is cut off (`textPastEdge`). The cure for both is fewer words.
-- Nothing competes with the content. Use one icon color for the whole deck, no decoration that says nothing, and nothing behind text.
+- Nothing competes with the content. Use no decoration that says nothing, and nothing behind text.
 - Never let color alone carry the meaning.
 
 ## 5. Move things only for a reason
 
 - Say the reason for each animation in one sentence. If you can't, leave it still. Nothing floats, loops or flies in for show.
 - Use `cut` or `fade` between most slides. Use `morph` when the same thing changes, `zoom` to go into a part and `fly` to go to the next place (`tooMuchMotion`).
-- Use `eachBullet` when you talk about the points one by one, with at most four clicks on a slide (`tooManyClicks`). Most slides need no clicks.
+- Use `eachBullet` when you talk about the points one by one, whether they're bullets, bars or the labels of a picture, with at most four clicks on a slide (`tooManyClicks`). Most slides need no clicks.
 - Text, shapes and arrows never move at the same time. The picture comes first, then the arrow, then its words.
 - A line that names a part starts at the part and ends at the name.
 - Keep a movement between 0.3 and 1.2 seconds.

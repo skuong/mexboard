@@ -50,7 +50,7 @@ A clip is named by its id, such as `42`, or by its place in the history, such as
 
 ## Drawings and slides
 
-A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide. Don't write Excalidraw elements yourself: write a deck outline and let Mexboard lay the slides out, then fix slides by key. `mexboard://docs/deck-outline` describes the outline, and `get_slide_guide` gives the design rules together with the person's own slide rules.
+A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide. Don't write Excalidraw elements yourself: write a deck outline and let Mexboard lay the slides out in one of four themes, then fix slides by key. An outline can hold bullets, cards, diagrams, charts, one big number, two or three sides, steps, and simple pictures with their parts named. `mexboard://docs/deck-outline` describes the outline, and `get_slide_guide` gives the design rules together with the person's own slide rules.
 
 - A slide is named by its number in deck order such as `2`, its outline key such as `goals`, or its name.
 - Applying an outline answers with `designProblems`, what to fix on each slide. Fix them and apply again until the list is empty.
@@ -64,7 +64,7 @@ An icon is named by its source and its name. Find the name first, then use it in
 
 | Name | What it is |
 | --- | --- |
-| `lucide:gauge` | One of more than 1,800 Lucide line icons, redrawn in the slide's hand-drawn style. Works offline |
+| `lucide:gauge` | One of more than 1,800 Lucide line icons, redrawn as shapes the person can edit. Works offline |
 | `thesvg:github`, `thesvg:github/wordmark` | A brand logo from theSVG, in its own colors, and one of its versions |
 | `library:Stick man` | An item in the person's Excalidraw library, by its name, or by its id when it has none |
 
