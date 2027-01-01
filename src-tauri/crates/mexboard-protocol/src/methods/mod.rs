@@ -12,6 +12,8 @@ pub mod drawing_view;
 pub mod icons;
 pub mod library;
 pub mod library_items;
+pub mod outline_blocks;
+pub mod outline_chart;
 pub mod outline_icons;
 pub mod paste_clips;
 pub mod saving;

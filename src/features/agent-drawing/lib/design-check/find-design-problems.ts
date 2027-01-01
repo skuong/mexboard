@@ -4,8 +4,11 @@ import { buildDeck } from '@/features/presentation/model/deck';
 import { readOutlinePart } from '../outline/outline-part';
 import { DEFAULT_THEME } from '../outline/theme/slide-themes';
 import { type DrawnSlide, readDrawnSlide, type SlideProblem } from './drawn-slide';
+import { chartProblems } from './rules/chart-problems';
+import { comparisonProblems } from './rules/comparison-problems';
 import { contentProblems } from './rules/content-problems';
 import { deckProblems } from './rules/deck-problems';
+import { hiddenContentProblems } from './rules/hidden-content-problems';
 import { notesProblems } from './rules/notes-problems';
 import { pictureProblems } from './rules/picture-problems';
 import { spaceProblems } from './rules/space-problems';
@@ -14,6 +17,9 @@ import { titleProblems } from './rules/title-problems';
 const SLIDE_RULES: readonly ((slide: DrawnSlide) => SlideProblem[])[] = [
 	titleProblems,
 	contentProblems,
+	hiddenContentProblems,
+	chartProblems,
+	comparisonProblems,
 	pictureProblems,
 	spaceProblems,
 	notesProblems,

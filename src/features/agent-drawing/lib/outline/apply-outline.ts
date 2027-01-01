@@ -5,16 +5,15 @@ import type {
 	AppliedOutline,
 	AppliedSlide,
 	ApplyOutlineParams_Serialize,
-	OutlineSlide_Serialize,
 	SlideChange,
 } from '@/bindings';
 import { buildDeck } from '@/features/presentation/model/deck';
 import { findDesignProblems } from '../design-check/find-design-problems';
 import { checkRevision, drawingRevision } from '../drawing-revision';
 import { loadSlideIcons } from '../icons/load-slide-icons';
-import { DrawingJobFailure } from '../job-failure';
 import type { DrawingScene } from '../scene/drawing-scene';
 import { applySlide, isUnchanged } from './apply-slide';
+import { checkOutline } from './check-outline';
 import { outlineFingerprint } from './outline-fingerprint';
 import { findOutlineFrame } from './outline-frame';
 import { iconNamesOn } from './outline-icons';
@@ -26,7 +25,7 @@ export async function applyOutline(
 	params: ApplyOutlineParams_Serialize,
 ): Promise<AppliedOutline> {
 	checkRevision(scene.elements, params.ifRevision);
-	checkKeys(params.outline.slides);
+	checkOutline(params.outline.slides);
 	const theme = deckTheme(scene.elements, params.outline.theme);
 	const iconColor = params.outline.iconColor ?? null;
 	const outlines = params.outline.slides.map((slide) => ({
@@ -63,18 +62,6 @@ export async function applyOutline(
 		saved,
 		designProblems: findDesignProblems(finalElements, params.outline.slides),
 	};
-}
-
-function checkKeys(slides: readonly OutlineSlide_Serialize[]) {
-	const seen = new Set<string>();
-	for (const { key } of slides) {
-		if (!key.trim())
-			throw new DrawingJobFailure('invalidRequest', 'Every outline slide needs a key.');
-		if (seen.has(key)) {
-			throw new DrawingJobFailure('invalidRequest', `Two outline slides share the key "${key}".`);
-		}
-		seen.add(key);
-	}
 }
 
 function numberSlides(

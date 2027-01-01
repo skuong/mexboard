@@ -1,7 +1,7 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { SlideView_Deserialize } from '@/bindings';
 import type { DeckSlide } from '@/features/presentation/model/deck';
-import { type OutlinePart, readOutlinePart } from '../outline/outline-part';
+import { CONTENT_ROLES, type OutlinePart, readOutlinePart } from '../outline/outline-part';
 import { describeCards } from './describe-cards';
 import { readOutlineText } from './read-text';
 
@@ -37,6 +37,7 @@ export function describeSlide(
 		bullets: textsOf('bullet').map((text) => text.replace(/^•\s*/, '')),
 		cards: describeCards(pieces),
 		icons: iconNames(pieces),
+		contentText: CONTENT_ROLES.flatMap(textsOf),
 		otherText: pieces.flatMap(({ element, part }) =>
 			element.type === 'text' && !part ? element.originalText || element.text : [],
 		),

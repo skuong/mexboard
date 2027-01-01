@@ -12,6 +12,7 @@ export type ThemeStyle = {
 	paper: string;
 	deep: string;
 	quiet: string;
+	partColors: readonly string[];
 	titleFont: SlideFont;
 	bodyFont: SlideFont;
 	numberFont: SlideFont;
@@ -35,6 +36,7 @@ export const THEME_STYLES: Record<SlideTheme, ThemeStyle> = {
 		paper: '#ffffff',
 		deep: '#1e1e1e',
 		quiet: '#c3c8ce',
+		partColors: ['#343a40', '#868e96', '#c3c8ce', '#e6e9ec'],
 		titleFont: 'hand',
 		bodyFont: 'hand',
 		numberFont: 'hand',
@@ -54,6 +56,7 @@ export const THEME_STYLES: Record<SlideTheme, ThemeStyle> = {
 		paper: '#ffffff',
 		deep: '#16181d',
 		quiet: '#c9cac6',
+		partColors: ['#33363d', '#85888f', '#c9cac6', '#e7e7e3'],
 		titleFont: 'sans',
 		bodyFont: 'sans',
 		numberFont: 'sans',
@@ -73,6 +76,7 @@ export const THEME_STYLES: Record<SlideTheme, ThemeStyle> = {
 		paper: '#1a2542',
 		deep: '#070b16',
 		quiet: '#4a5a82',
+		partColors: ['#dfe4f0', '#8fa0c9', '#4a5a82', '#2a3a61'],
 		titleFont: 'sans',
 		bodyFont: 'sans',
 		numberFont: 'sans',
@@ -92,6 +96,7 @@ export const THEME_STYLES: Record<SlideTheme, ThemeStyle> = {
 		paper: '#fffaf0',
 		deep: '#1f1a17',
 		quiet: '#cdbf9f',
+		partColors: ['#1f1a17', '#7d6f5a', '#b5a583', '#dccfae'],
 		titleFont: 'display',
 		bodyFont: 'sans',
 		numberFont: 'display',

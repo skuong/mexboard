@@ -4,7 +4,7 @@ import type { PlacedText } from '../layout/placed-parts';
 import { SLIDE_FONTS } from '../theme/slide-font';
 
 export function textElement(placed: PlacedText): ExcalidrawElement {
-	const { text, x, y, fontSize, centerIn, color, font = 'hand' } = placed;
+	const { text, x, y, fontSize, centerIn, rightEdge, color, font = 'hand' } = placed;
 	const { excalidrawId, lineHeight } = SLIDE_FONTS[font];
 	const [element] = convertToExcalidrawElements([
 		{
@@ -16,9 +16,16 @@ export function textElement(placed: PlacedText): ExcalidrawElement {
 			fontFamily: excalidrawId,
 			lineHeight: lineHeight as never,
 			strokeColor: color,
-			textAlign: centerIn ? 'center' : 'left',
+			textAlign: textAlign(placed),
 		},
 	]);
-	if (!element || !centerIn) return element as ExcalidrawElement;
-	return { ...element, x: centerIn.x + (centerIn.width - element.width) / 2 };
+	if (!element) throw new Error('Excalidraw made no element for the text.');
+	if (rightEdge !== undefined) return { ...element, x: rightEdge - element.width };
+	if (centerIn) return { ...element, x: centerIn.x + (centerIn.width - element.width) / 2 };
+	return element;
+}
+
+function textAlign({ centerIn, rightEdge }: PlacedText): 'left' | 'center' | 'right' {
+	if (rightEdge !== undefined) return 'right';
+	return centerIn ? 'center' : 'left';
 }
