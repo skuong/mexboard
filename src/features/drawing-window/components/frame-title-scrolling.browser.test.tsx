@@ -13,9 +13,20 @@ function frameTitle() {
 	return page.elementLocator(title);
 }
 
+async function openDrawingWithSlideTitleInView() {
+	await openDrawingWithSlide();
+	const { api } = usePresentationEditorStore.getState();
+	api?.scrollToContent(api.getSceneElements(), {
+		fitToViewport: true,
+		viewportZoomFactor: 0.6,
+		animate: false,
+	});
+	await expect.element(frameTitle()).toBeInViewport();
+}
+
 describe("scrolling with the cursor over a slide's title on the canvas", () => {
 	it('pans the canvas', async () => {
-		await openDrawingWithSlide();
+		await openDrawingWithSlideTitleInView();
 		const { scrollY, zoom } = viewport();
 
 		await userEvent.wheel(frameTitle(), SCROLL_DOWN);
@@ -24,7 +35,7 @@ describe("scrolling with the cursor over a slide's title on the canvas", () => {
 	});
 
 	it('zooms the canvas while Ctrl is held', async () => {
-		await openDrawingWithSlide();
+		await openDrawingWithSlideTitleInView();
 		const { zoom } = viewport();
 
 		await userEvent.keyboard('{Control>}');
