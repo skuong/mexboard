@@ -4,14 +4,14 @@ pub const FILE_CHUNK_SIZE: u64 = 4 * 1024 * 1024;
 
 pub const SEALED_CHUNK_OVERHEAD: u64 = 24 + 16;
 
-pub const MAX_FILE_SIZE: u64 = 250 * 1000 * 1000;
+pub const MAX_SERVER_FILE_SIZE: u64 = 1000 * 1000 * 1000;
 
 pub const MAX_FILES_PER_TRANSFER: usize = 20;
 
 pub const AUTO_DOWNLOAD_MAX_SIZE: u64 = 25 * 1000 * 1000;
 
 pub fn fits_limits(file_sizes: impl ExactSizeIterator<Item = u64>) -> bool {
-    file_sizes.len() <= MAX_FILES_PER_TRANSFER && file_sizes.max() <= Some(MAX_FILE_SIZE)
+    file_sizes.len() <= MAX_FILES_PER_TRANSFER && file_sizes.max() <= Some(MAX_SERVER_FILE_SIZE)
 }
 
 pub fn count_chunks(size: u64) -> u64 {
@@ -70,8 +70,8 @@ mod tests {
 
     #[test]
     fn a_transfer_has_a_few_files_of_a_limited_size() {
-        assert!(fits_limits([0, MAX_FILE_SIZE].into_iter()));
-        assert!(!fits_limits([MAX_FILE_SIZE + 1].into_iter()));
+        assert!(fits_limits([0, MAX_SERVER_FILE_SIZE].into_iter()));
+        assert!(!fits_limits([MAX_SERVER_FILE_SIZE + 1].into_iter()));
         assert!(!fits_limits([1; MAX_FILES_PER_TRANSFER + 1].into_iter()));
     }
 
