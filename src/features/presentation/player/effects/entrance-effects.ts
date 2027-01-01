@@ -1,5 +1,6 @@
 import type { BuildEffect } from '../../model/build-step';
 import { playSketchIn } from './sketch-in';
+import { playWipeIn } from './wipe-in';
 
 export type EffectTiming = {
 	durationMs: number;
@@ -7,10 +8,7 @@ export type EffectTiming = {
 	easing: string;
 };
 
-const WIPED_IN = 'inset(-48px)';
-const WIPED_AWAY = 'inset(-48px calc(100% + 48px) -48px -48px)';
-
-const LAYER_KEYFRAMES: Record<Exclude<BuildEffect, 'sketchIn'>, Keyframe[]> = {
+const LAYER_KEYFRAMES: Record<Exclude<BuildEffect, 'sketchIn' | 'wipe'>, Keyframe[]> = {
 	fade: [{ opacity: 0 }, { opacity: 1 }],
 	rise: [
 		{ opacity: 0, transform: 'translateY(48px)' },
@@ -24,15 +22,15 @@ const LAYER_KEYFRAMES: Record<Exclude<BuildEffect, 'sketchIn'>, Keyframe[]> = {
 		{ opacity: 0, transform: 'scale(0.3)' },
 		{ opacity: 1, transform: 'scale(1)' },
 	],
-	wipe: [
-		{ opacity: 1, clipPath: WIPED_AWAY },
-		{ opacity: 1, clipPath: WIPED_IN },
-	],
 };
 
 export function playEntrance(layer: HTMLElement, effect: BuildEffect, timing: EffectTiming) {
 	if (effect === 'sketchIn') {
 		playSketchIn(layer, timing);
+		return;
+	}
+	if (effect === 'wipe') {
+		playWipeIn(layer, timing);
 		return;
 	}
 	layer.animate(LAYER_KEYFRAMES[effect], {
@@ -41,8 +39,4 @@ export function playEntrance(layer: HTMLElement, effect: BuildEffect, timing: Ef
 		easing: timing.easing,
 		fill: 'backwards',
 	});
-}
-
-export function stopAnimations(layer: HTMLElement) {
-	for (const animation of layer.getAnimations({ subtree: true })) animation.cancel();
 }

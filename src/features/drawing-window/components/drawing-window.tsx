@@ -21,6 +21,7 @@ import { PresentationSidebar } from '@/features/presentation/editor/components/p
 import { PresentationTopRight } from '@/features/presentation/editor/components/presentation-top-right';
 import { usePresentationEditor } from '@/features/presentation/editor/hooks/use-presentation-editor';
 import { drawingTitle } from '@/features/presentation/editor/lib/drawing-title';
+import { passFrameTitleWheelToCanvas } from '@/features/presentation/editor/lib/pass-wheel-to-canvas';
 import {
 	SlideOverlaysOnCanvas,
 	SlideRailBesideCanvas,
@@ -101,7 +102,7 @@ export function DrawingWindow() {
 			<ToolbarKeys />
 			<div className="flex min-h-0 flex-1">
 				<SlideRailBesideCanvas />
-				<div className="relative min-w-0 flex-1">
+				<div className="relative min-w-0 flex-1" onWheel={passFrameTitleWheelToCanvas}>
 					<Excalidraw
 						theme={theme === 'dark' ? 'dark' : 'light'}
 						excalidrawAPI={setApi}

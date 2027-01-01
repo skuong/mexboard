@@ -3,6 +3,7 @@ import type { DeckPosition } from '../../model/deck-position';
 import type { MorphPlans } from '../../model/morph-pairs';
 import { stepVisibilities } from '../../model/step-visibility';
 import { playSlideTransition, type SlideTransitionRun } from './slide-transition';
+import { createSlidesOnStage } from './slides-on-stage';
 import type { StageCamera } from './stage-camera';
 import { playClick, settleLayers } from './stage-layers';
 
@@ -16,6 +17,7 @@ export function createStagePlayback(
 	slides: readonly DeckSlide[],
 	morphs: MorphPlans = {},
 ): StagePlayback {
+	const slidesOnStage = createSlidesOnStage(getWorld);
 	let previous: DeckPosition | null = null;
 	let transition: SlideTransitionRun | null = null;
 	let latestMove = 0;
@@ -32,6 +34,7 @@ export function createStagePlayback(
 
 		if (!animated || !from) {
 			settleLayers(world, stepVisibilities(slides, position));
+			slidesOnStage.keepOnly(slide);
 			camera.jumpTo(slide.rect);
 			return;
 		}
@@ -48,9 +51,19 @@ export function createStagePlayback(
 		if (sameSlide || !fromSlide) return;
 
 		const morphPairs = morphs[slide.frameId] ?? [];
-		transition = playSlideTransition({ world, camera, from: fromSlide, to: slide, morphPairs });
+		transition = playSlideTransition({
+			world,
+			camera,
+			slidesOnStage,
+			slides,
+			from: fromSlide,
+			to: slide,
+			morphPairs,
+		});
 		void transition.finished.then(() => {
-			if (arrivingAtStart && thisMove === latestMove) playClick(world, slide, 0);
+			if (thisMove !== latestMove) return;
+			slidesOnStage.keepOnly(slide);
+			if (arrivingAtStart) playClick(world, slide, 0);
 		});
 	};
 

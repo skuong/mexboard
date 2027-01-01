@@ -1,9 +1,11 @@
 import type { BuildStep } from '../../model/build-step';
 import type { DeckSlide } from '../../model/deck';
 import { type StepState, VISIBILITY_OPACITY, visibilityAtClick } from '../../model/step-visibility';
-import { playEntrance, stopAnimations } from '../effects/entrance-effects';
+import { playEntrance } from '../effects/entrance-effects';
 import { playExit } from '../effects/exit-effects';
 import { cssEasing, effectCurve } from './easing-curve';
+
+const layerName = (frameId: string, stepId: string) => `${frameId} ${stepId}`;
 
 function stepLayers(world: HTMLElement, frameId: string, stepId: string) {
 	const selector = `[data-frame-id="${CSS.escape(frameId)}"][data-step-id="${CSS.escape(stepId)}"]`;
@@ -11,11 +13,17 @@ function stepLayers(world: HTMLElement, frameId: string, stepId: string) {
 }
 
 export function settleLayers(world: HTMLElement, states: readonly StepState[]) {
-	for (const { frameId, stepId, visibility } of states) {
-		for (const layer of stepLayers(world, frameId, stepId)) {
-			stopAnimations(layer);
-			layer.style.opacity = String(VISIBILITY_OPACITY[visibility]);
-		}
+	for (const animation of world.getAnimations({ subtree: true })) animation.cancel();
+	const opacities = new Map(
+		states.map(({ frameId, stepId, visibility }) => [
+			layerName(frameId, stepId),
+			String(VISIBILITY_OPACITY[visibility]),
+		]),
+	);
+	for (const layer of world.querySelectorAll<HTMLElement>('[data-step-id]')) {
+		const { frameId = '', stepId = '' } = layer.dataset;
+		const opacity = opacities.get(layerName(frameId, stepId));
+		if (opacity && layer.style.opacity !== opacity) layer.style.opacity = opacity;
 	}
 }
 
@@ -32,7 +40,6 @@ export function playClick(world: HTMLElement, slide: DeckSlide, clickIndex: numb
 }
 
 function enter(layer: HTMLElement, step: BuildStep, startMs: number) {
-	stopAnimations(layer);
 	layer.style.opacity = '1';
 	playEntrance(layer, step.effect, {
 		durationMs: step.durationMs,

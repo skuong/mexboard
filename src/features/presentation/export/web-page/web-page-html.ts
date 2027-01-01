@@ -5,7 +5,8 @@ const PAGE_STYLE = `
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 #stage { position: fixed; inset: 0; }
 #screen { position: absolute; overflow: hidden; }
-#world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+#world { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+#black-cover { position: absolute; inset: 0; background: #000; opacity: 0; will-change: opacity; }
 #world > div { position: absolute; }
 #counter { position: fixed; right: 16px; bottom: 12px; padding: 4px 10px; border-radius: 999px;
 	background: rgba(0, 0, 0, 0.6); color: #fff; font: 13px system-ui, sans-serif;
@@ -28,7 +29,7 @@ export function webPageHtml(deck: WebPageDeck, playerScript: string): string {
 <style>${escapeStyle(deck.fontFaces)}</style>
 </head>
 <body>
-<div id="stage"><div id="screen"><div id="world"></div></div></div>
+<div id="stage"><div id="screen"><div id="world"></div></div><div id="black-cover"></div></div>
 <div id="counter" aria-live="polite"></div>
 <script type="application/json" id="${DECK_ELEMENT_ID}">${escapeJson(deck)}</script>
 <script>${escapeScript(playerScript)}</script>
