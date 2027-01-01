@@ -1,6 +1,7 @@
 import { authClient } from '@/features/auth/lib/better-auth-client';
 import { DevicesSettingsGroup } from '@/features/devices/components/devices-settings-group';
 import { FilesSettingsGroup } from '@/features/file-transfers/components/files-settings-group';
+import { UsageSettingsGroup } from '@/features/plan-usage/components/usage-settings-group';
 import { useSettingsViewStore } from '@/features/preferences/stores/settings-view-store';
 import { AccountCard } from '@/features/profile/components/account-card';
 import { SignOutGroup } from '@/features/profile/components/sign-out-group';
@@ -27,6 +28,7 @@ export function CloudSettings() {
 			<PrivacySettingsGroup />
 			<DevicesSettingsGroup />
 			<FilesSettingsGroup />
+			<UsageSettingsGroup />
 			<PlanSettingsGroup />
 			<SignOutGroup />
 		</>
