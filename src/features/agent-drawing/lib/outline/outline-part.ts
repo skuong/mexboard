@@ -43,7 +43,7 @@ export type OutlinePart = {
 	icon?: string;
 	item?: number;
 	wordsBeforeCapitals?: string;
-	entry?: unknown;
+	outlineEntry?: unknown;
 };
 
 const outlinePartSchema = z.object({
@@ -70,7 +70,7 @@ const outlinePartSchema = z.object({
 	icon: z.string().optional(),
 	item: z.number().optional(),
 	wordsBeforeCapitals: z.string().optional(),
-	entry: z.unknown().optional(),
+	outlineEntry: z.unknown().optional(),
 });
 
 type WithCustomData = { customData?: Record<string, unknown> };

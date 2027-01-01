@@ -1,12 +1,13 @@
 import type { SceneRect } from '@/features/presentation/model/deck';
 import type { SlidePoint } from '../layout/slide-shape';
+import { isPointInShape } from './point-in-shape';
 import type { BoxKind } from './shape-kinds';
 
 export type ArrowTarget = { kind: BoxKind; area: SceneRect };
 type ArrowEnds = { from?: ArrowTarget; to?: ArrowTarget; points: readonly SlidePoint[] };
 
-const GAP_BEFORE_SHAPE = 10;
-const HALVINGS = 24;
+export const GAP_BEFORE_SHAPE = 10;
+const SEARCH_STEPS = 24;
 
 export function arrowPoints({ from, to, points }: ArrowEnds): SlidePoint[] {
 	const [startInside, endInside] =
@@ -18,9 +19,9 @@ export function arrowPoints({ from, to, points }: ArrowEnds): SlidePoint[] {
 	const [beforeLast, last] = path.slice(-2);
 	if (!first || !second || !beforeLast || !last) return path;
 	return [
-		from ? edgePoint(from, first, second) : first,
+		from ? pointAtEdge(from, first, second) : first,
 		...path.slice(1, -1),
-		to ? edgePoint(to, last, beforeLast) : last,
+		to ? pointAtEdge(to, last, beforeLast) : last,
 	];
 }
 
@@ -43,32 +44,25 @@ function facingPoints(from: SceneRect, to: SceneRect): [SlidePoint, SlidePoint] 
 	return [fromMiddle, toMiddle];
 }
 
-type Stretch = readonly [start: number, end: number];
+type Side = readonly [start: number, end: number];
 
-function middleOfOverlap(one: Stretch, other: Stretch): number | null {
-	const [start, end] = [Math.max(one[0], other[0]), Math.min(one[1], other[1])];
+function middleOfOverlap(firstSide: Side, secondSide: Side): number | null {
+	const start = Math.max(firstSide[0], secondSide[0]);
+	const end = Math.min(firstSide[1], secondSide[1]);
 	return start < end ? (start + end) / 2 : null;
 }
 
-function edgePoint(target: ArrowTarget, inside: SlidePoint, outside: SlidePoint): SlidePoint {
+function pointAtEdge(target: ArrowTarget, inside: SlidePoint, outside: SlidePoint): SlidePoint {
 	let [insideShare, outsideShare] = [0, 1];
-	for (let halving = 0; halving < HALVINGS; halving++) {
+	for (let searchStep = 0; searchStep < SEARCH_STEPS; searchStep++) {
 		const middle = (insideShare + outsideShare) / 2;
-		if (isInside(target, pointBetween(inside, outside, middle))) insideShare = middle;
+		if (isPointInShape(target.kind, target.area, pointBetween(inside, outside, middle)))
+			insideShare = middle;
 		else outsideShare = middle;
 	}
 	const length = Math.hypot(outside[0] - inside[0], outside[1] - inside[1]);
 	const share = Math.min(1, insideShare + GAP_BEFORE_SHAPE / Math.max(1, length));
 	return pointBetween(inside, outside, share);
-}
-
-function isInside({ kind, area }: ArrowTarget, [x, y]: SlidePoint): boolean {
-	const [middleX, middleY] = middleOf(area);
-	const across = Math.abs(x - middleX) / (area.width / 2);
-	const down = Math.abs(y - middleY) / (area.height / 2);
-	if (kind === 'ellipse') return across ** 2 + down ** 2 <= 1;
-	if (kind === 'diamond') return across + down <= 1;
-	return across <= 1 && down <= 1;
 }
 
 const middleOf = ({ x, y, width, height }: SceneRect): SlidePoint => [

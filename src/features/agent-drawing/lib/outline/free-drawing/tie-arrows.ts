@@ -1,41 +1,49 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { DrawnShape_Serialize } from '@/bindings';
+import { GAP_BEFORE_SHAPE } from './arrow-between';
 
 type DrawnPiece = { source: DrawnShape_Serialize; elements: ExcalidrawElement[] };
+type ArrowBinding = { elementId: string; focus: number; gap: number };
 
-const GAP = 10;
-const TIED_KINDS: readonly string[] = ['rectangle', 'ellipse', 'diamond', 'text', 'title'];
+const KINDS_THAT_HOLD_ARROWS: readonly string[] = [
+	'rectangle',
+	'ellipse',
+	'diamond',
+	'text',
+	'title',
+];
 
 export function tieArrows(pieces: readonly DrawnPiece[]): ExcalidrawElement[][] {
-	const targetIds = new Map(
-		pieces.flatMap(({ source, elements: [first] }) =>
-			source.id && first && TIED_KINDS.includes(source.kind) ? [[source.id, first.id]] : [],
+	const elementIdByShapeId = new Map(
+		pieces.flatMap(({ source: { id, kind }, elements: [element] }) =>
+			id && element && KINDS_THAT_HOLD_ARROWS.includes(kind) ? [[id, element.id]] : [],
 		),
 	);
-	const bindingTo = (id: string | null | undefined) => {
-		const elementId = id ? targetIds.get(id) : undefined;
-		return elementId ? { elementId, focus: 0, gap: GAP } : null;
+	const bindingTo = (shapeId: string | null | undefined): ArrowBinding | null => {
+		const elementId = shapeId ? elementIdByShapeId.get(shapeId) : undefined;
+		return elementId ? { elementId, focus: 0, gap: GAP_BEFORE_SHAPE } : null;
 	};
-	const arrowIdsByTarget = new Map<string, string[]>();
-	const withBindings = pieces.map(({ source, elements }) => {
-		const [arrow] = elements;
-		if (source.kind !== 'arrow' || !arrow) return elements;
-		const [startBinding, endBinding] = [bindingTo(source.from), bindingTo(source.to)];
-		for (const binding of [startBinding, endBinding]) {
-			if (!binding) continue;
-			const arrowIds = arrowIdsByTarget.get(binding.elementId) ?? [];
-			arrowIdsByTarget.set(binding.elementId, [...arrowIds, arrow.id]);
-		}
-		return [{ ...arrow, startBinding, endBinding } as ExcalidrawElement];
+	const tiedArrows = pieces.flatMap(({ source, elements: [arrow] }) => {
+		if (source.kind !== 'arrow' || !arrow) return [];
+		return [{ ...arrow, startBinding: bindingTo(source.from), endBinding: bindingTo(source.to) }];
 	});
-	return withBindings.map((elements) =>
-		elements.map((element) => {
-			const arrows = (arrowIdsByTarget.get(element.id) ?? []).map((id) => ({
-				type: 'arrow' as const,
-				id,
-			}));
-			if (arrows.length === 0) return element;
-			return { ...element, boundElements: [...(element.boundElements ?? []), ...arrows] };
-		}),
+	const arrowById = new Map(tiedArrows.map((arrow) => [arrow.id, arrow as ExcalidrawElement]));
+	const arrowsHeldBy = ({ id }: ExcalidrawElement) =>
+		tiedArrows.filter(({ startBinding, endBinding }) =>
+			[startBinding?.elementId, endBinding?.elementId].includes(id),
+		);
+	return pieces.map(({ elements }) =>
+		elements.map(
+			(element) => arrowById.get(element.id) ?? withArrows(element, arrowsHeldBy(element)),
+		),
 	);
+}
+
+function withArrows(
+	element: ExcalidrawElement,
+	arrows: readonly { id: string }[],
+): ExcalidrawElement {
+	if (arrows.length === 0) return element;
+	const heldArrows = arrows.map(({ id }) => ({ type: 'arrow' as const, id }));
+	return { ...element, boundElements: [...(element.boundElements ?? []), ...heldArrows] };
 }

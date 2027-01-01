@@ -1,19 +1,12 @@
 import type { OutlinePicture_Serialize } from '@/bindings';
-import { PictureProblem } from './picture/picture-problem';
+import { findPictureProblem } from './picture/find-picture-problem';
 import { type Picture, readPicture } from './picture/read-picture';
 
 const MOST_LABELS = 8;
 
 export function pictureProblem({ drawing, labels = [] }: OutlinePicture_Serialize): string | null {
-	try {
-		return labelsProblem(
-			labels.map(({ part }) => part),
-			readPicture(drawing),
-		);
-	} catch (error) {
-		if (error instanceof PictureProblem) return error.message;
-		throw error;
-	}
+	const labeledParts = labels.map(({ part }) => part);
+	return findPictureProblem(() => labelsProblem(labeledParts, readPicture(drawing)));
 }
 
 export function labelsProblem(labeledParts: readonly string[], { shapes }: Picture): string | null {

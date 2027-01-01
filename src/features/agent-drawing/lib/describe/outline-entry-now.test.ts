@@ -3,7 +3,7 @@ import type { OutlinePart } from '../outline/outline-part';
 import { outlineEntryNow } from './outline-entry-now';
 
 const entry = { key: 'goals', title: 'Sync ships first' };
-const frame: OutlinePart = { slideKey: 'goals', role: 'slide', entry };
+const frame: OutlinePart = { slideKey: 'goals', role: 'slide', outlineEntry: entry };
 const untouched = { notes: '', transition: 'fade' as const, hidden: false };
 
 describe('outlineEntryNow', () => {
