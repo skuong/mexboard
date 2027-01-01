@@ -11,8 +11,8 @@ export function outlineEntryNow(
 	frame: OutlinePart | null,
 	settings: SettingsInEntry,
 ): OutlineSlide_Deserialize | null {
-	if (!frame?.entry) return null;
-	const entry = frame.entry as OutlineSlide_Deserialize;
+	if (!frame?.outlineEntry) return null;
+	const entry = frame.outlineEntry as OutlineSlide_Deserialize;
 	const { notes, transition, hidden } = DEFAULT_SLIDE_SETTINGS;
 	const changes: Partial<SettingsInEntry> = {};
 	if (settings.notes !== (entry.notes ?? notes)) changes.notes = settings.notes;

@@ -1,5 +1,5 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
-import type { DrawnShape_Serialize, OutlineSlide_Serialize } from '@/bindings';
+import type { OutlineSlide_Serialize } from '@/bindings';
 import { withBuildStep } from '@/features/presentation/model/build-step';
 import type { SceneRect } from '@/features/presentation/model/deck';
 import { withMorphKey } from '@/features/presentation/model/morph-key';
@@ -11,10 +11,10 @@ import { canvasRuler } from '../text-ruler';
 import type { ThemeStyle } from '../theme/slide-themes';
 import { clickSteps } from './click-steps';
 import { type DrawnItem, drawItem } from './draw-item';
-import { planFreeDrawing } from './plan-free-drawing';
+import { type FreeItem, planFreeDrawing } from './plan-free-drawing';
 import { tieArrows } from './tie-arrows';
 
-const SEVERAL_PIECES: readonly string[] = ['picture', 'icon'];
+const KINDS_MADE_OF_SEVERAL_ELEMENTS: readonly string[] = ['picture', 'icon'];
 
 export async function drawFreeShapes(
 	slide: OutlineSlide_Serialize,
@@ -26,37 +26,42 @@ export async function drawFreeShapes(
 	const { shapes = [] } = slide;
 	await loadDrawingFonts(shapes.flatMap(({ font }) => font ?? []));
 	const placement = placementOn(frameRect);
-	const plan = planFreeDrawing(slide, theme, canvasRuler);
-	const drawnItems = plan.map((item) => ({
-		...drawItem(item, placement, theme, icons),
+	const drawnItems = planFreeDrawing(slide, theme, canvasRuler).map((item) => ({
 		...item,
+		...drawItem(item, placement, theme, icons),
 	}));
+	const tiedElements = tieArrows(drawnItems);
 	const steps = clickSteps(shapes);
 	const groupIdsOf = groupIdsByName();
-	const elements = tieArrows(drawnItems).flatMap((pieces, index) => {
-		const item = drawnItems[index];
-		if (!item) return [];
-		const { source, text } = item;
-		const groupIds = groupIdsOf(source.group ?? undefined);
-		const together = SEVERAL_PIECES.includes(source.kind) ? inOneGroup(pieces) : pieces;
-		return together.map((piece, place) => {
-			const grouped = { ...piece, groupIds: [...piece.groupIds, ...groupIds] };
-			const finished = finish(grouped, {
-				role: source.kind === 'title' ? 'title' : 'drawn',
-				wordsBeforeCapitals: text?.wordsBeforeCapitals,
-				icon: source.icon ?? undefined,
-			});
-			const keyed = withShapeId(finished, source, place);
-			return { ...keyed, customData: withBuildStep(keyed, steps[index] ?? null) };
-		});
+	const elements = drawnItems.flatMap((item, index) => {
+		const groupIds = groupIdsOf(item.source.group ?? undefined);
+		const finishedElements = finishItem(item, tiedElements[index] ?? [], groupIds, finish);
+		return finishedElements.map((element) => ({
+			...element,
+			customData: withBuildStep(element, steps[index] ?? null),
+		}));
 	});
 	return { elements, files: Object.assign({}, ...drawnItems.map(({ files }) => files)) };
 }
 
-function withShapeId(
-	element: ExcalidrawElement,
-	{ id }: DrawnShape_Serialize,
-	place: number,
-): ExcalidrawElement {
-	return id ? { ...element, customData: withMorphKey(element, `${id}-${place}`) } : element;
+function finishItem(
+	{ source, text }: FreeItem,
+	elements: readonly ExcalidrawElement[],
+	groupIds: readonly string[],
+	finish: FinishPiece,
+): ExcalidrawElement[] {
+	const { id, kind, icon } = source;
+	const hasSeveralElements = KINDS_MADE_OF_SEVERAL_ELEMENTS.includes(kind);
+	const grouped = hasSeveralElements ? inOneGroup(elements) : elements;
+	return grouped.map((element, place) => {
+		const finished = finish(
+			{ ...element, groupIds: [...element.groupIds, ...groupIds] },
+			{
+				role: kind === 'title' ? 'title' : 'drawn',
+				wordsBeforeCapitals: text?.wordsBeforeCapitals,
+				icon: icon ?? undefined,
+			},
+		);
+		return id ? { ...finished, customData: withMorphKey(finished, `${id}-${place}`) } : finished;
+	});
 }
