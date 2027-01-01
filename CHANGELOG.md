@@ -1,3 +1,24 @@
+# [1.45.0](https://github.com/skuong/mexboard/compare/v1.44.1...v1.45.0) (2027-01-01)
+
+
+### Bug Fixes
+
+* **slides:** draw a label from its part to its words ([f99f675](https://github.com/skuong/mexboard/commit/f99f67590ce3503e8633b8340ce650792e181947))
+* **slides:** keep compared sides and chart names evenly spaced ([91cf5f2](https://github.com/skuong/mexboard/commit/91cf5f2768af9c4304bea5d84928aa37c3cf0a96))
+
+
+### Features
+
+* **mcp:** give agents a slide design guide with the person's rules ([9d07713](https://github.com/skuong/mexboard/commit/9d07713911ad5bcf7e33b67467f0829988f9f685))
+* **settings:** describe Focus by its higher limits ([0b15066](https://github.com/skuong/mexboard/commit/0b150661ddf506b525b48dc1ac3965c7f5248238))
+* **settings:** let people write their own rules for agents' slides ([ef8ec54](https://github.com/skuong/mexboard/commit/ef8ec54a40c72f4ab1ad9954237f732f96aa4c87))
+* **settings:** show how much of the plan is used ([85feacf](https://github.com/skuong/mexboard/commit/85feacf44c24d19a48a9221ef23cbb3570271713))
+* **slides:** draw agents' slides in four themes ([530c7ec](https://github.com/skuong/mexboard/commit/530c7ec8855b5122395c90fc42f281b55101c63a))
+* **slides:** draw charts, big numbers, two sides and steps from an outline ([80a4ec5](https://github.com/skuong/mexboard/commit/80a4ec5a827836d57375de6f33b4f055efa20f9d))
+* **slides:** draw pictures with lines from their parts to their names ([c916bca](https://github.com/skuong/mexboard/commit/c916bca29490d2984474c0c450f41a70491bc1fc))
+* **slides:** tell agents what to fix on the slides they make ([83b6486](https://github.com/skuong/mexboard/commit/83b6486e06e79d10d7edeb5afe1e1cb33adafb54))
+* **sync:** follow the plan's limits for clips and files ([fe6ca8b](https://github.com/skuong/mexboard/commit/fe6ca8ba4aee7715e864654b9cec613c6fef2cc9))
+
 # [1.45.0-beta.1](https://github.com/skuong/mexboard/compare/v1.44.1...v1.45.0-beta.1) (2027-01-01)
 
 
