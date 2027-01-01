@@ -42,11 +42,7 @@ export const ClipboardItemCard = memo(function ClipboardItemCard() {
 				}
 			>
 				<CardContent
-					className={cn(
-						'flex gap-2.5 px-2 select-none',
-						!isPicking && item.is_favorite && 'pr-10',
-						!isPicking && isSelected && 'pr-18',
-					)}
+					className={cn('flex gap-2.5 px-2 select-none', !isPicking && item.is_favorite && 'pr-10')}
 				>
 					{isPicking && <PickCheckbox />}
 					<div className="min-w-0 flex-1">
