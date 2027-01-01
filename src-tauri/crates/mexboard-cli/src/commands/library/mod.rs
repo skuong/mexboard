@@ -10,14 +10,13 @@ use crate::error::CliResult;
 
 #[derive(Debug, Subcommand)]
 pub enum LibraryCommand {
-    /// Search the public libraries on libraries.excalidraw.com
+    #[command(about = "Search the public libraries on libraries.excalidraw.com")]
     Find(find::FindArgs),
-    /// Add a public library to your Excalidraw library
+    #[command(about = "Add a public library to your Excalidraw library")]
     Add(add::AddArgs),
-    /// The items in your Excalidraw library
-    #[command(visible_alias = "ls")]
+    #[command(visible_alias = "ls", about = "The items in your Excalidraw library")]
     List(list::ListArgs),
-    /// Save a PNG that shows items in your library, numbered
+    #[command(about = "Save a PNG that shows items in your library, numbered")]
     Render(render::RenderArgs),
 }
 

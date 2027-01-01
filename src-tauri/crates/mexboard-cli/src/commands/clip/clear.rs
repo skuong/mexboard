@@ -8,14 +8,11 @@ use crate::error::CliResult;
 
 #[derive(Debug, Args)]
 pub struct ClearArgs {
-    /// Delete pinned clips too
-    #[arg(long, alias = "include-favorites")]
+    #[arg(long, alias = "include-favorites", help = "Delete pinned clips too")]
     pub include_pinned: bool,
-    /// Say how many clips would be deleted, and delete nothing
-    #[arg(long)]
+    #[arg(long, help = "Say how many clips would be deleted, and delete nothing")]
     pub dry_run: bool,
-    /// Don't ask first. Needed in scripts and agents
-    #[arg(short, long)]
+    #[arg(short, long, help = "Don't ask first. Needed in scripts and agents")]
     pub yes: bool,
 }
 

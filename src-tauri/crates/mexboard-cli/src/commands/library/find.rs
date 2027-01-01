@@ -9,11 +9,13 @@ use crate::output::table::Table;
 #[derive(Debug, Args)]
 #[command(after_help = "Example:\n  mxb library find aws architecture")]
 pub struct FindArgs {
-    /// Words about the shapes you need
-    #[arg(required = true, value_name = "WORD")]
+    #[arg(
+        required = true,
+        value_name = "WORD",
+        help = "Words about the shapes you need"
+    )]
     pub words: Vec<String>,
-    /// The most libraries to show, 1 to 20
-    #[arg(short = 'n', long, default_value_t = 5, value_parser = clap::value_parser!(u32).range(1..=20))]
+    #[arg(short = 'n', long, default_value_t = 5, value_parser = clap::value_parser!(u32).range(1..=20), help = "The most libraries to show, 1 to 20")]
     pub limit: u32,
 }
 

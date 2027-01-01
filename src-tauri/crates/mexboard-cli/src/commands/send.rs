@@ -10,8 +10,7 @@ use crate::error::{CliError, CliResult};
 #[derive(Debug, Args)]
 #[command(after_help = "Example:\n  mxb send report.pdf photos/*.jpg")]
 pub struct SendArgs {
-    /// The files to send
-    #[arg(required = true, value_name = "FILE")]
+    #[arg(required = true, value_name = "FILE", help = "The files to send")]
     pub files: Vec<PathBuf>,
 }
 

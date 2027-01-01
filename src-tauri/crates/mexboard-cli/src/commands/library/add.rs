@@ -11,7 +11,7 @@ use crate::error::CliResult;
     after_help = "Example:\n  mxb library add youritjang/software-architecture.excalidrawlib"
 )]
 pub struct AddArgs {
-    /// A library's source from `mxb library find`, or its exact name
+    #[arg(help = "A library's source from `mxb library find`, or its exact name")]
     pub library: String,
 }
 

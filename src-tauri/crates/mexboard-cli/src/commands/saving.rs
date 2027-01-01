@@ -8,8 +8,7 @@ use crate::output::time;
 
 #[derive(Debug, Args)]
 pub struct PauseArgs {
-    /// Start saving again on its own after this many minutes
-    #[arg(short, long, value_parser = clap::value_parser!(u32).range(1..))]
+    #[arg(short, long, value_parser = clap::value_parser!(u32).range(1..), help = "Start saving again on its own after this many minutes")]
     pub minutes: Option<u32>,
 }
 

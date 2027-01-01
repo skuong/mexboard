@@ -14,14 +14,13 @@ use self::print::{print_changed, print_one, print_table};
 
 #[derive(Debug, Subcommand)]
 pub enum SettingsCommand {
-    /// Every setting with its value
-    #[command(visible_alias = "ls")]
+    #[command(visible_alias = "ls", about = "Every setting with its value")]
     List,
-    /// One setting's value
+    #[command(about = "One setting's value")]
     Get { key: String },
-    /// Change a setting, such as: mxb settings set clipboard.perPage 50
+    #[command(about = "Change a setting, such as: mxb settings set clipboard.perPage 50")]
     Set { key: String, value: String },
-    /// Put a setting back to its default
+    #[command(about = "Put a setting back to its default")]
     Reset { key: String },
 }
 

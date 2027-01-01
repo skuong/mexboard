@@ -7,9 +7,9 @@ use crate::error::CliResult;
 #[derive(Debug, Args)]
 #[command(after_help = "Example:\n  mxb drawing rename Roadmap \"Q1 roadmap\"")]
 pub struct RenameArgs {
-    /// The drawing's name now, with or without .excalidraw
+    #[arg(help = "The drawing's name now, with or without .excalidraw")]
     pub drawing: String,
-    /// Its new name, with or without .excalidraw
+    #[arg(help = "Its new name, with or without .excalidraw")]
     pub new_name: String,
 }
 

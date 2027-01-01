@@ -13,14 +13,16 @@ use crate::error::{CliError, CliResult};
 
 #[derive(Debug, Args)]
 pub struct GetArgs {
-    /// The clip's id, such as 412, or its place in the history, such as @1
-    #[arg(value_parser = parse_clip_ref)]
+    #[arg(value_parser = parse_clip_ref, help = "The clip's id, such as 412, or its place in the history, such as @1")]
     pub clip: ClipRef,
-    /// Show a secret clip. Works only in a terminal
-    #[arg(long)]
+    #[arg(long, help = "Show a secret clip. Works only in a terminal")]
     pub reveal: bool,
-    /// Write the content to this file instead of stdout
-    #[arg(short, long, value_name = "FILE")]
+    #[arg(
+        short,
+        long,
+        value_name = "FILE",
+        help = "Write the content to this file instead of stdout"
+    )]
     pub output: Option<PathBuf>,
 }
 

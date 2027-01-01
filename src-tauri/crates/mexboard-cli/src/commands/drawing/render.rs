@@ -14,16 +14,23 @@ use crate::error::CliResult;
     mxb drawing render Roadmap -o - | wl-copy"
 )]
 pub struct RenderArgs {
-    /// The drawing's name, with or without .excalidraw
+    #[arg(help = "The drawing's name, with or without .excalidraw")]
     pub drawing: String,
-    /// One slide: its number, its outline key, or its name
-    #[arg(long)]
+    #[arg(long, help = "One slide: its number, its outline key, or its name")]
     pub slide: Option<String>,
-    /// The longest side in pixels, 200 to 2400
-    #[arg(long, value_name = "PIXELS", default_value_t = 1200)]
+    #[arg(
+        long,
+        value_name = "PIXELS",
+        default_value_t = 1200,
+        help = "The longest side in pixels, 200 to 2400"
+    )]
     pub size: u32,
-    /// Where to save the PNG; `-` writes it to stdout
-    #[arg(short, long, value_name = "PATH")]
+    #[arg(
+        short,
+        long,
+        value_name = "PATH",
+        help = "Where to save the PNG; `-` writes it to stdout"
+    )]
     pub output: PathBuf,
 }
 
