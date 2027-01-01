@@ -2,6 +2,7 @@ pub mod app;
 pub mod clip;
 pub mod clip_actions;
 pub mod deck_outline;
+pub mod design_check;
 pub mod doctor;
 pub mod drawing;
 pub mod drawing_changes;
