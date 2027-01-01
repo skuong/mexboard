@@ -8,7 +8,7 @@ use rmcp::service::RequestContext;
 use rmcp::{tool_handler, ErrorData, RoleServer, ServerHandler};
 
 use super::{prompts, resources};
-use crate::args::GlobalOptions;
+use crate::global_options::GlobalOptions;
 
 #[derive(Clone)]
 pub struct MexboardServer {

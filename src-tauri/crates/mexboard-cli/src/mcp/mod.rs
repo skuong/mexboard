@@ -19,8 +19,8 @@ mod tools_slides;
 
 use rmcp::{transport::stdio, ServiceExt};
 
-use crate::args::GlobalOptions;
 use crate::error::{CliError, CliResult};
+use crate::global_options::GlobalOptions;
 pub use resources::{AGENT_GUIDE, DECK_OUTLINE_GUIDE, SLIDE_DESIGN_GUIDE};
 use server::MexboardServer;
 
