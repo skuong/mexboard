@@ -1,7 +1,11 @@
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { useId } from 'react';
 import { Switch } from '@/components/ui/switch';
-import { PRIVACY_POLICY_URL, TERMS_OF_USE_URL } from '@/features/auth/legal-pages';
+import {
+	LIBRARY_RULES_URL,
+	PRIVACY_POLICY_URL,
+	TERMS_OF_USE_URL,
+} from '@/features/auth/legal-pages';
 
 type LegalAgreementSwitchProps = {
 	hasAgreed: boolean;
@@ -20,8 +24,9 @@ export function LegalAgreementSwitch({ hasAgreed, onHasAgreedChange }: LegalAgre
 				className="cursor-pointer"
 			/>
 			<p id={labelId} className="text-xs text-muted-foreground">
-				I agree to the <LegalPageLink url={TERMS_OF_USE_URL}>Terms of use</LegalPageLink> and{' '}
-				<LegalPageLink url={PRIVACY_POLICY_URL}>Privacy policy</LegalPageLink>
+				I agree to the <LegalPageLink url={TERMS_OF_USE_URL}>Terms of use</LegalPageLink>,{' '}
+				<LegalPageLink url={PRIVACY_POLICY_URL}>Privacy policy</LegalPageLink> and{' '}
+				<LegalPageLink url={LIBRARY_RULES_URL}>Slide library rules</LegalPageLink>
 			</p>
 		</div>
 	);
