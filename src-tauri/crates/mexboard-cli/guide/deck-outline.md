@@ -6,13 +6,13 @@ A deck outline is JSON that describes slides. Mexboard turns each slide into a 1
 {
   "slides": [
     { "key": "intro", "title": "Q1 roadmap", "subtitle": "Team sync, January 6", "notes": "Welcome everyone." },
-    { "key": "goals", "title": "Goals", "bullets": ["Ship sync to everyone", "Halve paste lag"], "build": "eachBullet" },
-    { "key": "plan", "title": "The plan", "cards": [
+    { "key": "goals", "title": "Four goals decide this quarter", "bullets": ["Ship sync to everyone", "Halve paste lag", "Set up in three steps", "Answer every report in a day"], "build": "eachBullet", "notes": "Sync comes first, because paste lag depends on it." },
+    { "key": "plan", "title": "We fix builds and reviews first", "cards": [
       { "icon": "lucide:gauge", "title": "Speed", "text": "Builds under ten minutes" },
       { "icon": "thesvg:github", "title": "GitHub", "text": "Code and reviews" }
-    ] },
-    { "key": "flow", "title": "How sync works", "diagram": "flowchart LR\n  A[Phone] --> B[Server] --> C[Desktop]" },
-    { "key": "part-2", "layout": "section", "title": "What's next" }
+    ], "notes": "Slow builds cost us the most time. Ten minutes is our goal." },
+    { "key": "flow", "title": "Clips pass through the server, locked", "diagram": "flowchart LR\n  A[Phone] --> B[Server] --> C[Desktop]", "notes": "Only the phone and the desktop can open a clip." },
+    { "key": "part-2", "layout": "section", "title": "What's next", "notes": "Three things come after sync." }
   ]
 }
 ```
@@ -51,13 +51,22 @@ An icon is a name with its source: `lucide:gauge`, `thesvg:github` or `library:S
 - When an entry changes, Mexboard replaces the title, bullets, cards, icons and diagram it made for that slide. Anything else in the frame, such as a person's own drawing, stays.
 - Slides that aren't in the outline are never changed or removed.
 
-## Tips for good slides
+## The design check
 
-- One idea per slide, and at most five bullets of about 12 words. Long bullets wrap, and Mexboard makes the text smaller to fit, down to a limit.
-- Use an icon when it names something people recognize, and keep the words beside it. Give every bullet on a slide an icon or none, and use at most four icons on a slide.
-- Leave the icon out when nothing in the first search fits. A wrong picture is worse than none.
+Every time an outline is applied, Mexboard checks its slides against the [slide design guide](mexboard://docs/slide-design), which `mxb agent design` also prints. The answer lists what to fix in `designProblems`:
+
+```json
+{ "slideKey": "goals", "rule": "tooManyBullets", "advice": "This slide has 7 bullets. Keep the 5 that matter most, or split it into two slides." }
+```
+
+- Problems never stop the slides from being made. Fix the entries and apply the outline again.
+- Slides with `hidden` set to `true` aren't checked.
+- Rules about the whole deck, such as a missing title slide, are checked only when the outline has every slide of the deck. Those problems have no `slideKey`.
+- The person's own slide rules come before this check.
+
+## Tips for the outline
+
+- Long bullets wrap, and Mexboard makes the text smaller to fit, down to a limit.
+- Leave an icon out when nothing in the first search fits. A wrong picture is worse than none.
 - Use a logo only for the product itself, not as decoration.
-- Use cards for two to four points that belong together, and bullets for a list.
-- Use a diagram when the point is how things connect. Keep it to about 10 boxes, and use `flowchart LR` for wide slides.
-- Write notes in full sentences. The bullets are for the audience, the notes are for the speaker.
 - After applying, look at each slide with `render_drawing`, or `mxb drawing render`, and fix what's crowded.

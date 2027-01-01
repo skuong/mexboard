@@ -14,13 +14,14 @@ mod tools_icons;
 mod tools_library;
 mod tools_saving;
 mod tools_settings;
+mod tools_slide_guide;
 mod tools_slides;
 
 use rmcp::{transport::stdio, ServiceExt};
 
 use crate::args::GlobalOptions;
 use crate::error::{CliError, CliResult};
-pub use resources::{AGENT_GUIDE, DECK_OUTLINE_GUIDE};
+pub use resources::{AGENT_GUIDE, DECK_OUTLINE_GUIDE, SLIDE_DESIGN_GUIDE};
 use server::MexboardServer;
 
 pub fn run(options: &GlobalOptions) -> CliResult<()> {

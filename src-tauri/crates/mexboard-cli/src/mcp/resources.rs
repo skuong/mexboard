@@ -6,6 +6,9 @@ pub const GUIDE_URI: &str = "mexboard://guide";
 pub const DECK_OUTLINE_GUIDE: &str = include_str!("../../guide/deck-outline.md");
 const DECK_OUTLINE_URI: &str = "mexboard://docs/deck-outline";
 
+pub const SLIDE_DESIGN_GUIDE: &str = include_str!("../../guide/slide-design.md");
+const SLIDE_DESIGN_URI: &str = "mexboard://docs/slide-design";
+
 const DRAWING_URI_PREFIX: &str = "mexboard://drawings/";
 
 pub fn about_mexboard() -> &'static str {
@@ -21,6 +24,10 @@ pub fn list() -> Vec<Resource> {
         Resource::new(DECK_OUTLINE_URI, "deck-outline")
             .with_title("Deck outline format")
             .with_description("How to write the outline that apply_deck_outline lays out as slides")
+            .with_mime_type("text/markdown"),
+        Resource::new(SLIDE_DESIGN_URI, "slide-design")
+            .with_title("Slide design guide")
+            .with_description("Rules for slides that people can follow. Read it before making any")
             .with_mime_type("text/markdown"),
     ]
 }
@@ -38,6 +45,7 @@ pub fn read_bundled(uri: &str) -> Option<ReadResourceResult> {
     let text = match uri {
         GUIDE_URI => AGENT_GUIDE,
         DECK_OUTLINE_URI => DECK_OUTLINE_GUIDE,
+        SLIDE_DESIGN_URI => SLIDE_DESIGN_GUIDE,
         _ => return None,
     };
     Some(ReadResourceResult::new(vec![ResourceContents::text(
@@ -79,10 +87,22 @@ fn percent_decode(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use mexboard_protocol::methods::design_check::DesignRule;
 
     #[test]
     fn about_is_the_first_paragraph() {
         assert!(about_mexboard().starts_with("Mexboard is a clipboard manager"));
+    }
+
+    #[test]
+    fn the_design_guide_explains_every_rule_the_check_reports() {
+        let schema = serde_json::to_value(schemars::schema_for!(DesignRule)).unwrap();
+        let rules = schema["enum"].as_array().unwrap();
+        assert!(!rules.is_empty());
+        for rule in rules {
+            let name = format!("`{}`", rule.as_str().unwrap());
+            assert!(SLIDE_DESIGN_GUIDE.contains(&name), "{name}");
+        }
     }
 
     #[test]

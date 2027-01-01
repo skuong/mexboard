@@ -2,7 +2,7 @@ use clap::Subcommand;
 
 use crate::commands::Context;
 use crate::error::CliResult;
-use crate::mcp::{AGENT_GUIDE, DECK_OUTLINE_GUIDE};
+use crate::mcp::{AGENT_GUIDE, DECK_OUTLINE_GUIDE, SLIDE_DESIGN_GUIDE};
 
 const DOCS_HOME: &str = "https://mexboard.com/docs";
 
@@ -12,12 +12,15 @@ pub enum AgentCommand {
     Guide,
     /// Print how to write a deck outline for `mxb slides apply`
     Outline,
+    /// Print the design rules for slides that agents make
+    Design,
 }
 
 pub fn run(command: AgentCommand) -> CliResult<()> {
     match command {
         AgentCommand::Guide => print!("{AGENT_GUIDE}"),
         AgentCommand::Outline => print!("{DECK_OUTLINE_GUIDE}"),
+        AgentCommand::Design => print!("{SLIDE_DESIGN_GUIDE}"),
     }
     Ok(())
 }
