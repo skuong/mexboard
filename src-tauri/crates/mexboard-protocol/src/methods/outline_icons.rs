@@ -1,8 +1,8 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-/// A bullet's text, or its text with an icon in place of the dot.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
+#[schemars(description = "A bullet's text, or its text with an icon in place of the dot.")]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(untagged)]
 pub enum OutlineBullet {
@@ -10,34 +10,30 @@ pub enum OutlineBullet {
     WithIcon(BulletWithIcon),
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct BulletWithIcon {
-    /// Such as "lucide:zap", "thesvg:github" or "library:Cat".
+    #[schemars(description = "Such as \"lucide:zap\", \"thesvg:github\" or \"library:Cat\".")]
     pub icon: String,
     pub text: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct OutlineCard {
-    /// Such as "lucide:zap", "thesvg:github" or "library:Cat".
+    #[schemars(description = "Such as \"lucide:zap\", \"thesvg:github\" or \"library:Cat\".")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
-    /// A few words under the icon.
+    #[schemars(description = "A few words under the icon.")]
     pub title: String,
-    /// One short sentence under the title.
+    #[schemars(description = "One short sentence under the title.")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
 }
 
-/// Excalidraw's own stroke colors.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub enum IconColor {

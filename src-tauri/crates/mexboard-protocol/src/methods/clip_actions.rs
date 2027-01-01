@@ -1,3 +1,4 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use super::clip::{ClipRef, ClipSummary};
@@ -11,14 +12,12 @@ impl Method for AddClip {
     type Output = ClipSummary;
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 pub struct AddClipParams {
     pub text: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 pub struct ClipParams {
     pub clip: ClipRef,
 }
@@ -47,8 +46,7 @@ impl Method for SetFavorite {
     type Output = ClipSummary;
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SetFavoriteParams {
     pub clip: ClipRef,
@@ -71,16 +69,14 @@ impl Method for ClearClips {
     type Output = ClearClipsOutput;
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, Default, JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct ClearClipsParams {
     pub include_favorites: bool,
     pub dry_run: bool,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ClearClipsOutput {
     pub deleted: u32,

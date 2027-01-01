@@ -1,51 +1,56 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase", tag = "kind")]
 pub enum OutlineChart {
-    /// Compares amounts, one bar each, from zero.
+    #[schemars(description = "Compares amounts, one bar each, from zero.")]
     Bars {
-        /// In the order to show them, zero or more each.
+        #[schemars(description = "In the order to show them, zero or more each.")]
         values: Vec<ChartValue>,
-        /// Written with each number, such as "%", " ms" or "$".
+        #[schemars(description = "Written with each number, such as \"%\", \" ms\" or \"$\".")]
         #[serde(default, skip_serializing_if = "Option::is_none")]
         unit: Option<String>,
-        /// The labels that prove the slide's point. Only these get the strong
-        /// color.
+        #[schemars(
+            description = "The labels that prove the slide's point. Only these get the strong color."
+        )]
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         highlight: Vec<String>,
     },
-    /// Shows how a whole is shared, as a hundred squares.
+    #[schemars(description = "Shows how a whole is shared, as a hundred squares.")]
     Parts {
-        /// Two to five parts that add up to the whole.
+        #[schemars(description = "Two to five parts that add up to the whole.")]
         values: Vec<ChartValue>,
-        /// Written with each number, such as "%" or "$".
+        #[schemars(description = "Written with each number, such as \"%\" or \"$\".")]
         #[serde(default, skip_serializing_if = "Option::is_none")]
         unit: Option<String>,
-        /// The labels that prove the slide's point. Only these get the strong
-        /// color.
+        #[schemars(
+            description = "The labels that prove the slide's point. Only these get the strong color."
+        )]
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         highlight: Vec<String>,
     },
-    /// Shows change over time.
+    #[schemars(description = "Shows change over time.")]
     Lines {
-        /// The names along the bottom, such as years or hours, evenly spaced.
+        #[schemars(
+            description = "The names along the bottom, such as years or hours, evenly spaced."
+        )]
         steps: Vec<String>,
-        /// One line each, named where the line ends.
+        #[schemars(description = "One line each, named where the line ends.")]
         series: Vec<ChartSeries>,
-        /// Written with the numbers on the left, such as "%", " kW" or "$".
+        #[schemars(
+            description = "Written with the numbers on the left, such as \"%\", \" kW\" or \"$\"."
+        )]
         #[serde(default, skip_serializing_if = "Option::is_none")]
         unit: Option<String>,
-        /// The labels of the lines that prove the slide's point.
+        #[schemars(description = "The labels of the lines that prove the slide's point.")]
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         highlight: Vec<String>,
     },
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct ChartValue {
@@ -53,13 +58,12 @@ pub struct ChartValue {
     pub value: f64,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct ChartSeries {
     pub label: String,
-    /// One number for each step.
+    #[schemars(description = "One number for each step.")]
     pub values: Vec<f64>,
 }
 

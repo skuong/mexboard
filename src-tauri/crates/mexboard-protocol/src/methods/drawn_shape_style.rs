@@ -1,20 +1,19 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub enum DrawnFont {
     Hand,
     Sans,
-    /// Heavy, for a few large words.
+    #[schemars(description = "Heavy, for a few large words.")]
     Display,
-    /// Every letter has the same width, for code.
+    #[schemars(description = "Every letter has the same width, for code.")]
     Code,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub enum DrawnAlign {
@@ -23,17 +22,16 @@ pub enum DrawnAlign {
     Right,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub enum DrawnEffect {
-    /// Draws the line from its first point to its last.
+    #[schemars(description = "Draws the line from its first point to its last.")]
     SketchIn,
     Fade,
     Rise,
     Zoom,
     Pop,
-    /// Uncovers it from left to right.
+    #[schemars(description = "Uncovers it from left to right.")]
     Wipe,
 }

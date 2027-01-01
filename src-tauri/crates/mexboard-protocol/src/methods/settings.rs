@@ -1,32 +1,28 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use super::{Empty, Method};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum SettingType {
     Boolean,
-    /// A number from `allowedValues`.
+    #[schemars(description = "A number from `allowedValues`.")]
     Number,
-    /// A key combination such as `Control+Alt+V`.
     Shortcut,
-    /// Tab names in the order they're shown, such as `clipboard,emoji`.
+    #[schemars(description = "Tab names in the order they're shown, such as `clipboard,emoji`.")]
     Tabs,
-    /// A word from `allowedValues`, such as `dark`.
+    #[schemars(description = "A word from `allowedValues`, such as `dark`.")]
     Choice,
-    /// The absolute path of a folder.
     Folder,
-    /// Any text, on one line or more.
     Text,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SettingInfo {
-    /// Such as `clipboard.perPage`.
+    #[schemars(description = "Such as `clipboard.perPage`.")]
     pub key: String,
     pub description: String,
     pub value_type: SettingType,
@@ -34,9 +30,11 @@ pub struct SettingInfo {
     pub default_value: Value,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allowed_values: Option<Vec<Value>>,
-    /// False for settings that go back to their default when the app restarts.
+    #[schemars(
+        description = "False for settings that go back to their default when the app restarts."
+    )]
     pub kept_after_restart: bool,
-    /// Whether an agent may set or reset it through `mxb mcp`.
+    #[schemars(description = "Whether an agent may set or reset it through `mxb mcp`.")]
     pub agents_may_change: bool,
 }
 
@@ -48,14 +46,12 @@ impl Method for ListSettings {
     type Output = SettingList;
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 pub struct SettingList {
     pub settings: Vec<SettingInfo>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 pub struct SettingKeyParams {
     pub key: String,
 }
@@ -76,8 +72,7 @@ impl Method for SetSetting {
     type Output = SettingInfo;
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 pub struct SetSettingParams {
     pub key: String,
     pub value: Value,
