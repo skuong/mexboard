@@ -1,6 +1,6 @@
 import type { OutlineCard_Serialize } from '@/bindings';
 import type { SceneRect } from '@/features/presentation/model/deck';
-import { heightOf, type PlacedParts, placeText, type WrapText } from './placed-parts';
+import { heightOf, noParts, type PlacedParts, placeText, type WrapText } from './placed-parts';
 
 const MOST_IN_ONE_ROW = 4;
 const GAP = 60;
@@ -14,14 +14,14 @@ const SMALLEST_SCALE = 0.6;
 export function cardGrid(
 	cards: readonly OutlineCard_Serialize[],
 	area: SceneRect,
-	unit: number,
 	wrap: WrapText,
 ): PlacedParts {
 	for (let scale = 1; ; scale -= 0.05) {
-		const grid = placeCards(cards, area, unit * scale, wrap);
+		const grid = placeCards(cards, area, scale, wrap);
 		if (grid.height > area.height && scale > SMALLEST_SCALE) continue;
 		const down = Math.max(0, (area.height - grid.height) / 2);
 		return {
+			...grid,
 			texts: grid.texts.map((text) => ({ ...text, y: text.y + down })),
 			icons: grid.icons.map((icon) => ({
 				...icon,
@@ -34,15 +34,15 @@ export function cardGrid(
 function placeCards(
 	cards: readonly OutlineCard_Serialize[],
 	area: SceneRect,
-	unit: number,
+	scale: number,
 	wrap: WrapText,
 ): PlacedParts & { height: number } {
-	const grid: PlacedParts = { texts: [], icons: [] };
-	const gap = GAP * unit;
+	const grid = noParts();
+	const gap = GAP * scale;
 	const columns = cards.length <= MOST_IN_ONE_ROW ? cards.length : Math.ceil(cards.length / 2);
 	const width = (area.width - gap * (columns - 1)) / columns;
-	const iconHeight = cards.some(({ icon }) => icon) ? ICON_HEIGHT * unit : 0;
-	const titleTop = iconHeight ? iconHeight + GAP_UNDER_ICON * unit : 0;
+	const iconHeight = cards.some(({ icon }) => icon) ? ICON_HEIGHT * scale : 0;
+	const titleTop = iconHeight ? iconHeight + GAP_UNDER_ICON * scale : 0;
 	let top = area.y;
 	let rowHeight = 0;
 	cards.forEach(({ icon, title, text }, item) => {
@@ -52,13 +52,13 @@ function placeCards(
 			rowHeight = 0;
 		}
 		const x = area.x + column * (width + gap);
-		const titleLines = wrap(title, TITLE_SIZE * unit, width);
-		const textLines = text ? wrap(text, TEXT_SIZE * unit, width) : [];
-		const textTop = titleTop + heightOf(titleLines, TITLE_SIZE * unit) + (GAP / 4) * unit;
-		const height = textTop + heightOf(textLines, TEXT_SIZE * unit);
+		const titleLines = wrap(title, TITLE_SIZE * scale, width);
+		const textLines = text ? wrap(text, TEXT_SIZE * scale, width) : [];
+		const textTop = titleTop + heightOf(titleLines, TITLE_SIZE * scale) + (GAP / 4) * scale;
+		const height = textTop + heightOf(textLines, TEXT_SIZE * scale);
 		const inCard = { item, centerIn: { x, y: top, width, height } };
 		if (icon) {
-			const iconWidth = Math.min(width, ICON_WIDEST * unit);
+			const iconWidth = Math.min(width, ICON_WIDEST * scale);
 			const iconX = x + (width - iconWidth) / 2;
 			grid.icons.push({
 				icon,
@@ -67,11 +67,11 @@ function placeCards(
 			});
 		}
 		grid.texts.push(
-			placeText('cardTitle', titleLines, TITLE_SIZE * unit, { x, y: top + titleTop }, inCard),
+			placeText('cardTitle', titleLines, TITLE_SIZE * scale, { x, y: top + titleTop }, inCard),
 		);
 		if (textLines.length > 0) {
 			const position = { x, y: top + textTop };
-			grid.texts.push(placeText('cardText', textLines, TEXT_SIZE * unit, position, inCard));
+			grid.texts.push(placeText('cardText', textLines, TEXT_SIZE * scale, position, inCard));
 		}
 		rowHeight = Math.max(rowHeight, height);
 	});

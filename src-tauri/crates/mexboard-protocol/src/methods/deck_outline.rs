@@ -1,6 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::outline_icons::{IconColor, OutlineBullet, OutlineCard};
+use super::slide_theme::SlideTheme;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -10,8 +11,12 @@ pub struct DeckOutline {
     /// New slides go at the end of the deck, in this order. Slides already in
     /// the drawing keep their place; move one with update_slide.
     pub slides: Vec<OutlineSlide>,
-    /// The color of every Lucide icon in the outline. Default blue. Logos and
-    /// library items keep their own colors.
+    /// How the slides look. Left out, the deck keeps the theme it has, and a new
+    /// deck is a sketch.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub theme: Option<SlideTheme>,
+    /// The color of every Lucide icon in the outline. Left out, it follows the
+    /// theme: blue in a sketch. Logos and library items keep their own colors.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub icon_color: Option<IconColor>,
 }

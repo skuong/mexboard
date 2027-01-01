@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import type { WrapText } from './layout/placed-parts';
 import { planSlide, slideLayout } from './slide-layout';
+import type { TextRuler } from './text-ruler';
 
 const frame = { x: 0, y: 0, width: 1600, height: 900 };
-const wrapEveryTenCharacters: WrapText = (text) =>
-	text.match(/.{1,10}(\s|$)/g)?.map((line) => line.trim()) ?? [];
+const wrapEveryTenCharacters: TextRuler = {
+	widthOf: (text, fontSize) => text.length * fontSize,
+	wrap: (text) => text.match(/.{1,10}(\s|$)/g)?.map((line) => line.trim()) ?? [],
+};
 
 describe('slideLayout', () => {
 	it('follows the content when no layout is given', () => {
@@ -20,6 +22,7 @@ describe('planSlide', () => {
 		const plan = planSlide(
 			{ key: 'a', title: 'Hello', subtitle: 'World' },
 			frame,
+			'sketch',
 			wrapEveryTenCharacters,
 		);
 		const [title, subtitle] = plan.texts;
@@ -33,6 +36,7 @@ describe('planSlide', () => {
 		const plan = planSlide(
 			{ key: 'a', title: 'Goals', bullets: ['ship the new thing', 'rest'] },
 			frame,
+			'sketch',
 			wrapEveryTenCharacters,
 		);
 		const bullets = plan.texts.filter((text) => text.role === 'bullet');
@@ -45,6 +49,7 @@ describe('planSlide', () => {
 		const plan = planSlide(
 			{ key: 'a', title: 'Goals', bullets: many },
 			frame,
+			'sketch',
 			wrapEveryTenCharacters,
 		);
 		const bullets = plan.texts.filter((text) => text.role === 'bullet');
@@ -57,6 +62,7 @@ describe('planSlide', () => {
 		const plan = planSlide(
 			{ key: 'a', title: 'Flow', diagram: 'flowchart LR' },
 			frame,
+			'sketch',
 			wrapEveryTenCharacters,
 		);
 		expect(plan.texts).toHaveLength(1);
@@ -69,6 +75,7 @@ describe('planSlide', () => {
 		const plan = planSlide(
 			{ key: 'a', title: 'Flow', diagram: 'flowchart LR' },
 			small,
+			'sketch',
 			wrapEveryTenCharacters,
 		);
 		expect(plan.texts[0]?.fontSize).toBe(32);

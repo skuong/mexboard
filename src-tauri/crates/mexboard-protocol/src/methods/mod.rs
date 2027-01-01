@@ -17,6 +17,7 @@ pub mod paste_clips;
 pub mod saving;
 pub mod send_files;
 pub mod settings;
+pub mod slide_theme;
 
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};

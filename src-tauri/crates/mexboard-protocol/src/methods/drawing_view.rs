@@ -2,6 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use super::deck_outline::{SlideLayout, SlideTransition, TransitionEasing};
 use super::outline_icons::OutlineCard;
+use super::slide_theme::SlideTheme;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -35,6 +36,9 @@ pub struct SlideView {
     pub key: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub layout: Option<SlideLayout>,
+    /// The theme an outline drew the slide in.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub theme: Option<SlideTheme>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

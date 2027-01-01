@@ -3,7 +3,7 @@ import type {
 	ExcalidrawElement,
 	ExcalidrawFrameLikeElement,
 } from '@excalidraw/excalidraw/element/types';
-import type { OutlineSlide_Serialize } from '@/bindings';
+import type { OutlineSlide_Serialize, SlideTheme } from '@/bindings';
 import { isFrameElement, type SceneRect } from '@/features/presentation/model/deck';
 import {
 	type SlideSettings,
@@ -12,7 +12,11 @@ import {
 import { readOutlinePart, withOutlinePart } from './outline-part';
 import { slideLayout } from './slide-layout';
 
-export type SlideOutline = { slide: OutlineSlide_Serialize; fingerprint: string };
+export type SlideOutline = {
+	slide: OutlineSlide_Serialize;
+	theme: SlideTheme;
+	fingerprint: string;
+};
 
 export function findOutlineFrame(
 	elements: readonly ExcalidrawElement[],
@@ -28,7 +32,7 @@ export function findOutlineFrame(
 
 function frameFields(
 	frame: { customData?: Record<string, unknown> },
-	{ slide, fingerprint }: SlideOutline,
+	{ slide, theme, fingerprint }: SlideOutline,
 	order: number | null,
 ) {
 	const settings: Partial<SlideSettings> = {};
@@ -42,6 +46,7 @@ function frameFields(
 			slideKey: slide.key,
 			role: 'slide',
 			layout: slideLayout(slide),
+			theme,
 			diagram: slide.diagram ?? undefined,
 			fingerprint,
 		},
@@ -53,7 +58,7 @@ export function newOutlineFrame(outline: SlideOutline, rect: SceneRect, order: n
 	const [frame] = convertToExcalidrawElements([
 		{ type: 'frame', children: [], ...rect, ...frameFields({}, outline, order) },
 	]);
-	return frame as ExcalidrawFrameLikeElement;
+	return { ...(frame as ExcalidrawFrameLikeElement), ...rect };
 }
 
 export function updatedOutlineFrame(frame: ExcalidrawFrameLikeElement, outline: SlideOutline) {

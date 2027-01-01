@@ -11,7 +11,6 @@ import type {
 import { buildDeck } from '@/features/presentation/model/deck';
 import { findDesignProblems } from '../design-check/find-design-problems';
 import { checkRevision, drawingRevision } from '../drawing-revision';
-import { DEFAULT_ICON_COLOR } from '../icons/icon-colors';
 import { loadSlideIcons } from '../icons/load-slide-icons';
 import { DrawingJobFailure } from '../job-failure';
 import type { DrawingScene } from '../scene/drawing-scene';
@@ -19,6 +18,8 @@ import { applySlide, isUnchanged } from './apply-slide';
 import { outlineFingerprint } from './outline-fingerprint';
 import { findOutlineFrame } from './outline-frame';
 import { iconNamesOn } from './outline-icons';
+import { deckTheme } from './theme/deck-theme';
+import { iconInk, newDrawingLook } from './theme/theme-colors';
 
 export async function applyOutline(
 	scene: DrawingScene,
@@ -26,14 +27,16 @@ export async function applyOutline(
 ): Promise<AppliedOutline> {
 	checkRevision(scene.elements, params.ifRevision);
 	checkKeys(params.outline.slides);
-	const iconColor = params.outline.iconColor ?? DEFAULT_ICON_COLOR;
+	const theme = deckTheme(scene.elements, params.outline.theme);
+	const iconColor = params.outline.iconColor ?? null;
 	const outlines = params.outline.slides.map((slide) => ({
 		slide,
-		fingerprint: outlineFingerprint(slide, iconColor),
+		theme,
+		fingerprint: outlineFingerprint(slide, { theme, iconColor }),
 	}));
 	const changedOutlines = outlines.filter((outline) => !isUnchanged(scene.elements, outline));
 	const iconNames = changedOutlines.flatMap(({ slide }) => iconNamesOn(slide));
-	const icons = await loadSlideIcons(iconNames, iconColor);
+	const icons = await loadSlideIcons(iconNames, iconInk(theme, iconColor));
 
 	let elements = [...scene.elements];
 	const files: BinaryFiles = {};
@@ -49,7 +52,9 @@ export async function applyOutline(
 	const finalElements = changed
 		? restoreElements(elements, null, { repairBindings: true })
 		: elements;
-	const saved = changed ? await scene.write(finalElements, files) : scene.currentSaveState;
+	const saved = changed
+		? await scene.write(finalElements, files, newDrawingLook(theme))
+		: scene.currentSaveState;
 	return {
 		drawing: scene.fileName,
 		revision: drawingRevision(finalElements),

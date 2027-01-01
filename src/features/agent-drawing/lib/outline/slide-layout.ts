@@ -1,15 +1,24 @@
-import type { OutlineSlide_Serialize, SlideLayout } from '@/bindings';
+import type { OutlineSlide_Serialize, SlideLayout, SlideTheme } from '@/bindings';
 import type { SceneRect } from '@/features/presentation/model/deck';
 import { bulletList } from './layout/bullet-list';
 import { cardGrid } from './layout/card-grid';
 import { centeredTitle } from './layout/centered-title';
-import { heightOf, type PlacedParts, placeText, type WrapText } from './layout/placed-parts';
+import { headingOnBand } from './layout/heading/heading-on-band';
+import { headingOnTop } from './layout/heading/heading-on-top';
+import { headingBesideContent, headingUnderRule } from './layout/heading/heading-with-rule';
+import type { PlaceHeading } from './layout/heading/slide-heading';
+import { SLIDE_MARGIN } from './layout/heading/slide-heading';
+import { leftAlignedTitle } from './layout/left-aligned-title';
+import { placementOn, placeOnFrame } from './layout/place-on-frame';
+import { joinParts, noParts, type PlacedParts, type WrapText } from './layout/placed-parts';
+import type { TextRuler } from './text-ruler';
+import { inThemeStyle } from './theme/in-theme-style';
+import { THEME_STYLES, type ThemeStyle } from './theme/slide-themes';
 
 export type SlidePlan = PlacedParts & { diagramArea: SceneRect | null };
 
-const MARGIN = 100;
-const TOP_MARGIN = 80;
-const TITLE_SIZES = { title: 96, section: 80, heading: 64 };
+const TITLE_SIZES = { title: 96, section: 80 };
+const FILL_THE_WHOLE_WIDTH: readonly SlideLayout[] = ['title', 'section', 'cards', 'diagram'];
 
 export function slideLayout(slide: OutlineSlide_Serialize): SlideLayout {
 	if (slide.layout) return slide.layout;
@@ -20,51 +29,65 @@ export function slideLayout(slide: OutlineSlide_Serialize): SlideLayout {
 
 export function planSlide(
 	slide: OutlineSlide_Serialize,
-	rect: SceneRect,
-	wrap: WrapText,
+	frame: SceneRect,
+	themeName: SlideTheme,
+	ruler: TextRuler,
 ): SlidePlan {
+	const theme = THEME_STYLES[themeName];
+	const placement = placementOn(frame);
+	const { slideArea } = placement;
 	const layout = slideLayout(slide);
-	const unit = rect.width / 1600;
 	if (layout === 'title' || layout === 'section') {
-		const title = centeredTitle(slide, TITLE_SIZES[layout] * unit, rect, unit, wrap);
-		return { ...title, diagramArea: null };
+		const title = titleSlide(slide, TITLE_SIZES[layout], slideArea, theme, ruler);
+		return { ...placeOnFrame(inThemeStyle(title, theme), placement), diagramArea: null };
 	}
 
-	const heading = placeHeading(slide, rect, unit, wrap);
-	const bottom = rect.y + rect.height - TOP_MARGIN * unit;
-	const area = {
-		x: rect.x + MARGIN * unit,
-		y: heading.bottom,
-		width: rect.width - 2 * MARGIN * unit,
-		height: Math.max(0, bottom - heading.bottom),
-	};
-	if (layout === 'diagram') return { ...heading, diagramArea: area };
-	const content =
-		layout === 'cards'
-			? cardGrid(slide.cards ?? [], area, unit, wrap)
-			: bulletList(slide.bullets ?? [], area, unit, wrap);
+	const placeHeading = headingFor(layout, theme);
+	const { parts: heading, contentArea } = placeHeading(slide, slideArea, theme, ruler);
+	const content = slideContent(slide, layout, contentArea, theme, ruler);
 	return {
-		texts: [...heading.texts, ...content.texts],
-		icons: [...heading.icons, ...content.icons],
-		diagramArea: null,
+		...placeOnFrame(inThemeStyle(joinParts(heading, content), theme), placement),
+		diagramArea: layout === 'diagram' ? placement.rect(contentArea) : null,
 	};
 }
 
-function placeHeading(
-	{ title, icon }: OutlineSlide_Serialize,
-	rect: SceneRect,
-	unit: number,
-	wrap: WrapText,
-): PlacedParts & { bottom: number } {
-	const [left, top] = [rect.x + MARGIN * unit, rect.y + TOP_MARGIN * unit];
-	const fontSize = TITLE_SIZES.heading * unit;
-	const iconSize = icon ? heightOf(['one line'], fontSize) : 0;
-	const titleLeft = icon ? left + iconSize + 28 * unit : left;
-	const lines = title ? wrap(title, fontSize, rect.x + rect.width - MARGIN * unit - titleLeft) : [];
-	const height = Math.max(heightOf(lines, fontSize), iconSize);
-	return {
-		texts: title ? [placeText('title', lines, fontSize, { x: titleLeft, y: top })] : [],
-		icons: icon ? [{ icon, area: { x: left, y: top, width: iconSize, height: iconSize } }] : [],
-		bottom: height > 0 ? top + height + 60 * unit : top,
-	};
+function titleSlide(
+	slide: OutlineSlide_Serialize,
+	titleSize: number,
+	slideArea: SceneRect,
+	theme: ThemeStyle,
+	ruler: TextRuler,
+): PlacedParts {
+	if (theme.isDrawnByHand) {
+		return centeredTitle(slide, titleSize, slideArea, wrapIn(theme.titleFont, ruler));
+	}
+	const width = slideArea.width - 2 * SLIDE_MARGIN;
+	return leftAlignedTitle(slide, titleSize, slideArea, width, theme, ruler);
+}
+
+export function isTitleBesideContent(layout: SlideLayout, { heading }: ThemeStyle): boolean {
+	return heading === 'side' && !FILL_THE_WHOLE_WIDTH.includes(layout);
+}
+
+function headingFor(layout: SlideLayout, theme: ThemeStyle): PlaceHeading {
+	if (theme.heading === 'band') return headingOnBand;
+	if (theme.heading === 'top') return headingOnTop;
+	return isTitleBesideContent(layout, theme) ? headingBesideContent : headingUnderRule;
+}
+
+function slideContent(
+	slide: OutlineSlide_Serialize,
+	layout: SlideLayout,
+	area: SceneRect,
+	theme: ThemeStyle,
+	ruler: TextRuler,
+): PlacedParts {
+	const wrap = wrapIn(theme.bodyFont, ruler);
+	if (layout === 'cards') return cardGrid(slide.cards ?? [], area, wrap);
+	if (layout === 'bullets') return bulletList(slide.bullets ?? [], area, wrap);
+	return noParts();
+}
+
+function wrapIn(font: ThemeStyle['bodyFont'], ruler: TextRuler): WrapText {
+	return (text, fontSize, maxWidth) => ruler.wrap(text, fontSize, maxWidth, font);
 }
