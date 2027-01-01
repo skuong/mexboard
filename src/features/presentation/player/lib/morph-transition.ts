@@ -4,6 +4,7 @@ import { cssEasing, type EasedMotion } from './easing-curve';
 import {
 	type LayerBox,
 	layerBox,
+	looksTheSame,
 	mapRect,
 	placeBox,
 	sharpBox,
@@ -11,6 +12,8 @@ import {
 } from './layer-box';
 
 export type RunningMorph = { finished: Promise<void>; cancel: () => void };
+
+type FoundPair = { from: LayerBox; to: LayerBox };
 
 export function playMorph(
 	world: HTMLElement,
@@ -30,14 +33,17 @@ export function playMorph(
 	const toLayers = slideLayers(world, to.frameId);
 	const fromById = byMorphId(fromLayers);
 	const toById = byMorphId(toLayers.filter((layer) => layer.opacity > 0));
-	const moving = pairs.flatMap(({ fromId, toId }) => {
+	const found = pairs.flatMap(({ fromId, toId }) => {
 		const pair = { from: fromById.get(fromId), to: toById.get(toId) };
 		return pair.from && pair.to ? [{ from: pair.from, to: pair.to }] : [];
 	});
-	const movingIds = new Set(moving.flatMap(({ from, to }) => [from.morphId, to.morphId]));
+	const isStill = ({ from, to }: FoundPair) => looksTheSame(from, to, onNewSlide(from.rect));
+	const moving = found.filter((pair) => !isStill(pair));
+	const movingIds = morphIdsOf(moving);
+	const stillIds = morphIdsOf(found.filter(isStill));
 
 	for (const layer of fromLayers) {
-		if (layer.morphId && movingIds.has(layer.morphId)) continue;
+		if (movingIds.has(layer.morphId) || stillIds.has(layer.morphId)) continue;
 		const copy = copyLayer(overlay, layer, onNewSlide(layer.rect));
 		animations.push(
 			copy.animate(
@@ -47,8 +53,8 @@ export function playMorph(
 		);
 	}
 	for (const layer of toLayers) {
-		const arrives = layer.morphId && movingIds.has(layer.morphId);
-		const keyframes = arrives
+		if (stillIds.has(layer.morphId)) continue;
+		const keyframes = movingIds.has(layer.morphId)
 			? [{ opacity: 0 }, { opacity: 0 }]
 			: [{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: layer.opacity }];
 		animations.push(layer.node.animate(keyframes, timing));
@@ -97,6 +103,9 @@ function slideLayers(world: HTMLElement, frameId: string): LayerBox[] {
 	const selector = `[data-frame-id="${CSS.escape(frameId)}"]`;
 	return [...world.querySelectorAll<HTMLElement>(selector)].map(layerBox);
 }
+
+const morphIdsOf = (pairs: readonly FoundPair[]) =>
+	new Set(pairs.flatMap(({ from, to }) => [from.morphId, to.morphId]));
 
 function byMorphId(layers: LayerBox[]) {
 	return new Map(layers.flatMap((layer) => (layer.morphId ? [[layer.morphId, layer]] : [])));

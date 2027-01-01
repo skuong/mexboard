@@ -26,6 +26,16 @@ export function layerBox(node: HTMLElement): LayerBox {
 	};
 }
 
+export function looksTheSame(from: LayerBox, to: LayerBox, fromRect: SceneRect): boolean {
+	const sides = ['x', 'y', 'width', 'height'] as const;
+	const isInPlace = sides.every((side) => Math.abs(fromRect[side] - to.rect[side]) < 1);
+	if (!isInPlace || from.opacity !== to.opacity) return false;
+	return withoutPathNumbers(from.node.innerHTML) === withoutPathNumbers(to.node.innerHTML);
+}
+
+const withoutPathNumbers = (markup: string) =>
+	markup.replace(/ d="[^"]*"/g, (path) => path.replace(/[-\d.]+(e-?\d+)?/g, ''));
+
 export function boxAround([minX, minY, maxX, maxY]: Bounds): SceneRect {
 	return {
 		x: minX,

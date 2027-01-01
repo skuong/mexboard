@@ -1,5 +1,38 @@
 import { describe, expect, it } from 'vitest';
-import { boxAround, mapRect, sharpBox, transformBetween } from './layer-box';
+import {
+	boxAround,
+	type LayerBox,
+	looksTheSame,
+	mapRect,
+	sharpBox,
+	transformBetween,
+} from './layer-box';
+
+const layer = (innerHTML: string, x = 0): LayerBox => ({
+	node: { innerHTML } as HTMLElement,
+	rect: { x, y: 0, width: 100, height: 50 },
+	opacity: 1,
+	morphId: 'box',
+});
+
+describe('looksTheSame', () => {
+	const onSlide = { x: 0, y: 0, width: 100, height: 50 };
+	const drawn = layer('<path d="M0.2 1 C3 4, 5 6, 7 8" fill="red"></path>');
+
+	it('sees through the small differences of a line drawn by hand twice', () => {
+		const drawnAgain = layer('<path d="M0.1 2 C3 4, 5.5 6, 7 -8e-7" fill="red"></path>');
+		expect(looksTheSame(drawn, drawnAgain, onSlide)).toBe(true);
+	});
+
+	it('notices another color, shape or place', () => {
+		const blue = layer('<path d="M0.2 1 C3 4, 5 6, 7 8" fill="blue"></path>');
+		const straight = layer('<path d="M0.2 1 L7 8" fill="red"></path>');
+		const moved = layer(drawn.node.innerHTML, 40);
+		for (const other of [blue, straight, moved]) {
+			expect(looksTheSame(drawn, other, onSlide)).toBe(false);
+		}
+	});
+});
 
 describe('layer boxes', () => {
 	it('lays a shape of one slide over the same spot of another', () => {
