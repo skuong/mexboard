@@ -36,6 +36,7 @@ export function drawSlide(
 				fontSize: 40,
 				x: 100,
 				y: 100,
+				angle: 0,
 				frameId: slide.key,
 				customData: partData(role),
 				...fields,

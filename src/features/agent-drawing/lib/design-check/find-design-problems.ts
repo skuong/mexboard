@@ -8,6 +8,7 @@ import { chartProblems } from './rules/chart-problems';
 import { comparisonProblems } from './rules/comparison-problems';
 import { contentProblems } from './rules/content-problems';
 import { deckProblems } from './rules/deck-problems';
+import { freeDrawingProblems } from './rules/free-drawing-problems';
 import { hiddenContentProblems } from './rules/hidden-content-problems';
 import { iconAndDiagramProblems } from './rules/icon-and-diagram-problems';
 import { labelProblems } from './rules/label-problems';
@@ -23,6 +24,7 @@ const SLIDE_RULES: readonly ((slide: DrawnSlide) => SlideProblem[])[] = [
 	comparisonProblems,
 	iconAndDiagramProblems,
 	labelProblems,
+	freeDrawingProblems,
 	spaceProblems,
 	notesProblems,
 ];

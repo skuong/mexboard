@@ -1,11 +1,13 @@
 import type { SlideLayout } from '@/bindings';
 import { countWords } from '@/features/presentation/notes/lib/speaking-time';
+import { placesOwnTitle } from '../../outline/free-drawing/shape-kinds';
 import { isTitleBesideContent } from '../../outline/slide-layout';
 import { THEME_STYLES } from '../../outline/theme/slide-themes';
 import {
 	MOST_TITLE_LINES,
 	MOST_TITLE_LINES_BESIDE_CONTENT,
 	MOST_TITLE_LINES_BESIDE_PICTURE,
+	MOST_TITLE_LINES_PLACED_BY_AGENT,
 	MOST_WORDS_IN_A_TOPIC,
 } from '../design-limits';
 import type { DrawnSlide, SlideProblem } from '../drawn-slide';
@@ -47,6 +49,7 @@ function mostTitleLines({
 	layout,
 	theme,
 }: Pick<DrawnSlide, 'outline' | 'layout' | 'theme'>): number {
+	if (placesOwnTitle(outline)) return MOST_TITLE_LINES_PLACED_BY_AGENT;
 	if (startsAPart(layout) && outline.picture) return MOST_TITLE_LINES_BESIDE_PICTURE;
 	if (isTitleBesideContent(layout, THEME_STYLES[theme])) return MOST_TITLE_LINES_BESIDE_CONTENT;
 	return MOST_TITLE_LINES;

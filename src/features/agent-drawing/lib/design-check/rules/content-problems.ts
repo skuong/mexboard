@@ -1,4 +1,5 @@
 import { countWords } from '@/features/presentation/notes/lib/speaking-time';
+import { clicksInDrawing } from '../../outline/free-drawing/click-steps';
 import {
 	MOST_BULLETS,
 	MOST_CARDS,
@@ -12,7 +13,7 @@ import { itemsShownByClick } from '../outline-items';
 import { bulletText, countWordsUnderTitle } from '../outline-words';
 
 export function contentProblems({ outline, layout }: DrawnSlide): SlideProblem[] {
-	const { bullets = [], cards = [], steps = [], build } = outline;
+	const { bullets = [], cards = [], steps = [], shapes = [], build } = outline;
 	const problems: SlideProblem[] = [];
 	if (bullets.length > MOST_BULLETS) {
 		problems.push({
@@ -48,7 +49,8 @@ export function contentProblems({ outline, layout }: DrawnSlide): SlideProblem[]
 			advice: `This slide has ${steps.length} steps. Keep ${MOST_STEPS} at most, or split it into two slides.`,
 		});
 	}
-	const clickCount = build === 'eachBullet' ? itemsShownByClick(outline, layout) : 0;
+	const itemClicks = build === 'eachBullet' ? itemsShownByClick(outline, layout) : 0;
+	const clickCount = itemClicks + clicksInDrawing(shapes);
 	if (clickCount > MOST_CLICKS) {
 		problems.push({
 			rule: 'tooManyClicks',
