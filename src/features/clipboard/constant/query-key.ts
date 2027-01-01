@@ -9,4 +9,5 @@ export const QUERY_KEY = {
 	PASTE_PERMISSION: 'paste-permission',
 	USER_DEVICES: 'user-devices',
 	CUSTOMER_STATE: 'customer-state',
+	SYNC_ALLOWANCE: 'sync-allowance',
 };
