@@ -4,7 +4,7 @@ import type { Picture } from '../../picture/read-picture';
 import type { TextRuler } from '../../text-ruler';
 import type { ThemeStyle } from '../../theme/slide-themes';
 import { joinParts, noParts, type PlacedParts } from '../placed-parts';
-import type { SlideShape } from '../slide-shape';
+import type { SlidePoint, SlideShape } from '../slide-shape';
 import { arrangeLabels, type PlacedLabel } from './arrange-labels';
 import { labelTangle } from './label-tangle';
 import { labelWords, placeLabelWords } from './label-words';
@@ -51,7 +51,7 @@ function lineToWords({ tip, lineEnd }: PlacedLabel, item: number, theme: ThemeSt
 	const [x, y] = [tip[0] - DOT_SIZE / 2, tip[1] - DOT_SIZE / 2];
 	const line: SlideShape = {
 		kind: 'line',
-		points: [tip, lineEnd],
+		points: [edgeOfDotTowards(lineEnd, tip), lineEnd],
 		stroke: accent,
 		lineWidth: lineWidth + 1,
 		isDrawnByHand,
@@ -64,5 +64,11 @@ function lineToWords({ tip, lineEnd }: PlacedLabel, item: number, theme: ThemeSt
 		lineWidth: DOT_LINE_WIDTH,
 	};
 	const inLabel = { role: 'label', item, group: `label-${item}`, effect: 'sketchIn' } as const;
-	return { ...noParts(), shapes: [line, dot].map((shape) => ({ shape, ...inLabel })) };
+	return { ...noParts(), shapes: [dot, line].map((shape) => ({ shape, ...inLabel })) };
+}
+
+function edgeOfDotTowards([endX, endY]: SlidePoint, [x, y]: SlidePoint): SlidePoint {
+	const length = Math.max(1, Math.hypot(endX - x, endY - y));
+	const share = DOT_SIZE / 2 / length;
+	return [x + (endX - x) * share, y + (endY - y) * share];
 }
