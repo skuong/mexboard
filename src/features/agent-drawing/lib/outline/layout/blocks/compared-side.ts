@@ -16,10 +16,11 @@ type SideToPlace = {
 	item: number;
 	isHighlighted: boolean;
 	scale: number;
+	largestValueSize: number;
 };
 
 export function comparedSide(
-	{ side, item, isHighlighted, scale }: SideToPlace,
+	{ side, item, isHighlighted, scale, largestValueSize }: SideToPlace,
 	area: SceneRect,
 	theme: ThemeStyle,
 	ruler: TextRuler,
@@ -51,8 +52,7 @@ export function comparedSide(
 	};
 	write(side.title, TITLE_SIZE * scale, bodyFont);
 	if (side.value) {
-		const fittingScale = Math.min(scale, width / ruler.widthOf(side.value, VALUE_SIZE, numberFont));
-		write(side.value, VALUE_SIZE * fittingScale, numberFont);
+		write(side.value, Math.min(VALUE_SIZE * scale, largestValueSize), numberFont);
 	}
 	top += GAP_AROUND_LINE;
 	for (const point of side.points ?? []) {
@@ -67,4 +67,15 @@ export function comparedSide(
 		top += GAP_AROUND_LINE;
 	}
 	return { parts, height: top + PADDING / 2 - area.y };
+}
+
+export function valueSizeThatFits(
+	sides: readonly ComparedSide_Serialize[],
+	sideWidth: number,
+	{ numberFont }: ThemeStyle,
+	ruler: TextRuler,
+): number {
+	const widths = sides.map(({ value = '' }) => ruler.widthOf(value ?? '', VALUE_SIZE, numberFont));
+	const widest = Math.max(1, ...widths);
+	return (VALUE_SIZE * (sideWidth - 2 * PADDING)) / widest;
 }
