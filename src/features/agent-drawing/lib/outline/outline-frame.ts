@@ -49,6 +49,7 @@ function frameFields(
 			theme,
 			diagram: slide.diagram ?? undefined,
 			fingerprint,
+			entry: slide,
 		},
 	);
 	return { name: slide.title?.trim() || slide.key, customData };

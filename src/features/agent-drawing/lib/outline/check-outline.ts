@@ -5,6 +5,7 @@ import type {
 } from '@/bindings';
 import { DrawingJobFailure } from '../job-failure';
 import { pictureProblem } from './check-picture';
+import { shapesProblem } from './free-drawing/check-shapes';
 
 const MOST_SIDES = 3;
 
@@ -18,7 +19,8 @@ export function checkOutline(slides: readonly OutlineSlide_Serialize[]) {
 		const problem =
 			(chart && chartProblem(chart)) ||
 			(compare && comparisonProblem(compare)) ||
-			(picture && pictureProblem(picture));
+			(picture && pictureProblem(picture)) ||
+			shapesProblem(slide);
 		if (problem) throw invalid(`Slide "${key}": ${problem}`);
 	}
 }

@@ -1,5 +1,6 @@
 use serde::{Deserialize, Serialize};
 
+use super::drawn_shape::DrawnShape;
 use super::outline_blocks::{OutlineComparison, OutlineNumber, OutlineStep};
 use super::outline_chart::OutlineChart;
 use super::outline_icons::{IconColor, OutlineBullet, OutlineCard};
@@ -33,8 +34,8 @@ pub struct OutlineSlide {
     /// again updates the slide with the same key instead of adding a copy.
     pub key: String,
     /// How the slide is laid out. Left out, it follows the content: a picture,
-    /// chart, number, comparison, steps, diagram, cards, bullets, or a title
-    /// slide.
+    /// chart, number, comparison, steps, diagram, cards, bullets, your own shapes,
+    /// or a title slide.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub layout: Option<SlideLayout>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -73,6 +74,11 @@ pub struct OutlineSlide {
     /// slide it stands beside the title, without labels.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub picture: Option<OutlinePicture>,
+    /// Anything else, placed by you: shapes, text, arrows, pictures and icons.
+    /// They lie on top of the slide's other content, such as an arrow that
+    /// points at a bar.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub shapes: Vec<DrawnShape>,
     /// Speaker notes, shown to the presenter and on the phone remote.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
@@ -113,6 +119,8 @@ pub enum SlideLayout {
     Steps,
     /// A title and a drawing with its parts named.
     Picture,
+    /// Only the shapes you place, under the title.
+    Free,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

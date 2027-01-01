@@ -395,7 +395,7 @@ export type DesignProblem_Serialize = {
 	advice: string,
 };
 
-export type DesignRule = "missingTitle" | "longTitle" | "topicTitle" | "tooManyBullets" | "longBullet" | "crowdedSlide" | "tooManyCards" | "mixedIcons" | "crowdedChart" | "chartWithoutHighlight" | "unevenSides" | "tooManySteps" | "crowdedPicture" | "hiddenContent" | "largeDiagram" | "smallText" | "textPastEdge" | "mostlyEmpty" | "tooManyClicks" | "missingNotes" | "unsourcedFigure" | "missingTitleSlide" | "repeatedTitle" | "repeatedLayout" | "tooMuchMotion";
+export type DesignRule = "missingTitle" | "longTitle" | "topicTitle" | "tooManyBullets" | "longBullet" | "crowdedSlide" | "tooManyCards" | "mixedIcons" | "crowdedChart" | "chartWithoutHighlight" | "unevenSides" | "tooManySteps" | "crowdedPicture" | "hiddenContent" | "overlappingText" | "lowContrast" | "textPastShape" | "largeDiagram" | "smallText" | "textPastEdge" | "mostlyEmpty" | "tooManyClicks" | "missingNotes" | "unsourcedFigure" | "missingTitleSlide" | "repeatedTitle" | "repeatedLayout" | "tooMuchMotion";
 
 export type DesktopShortcutSetup = "cosmic" | "portal" | "gnomeSettings" | "byHand";
 
@@ -501,6 +501,210 @@ export type DrawingView_Serialize = {
 	elementsOutsideSlides: number,
 	/**  Every element, when asked for with includeElements. */
 	elements?: ElementView_Serialize[] | null,
+};
+
+export type DrawnAlign = "left" | "center" | "right";
+
+export type DrawnEffect = 
+/**  Draws the line from its first point to its last. */
+"sketchIn" | "fade" | "rise" | "zoom" | "pop" | 
+/**  Uncovers it from left to right. */
+"wipe";
+
+export type DrawnFont = "hand" | "sans" | 
+/**  Heavy, for a few large words. */
+"display" | 
+/**  Every letter has the same width, for code. */
+"code";
+
+/**
+ *  One thing an agent places on a slide itself. A slide is 1600 wide and 900
+ *  high, and x and y count from its top left corner. Shapes later in the list
+ *  lie on top.
+ */
+export type DrawnShape = DrawnShape_Serialize | DrawnShape_Deserialize;
+
+export type DrawnShapeKind = "rectangle" | "ellipse" | "diamond" | 
+/**  Needs points. With a fill, it's closed into a shape. */
+"line" | 
+/**  Needs points, or from and to. */
+"arrow" | 
+/**  Needs x, y and text. */
+"text" | 
+/**
+ *  Puts the slide's own title here, in place of where Mexboard would draw
+ *  it.
+ */
+"title" | 
+/**  Needs an area and a drawing. */
+"picture" | 
+/**  Needs x, y, width and an icon. */
+"icon";
+
+/**
+ *  One thing an agent places on a slide itself. A slide is 1600 wide and 900
+ *  high, and x and y count from its top left corner. Shapes later in the list
+ *  lie on top.
+ */
+export type DrawnShape_Deserialize = {
+	kind: DrawnShapeKind,
+	/**
+	 *  Your name for the shape. An arrow's `from` and `to` use it, and with the
+	 *  morph transition a shape moves from the one with the same id on the slide
+	 *  before.
+	 */
+	id?: string | null,
+	x?: number | null,
+	y?: number | null,
+	/**  On text and titles, the width where lines wrap. */
+	width?: number | null,
+	height?: number | null,
+	/**  The points of a line or an arrow, such as [[100, 200], [400, 200]]. */
+	points?: ([(number | null), (number | null)])[],
+	/**
+	 *  The id of the shape an arrow starts at. Mexboard finds the edge, and the
+	 *  arrow follows when the person moves the shape.
+	 */
+	from?: string | null,
+	/**  The id of the shape an arrow points to. */
+	to?: string | null,
+	/**  Draws a line or an arrow as a smooth curve through its points. */
+	curved?: boolean,
+	/**
+	 *  The words of a text, or the words in the middle of a rectangle, ellipse
+	 *  or diamond. Mexboard measures and wraps them.
+	 */
+	text?: string | null,
+	/**  Default 36, or 64 for a title. Keep it at 28 or more, and never under 20. */
+	fontSize?: number | null,
+	/**  Left out, it follows the theme. */
+	font?: DrawnFont | null,
+	/**  Default left, or center inside a shape. */
+	align?: DrawnAlign | null,
+	/**
+	 *  The color of the words. Every color is one of the theme's own, which are
+	 *  ink, muted, accent, onAccent, soft, paper, deep, quiet and background, or
+	 *  a hex color such as "#2f9e44".
+	 */
+	color?: string | null,
+	/**  The color inside the shape. Left out, it's empty. */
+	fill?: string | null,
+	/**
+	 *  The color of the line. Left out, a shape without a fill, a line and an
+	 *  arrow are ink.
+	 */
+	stroke?: string | null,
+	strokeWidth?: number | null,
+	dashed?: boolean,
+	/**  Fills the shape with hand-drawn lines. */
+	hatched?: boolean,
+	cornerRadius?: number | null,
+	/**  From 0 to 1. */
+	opacity?: number | null,
+	/**  In degrees, clockwise around the middle of the shape. */
+	rotation?: number | null,
+	/**
+	 *  The SVG of a picture, as in `picture`. It fills the area and keeps its
+	 *  proportions.
+	 */
+	drawing?: string | null,
+	/**  The name of an icon, such as "lucide:rocket". */
+	icon?: string | null,
+	/**  Shapes with the same group name move and resize together in the editor. */
+	group?: string | null,
+	/**
+	 *  The click that shows it, from 1. Left out, it's there from the start. On
+	 *  one click Mexboard plays shapes first, then lines and arrows, then text.
+	 */
+	click?: number | null,
+	/**
+	 *  How it appears on its click. Left out, lines and arrows are drawn and the
+	 *  rest fades in.
+	 */
+	effect?: DrawnEffect | null,
+};
+
+/**
+ *  One thing an agent places on a slide itself. A slide is 1600 wide and 900
+ *  high, and x and y count from its top left corner. Shapes later in the list
+ *  lie on top.
+ */
+export type DrawnShape_Serialize = {
+	kind: DrawnShapeKind,
+	/**
+	 *  Your name for the shape. An arrow's `from` and `to` use it, and with the
+	 *  morph transition a shape moves from the one with the same id on the slide
+	 *  before.
+	 */
+	id?: string | null,
+	x?: number | null,
+	y?: number | null,
+	/**  On text and titles, the width where lines wrap. */
+	width?: number | null,
+	height?: number | null,
+	/**  The points of a line or an arrow, such as [[100, 200], [400, 200]]. */
+	points?: ([(number | null), (number | null)])[],
+	/**
+	 *  The id of the shape an arrow starts at. Mexboard finds the edge, and the
+	 *  arrow follows when the person moves the shape.
+	 */
+	from?: string | null,
+	/**  The id of the shape an arrow points to. */
+	to?: string | null,
+	/**  Draws a line or an arrow as a smooth curve through its points. */
+	curved?: boolean,
+	/**
+	 *  The words of a text, or the words in the middle of a rectangle, ellipse
+	 *  or diamond. Mexboard measures and wraps them.
+	 */
+	text?: string | null,
+	/**  Default 36, or 64 for a title. Keep it at 28 or more, and never under 20. */
+	fontSize?: number | null,
+	/**  Left out, it follows the theme. */
+	font?: DrawnFont | null,
+	/**  Default left, or center inside a shape. */
+	align?: DrawnAlign | null,
+	/**
+	 *  The color of the words. Every color is one of the theme's own, which are
+	 *  ink, muted, accent, onAccent, soft, paper, deep, quiet and background, or
+	 *  a hex color such as "#2f9e44".
+	 */
+	color?: string | null,
+	/**  The color inside the shape. Left out, it's empty. */
+	fill?: string | null,
+	/**
+	 *  The color of the line. Left out, a shape without a fill, a line and an
+	 *  arrow are ink.
+	 */
+	stroke?: string | null,
+	strokeWidth?: number | null,
+	dashed?: boolean,
+	/**  Fills the shape with hand-drawn lines. */
+	hatched?: boolean,
+	cornerRadius?: number | null,
+	/**  From 0 to 1. */
+	opacity?: number | null,
+	/**  In degrees, clockwise around the middle of the shape. */
+	rotation?: number | null,
+	/**
+	 *  The SVG of a picture, as in `picture`. It fills the area and keeps its
+	 *  proportions.
+	 */
+	drawing?: string | null,
+	/**  The name of an icon, such as "lucide:rocket". */
+	icon?: string | null,
+	/**  Shapes with the same group name move and resize together in the editor. */
+	group?: string | null,
+	/**
+	 *  The click that shows it, from 1. Left out, it's there from the start. On
+	 *  one click Mexboard plays shapes first, then lines and arrows, then text.
+	 */
+	click?: number | null,
+	/**
+	 *  How it appears on its click. Left out, lines and arrows are drawn and the
+	 *  rest fades in.
+	 */
+	effect?: DrawnEffect | null,
 };
 
 export type ElementView = ElementView_Serialize | ElementView_Deserialize;
@@ -617,7 +821,10 @@ export type FoundLibraries_Serialize = {
 export type GetDrawingParams = {
 	/**  The drawing's name, with or without `.excalidraw`. */
 	drawing: string,
-	/**  Also list every element with its place and size, for detailed edits. */
+	/**
+	 *  Also give the outline entry of each slide, and list every element with
+	 *  its place and size, for detailed edits.
+	 */
 	includeElements?: boolean,
 };
 
@@ -1022,8 +1229,8 @@ export type OutlineSlide_Deserialize = {
 	key: string,
 	/**
 	 *  How the slide is laid out. Left out, it follows the content: a picture,
-	 *  chart, number, comparison, steps, diagram, cards, bullets, or a title
-	 *  slide.
+	 *  chart, number, comparison, steps, diagram, cards, bullets, your own shapes,
+	 *  or a title slide.
 	 */
 	layout?: SlideLayout | null,
 	title?: string | null,
@@ -1057,6 +1264,12 @@ export type OutlineSlide_Deserialize = {
 	 *  slide it stands beside the title, without labels.
 	 */
 	picture?: OutlinePicture_Deserialize | null,
+	/**
+	 *  Anything else, placed by you: shapes, text, arrows, pictures and icons.
+	 *  They lie on top of the slide's other content, such as an arrow that
+	 *  points at a bar.
+	 */
+	shapes?: DrawnShape_Deserialize[],
 	/**  Speaker notes, shown to the presenter and on the phone remote. */
 	notes?: string | null,
 	/**  How the slide comes in from the one before it. Default fade. */
@@ -1078,8 +1291,8 @@ export type OutlineSlide_Serialize = {
 	key: string,
 	/**
 	 *  How the slide is laid out. Left out, it follows the content: a picture,
-	 *  chart, number, comparison, steps, diagram, cards, bullets, or a title
-	 *  slide.
+	 *  chart, number, comparison, steps, diagram, cards, bullets, your own shapes,
+	 *  or a title slide.
 	 */
 	layout?: SlideLayout | null,
 	title?: string | null,
@@ -1113,6 +1326,12 @@ export type OutlineSlide_Serialize = {
 	 *  slide it stands beside the title, without labels.
 	 */
 	picture?: OutlinePicture_Serialize | null,
+	/**
+	 *  Anything else, placed by you: shapes, text, arrows, pictures and icons.
+	 *  They lie on top of the slide's other content, such as an arrow that
+	 *  points at a bar.
+	 */
+	shapes?: DrawnShape_Serialize[],
 	/**  Speaker notes, shown to the presenter and on the phone remote. */
 	notes?: string | null,
 	/**  How the slide comes in from the one before it. Default fade. */
@@ -1370,7 +1589,9 @@ export type SlideLayout =
 /**  A title and steps in order. */
 "steps" | 
 /**  A title and a drawing with its parts named. */
-"picture";
+"picture" | 
+/**  Only the shapes you place, under the title. */
+"free";
 
 /**  The fonts, colors and layout that every slide of a deck shares. */
 export type SlideTheme = 
@@ -1413,8 +1634,8 @@ export type SlideView_Deserialize = {
 	/**  The Mermaid source of the outline's diagram. */
 	diagram?: string | null,
 	/**
-	 *  The words of the slide's chart, number, comparison, steps or
-	 *  picture.
+	 *  The words of the slide's chart, number, comparison, steps, picture or
+	 *  own shapes.
 	 */
 	contentText?: string[],
 	/**
@@ -1430,6 +1651,11 @@ export type SlideView_Deserialize = {
 	/**  Clicks it takes to show everything that animates in. */
 	clicks: number,
 	elementCount: number,
+	/**
+	 *  The outline entry the slide was made from, when asked for with
+	 *  includeElements. Change it and apply it again to change the slide.
+	 */
+	outline?: OutlineSlide_Deserialize | null,
 };
 
 export type SlideView_Serialize = {
@@ -1450,8 +1676,8 @@ export type SlideView_Serialize = {
 	/**  The Mermaid source of the outline's diagram. */
 	diagram?: string | null,
 	/**
-	 *  The words of the slide's chart, number, comparison, steps or
-	 *  picture.
+	 *  The words of the slide's chart, number, comparison, steps, picture or
+	 *  own shapes.
 	 */
 	contentText?: string[],
 	/**
@@ -1467,6 +1693,11 @@ export type SlideView_Serialize = {
 	/**  Clicks it takes to show everything that animates in. */
 	clicks: number,
 	elementCount: number,
+	/**
+	 *  The outline entry the slide was made from, when asked for with
+	 *  includeElements. Change it and apply it again to change the slide.
+	 */
+	outline?: OutlineSlide_Serialize | null,
 };
 
 /**

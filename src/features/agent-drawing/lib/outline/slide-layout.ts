@@ -1,11 +1,13 @@
 import type { OutlineSlide_Serialize, SlideLayout, SlideTheme } from '@/bindings';
 import type { SceneRect } from '@/features/presentation/model/deck';
+import { placesOwnTitle } from './free-drawing/shape-kinds';
 import { headingOnBand } from './layout/heading/heading-on-band';
 import { headingOnTop } from './layout/heading/heading-on-top';
 import { headingBesideContent, headingUnderRule } from './layout/heading/heading-with-rule';
+import { noHeading } from './layout/heading/no-heading';
 import type { PlaceHeading } from './layout/heading/slide-heading';
 import { placementOn, placeOnFrame } from './layout/place-on-frame';
-import { joinParts, type PlacedParts } from './layout/placed-parts';
+import { joinParts, noParts, type PlacedParts } from './layout/placed-parts';
 import { slideContent } from './layout/slide-content';
 import { titleSlide } from './layout/title-slide';
 import type { TextRuler } from './text-ruler';
@@ -21,6 +23,7 @@ const FILL_THE_WHOLE_WIDTH: readonly SlideLayout[] = [
 	'cards',
 	'diagram',
 	'picture',
+	'free',
 ];
 
 export function slideLayout(slide: OutlineSlide_Serialize): SlideLayout {
@@ -32,7 +35,8 @@ export function slideLayout(slide: OutlineSlide_Serialize): SlideLayout {
 	if (slide.steps?.length) return 'steps';
 	if (slide.diagram) return 'diagram';
 	if (slide.cards?.length) return 'cards';
-	return slide.bullets?.length ? 'bullets' : 'title';
+	if (slide.bullets?.length) return 'bullets';
+	return slide.shapes?.length ? 'free' : 'title';
 }
 
 export function planSlide(
@@ -45,12 +49,15 @@ export function planSlide(
 	const placement = placementOn(frame);
 	const { slideArea } = placement;
 	const layout = slideLayout(slide);
+	const hasOwnTitlePlace = placesOwnTitle(slide);
 	if (layout === 'title' || layout === 'section') {
-		const title = titleSlide(slide, TITLE_SIZES[layout], slideArea, theme, ruler);
+		const title = hasOwnTitlePlace
+			? noParts()
+			: titleSlide(slide, TITLE_SIZES[layout], slideArea, theme, ruler);
 		return { ...placeOnFrame(inThemeStyle(title, theme), placement), diagramArea: null };
 	}
 
-	const placeHeading = headingFor(layout, theme);
+	const placeHeading = hasOwnTitlePlace ? noHeading : headingFor(layout, theme);
 	const { parts: heading, contentArea } = placeHeading(slide, slideArea, theme, ruler);
 	const content = slideContent(slide, layout, contentArea, theme, ruler);
 	return {

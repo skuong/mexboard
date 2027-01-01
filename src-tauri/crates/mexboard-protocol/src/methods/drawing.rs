@@ -47,7 +47,8 @@ impl Method for GetDrawing {
 pub struct GetDrawingParams {
     /// The drawing's name, with or without `.excalidraw`.
     pub drawing: String,
-    /// Also list every element with its place and size, for detailed edits.
+    /// Also give the outline entry of each slide, and list every element with
+    /// its place and size, for detailed edits.
     #[serde(default)]
     pub include_elements: bool,
 }

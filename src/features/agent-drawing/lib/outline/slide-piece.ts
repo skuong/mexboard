@@ -6,7 +6,7 @@ import { type ClickOrder, clicksPerItem } from './slide-clicks';
 
 type PartOnSlide = Omit<OutlinePart, 'slideKey'>;
 
-type FinishPiece = (
+export type FinishPiece = (
 	element: ExcalidrawElement,
 	part: PartOnSlide,
 	order?: ClickOrder,
