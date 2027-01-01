@@ -52,8 +52,9 @@ fn presentation_steps(topic: &str, drawing: Option<&str>) -> String {
          1. Call get_slide_guide and follow it, my own rules first. Read \
          mexboard://docs/deck-outline for the format.\n\
          2. Plan 5 to 10 slides: a title slide, then one idea per slide with a title that \
-         says it, a Mermaid diagram where a picture explains better than words, and \
-         speaker notes for each slide.\n\
+         says it, a chart, steps, a picture with labels or a diagram where it explains \
+         better than words, and speaker notes for each slide. Pick one theme that fits \
+         the room.\n\
          3. Check every fact at its source and put the source in the notes.\n\
          4. Call find_icons once for the icons that would help, and leave out any that \
          nothing in the answer fits.\n\

@@ -12,10 +12,10 @@ use super::server::MexboardServer;
 impl MexboardServer {
     #[tool(
         description = "Makes or updates slides from a deck outline. Give each slide a key \
-            and a title, plus bullets, cards, a subtitle or a Mermaid diagram; Mexboard lays \
-            out 16:9 frames in its hand-drawn style. Titles, bullets and cards can have an \
-            icon: a Lucide icon, a theSVG logo or an Excalidraw library item, named as \
-            find_icons returns it. Applying again updates the slides with the \
+            and a title, plus bullets, cards, a chart, one big number, two or three sides, \
+            steps, a labeled picture or a Mermaid diagram; Mexboard lays out 16:9 frames in \
+            the theme you pick. Titles, bullets and cards can have an icon: a Lucide icon, a \
+            theSVG logo or an Excalidraw library item, named as find_icons returns it. Applying again updates the slides with the \
             same keys, so fix a slide by changing its entry and applying again. Makes the \
             drawing if none has that name. Before the first outline, call get_slide_guide for \
             the design rules and read mexboard://docs/deck-outline for the format. The answer \
