@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { SlideLayout } from '@/bindings';
+import type { SlideLayout, SlideTheme } from '@/bindings';
 
 export const OUTLINE_PART_KEY = 'mexboardOutline';
 
@@ -12,6 +12,8 @@ export const PART_ROLES = [
 	'cardText',
 	'icon',
 	'diagram',
+	'background',
+	'decoration',
 ] as const;
 export type PartRole = (typeof PART_ROLES)[number];
 
@@ -19,20 +21,24 @@ export type OutlinePart = {
 	slideKey: string;
 	role: PartRole;
 	layout?: SlideLayout;
+	theme?: SlideTheme;
 	diagram?: string;
 	fingerprint?: string;
 	icon?: string;
 	item?: number;
+	wordsBeforeCapitals?: string;
 };
 
 const outlinePartSchema = z.object({
 	slideKey: z.string().min(1),
 	role: z.enum(PART_ROLES),
 	layout: z.enum(['title', 'section', 'bullets', 'cards', 'diagram']).optional(),
+	theme: z.enum(['sketch', 'clean', 'night', 'poster']).optional(),
 	diagram: z.string().optional(),
 	fingerprint: z.string().optional(),
 	icon: z.string().optional(),
 	item: z.number().optional(),
+	wordsBeforeCapitals: z.string().optional(),
 });
 
 type WithCustomData = { customData?: Record<string, unknown> };

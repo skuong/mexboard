@@ -6,13 +6,17 @@ import { getThesvgLicenseKind } from '@/features/icons/thesvg/thesvg-license';
 import { fetchThesvgIconSvg, fetchThesvgIcons } from '@/features/icons/thesvg/use-thesvg-icons';
 import { DrawingJobFailure } from '../job-failure';
 import { rankLogos } from './find-logos';
+import type { IconInk } from './icon-colors';
 import { formatIconName } from './icon-name';
 import { type LogoPicture, logoPicture } from './logo-picture';
 import { centeredIn, type IconProblem, listClosest, type SlideIcon } from './slide-icon';
 
 const DEFAULT_VERSION = 'default';
 
-export async function loadLogoSlideIcon(name: string): Promise<SlideIcon | IconProblem> {
+export async function loadLogoSlideIcon(
+	name: string,
+	{ isOnDark }: Pick<IconInk, 'isOnDark'>,
+): Promise<SlideIcon | IconProblem> {
 	const [slug = '', version = DEFAULT_VERSION] = name.split('/');
 	const catalog = await downloaded(fetchThesvgIcons());
 	const logo = catalog.find((candidate) => candidate.slug === slug);
@@ -28,7 +32,8 @@ export async function loadLogoSlideIcon(name: string): Promise<SlideIcon | IconP
 			hint: "The person can show such logos in Mexboard's Icons tab, under theSVG > Licenses.",
 		};
 	}
-	return toSlideIcon(await logoPicture(await downloaded(fetchThesvgIconSvg(slug, version))));
+	const svg = await downloaded(fetchThesvgIconSvg(slug, version));
+	return toSlideIcon(await logoPicture(svg, { isOnDark }));
 }
 
 function toSlideIcon({ dataURL, mimeType, width, height }: LogoPicture): SlideIcon {

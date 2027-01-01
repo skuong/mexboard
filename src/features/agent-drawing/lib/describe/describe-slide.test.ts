@@ -41,6 +41,17 @@ describe('describeSlide', () => {
 		expect(slide.bullets).toEqual(['Ship it']);
 	});
 
+	it('gives a title in capitals back as it was written, unless a person changed it', () => {
+		const titleReadFrom = (words: string) => {
+			const title = text('title', words, part({ role: 'title', wordsBeforeCapitals: 'Our plan' }));
+			const poster = [title, ...scene.slice(1)];
+			const posterById = new Map(poster.map((shape) => [shape.id, shape]));
+			return describeSlide(buildDeck(poster)[0], 1, posterById).title;
+		};
+		expect(titleReadFrom('OUR PLAN')).toBe('Our plan');
+		expect(titleReadFrom('OUR NEW PLAN')).toBe('OUR NEW PLAN');
+	});
+
 	it('names an icon once, though several shapes draw it', () => {
 		expect(slide.icons).toEqual(['lucide:rocket']);
 	});

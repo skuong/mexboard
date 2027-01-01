@@ -2,6 +2,7 @@ import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { DesignProblem, OutlineSlide_Serialize } from '@/bindings';
 import { buildDeck } from '@/features/presentation/model/deck';
 import { readOutlinePart } from '../outline/outline-part';
+import { DEFAULT_THEME } from '../outline/theme/slide-themes';
 import { type DrawnSlide, readDrawnSlide, type SlideProblem } from './drawn-slide';
 import { contentProblems } from './rules/content-problems';
 import { deckProblems } from './rules/deck-problems';
@@ -27,9 +28,10 @@ export function findDesignProblems(
 	const shownSlides = buildDeck(elements).filter(({ settings }) => !settings.hidden);
 	const drawnSlides = shownSlides.flatMap((slide) => {
 		const frame = elementsById.get(slide.frameId);
-		const slideKey = frame && readOutlinePart(frame)?.slideKey;
-		const outline = slideKey && outlineByKey.get(slideKey);
-		return outline ? [readDrawnSlide(outline, slide, elementsById)] : [];
+		const part = frame ? readOutlinePart(frame) : null;
+		const outline = part && outlineByKey.get(part.slideKey);
+		if (!outline) return [];
+		return [readDrawnSlide(outline, part.theme ?? DEFAULT_THEME, slide, elementsById)];
 	});
 	const problemsOnSlides = drawnSlides.flatMap((slide) =>
 		SLIDE_RULES.flatMap((findProblems) => findProblems(slide)).map((problem) => ({

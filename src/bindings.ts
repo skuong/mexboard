@@ -308,8 +308,13 @@ export type DeckOutline_Deserialize = {
 	 */
 	slides: OutlineSlide_Deserialize[],
 	/**
-	 *  The color of every Lucide icon in the outline. Default blue. Logos and
-	 *  library items keep their own colors.
+	 *  How the slides look. Left out, the deck keeps the theme it has, and a new
+	 *  deck is a sketch.
+	 */
+	theme?: SlideTheme | null,
+	/**
+	 *  The color of every Lucide icon in the outline. Left out, it follows the
+	 *  theme: blue in a sketch. Logos and library items keep their own colors.
 	 */
 	iconColor?: IconColor | null,
 };
@@ -321,8 +326,13 @@ export type DeckOutline_Serialize = {
 	 */
 	slides: OutlineSlide_Serialize[],
 	/**
-	 *  The color of every Lucide icon in the outline. Default blue. Logos and
-	 *  library items keep their own colors.
+	 *  How the slides look. Left out, the deck keeps the theme it has, and a new
+	 *  deck is a sketch.
+	 */
+	theme?: SlideTheme | null,
+	/**
+	 *  The color of every Lucide icon in the outline. Left out, it follows the
+	 *  theme: blue in a sketch. Logos and library items keep their own colors.
 	 */
 	iconColor?: IconColor | null,
 };
@@ -1106,6 +1116,23 @@ export type SlideLayout =
 /**  A title at the top and the diagram filling the rest. */
 "diagram";
 
+/**  The fonts, colors and layout that every slide of a deck shares. */
+export type SlideTheme = 
+/**
+ *  Handwriting on the drawing's own background, for team talks and ideas
+ *  that are still open.
+ */
+"sketch" | 
+/**
+ *  Light and plain, with the title beside the content, for boards, clients
+ *  and numbers.
+ */
+"clean" | 
+/**  Light text on dark blue, for big rooms, science and launches. */
+"night" | 
+/**  Heavy capitals on a color band, for pitches, events and schools. */
+"poster";
+
 export type SlideTransition = "cut" | "fade" | "fly" | "zoom" | 
 /**  Moves shapes that appear on both slides to their new place. */
 "morph";
@@ -1119,6 +1146,8 @@ export type SlideView_Deserialize = {
 	/**  The outline key, for slides an outline made. */
 	key?: string | null,
 	layout?: SlideLayout | null,
+	/**  The theme an outline drew the slide in. */
+	theme?: SlideTheme | null,
 	title?: string | null,
 	subtitle?: string | null,
 	bullets?: string[],
@@ -1149,6 +1178,8 @@ export type SlideView_Serialize = {
 	/**  The outline key, for slides an outline made. */
 	key?: string | null,
 	layout?: SlideLayout | null,
+	/**  The theme an outline drew the slide in. */
+	theme?: SlideTheme | null,
 	title?: string | null,
 	subtitle?: string | null,
 	bullets?: string[],

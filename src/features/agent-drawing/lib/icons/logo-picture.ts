@@ -16,13 +16,16 @@ const TILE_PADDING = 0.14;
 const TILE_ROUNDNESS = 0.16;
 const TILE_COLORS = { onLightTile: '#ffffff', onDarkTile: '#1e1e1e' } as const;
 
-export async function logoPicture(svg: string): Promise<LogoPicture> {
+export async function logoPicture(
+	svg: string,
+	{ isOnDark }: { isOnDark: boolean },
+): Promise<LogoPicture> {
 	const sized = withSizeWebKitNeeds(svg);
 	const image = new Image();
 	image.src = toSvgDataUri(sized.svg);
 	await image.decode();
 
-	const treatment = chooseLogoTreatment(samplePixels(image, sized));
+	const treatment = chooseLogoTreatment(samplePixels(image, sized), { isOnDark });
 	if (treatment === 'oneInk') {
 		const mimeType = 'image/svg+xml';
 		const base64 = await blobToBase64(new Blob([sized.svg], { type: mimeType }));

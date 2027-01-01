@@ -2,6 +2,7 @@ export const SLIDE_WIDTH = 1600;
 export const SLIDE_HEIGHT = 900;
 
 export const MOST_TITLE_LINES = 2;
+export const MOST_TITLE_LINES_BESIDE_CONTENT = 5;
 export const MOST_WORDS_IN_A_TOPIC = 2;
 export const MOST_BULLETS = 5;
 export const MOST_WORDS_IN_A_BULLET = 12;

@@ -1,6 +1,6 @@
 import type { OutlineBullet } from '@/bindings';
 import type { SceneRect } from '@/features/presentation/model/deck';
-import { heightOf, LINE_HEIGHT, type PlacedParts, placeText, type WrapText } from './placed-parts';
+import { heightOf, noParts, type PlacedParts, placeText, type WrapText } from './placed-parts';
 
 const LARGEST_FONT = 40;
 const SMALLEST_FONT = 24;
@@ -12,13 +12,12 @@ const WRAPPED_LINE_INDENT = '   ';
 export function bulletList(
 	bullets: readonly OutlineBullet[],
 	area: SceneRect,
-	unit: number,
 	wrap: WrapText,
 ): PlacedParts {
 	const hasIcons = bullets.some((bullet) => typeof bullet !== 'string');
-	for (let fontSize = LARGEST_FONT * unit; ; fontSize -= 2 * unit) {
+	for (let fontSize = LARGEST_FONT; ; fontSize -= 2) {
 		const list = placeBullets(bullets, area, fontSize, hasIcons, wrap);
-		if (list.height <= area.height || fontSize <= SMALLEST_FONT * unit) return list;
+		if (list.height <= area.height || fontSize <= SMALLEST_FONT) return list;
 	}
 }
 
@@ -29,7 +28,7 @@ function placeBullets(
 	hasIcons: boolean,
 	wrap: WrapText,
 ): PlacedParts & { height: number } {
-	const list: PlacedParts = { texts: [], icons: [] };
+	const list = noParts();
 	const iconSize = ICON_IN_FONT_SIZES * fontSize;
 	const gap = GAP_IN_FONT_SIZES * fontSize;
 	const textX = area.x + (hasIcons ? iconSize + gap : 0);
@@ -45,7 +44,7 @@ function placeBullets(
 		const x = hasIcons && !withIcon ? textX - DOT_IN_FONT_SIZES * fontSize : textX;
 		list.texts.push(placeText('bullet', shownLines, fontSize, { x, y }, { item }));
 		if (withIcon) {
-			const firstLineMiddle = y + (fontSize * LINE_HEIGHT) / 2;
+			const firstLineMiddle = y + heightOf(['one line'], fontSize) / 2;
 			const iconArea = { x: area.x, y: firstLineMiddle - iconSize / 2 };
 			list.icons.push({
 				icon: withIcon.icon,

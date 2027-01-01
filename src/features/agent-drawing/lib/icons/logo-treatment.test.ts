@@ -23,6 +23,11 @@ describe('chooseLogoTreatment', () => {
 		expect(chooseLogoTreatment(logo(BLACK, BLACK))).toBe('oneInk');
 	});
 
+	it('puts a light tile behind black ink on a dark slide', () => {
+		expect(chooseLogoTreatment(logo(BLACK, BLACK), { isOnDark: true })).toBe('onLightTile');
+		expect(chooseLogoTreatment(logo(BLUE, WHITE), { isOnDark: true })).toBe('keepsColors');
+	});
+
 	it('leaves a colorful logo alone', () => {
 		expect(chooseLogoTreatment(logo(BLUE, WHITE))).toBe('keepsColors');
 	});

@@ -9,7 +9,7 @@ import {
 import { addSavedFonts } from '@/features/installed-fonts/lib/saved-fonts';
 import { drawingSettingsOf } from '@/features/kept-colors/lib/drawing-settings';
 import { DrawingJobFailure, drawingNotFound } from '../job-failure';
-import type { DrawingScene } from './drawing-scene';
+import type { DrawingScene, NewDrawingLook } from './drawing-scene';
 
 export async function openFileScene(
 	fileName: string,
@@ -29,13 +29,22 @@ export async function openFileScene(
 		elements: content.elements,
 		files: content.files,
 		appState: content.appState,
-		write: async (elements, newFiles) => {
+		write: async (elements, newFiles, lookIfNew) => {
 			const files: BinaryFiles = { ...scene.files, ...newFiles };
-			await saveScene(fileName, { ...content, elements, files });
+			const look = !scene.exists && lookIfNew ? inLook(content, lookIfNew) : content;
+			await saveScene(fileName, { ...look, elements, files });
 			return 'saved';
 		},
 	};
 	return scene;
+}
+
+function inLook(
+	content: DrawingContent,
+	{ backgroundColor, keepsColors }: NewDrawingLook,
+): DrawingContent {
+	const appState = { ...content.appState, viewBackgroundColor: backgroundColor };
+	return { ...content, appState, settings: { keepsColors } };
 }
 
 async function readScene(fileName: string) {
