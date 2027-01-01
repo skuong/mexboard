@@ -1,6 +1,6 @@
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { Checkbox } from '@/components/ui/checkbox';
-import { LIBRARY_RULES_URL } from '../../lib/library-site';
+import { LIBRARY_RULES_URL } from '@/features/auth/legal-pages';
 import { usePublishDialogStore } from '../../stores/publish-dialog-store';
 
 export function LibraryRulesCheckbox() {

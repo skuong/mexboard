@@ -21,7 +21,7 @@ export function MagicLinkSignInForm({ onLinkSent }: { onLinkSent: (email: string
 
 	const onSubmit = async ({ email }: MagicLinkSignInSchema) => {
 		try {
-			await sendMagicLink(email);
+			await sendMagicLink({ email, hasAgreedToLegalPages });
 			onLinkSent(email);
 		} catch (error) {
 			form.setError('email', { message: error instanceof Error ? error.message : String(error) });
