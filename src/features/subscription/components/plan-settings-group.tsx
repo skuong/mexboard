@@ -1,16 +1,18 @@
-import { Heart } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { SettingsGroup } from '@/features/preferences/components/settings-group';
 import { SettingsButtonRow, SettingsRow } from '@/features/preferences/components/settings-row';
 import { useCustomerState } from '@/features/subscription/hooks/use-customer-state';
 import { useSubscriptionLinks } from '@/features/subscription/hooks/use-subscription-links';
 import { describePlan } from '@/features/subscription/lib/describe-plan';
 
-const FOCUS_PLANS = [
+const FOCUS_PRICES = [
 	{ slug: 'Focus-month', label: 'Monthly', price: '$0.99 a month' },
 	{ slug: 'Focus-year', label: 'Yearly', price: '$9.99 a year' },
 ] as const;
 
-/** Sync is free. Focus is how people pay to support Mexboard. */
+const FOCUS_LIMITS =
+	'300 synced clips a day, files up to 1 GB, 10 GB of files a month and 50 published presentations.';
+
 export function PlanSettingsGroup() {
 	const { data: customerState } = useCustomerState();
 	const { isOpening, problem, openCheckout, openPortal } = useSubscriptionLinks();
@@ -23,9 +25,9 @@ export function PlanSettingsGroup() {
 
 	if (describePlan(customerState) === 'focus') {
 		return (
-			<SettingsGroup title="Plan" footer={problemNote || 'Thank you for supporting Mexboard.'}>
+			<SettingsGroup title="Plan" footer={problemNote}>
 				<SettingsButtonRow
-					icon={Heart}
+					icon={Sparkles}
 					label="Manage Focus plan"
 					disabled={isOpening}
 					showChevron
@@ -37,18 +39,18 @@ export function PlanSettingsGroup() {
 
 	return (
 		<SettingsGroup
-			title="Support Mexboard"
-			footer={problemNote || 'Sync stays free. Focus helps keep Mexboard going.'}
+			title="Need more room?"
+			footer={problemNote || 'Opens checkout in your browser.'}
 		>
-			<SettingsRow icon={Heart} label="Focus plan" description="Opens checkout in your browser" />
-			{FOCUS_PLANS.map((plan) => (
+			<SettingsRow icon={Sparkles} label="Focus plan" description={FOCUS_LIMITS} />
+			{FOCUS_PRICES.map(({ slug, label, price }) => (
 				<SettingsButtonRow
-					key={plan.slug}
-					label={plan.label}
-					value={plan.price}
+					key={slug}
+					label={label}
+					value={price}
 					disabled={isOpening}
 					showChevron
-					onClick={() => openCheckout(plan.slug)}
+					onClick={() => openCheckout(slug)}
 				/>
 			))}
 		</SettingsGroup>
