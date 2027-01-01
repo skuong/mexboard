@@ -3,6 +3,7 @@ import {
 	type LaserPoint,
 	usePresentationSessionStore,
 } from '../../stores/presentation-session-store';
+import { laserTransform } from '../lib/laser-position';
 
 const FADE_AFTER_MS = 1500;
 const GLIDE_MS = 80;
@@ -19,15 +20,13 @@ export function LaserDot({ colorFilter }: { colorFilter?: string }) {
 
 	if (!laser) return null;
 	const faded = laser === fadedPoint;
-	const x = `calc((${laser.x}px - var(--stage-left)) * var(--stage-scale))`;
-	const y = `calc((${laser.y}px - var(--stage-top)) * var(--stage-scale))`;
 	return (
 		<div
 			data-testid="laser-dot"
 			className="pointer-events-none absolute top-0 left-0 size-4.5 rounded-full bg-red-500 shadow-[0_0_16px_4px] shadow-red-500/60 will-change-transform"
 			style={{
 				transition: transitionOf(laser, faded),
-				transform: `translate(${x}, ${y}) translate(-50%, -50%)`,
+				transform: laserTransform(laser),
 				filter: colorFilter,
 				opacity: laserOn && !faded ? 1 : 0,
 			}}

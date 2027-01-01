@@ -1,19 +1,23 @@
 import { cubicBezier } from 'motion';
 import type { SceneRect } from '../../model/deck';
 import { fitRect, lerpRect, overviewRect, screenToScene } from './camera';
-import { cssEasing, type EasedMotion } from './easing-curve';
+import type { EasedMotion } from './easing-curve';
+import { fadeThroughBlack } from './fade-through-black';
+import { STAGE_VIEW_VARIABLES } from './laser-position';
 
 export type StageNodes = {
 	viewport: HTMLElement;
 	screen: HTMLElement;
 	world: HTMLElement;
+	laserOverlay: HTMLElement | null;
+	blackCover: HTMLElement | null;
 };
 
 export type StageCamera = {
 	jumpTo: (rect: SceneRect) => void;
 	flyTo: (rect: SceneRect, motion: EasedMotion) => Promise<void>;
 	zoomTo: (rect: SceneRect, motion: EasedMotion) => Promise<void>;
-	fadeTo: (rect: SceneRect, motion: EasedMotion) => Promise<void>;
+	fadeTo: (rect: SceneRect, motion: EasedMotion, whileDark: () => void) => Promise<void>;
 	refresh: () => void;
 	toScene: (point: { x: number; y: number }) => { x: number; y: number } | null;
 };
@@ -22,30 +26,36 @@ export function createStageCamera(getNodes: () => StageNodes | null): StageCamer
 	let sceneRect: SceneRect | null = null;
 	let screenRect: SceneRect | null = null;
 	let latestMove = 0;
+	let drawnScale = 1;
 
-	const apply = (rect: SceneRect) => {
+	const apply = (rect: SceneRect, { redrawn }: { redrawn: boolean }) => {
 		const nodes = getNodes();
 		if (!nodes) return;
 		const size = { width: nodes.viewport.clientWidth, height: nodes.viewport.clientHeight };
 		const fitted = fitRect(size, rect);
 		const scale = fitted.width / rect.width;
+		if (redrawn) {
+			drawnScale = scale || 1;
+			nodes.world.style.zoom = String(drawnScale);
+		}
 		Object.assign(nodes.screen.style, {
 			left: `${fitted.x}px`,
 			top: `${fitted.y}px`,
 			width: `${fitted.width}px`,
 			height: `${fitted.height}px`,
 		});
-		nodes.world.style.transform = `scale(${scale}) translate(${-rect.x}px, ${-rect.y}px)`;
-		nodes.screen.style.setProperty('--stage-scale', String(scale));
-		nodes.screen.style.setProperty('--stage-left', `${rect.x}px`);
-		nodes.screen.style.setProperty('--stage-top', `${rect.y}px`);
+		nodes.world.style.transform = `scale(${scale / drawnScale}) translate(${-rect.x}px, ${-rect.y}px)`;
+		const laserStyle = nodes.laserOverlay?.style;
+		laserStyle?.setProperty(STAGE_VIEW_VARIABLES.scale, String(scale));
+		laserStyle?.setProperty(STAGE_VIEW_VARIABLES.left, `${rect.x}px`);
+		laserStyle?.setProperty(STAGE_VIEW_VARIABLES.top, `${rect.y}px`);
 		sceneRect = rect;
 		screenRect = fitted;
 	};
 
 	const jumpTo = (rect: SceneRect) => {
 		latestMove += 1;
-		apply(rect);
+		apply(rect, { redrawn: true });
 	};
 
 	const follow = (path: (progress: number) => SceneRect, durationMs: number) =>
@@ -55,7 +65,7 @@ export function createStageCamera(getNodes: () => StageNodes | null): StageCamer
 			const tick = (now: number) => {
 				if (thisMove !== latestMove) return resolve();
 				const progress = Math.min((now - startedAt) / Math.max(durationMs, 1), 1);
-				apply(path(progress));
+				apply(path(progress), { redrawn: progress === 1 });
 				if (progress < 1) requestAnimationFrame(tick);
 				else resolve();
 			};
@@ -78,25 +88,24 @@ export function createStageCamera(getNodes: () => StageNodes | null): StageCamer
 		}, durationMs);
 	};
 
-	const fadeTo = async (rect: SceneRect, { durationMs, curve }: EasedMotion) => {
+	const fadeTo = async (rect: SceneRect, motion: EasedMotion, whileDark: () => void) => {
 		const thisMove = ++latestMove;
-		const screen = getNodes()?.screen;
-		const half = {
-			duration: durationMs / 2,
-			easing: cssEasing(curve),
-			fill: 'forwards' as const,
-		};
-		await screen?.animate([{ opacity: 1 }, { opacity: 0 }], half).finished;
-		if (thisMove === latestMove) apply(rect);
-		await screen?.animate([{ opacity: 0 }, { opacity: 1 }], half).finished;
-		for (const animation of screen?.getAnimations() ?? []) animation.cancel();
+		const blackCover = getNodes()?.blackCover;
+		if (!blackCover) return;
+		await fadeThroughBlack(blackCover, motion, {
+			isOvertaken: () => thisMove !== latestMove,
+			whileDark: () => {
+				whileDark();
+				apply(rect, { redrawn: true });
+			},
+		});
 	};
 
 	const toScene = (point: { x: number; y: number }) =>
 		sceneRect && screenRect ? screenToScene(point, screenRect, sceneRect) : null;
 
 	const refresh = () => {
-		if (sceneRect) apply(sceneRect);
+		if (sceneRect) apply(sceneRect, { redrawn: true });
 	};
 
 	return { jumpTo, flyTo, zoomTo, fadeTo, refresh, toScene };

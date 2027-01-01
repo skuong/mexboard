@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitRect, lerpRect, overviewRect, screenToScene } from './camera';
+import { fitRect, lerpRect, overlaps, overviewRect, screenToScene } from './camera';
 
 describe('camera', () => {
 	it('fits a wide slide into a tall window with bars above and below', () => {
@@ -33,5 +33,18 @@ describe('overviewRect', () => {
 		expect(overview.x + overview.width).toBeGreaterThan(3360);
 		expect(overview.width / overview.height).toBeCloseTo(16 / 9);
 		expect(overview.y + overview.height / 2).toBeCloseTo(450);
+	});
+});
+
+describe('overlaps', () => {
+	const slide = { x: 0, y: 0, width: 1600, height: 900 };
+
+	it('is true for a slide that is partly in view', () => {
+		expect(overlaps(slide, { ...slide, x: 1500, y: 800 })).toBe(true);
+	});
+
+	it('is false for a slide beside or below the view, even when their edges touch', () => {
+		expect(overlaps(slide, { ...slide, x: 1600 })).toBe(false);
+		expect(overlaps(slide, { ...slide, y: 900 })).toBe(false);
 	});
 });
