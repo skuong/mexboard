@@ -22,10 +22,10 @@ function keepPlaceAtZero(
 
 function shapeSkeleton(shape: SlideShape): ExcalidrawElementSkeleton {
 	const paint = excalidrawPaint(shape);
-	if (shape.kind === 'line') {
+	if (shape.kind === 'line' || shape.kind === 'arrow') {
 		const [[x, y] = [0, 0]] = shape.points;
 		return {
-			type: 'line',
+			type: shape.kind,
 			x,
 			y,
 			points: shape.points.map(([pointX, pointY]) => [pointX - x, pointY - y]),
@@ -34,7 +34,7 @@ function shapeSkeleton(shape: SlideShape): ExcalidrawElementSkeleton {
 		} as ExcalidrawElementSkeleton;
 	}
 	const { x, y, width, height } = shape;
-	if (shape.kind === 'ellipse') return { type: 'ellipse', x, y, width, height, ...paint };
+	if (shape.kind !== 'rectangle') return { type: shape.kind, x, y, width, height, ...paint };
 	const { cornerRadius } = shape;
 	const roundness = cornerRadius ? ({ type: 3, value: cornerRadius } as const) : SHARP_CORNERS;
 	return { type: 'rectangle', x, y, width, height, roundness, ...paint };
@@ -46,6 +46,7 @@ function excalidrawPaint(paint: ShapePaint) {
 		strokeColor: paint.stroke ?? 'transparent',
 		strokeWidth: paint.lineWidth ?? 1,
 		fillStyle: paint.isHatched ? ('hachure' as const) : ('solid' as const),
+		strokeStyle: paint.isDashed ? ('dashed' as const) : ('solid' as const),
 		roughness: paint.isDrawnByHand ? DRAWN_BY_HAND : DRAWN_WITH_A_RULER,
 		opacity: (paint.opacity ?? 1) * 100,
 	};

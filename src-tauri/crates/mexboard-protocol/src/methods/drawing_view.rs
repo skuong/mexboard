@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use super::deck_outline::{SlideLayout, SlideTransition, TransitionEasing};
+use super::deck_outline::{OutlineSlide, SlideLayout, SlideTransition, TransitionEasing};
 use super::outline_icons::OutlineCard;
 use super::slide_theme::SlideTheme;
 
@@ -53,8 +53,8 @@ pub struct SlideView {
     /// The Mermaid source of the outline's diagram.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub diagram: Option<String>,
-    /// The words of the slide's chart, number, comparison, steps or
-    /// picture.
+    /// The words of the slide's chart, number, comparison, steps, picture or
+    /// own shapes.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub content_text: Vec<String>,
     /// Text on the slide that an outline didn't make, such as a label a
@@ -70,6 +70,10 @@ pub struct SlideView {
     /// Clicks it takes to show everything that animates in.
     pub clicks: u32,
     pub element_count: u32,
+    /// The outline entry the slide was made from, when asked for with
+    /// includeElements. Change it and apply it again to change the slide.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub outline: Option<OutlineSlide>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

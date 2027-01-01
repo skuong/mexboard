@@ -22,14 +22,14 @@ export function placementAt(origin: { x: number; y: number }, scale: number): Pl
 
 export function placeShape(shape: SlideShape, { scale, point, rect }: Placement): SlideShape {
 	const lineWidth = shape.lineWidth && shape.lineWidth * scale;
-	if (shape.kind === 'line') {
+	if (shape.kind === 'line' || shape.kind === 'arrow') {
 		const points = shape.points.map(([pointX, pointY]) => {
 			const { x, y } = point(pointX, pointY);
 			return [x, y] as const;
 		});
 		return { ...shape, lineWidth, points };
 	}
-	if (shape.kind === 'ellipse') return { ...shape, lineWidth, ...rect(shape) };
+	if (shape.kind !== 'rectangle') return { ...shape, lineWidth, ...rect(shape) };
 	const cornerRadius = shape.cornerRadius && shape.cornerRadius * scale;
 	return { ...shape, lineWidth, cornerRadius, ...rect(shape) };
 }

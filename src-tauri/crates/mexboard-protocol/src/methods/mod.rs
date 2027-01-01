@@ -9,6 +9,7 @@ pub mod drawing_changes;
 pub mod drawing_rename;
 pub mod drawing_render;
 pub mod drawing_view;
+pub mod drawn_shape;
 pub mod icons;
 pub mod library;
 pub mod library_items;

@@ -23,11 +23,17 @@ export function outlineFingerprint(
 		hidden,
 		build,
 	];
-	const { chart, number, compare, steps, picture } = slide;
-	const hasNewBlock = Boolean(chart || number || compare || steps?.length || picture);
+	const { chart, number, compare, steps, picture, shapes } = slide;
+	const hasNewBlock = Boolean(
+		chart || number || compare || steps?.length || picture || shapes?.length,
+	);
 	const withIcons = [...content, slide.icon, slide.cards, iconColor ?? DEFAULT_ICON_COLOR];
 	if (theme !== DEFAULT_THEME || hasNewBlock) {
-		return JSON.stringify([...withIcons, theme, { chart, number, compare, steps, picture }]);
+		return JSON.stringify([
+			...withIcons,
+			theme,
+			{ chart, number, compare, steps, picture, shapes },
+		]);
 	}
 	const hasIconsOrCards = Boolean(slide.cards?.length) || iconNamesOn(slide).length > 0;
 	return JSON.stringify(hasIconsOrCards ? withIcons : content);

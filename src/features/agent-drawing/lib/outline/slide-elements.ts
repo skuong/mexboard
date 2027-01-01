@@ -6,6 +6,7 @@ import type { SlideIcons } from '../icons/load-slide-icons';
 import { backgroundElements } from './elements/background-element';
 import { shapeElement } from './elements/shape-element';
 import { textElement } from './elements/text-element';
+import { drawFreeShapes } from './free-drawing/draw-free-shapes';
 import { loadDrawingFonts } from './load-drawing-fonts';
 import { mermaidDiagram } from './mermaid-diagram';
 import { planSlide } from './slide-layout';
@@ -52,6 +53,7 @@ export async function slideElements(
 		plan.diagramArea && slide.diagram
 			? await mermaidDiagram(slide.diagram, plan.diagramArea, theme)
 			: NOTHING_DRAWN;
+	const freeDrawing = await drawFreeShapes(slide, frame.rect, theme, icons, finish);
 	return {
 		background: background.map((element) => finish(element, { role: 'background' })),
 		elements: [
@@ -59,7 +61,13 @@ export async function slideElements(
 			...texts,
 			...drawnIcons.flatMap(({ elements }) => elements),
 			...inOneGroup(diagram.elements).map((element) => finish(element, { role: 'diagram' })),
+			...freeDrawing.elements,
 		],
-		files: Object.assign({}, diagram.files, ...drawnIcons.map(({ files }) => files)),
+		files: Object.assign(
+			{},
+			diagram.files,
+			freeDrawing.files,
+			...drawnIcons.map(({ files }) => files),
+		),
 	};
 }

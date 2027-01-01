@@ -21,8 +21,16 @@ export const PART_ROLES = [
 	'stepNumber',
 	'picture',
 	'label',
+	'drawn',
 ] as const;
-export const CONTENT_ROLES: readonly PartRole[] = ['chart', 'number', 'side', 'step', 'label'];
+export const CONTENT_ROLES: readonly PartRole[] = [
+	'chart',
+	'number',
+	'side',
+	'step',
+	'label',
+	'drawn',
+];
 export type PartRole = (typeof PART_ROLES)[number];
 
 export type OutlinePart = {
@@ -35,6 +43,7 @@ export type OutlinePart = {
 	icon?: string;
 	item?: number;
 	wordsBeforeCapitals?: string;
+	entry?: unknown;
 };
 
 const outlinePartSchema = z.object({
@@ -52,6 +61,7 @@ const outlinePartSchema = z.object({
 			'compare',
 			'steps',
 			'picture',
+			'free',
 		])
 		.optional(),
 	theme: z.enum(['sketch', 'clean', 'night', 'poster']).optional(),
@@ -60,6 +70,7 @@ const outlinePartSchema = z.object({
 	icon: z.string().optional(),
 	item: z.number().optional(),
 	wordsBeforeCapitals: z.string().optional(),
+	entry: z.unknown().optional(),
 });
 
 type WithCustomData = { customData?: Record<string, unknown> };
