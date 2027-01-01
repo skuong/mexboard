@@ -7,9 +7,10 @@ import {
 	SMALLEST_BODY_TEXT,
 	SMALLEST_LABEL_TEXT,
 } from '../design-limits';
-import type { DrawnSlide, DrawnText, SlideProblem } from '../drawn-slide';
+import type { DrawnSlide, SlideProblem } from '../drawn-slide';
+import type { DrawnText } from '../drawn-text';
 
-const LABEL_ROLES: readonly PartRole[] = ['diagram', 'chart'];
+const LABEL_ROLES: readonly PartRole[] = ['diagram', 'chart', 'drawn'];
 
 export function spaceProblems({ texts }: DrawnSlide): SlideProblem[] {
 	const problems: SlideProblem[] = [];
@@ -48,5 +49,5 @@ export function spaceProblems({ texts }: DrawnSlide): SlideProblem[] {
 
 const isSmaller = (fontSize: number, smallest: number) => Math.round(fontSize) < smallest;
 
-const isPastEdge = ({ left, right, bottom }: DrawnText) =>
-	left < 0 || right > SLIDE_WIDTH || bottom > SLIDE_HEIGHT - BOTTOM_EDGE_KEPT_EMPTY;
+const isPastEdge = ({ left, right, top, bottom }: DrawnText) =>
+	left < 0 || top < 0 || right > SLIDE_WIDTH || bottom > SLIDE_HEIGHT - BOTTOM_EDGE_KEPT_EMPTY;

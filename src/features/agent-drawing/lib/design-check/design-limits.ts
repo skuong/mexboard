@@ -3,6 +3,7 @@ export const SLIDE_HEIGHT = 900;
 
 export const MOST_TITLE_LINES = 2;
 export const MOST_TITLE_LINES_BESIDE_PICTURE = 3;
+export const MOST_TITLE_LINES_PLACED_BY_AGENT = 3;
 export const MOST_TITLE_LINES_BESIDE_CONTENT = 5;
 export const MOST_WORDS_IN_A_TOPIC = 2;
 export const MOST_BULLETS = 5;
@@ -17,6 +18,7 @@ export const MOST_CLICKS = 4;
 
 export const SMALLEST_BODY_TEXT = 28;
 export const SMALLEST_LABEL_TEXT = 20;
+export const LOWEST_CONTRAST = 3;
 export const BOTTOM_EDGE_KEPT_EMPTY = 40;
 export const LOWEST_BULLET_ON_AN_EMPTY_SLIDE = SLIDE_HEIGHT / 2;
 

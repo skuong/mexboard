@@ -1,4 +1,6 @@
 import type { DesignProblem } from '@/bindings';
+import { clicksInDrawing } from '../../outline/free-drawing/click-steps';
+import { placesOwnTitle } from '../../outline/free-drawing/shape-kinds';
 import {
 	LARGEST_SHARE_OF_MOVING_SLIDES,
 	SAME_LAYOUTS_IN_A_ROW,
@@ -20,7 +22,7 @@ export function deckProblems(slides: readonly DrawnSlide[]): DesignProblem[] {
 }
 
 function missingTitleSlide(slides: readonly DrawnSlide[]): DesignProblem[] {
-	if (slides.length < SHORTEST_DECK_WITH_A_TITLE_SLIDE || slides[0]?.layout === 'title') return [];
+	if (slides.length < SHORTEST_DECK_WITH_A_TITLE_SLIDE || startsWithTitle(slides[0])) return [];
 	return [
 		{
 			rule: 'missingTitleSlide',
@@ -28,6 +30,9 @@ function missingTitleSlide(slides: readonly DrawnSlide[]): DesignProblem[] {
 		},
 	];
 }
+
+const startsWithTitle = (first: DrawnSlide | undefined) =>
+	first?.layout === 'title' || (first !== undefined && placesOwnTitle(first.outline));
 
 function repeatedTitles(slides: readonly DrawnSlide[]): DesignProblem[] {
 	const seenTitles = new Set<string>();
@@ -66,7 +71,9 @@ function repeatedLayouts(slides: readonly DrawnSlide[]): DesignProblem[] {
 function tooMuchMotion(slides: readonly DrawnSlide[]): DesignProblem[] {
 	const movingCount = slides.filter(
 		({ outline, transition }) =>
-			outline.build === 'eachBullet' || MOVING_TRANSITIONS.includes(transition),
+			outline.build === 'eachBullet' ||
+			clicksInDrawing(outline.shapes ?? []) > 0 ||
+			MOVING_TRANSITIONS.includes(transition),
 	).length;
 	const mostMoving = slides.length * LARGEST_SHARE_OF_MOVING_SLIDES;
 	if (slides.length < SHORTEST_DECK_WITH_STILL_SLIDES || movingCount <= mostMoving) return [];
