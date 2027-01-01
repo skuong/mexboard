@@ -1,5 +1,5 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
-import type { DesignProblem, OutlineSlide_Serialize, SlideLayout } from '@/bindings';
+import type { DesignProblem, OutlineSlide_Serialize, SlideLayout, SlideTheme } from '@/bindings';
 import type { DeckSlide } from '@/features/presentation/model/deck';
 import { type PartRole, readOutlinePart } from '../outline/outline-part';
 import { slideLayout } from '../outline/slide-layout';
@@ -17,6 +17,7 @@ export type DrawnText = {
 export type DrawnSlide = {
 	outline: OutlineSlide_Serialize;
 	layout: SlideLayout;
+	theme: SlideTheme;
 	notes: string;
 	transition: DeckSlide['settings']['transition'];
 	texts: DrawnText[];
@@ -29,6 +30,7 @@ const DIAGRAM_SHAPES: readonly string[] = ['rectangle', 'diamond', 'ellipse'];
 
 export function readDrawnSlide(
 	outline: OutlineSlide_Serialize,
+	theme: SlideTheme,
 	slide: DeckSlide,
 	elementsById: ReadonlyMap<string, ExcalidrawElement>,
 ): DrawnSlide {
@@ -41,6 +43,7 @@ export function readDrawnSlide(
 	return {
 		outline,
 		layout: slideLayout(outline),
+		theme,
 		notes: slide.settings.notes,
 		transition: slide.settings.transition,
 		texts: pieces.flatMap(({ element, role }) => readDrawnText(element, role, slide)),

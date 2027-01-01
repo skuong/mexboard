@@ -10,7 +10,10 @@ const COLORFUL = 40;
 const NEARLY_ALL = 0.97;
 const NOTICEABLE = 0.15;
 
-export function chooseLogoTreatment({ data, width, height }: Pixels): LogoTreatment {
+export function chooseLogoTreatment(
+	{ data, width, height }: Pixels,
+	{ isOnDark } = { isOnDark: false },
+): LogoTreatment {
 	const alphaAt = (x: number, y: number) =>
 		x < 0 || y < 0 || x >= width || y >= height ? 0 : (data[(y * width + x) * 4 + 3] ?? 0);
 	const isOnEdge = (x: number, y: number) =>
@@ -31,7 +34,9 @@ export function chooseLogoTreatment({ data, width, height }: Pixels): LogoTreatm
 		}
 	}
 
-	if (counts.ink > 0 && counts.darkInk / counts.ink > NEARLY_ALL) return 'oneInk';
+	if (counts.ink > 0 && counts.darkInk / counts.ink > NEARLY_ALL) {
+		return isOnDark ? 'onLightTile' : 'oneInk';
+	}
 	const { edge, darkEdge, lightEdge } = counts;
 	if (edge === 0 || Math.max(darkEdge, lightEdge) / edge <= NOTICEABLE) return 'keepsColors';
 	return darkEdge >= lightEdge ? 'onLightTile' : 'onDarkTile';

@@ -1,5 +1,7 @@
 import type { IconColor } from '@/bindings';
 
+export type IconInk = { strokeColor: string; isOnDark: boolean };
+
 export const DEFAULT_ICON_COLOR: IconColor = 'blue';
 
 export const ICON_COLORS: Record<IconColor, string> = {
