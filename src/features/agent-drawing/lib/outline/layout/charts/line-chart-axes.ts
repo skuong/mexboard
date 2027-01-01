@@ -21,13 +21,15 @@ export function lineChartAxes(
 ): PlacedParts {
 	const axes = noParts();
 	const group = 'axes';
-	marks.forEach((mark, index) => {
+	const baseline = marks.includes(0) ? 0 : marks[0];
+	for (const mark of marks) {
 		const y = plot.up(mark);
 		const points: SlidePoint[] = [
 			[plot.left, y],
 			[plot.right, y],
 		];
-		const line = index === 0 ? { stroke: ink, lineWidth: 2 } : { stroke: quiet, lineWidth: 1 };
+		const line =
+			mark === baseline ? { stroke: ink, lineWidth: 2 } : { stroke: quiet, lineWidth: 1 };
 		axes.shapes.push({ role: 'chart', shape: { kind: 'line', points, ...line }, group });
 		const numberTop = y - heightOf(['0'], AXIS_TEXT_SIZE) / 2;
 		axes.texts.push(
@@ -39,7 +41,7 @@ export function lineChartAxes(
 				{ rightEdge: plot.left - GAP, color: muted, group },
 			),
 		);
-	});
+	}
 	const pixelsBetweenSteps = plot.across(1) - plot.across(0);
 	const namedEvery = Math.ceil(FEWEST_PIXELS_BETWEEN_NAMES / pixelsBetweenSteps);
 	steps.forEach((step, index) => {

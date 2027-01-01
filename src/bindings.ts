@@ -1412,7 +1412,10 @@ export type SlideView_Deserialize = {
 	icons?: string[],
 	/**  The Mermaid source of the outline's diagram. */
 	diagram?: string | null,
-	/**  The words of the slide's chart, number, comparison or steps. */
+	/**
+	 *  The words of the slide's chart, number, comparison, steps or
+	 *  picture.
+	 */
 	contentText?: string[],
 	/**
 	 *  Text on the slide that an outline didn't make, such as a label a
@@ -1446,7 +1449,10 @@ export type SlideView_Serialize = {
 	icons?: string[],
 	/**  The Mermaid source of the outline's diagram. */
 	diagram?: string | null,
-	/**  The words of the slide's chart, number, comparison or steps. */
+	/**
+	 *  The words of the slide's chart, number, comparison, steps or
+	 *  picture.
+	 */
 	contentText?: string[],
 	/**
 	 *  Text on the slide that an outline didn't make, such as a label a
