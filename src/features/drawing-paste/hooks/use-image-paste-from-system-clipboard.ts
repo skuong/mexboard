@@ -4,9 +4,13 @@ import { readClipboardImage } from '../lib/clipboard-image';
 import { isCanvasPaste, mayHideAnImage } from '../lib/paste-target';
 import { createReplayedPaste, isReplayedPaste, readPastedText } from '../lib/replayed-paste';
 
-function replayWithClipboardImage(event: ClipboardEvent) {
+function hideFromExcalidraw(event: ClipboardEvent) {
 	event.preventDefault();
 	event.stopImmediatePropagation();
+}
+
+function replayWithClipboardImage(event: ClipboardEvent) {
+	hideFromExcalidraw(event);
 	const text = readPastedText(event.clipboardData);
 	void readClipboardImage().then((image) => {
 		document.dispatchEvent(createReplayedPaste(text, image));

@@ -8,8 +8,10 @@ export const isTyping = (target: EventTarget | null) =>
 export const buttonAt = (target: EventTarget | null) =>
 	target instanceof Element ? target.closest<HTMLElement>('button, a') : null;
 
+const EXCALIDRAW_DIALOGS_ALWAYS_ON_SCREEN = '.color-picker-container, .FontPicker__container';
+
 const OPEN_LAYERS = [
-	'[role=dialog]:not(.color-picker-container, .FontPicker__container)',
+	`[role=dialog]:not(${EXCALIDRAW_DIALOGS_ALWAYS_ON_SCREEN})`,
 	'[role=alertdialog]',
 	'[role=menu]',
 	'.excalidraw .Modal',

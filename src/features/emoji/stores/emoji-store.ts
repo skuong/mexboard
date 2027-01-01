@@ -32,6 +32,8 @@ const toRecentEmojis = (value: unknown): string[] =>
 				.slice(0, MAX_RECENT_EMOJIS)
 		: [];
 
+const readEmojiSettingIfPossible = (key: string) => readEmojiSetting(key).catch(() => undefined);
+
 let hydration: Promise<void> | undefined;
 
 export const useEmojiStore = create<EmojiState>()((set, get) => ({
@@ -40,18 +42,14 @@ export const useEmojiStore = create<EmojiState>()((set, get) => ({
 
 	hydrateEmojiSettings: () => {
 		hydration ??= (async () => {
-			try {
-				const [savedRecents, savedSkinTone] = await Promise.all([
-					readEmojiSetting(RECENT_EMOJI_SETTING_KEY),
-					readEmojiSetting(SKIN_TONE_SETTING_KEY),
-				]);
-				set((state) => ({
-					recentEmojis: state.recentEmojis.length
-						? state.recentEmojis
-						: toRecentEmojis(savedRecents),
-					skinTone: isSkinTone(savedSkinTone) ? savedSkinTone : state.skinTone,
-				}));
-			} catch {}
+			const [savedRecents, savedSkinTone] = await Promise.all([
+				readEmojiSettingIfPossible(RECENT_EMOJI_SETTING_KEY),
+				readEmojiSettingIfPossible(SKIN_TONE_SETTING_KEY),
+			]);
+			set((state) => ({
+				recentEmojis: state.recentEmojis.length ? state.recentEmojis : toRecentEmojis(savedRecents),
+				skinTone: isSkinTone(savedSkinTone) ? savedSkinTone : state.skinTone,
+			}));
 		})();
 		return hydration;
 	},

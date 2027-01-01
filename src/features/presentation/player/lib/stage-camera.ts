@@ -21,7 +21,7 @@ export type StageCamera = {
 export function createStageCamera(getNodes: () => StageNodes | null): StageCamera {
 	let sceneRect: SceneRect | null = null;
 	let screenRect: SceneRect | null = null;
-	let generation = 0;
+	let latestMove = 0;
 
 	const apply = (rect: SceneRect) => {
 		const nodes = getNodes();
@@ -44,16 +44,16 @@ export function createStageCamera(getNodes: () => StageNodes | null): StageCamer
 	};
 
 	const jumpTo = (rect: SceneRect) => {
-		generation += 1;
+		latestMove += 1;
 		apply(rect);
 	};
 
 	const follow = (path: (progress: number) => SceneRect, durationMs: number) =>
 		new Promise<void>((resolve) => {
-			const run = ++generation;
+			const thisMove = ++latestMove;
 			const startedAt = performance.now();
 			const tick = (now: number) => {
-				if (run !== generation) return resolve();
+				if (thisMove !== latestMove) return resolve();
 				const progress = Math.min((now - startedAt) / Math.max(durationMs, 1), 1);
 				apply(path(progress));
 				if (progress < 1) requestAnimationFrame(tick);
@@ -79,7 +79,7 @@ export function createStageCamera(getNodes: () => StageNodes | null): StageCamer
 	};
 
 	const fadeTo = async (rect: SceneRect, { durationMs, curve }: EasedMotion) => {
-		const run = ++generation;
+		const thisMove = ++latestMove;
 		const screen = getNodes()?.screen;
 		const half = {
 			duration: durationMs / 2,
@@ -87,7 +87,7 @@ export function createStageCamera(getNodes: () => StageNodes | null): StageCamer
 			fill: 'forwards' as const,
 		};
 		await screen?.animate([{ opacity: 1 }, { opacity: 0 }], half).finished;
-		if (run === generation) apply(rect);
+		if (thisMove === latestMove) apply(rect);
 		await screen?.animate([{ opacity: 0 }, { opacity: 1 }], half).finished;
 		for (const animation of screen?.getAnimations() ?? []) animation.cancel();
 	};

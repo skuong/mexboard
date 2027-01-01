@@ -18,7 +18,7 @@ export function createStagePlayback(
 ): StagePlayback {
 	let previous: DeckPosition | null = null;
 	let transition: SlideTransitionRun | null = null;
-	let run = 0;
+	let latestMove = 0;
 
 	const moveTo = (position: DeckPosition, animated: boolean) => {
 		const world = getWorld();
@@ -26,7 +26,7 @@ export function createStagePlayback(
 		if (!world || !slide) return;
 		const from = previous;
 		previous = position;
-		const thisRun = ++run;
+		const thisMove = ++latestMove;
 		transition?.cancel();
 		transition = null;
 
@@ -50,7 +50,7 @@ export function createStagePlayback(
 		const morphPairs = morphs[slide.frameId] ?? [];
 		transition = playSlideTransition({ world, camera, from: fromSlide, to: slide, morphPairs });
 		void transition.finished.then(() => {
-			if (arrivingAtStart && thisRun === run) playClick(world, slide, 0);
+			if (arrivingAtStart && thisMove === latestMove) playClick(world, slide, 0);
 		});
 	};
 

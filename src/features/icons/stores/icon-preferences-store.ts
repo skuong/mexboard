@@ -41,12 +41,8 @@ export const useIconPreferencesStore = create<IconPreferencesState>()((set, get)
 
 		loadSavedPreferences: async () => {
 			if (get().hasLoadedSavedPreferences) return;
-			try {
-				set(parsePreferences(await readIconSetting(PREFERENCES_SETTING_KEY)));
-			} catch {
-			} finally {
-				set({ hasLoadedSavedPreferences: true });
-			}
+			const saved = await readIconSetting(PREFERENCES_SETTING_KEY).catch(() => null);
+			set({ ...parsePreferences(saved), hasLoadedSavedPreferences: true });
 		},
 		setProvider: (provider) => update({ provider }),
 		setLucideStyle: (lucideStyle) => update({ lucideStyle }),

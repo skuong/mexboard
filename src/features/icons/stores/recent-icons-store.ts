@@ -20,22 +20,18 @@ export const useRecentIconsStore = create<RecentIconsState>()((set, get) => ({
 
 	loadSavedRecentIcons: async () => {
 		if (get().hasLoadedSavedRecentIcons) return;
-		try {
-			const saved = await readIconSetting(RECENT_ICONS_SETTING_KEY);
-			const savedNames = (typeof saved === 'object' && saved !== null ? saved : {}) as Record<
-				string,
-				unknown
-			>;
-			set({
-				recentIconNames: {
-					lucide: toNameList(savedNames.lucide),
-					thesvg: toNameList(savedNames.thesvg),
-				},
-			});
-		} catch {
-		} finally {
-			set({ hasLoadedSavedRecentIcons: true });
-		}
+		const saved = await readIconSetting(RECENT_ICONS_SETTING_KEY).catch(() => null);
+		const savedNames = (typeof saved === 'object' && saved !== null ? saved : {}) as Record<
+			string,
+			unknown
+		>;
+		set({
+			recentIconNames: {
+				lucide: toNameList(savedNames.lucide),
+				thesvg: toNameList(savedNames.thesvg),
+			},
+			hasLoadedSavedRecentIcons: true,
+		});
 	},
 
 	addRecentIcon: (provider, iconName) => {

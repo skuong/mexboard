@@ -7,7 +7,7 @@ import { forgetSyncTurnedOff } from '@/features/sync/lib/sync-turned-off';
 import { useSyncConnectionStore } from '@/features/sync/stores/sync-connection-store';
 import { getSyncServer } from '@/features/sync-encryption/lib/sync-server';
 
-const REMOVE_TIMEOUT_MS = 3_000;
+const LONGEST_WAIT_FOR_SERVER_MS = 3_000;
 
 export async function signOut() {
 	await removeThisComputer().catch((error) =>
@@ -28,6 +28,6 @@ async function removeThisComputer() {
 	const sessionToken = authBearerTokenStore.get();
 	const deviceId = await readThisDeviceId();
 	if (!sessionToken || !deviceId) return;
-	const timeout = AbortSignal.timeout(REMOVE_TIMEOUT_MS);
+	const timeout = AbortSignal.timeout(LONGEST_WAIT_FOR_SERVER_MS);
 	await removeUserDevice(getSyncServer(sessionToken), deviceId, timeout);
 }

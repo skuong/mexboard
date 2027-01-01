@@ -1,6 +1,12 @@
 import { cn } from 'cn';
 import { useEffect, useRef, useState } from 'react';
 
+function releaseDecoder(video: HTMLVideoElement) {
+	video.pause();
+	video.removeAttribute('src');
+	video.load();
+}
+
 export function GifMotionPreview({ src }: { src: string }) {
 	const videoRef = useRef<HTMLVideoElement>(null);
 	const [isPlaying, setIsPlaying] = useState(false);
@@ -8,10 +14,7 @@ export function GifMotionPreview({ src }: { src: string }) {
 	useEffect(() => {
 		const video = videoRef.current;
 		return () => {
-			if (!video) return;
-			video.pause();
-			video.removeAttribute('src');
-			video.load();
+			if (video) releaseDecoder(video);
 		};
 	}, []);
 

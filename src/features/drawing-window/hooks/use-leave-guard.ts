@@ -12,6 +12,8 @@ export type Departure =
 
 type LeaveGuardOptions = { drawing: DrawingDocument; savesAutomatically: boolean };
 
+const closeWithoutAskingAgain = () => getCurrentWindow().destroy();
+
 export function useLeaveGuard({ drawing, savesAutomatically }: LeaveGuardOptions) {
 	const {
 		isDirty,
@@ -29,7 +31,7 @@ export function useLeaveGuard({ drawing, savesAutomatically }: LeaveGuardOptions
 		pendingRef.current = null;
 		setSavePromptOpen(false);
 		if (!departure) return;
-		if (departure.type === 'close') await getCurrentWindow().destroy();
+		if (departure.type === 'close') await closeWithoutAskingAgain();
 		else if (departure.type === 'leave-app') await commands.leaveApp(departure.exit);
 		else if (departure.type === 'open-shared-deck') await loadSharedDeck(departure.deckId);
 		else await loadDrawing(departure.fileName);

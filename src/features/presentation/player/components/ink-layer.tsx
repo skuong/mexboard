@@ -10,8 +10,7 @@ export function InkLayer() {
 		>
 			{ink.map((stroke, index) => (
 				<polyline
-					// Lines are only ever added at the end or all cleared, so their place names them.
-					// biome-ignore lint/suspicious/noArrayIndexKey: see above.
+					// biome-ignore lint/suspicious/noArrayIndexKey: lines are only added at the end or all cleared
 					key={index}
 					points={stroke.points.map(([x, y]) => `${x},${y}`).join(' ')}
 					fill="none"

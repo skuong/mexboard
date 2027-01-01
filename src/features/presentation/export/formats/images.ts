@@ -6,6 +6,8 @@ import { renderPagePng } from '../lib/render-page';
 import type { ExportOptions } from '../model/export-options';
 import type { ExportPage } from '../model/export-pages';
 
+const STORE_WITHOUT_COMPRESSING = 0;
+
 export async function exportImages(
 	scene: ExportScene,
 	pages: readonly ExportPage[],
@@ -16,5 +18,5 @@ export async function exportImages(
 		const name = pagePictureName(page, scene.slides.length, options.pageMode);
 		pictures[name] = await blobBytes(await renderPagePng(scene, page, options.background));
 	}
-	return zipSync(pictures, { level: 0 });
+	return zipSync(pictures, { level: STORE_WITHOUT_COMPRESSING });
 }

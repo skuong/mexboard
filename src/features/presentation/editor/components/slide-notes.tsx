@@ -8,6 +8,8 @@ import { usePresentationEditorStore } from '../../stores/presentation-editor-sto
 import { useRevealPanelPart } from '../hooks/use-reveal-panel-part';
 import { updateSlideSettings } from '../lib/slide-edits';
 
+const JOINS_NEXT_UNDO_STEP = CaptureUpdateAction.EVENTUALLY;
+
 export function SlideNotes({ slide }: { slide: DeckSlide }) {
 	const api = usePresentationEditorStore((state) => state.api);
 	const [initialContent] = useState(() => readNotesDocument(slide.settings));
@@ -15,8 +17,7 @@ export function SlideNotes({ slide }: { slide: DeckSlide }) {
 	useRevealPanelPart('notes', () => editorRef.current?.focusEnd());
 
 	const save = (doc: JSONContent) => {
-		if (api)
-			updateSlideSettings(api, slide.frameId, notesSettings(doc), CaptureUpdateAction.EVENTUALLY);
+		if (api) updateSlideSettings(api, slide.frameId, notesSettings(doc), JOINS_NEXT_UNDO_STEP);
 	};
 
 	return (

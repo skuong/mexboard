@@ -6,7 +6,7 @@ import { pngSize } from '../lib/png-size';
 import type { ExportOptions } from '../model/export-options';
 import type { ExportPage } from '../model/export-pages';
 
-const SLIDE_WIDTH = 13.333;
+const SLIDE_WIDTH_INCHES = 13.333;
 const LETTERBOX_COLOR = '000000';
 
 export async function exportPowerPoint(
@@ -18,7 +18,7 @@ export async function exportPowerPoint(
 	if (!first) throw new Error('There are no slides to export.');
 	const { default: PptxGenJS } = await import('pptxgenjs');
 	const deck = new PptxGenJS();
-	const size = { width: SLIDE_WIDTH, height: SLIDE_WIDTH * aspect(first) };
+	const size = { width: SLIDE_WIDTH_INCHES, height: SLIDE_WIDTH_INCHES * aspect(first) };
 	deck.defineLayout({ name: 'MEXBOARD', ...size });
 	deck.layout = 'MEXBOARD';
 	deck.title = scene.title;
