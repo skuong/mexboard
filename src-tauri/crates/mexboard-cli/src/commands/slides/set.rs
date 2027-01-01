@@ -14,36 +14,35 @@ use crate::error::CliResult;
     mxb slides set Roadmap goals --position 1 --transition morph"
 )]
 pub struct SetArgs {
-    /// The drawing's name, with or without .excalidraw
+    #[arg(help = "The drawing's name, with or without .excalidraw")]
     pub drawing: String,
-    /// The slide: its number, its outline key, or its name
+    #[arg(help = "The slide: its number, its outline key, or its name")]
     pub slide: String,
-    /// The slide's name in the slide rail
-    #[arg(long)]
+    #[arg(long, help = "The slide's name in the slide rail")]
     pub name: Option<String>,
-    /// Speaker notes, replacing the old ones
-    #[arg(long)]
+    #[arg(long, help = "Speaker notes, replacing the old ones")]
     pub notes: Option<String>,
-    /// cut, fade, fly, zoom or morph
-    #[arg(long, value_parser = parse_transition)]
+    #[arg(long, value_parser = parse_transition, help = "cut, fade, fly, zoom or morph")]
     pub transition: Option<SlideTransition>,
-    /// How long the transition takes, 0 to 5000
-    #[arg(long, value_name = "MILLISECONDS")]
+    #[arg(
+        long,
+        value_name = "MILLISECONDS",
+        help = "How long the transition takes, 0 to 5000"
+    )]
     pub transition_ms: Option<u32>,
-    /// How the transition's speed changes: automatic, easeInOut, easeOut, easeIn or linear
-    #[arg(long, value_name = "EASING", value_parser = parse_transition_easing)]
+    #[arg(long, value_name = "EASING", value_parser = parse_transition_easing, help = "How the transition's speed changes: automatic, easeInOut, easeOut, easeIn or linear")]
     pub transition_easing: Option<TransitionEasing>,
-    /// Skip the slide when presenting
-    #[arg(long)]
+    #[arg(long, help = "Skip the slide when presenting")]
     pub hide: bool,
-    /// Show a hidden slide again
-    #[arg(long)]
+    #[arg(long, help = "Show a hidden slide again")]
     pub show: bool,
-    /// Move the slide to this place in the deck, from 1
-    #[arg(long)]
+    #[arg(long, help = "Move the slide to this place in the deck, from 1")]
     pub position: Option<u32>,
-    /// Refuse the change if the drawing moved on from this revision
-    #[arg(long, value_name = "REVISION")]
+    #[arg(
+        long,
+        value_name = "REVISION",
+        help = "Refuse the change if the drawing moved on from this revision"
+    )]
     pub if_revision: Option<String>,
 }
 

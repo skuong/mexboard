@@ -28,12 +28,15 @@ use crate::output::serde_name;
     time and says what to fix. `mxb agent design` shows the rules.\n\
     Docs: https://mexboard.com/docs/drawing/deck-outline")]
 pub struct ApplyArgs {
-    /// The drawing's name. A new drawing is made if none has it
+    #[arg(help = "The drawing's name. A new drawing is made if none has it")]
     pub drawing: String,
-    /// The outline file, or - to read it from stdin
+    #[arg(help = "The outline file, or - to read it from stdin")]
     pub outline: PathBuf,
-    /// Refuse the change if the drawing moved on from this revision
-    #[arg(long, value_name = "REVISION")]
+    #[arg(
+        long,
+        value_name = "REVISION",
+        help = "Refuse the change if the drawing moved on from this revision"
+    )]
     pub if_revision: Option<String>,
 }
 
