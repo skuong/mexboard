@@ -1,3 +1,15 @@
+# [1.44.0-beta.9](https://github.com/skuong/mexboard/compare/v1.44.0-beta.8...v1.44.0-beta.9) (2027-01-01)
+
+
+### Bug Fixes
+
+* **clip-preview:** copy colors as the OKLCH that browsers show ([d81194f](https://github.com/skuong/mexboard/commit/d81194fb322a494afcb2b0945366c696e4f1f3dc))
+
+
+### Features
+
+* **auth:** tell the server that someone agreed to the legal pages ([157986b](https://github.com/skuong/mexboard/commit/157986b14cf0e85cc60fc83426dd2eeef2113094))
+
 # [1.44.0-beta.8](https://github.com/skuong/mexboard/compare/v1.44.0-beta.7...v1.44.0-beta.8) (2026-12-29)
 
 
