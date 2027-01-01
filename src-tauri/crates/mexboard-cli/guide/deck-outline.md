@@ -23,7 +23,7 @@ A deck outline is JSON that describes slides. Mexboard turns each slide into a 1
 | Field | What it does |
 | --- | --- |
 | `key` | Required. Your own short name for the slide. Applying again updates the slide with the same key. |
-| `layout` | `title`, `section`, `bullets`, `cards`, `diagram`, `chart`, `number`, `compare`, `steps` or `picture`. Left out, it follows the content. |
+| `layout` | `title`, `section`, `bullets`, `cards`, `diagram`, `chart`, `number`, `compare`, `steps`, `picture` or `free`. Left out, it follows the content. |
 | `title` | The slide's title. It also names the slide in the slide rail. |
 | `subtitle` | A line under the title, on title and section slides. |
 | `icon` | An icon beside the title, or above it on title and section slides. |
@@ -35,6 +35,7 @@ A deck outline is JSON that describes slides. Mexboard turns each slide into a 1
 | `compare` | Two or three `sides`, each with a `title`, and a `value` and `points` if you like. `highlight` names the side you suggest. |
 | `steps` | Two to six steps in order, each with a `title`, and a `text` if you like. |
 | `picture` | A simple drawing with lines from its parts to their names. See below. |
+| `shapes` | Shapes, text, arrows, pictures and icons that you place yourself. See "Draw it yourself" below. |
 | `notes` | Speaker notes, shown to the presenter and on the phone remote. |
 | `transition` | `cut`, `fade` (default), `fly`, `zoom` or `morph`. Morph moves shapes that appear on both slides. `update_slide` sets its duration and easing. |
 | `build` | `eachBullet` shows the bullets, cards, bars, lines, sides, steps or labels one click at a time. Default `allAtOnce`. |
@@ -84,6 +85,34 @@ A deck outline is JSON that describes slides. Mexboard turns each slide into a 1
 - Mexboard chooses the side of each name, draws the line from the part outward and keeps the lines apart. Don't draw names or lines yourself.
 - A hole is a shape in the color behind it, drawn on top.
 - On a slide with the layout `title` or `section`, the picture stands beside the title, without labels.
+
+## Draw it yourself
+
+When none of the fields above can show the idea, place the shapes yourself in `shapes`. Mexboard still measures and wraps the text, finds the edges for arrows, uses the theme's colors and checks the result.
+
+```json
+{ "key": "cache", "title": "The cache answers before the database does", "shapes": [
+  { "kind": "rectangle", "id": "app", "x": 100, "y": 400, "width": 280, "height": 160, "fill": "accent", "cornerRadius": 24, "text": "App" },
+  { "kind": "diamond", "id": "cache", "x": 560, "y": 360, "width": 360, "height": 240, "fill": "soft", "text": "In the cache?", "fontSize": 30 },
+  { "kind": "ellipse", "id": "database", "x": 1160, "y": 400, "width": 320, "height": 160, "fill": "deep", "text": "Database", "click": 1 },
+  { "kind": "arrow", "from": "app", "to": "cache" },
+  { "kind": "arrow", "from": "cache", "to": "database", "click": 1 },
+  { "kind": "text", "x": 980, "y": 420, "text": "No", "click": 1 }
+], "notes": "Most requests stop at the cache." }
+```
+
+- **The slide** is 1600 wide and 900 high, and `x` and `y` count from its top left corner. Keep 100 free on the left and right, and 60 at the bottom. Mexboard draws the title at the top, so start at y 260 under a title of one line, or 340 under two.
+- **Kinds:** `rectangle`, `ellipse` and `diamond` need `x`, `y`, `width` and `height`, and can hold `text`. `line` needs `points`, and a `fill` closes it into a shape. `arrow` needs `points`, or `from` and `to`. `text` needs `x`, `y` and `text`, and wraps at `width`. `picture` is an SVG in `drawing`, with the rules of "Pictures" above. `icon` needs `x`, `y`, `width` and a name in `icon`.
+- **Arrows:** give two shapes an `id` and tie them with `from` and `to`. Mexboard starts and ends the arrow at their edges, and it follows when the person moves a shape. Add `points` to lead it around something.
+- **Colors** are the theme's own words, so that the slide fits any theme: `ink`, `muted`, `accent`, `onAccent`, `soft`, `paper`, `deep`, `quiet` and `background`. A hex color stays the same in every theme, so use one only when the color means something. Words inside a filled shape get a readable color by themselves.
+- **Text** is 36 high when you leave `fontSize` out. `font` can be `hand`, `sans`, `display` or `code`, and code keeps its own lines and spaces, with each line 1.25 times as high as its `fontSize`.
+- **The title:** to put it somewhere else, add one shape of the kind `title`. Mexboard then draws no title of its own, and the whole slide is yours. For a background of your own, make the first shape a rectangle of 1600 by 900.
+- **Order:** later shapes lie on top of earlier ones.
+- **Clicks:** `click` is the number of the click that shows a shape. On one click, shapes come first, then lines and arrows are drawn, then text appears. Draw a line that names a part from the part outward, and put its text where the line ends.
+- **Morph:** give a shape the same `id` on two slides and the second slide `"transition": "morph"`, and it moves, grows or changes color between them. Give the shapes that stay the same an `id` on both slides too, and they stay in place while the rest moves.
+- **With other content:** `shapes` beside a chart, a diagram or bullets lie on top of it, such as a ring around one bar. Look at the slide first to find the place.
+
+A slide with a wrong shape is refused with the reason, such as an arrow to an `id` that doesn't exist. Always look at a slide you drew yourself with `render_drawing`, and read it back with `get_drawing` and `includeElements`, which gives each slide's outline entry to change and apply again.
 
 ## Icons
 

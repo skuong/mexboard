@@ -35,6 +35,7 @@ Ask what the title claims, and show the proof of that:
 | How things connect | `diagram` |
 | Two to four points of equal weight | `cards` |
 | A real list | `bullets` |
+| Something none of these can show | `shapes`, placed by you |
 
 - A slide shows one kind of content, so anything else in its entry stays hidden (`hiddenContent`).
 - Two or three short bullets leave the slide mostly empty (`mostlyEmpty`). Show them as cards with icons, and don't add words to fill the space.
@@ -43,6 +44,8 @@ Ask what the title claims, and show the proof of that:
 - Charts are honest: bars start at zero, the numbers are real, and the unit is on the slide.
 - Compare the same things on every side, with as many points on each (`unevenSides`). At most six steps (`tooManySteps`), with a few words in each.
 - Draw a picture with a few large, simple shapes that people recognize from the back of the room. If you can't draw the thing well, use a diagram or cards. Name only the parts that the title needs, six at most (`crowdedPicture`).
+- Place `shapes` yourself only when the idea has a form of its own, such as a map, a cycle, a scale model or marked code. The other kinds are laid out for you and come out cleaner.
+- When you do, line things up: the same left edge, equal gaps and equal sizes for equal things. Make the one thing that proves the title the largest or the only one in `accent`, and leave a third of the slide empty.
 - Keep a diagram to 12 shapes (`largeDiagram`), and use `flowchart LR` so that it fills a wide slide. Split a bigger one into an overview and its parts.
 - At most four cards (`tooManyCards`), with a few words in each.
 - Use an icon when it names something people recognize. Give every bullet or card on a slide an icon, or none (`mixedIcons`).
@@ -52,6 +55,7 @@ Ask what the title claims, and show the proof of that:
 - Pick one theme for the deck, for the room and the subject: `sketch` for ideas and lessons, `clean` for reports and work, `night` for a dark room or a screen, `poster` for a talk that should feel lively. Follow the person if their rules name one. Don't change the theme of a deck they already have unless they ask.
 - The theme brings its own colors and fonts. Leave `iconColor` out, so that the icons match.
 - Text that Mexboard had to shrink can't be read from the back of a room (`smallText`), and text past the edge is cut off (`textPastEdge`). The cure for both is fewer words.
+- In your own shapes, no text lies over other text (`overlappingText`), every label fits its shape (`textPastShape`) and its color stands out from what's behind it (`lowContrast`).
 - Nothing competes with the content. Use no decoration that says nothing, and nothing behind text.
 - Never let color alone carry the meaning.
 

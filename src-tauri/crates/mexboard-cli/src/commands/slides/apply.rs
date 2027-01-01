@@ -20,7 +20,8 @@ use crate::output::serde_name;
     {\"key\": \"goals\", \"title\": \"Sync ships first\", \"bullets\": [\"Phone\"]}]}\n\n\
     A deck can have a theme: sketch, clean, night or poster. A slide can also show\n\
     cards, a chart, one big number, two or three sides, steps, a labeled picture or\n\
-    a diagram. `mxb agent design` says when to use which.\n\n\
+    a diagram, or shapes, text and arrows that you place yourself.\n\
+    `mxb agent design` says when to use which.\n\n\
     A slide, bullet or card can have an icon, such as lucide:zap or thesvg:github.\n\
     Find icons with `mxb icon find`, and Excalidraw libraries with `mxb library find`.\n\n\
     Applying again updates the slides with the same keys. Mexboard checks the design each\n\

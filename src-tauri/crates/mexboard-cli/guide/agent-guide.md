@@ -50,7 +50,7 @@ A clip is named by its id, such as `42`, or by its place in the history, such as
 
 ## Drawings and slides
 
-A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide. Don't write Excalidraw elements yourself: write a deck outline and let Mexboard lay the slides out in one of four themes, then fix slides by key. An outline can hold bullets, cards, diagrams, charts, one big number, two or three sides, steps, and simple pictures with their parts named. `mexboard://docs/deck-outline` describes the outline, and `get_slide_guide` gives the design rules together with the person's own slide rules.
+A drawing is a canvas in Mexboard's Draw window, and each frame on it is a slide. Don't edit the drawing's file, since Mexboard may have it open and save over your change. Write a deck outline and let Mexboard lay the slides out in one of four themes, then fix slides by key. An outline can hold bullets, cards, diagrams, charts, one big number, two or three sides, steps, and simple pictures with their parts named. When none of those can show the idea, place your own shapes, text and arrows in `shapes`. `mexboard://docs/deck-outline` describes the outline, and `get_slide_guide` gives the design rules together with the person's own slide rules.
 
 - A slide is named by its number in deck order such as `2`, its outline key such as `goals`, or its name.
 - Applying an outline answers with `designProblems`, what to fix on each slide. Fix them and apply again until the list is empty.
