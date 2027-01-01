@@ -6,8 +6,11 @@ use std::thread;
 
 use mexboard_protocol::methods::app::{Hello, HelloOutput};
 use mexboard_protocol::methods::saving::{ChangeSaving, SavingStatus};
+use mexboard_protocol::methods::settings::{GetSetting, SettingInfo, SettingType};
 use mexboard_protocol::{ErrorCode, Method, Request, Response, ResponseError, PROTOCOL_VERSION};
 use serde_json::json;
+
+pub const PERSONS_SLIDE_RULES: &str = "Use our brand words.";
 
 pub struct FakeApp {
     pub socket: PathBuf,
@@ -57,6 +60,19 @@ fn answer(request: &Request) -> Response {
         ChangeSaving::NAME => {
             Response::success(request.id, json!(SavingStatus::PausedUntilResumed))
         }
+        GetSetting::NAME => Response::success(
+            request.id,
+            json!(SettingInfo {
+                key: "agents.slideRules".to_string(),
+                description: "The person's slide rules".to_string(),
+                value_type: SettingType::Text,
+                value: json!(PERSONS_SLIDE_RULES),
+                default_value: json!(""),
+                allowed_values: None,
+                kept_after_restart: true,
+                agents_may_change: false,
+            }),
+        ),
         _ => Response::failure(
             Some(request.id),
             ResponseError::new(ErrorCode::UnknownMethod, "The fake app can't do that."),

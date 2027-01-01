@@ -27,6 +27,7 @@ impl MexboardServer {
                 + Self::settings_tools()
                 + Self::drawing_tools()
                 + Self::drawing_name_tools()
+                + Self::slide_guide_tools()
                 + Self::slide_tools()
                 + Self::icon_tools()
                 + Self::library_tools(),
@@ -43,7 +44,8 @@ impl ServerHandler for MexboardServer {
             .enable_prompts()
             .build();
         let instructions = format!(
-            "{} Read {} for the rules and worked tasks.",
+            "{} Read {} for the rules and worked tasks. Before you make slides, call \
+             get_slide_guide.",
             resources::about_mexboard(),
             resources::GUIDE_URI
         );

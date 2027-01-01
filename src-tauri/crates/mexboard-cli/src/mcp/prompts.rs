@@ -49,17 +49,20 @@ fn presentation_steps(topic: &str, drawing: Option<&str>) -> String {
     });
     format!(
         "Make a slide deck in Mexboard about: {topic}\n\n\
-         1. Read mexboard://docs/deck-outline.\n\
-         2. Plan 5 to 10 slides: a title slide, one idea per slide, at most five short \
-         bullets, a Mermaid diagram where a picture explains better than words, and \
+         1. Call get_slide_guide and follow it, my own rules first. Read \
+         mexboard://docs/deck-outline for the format.\n\
+         2. Plan 5 to 10 slides: a title slide, then one idea per slide with a title that \
+         says it, a Mermaid diagram where a picture explains better than words, and \
          speaker notes for each slide.\n\
-         3. Call find_icons once for the icons that would help, and leave out any that \
+         3. Check every fact at its source and put the source in the notes.\n\
+         4. Call find_icons once for the icons that would help, and leave out any that \
          nothing in the answer fits.\n\
-         4. Call apply_deck_outline with the drawing named {drawing}.\n\
-         5. Call render_drawing for each slide and look at it. Fix crowded or unclear \
-         slides by changing their entries and applying the outline again.\n\
-         6. Tell me the drawing's name and what's on each slide. Open or present it only \
-         when I ask."
+         5. Call apply_deck_outline with the drawing named {drawing}. Fix what \
+         designProblems lists and apply the outline again.\n\
+         6. Call render_drawing for each slide and look at it. Fix crowded or unclear \
+         slides the same way.\n\
+         7. Tell me the drawing's name, what's on each slide and any design problem you \
+         left. Open or present it only when I ask."
     )
 }
 

@@ -17,8 +17,10 @@ impl MexboardServer {
             icon: a Lucide icon, a theSVG logo or an Excalidraw library item, named as \
             find_icons returns it. Applying again updates the slides with the \
             same keys, so fix a slide by changing its entry and applying again. Makes the \
-            drawing if none has that name. Read mexboard://docs/deck-outline for layouts \
-            and tips, and check each slide with render_drawing afterwards.",
+            drawing if none has that name. Before the first outline, call get_slide_guide for \
+            the design rules and read mexboard://docs/deck-outline for the format. The answer \
+            lists what to fix in designProblems: fix those entries and apply again until \
+            it's empty, then look at each slide with render_drawing.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,

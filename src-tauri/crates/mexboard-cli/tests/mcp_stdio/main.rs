@@ -8,7 +8,7 @@ use mexboard_protocol::methods::saving::SavingChange;
 use serde_json::{json, Value};
 
 use agent::Agent;
-use fake_app::FakeApp;
+use fake_app::{FakeApp, PERSONS_SLIDE_RULES};
 
 fn name_the_app_hears(app: &FakeApp) -> String {
     let hello = app.requests.recv().unwrap();
@@ -73,4 +73,16 @@ fn asks_the_app_for_icons_and_libraries() {
     for (tool, arguments, method) in calls {
         assert_eq!(method_called_by(tool, arguments), method);
     }
+}
+
+#[test]
+fn gives_the_persons_slide_rules_together_with_the_design_guide() {
+    let app = FakeApp::start("slide-guide");
+    let answer = Agent::with_handshake(&app.socket).call_tool("get_slide_guide", json!({}));
+    let guide = &answer["result"]["structuredContent"];
+    assert_eq!(guide["personsRules"], PERSONS_SLIDE_RULES);
+    assert!(guide["guide"]
+        .as_str()
+        .unwrap()
+        .starts_with("# Slide design guide"));
 }
