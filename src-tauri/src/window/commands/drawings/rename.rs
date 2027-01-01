@@ -13,6 +13,11 @@ pub struct DrawingRenamed {
     pub to: String,
 }
 
+fn is_same_file_in_other_casing(from: &str, to: &str) -> bool {
+    let ignores_case = cfg!(not(target_os = "linux"));
+    ignores_case && from.eq_ignore_ascii_case(to)
+}
+
 #[tauri::command]
 #[specta::specta]
 pub fn rename_drawing(
@@ -31,8 +36,7 @@ pub fn rename_drawing(
     if !from_path.is_file() {
         return Err(format!("\"{from}\" no longer exists"));
     }
-    let case_only = from.eq_ignore_ascii_case(&to);
-    if to_path.exists() && !(case_only && cfg!(not(target_os = "linux"))) {
+    if to_path.exists() && !is_same_file_in_other_casing(&from, &to) {
         return Err(format!("A drawing named \"{to}\" already exists"));
     }
     std::fs::rename(&from_path, &to_path).map_err(|error| error.to_string())?;
@@ -58,4 +62,22 @@ pub fn rename_drawing(
     );
     let _ = app.emit("drawings::changed", ());
     Ok(to)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_same_file_in_other_casing;
+
+    #[test]
+    fn a_new_casing_is_the_same_file_where_names_ignore_case() {
+        let names_ignore_case = cfg!(not(target_os = "linux"));
+        assert_eq!(
+            is_same_file_in_other_casing("notes.excalidraw", "Notes.excalidraw"),
+            names_ignore_case
+        );
+        assert!(!is_same_file_in_other_casing(
+            "notes.excalidraw",
+            "plan.excalidraw"
+        ));
+    }
 }

@@ -74,3 +74,16 @@ fn describe_error(error: reqwest::Error) -> String {
         format!("Couldn't reach the site: {error}")
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::secure_url;
+
+    #[test]
+    fn visits_only_https_links() {
+        assert!(secure_url(" https://example.com/page ").is_ok());
+        for address in ["http://example.com", "file:///etc/passwd", "no address"] {
+            assert!(secure_url(address).is_err(), "{address}");
+        }
+    }
+}

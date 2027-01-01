@@ -53,3 +53,40 @@ fn changes_a_locked_setting(method: &str, params: &Value) -> bool {
         .and_then(|params| SettingKey::from_name(&params.key))
         .is_some_and(|key| !key.agents_may_change())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn agents_never_clear_the_history_or_paste_into_the_focused_app() {
+        for method in [
+            ClearClips::NAME,
+            PasteClip::NAME,
+            PasteClips::NAME,
+            PasteNext::NAME,
+        ] {
+            assert!(NOT_FOR_AGENTS.contains(&method), "{method}");
+        }
+    }
+
+    #[test]
+    fn agents_cannot_change_what_protects_privacy_or_decides_where_files_go() {
+        for key in [
+            SettingKey::SkipMarkedPasswords,
+            SettingKey::ShareFilesDirectly,
+            SettingKey::DownloadFolder,
+        ] {
+            let params = json!({ "key": key.name() });
+            assert!(changes_a_locked_setting(SetSetting::NAME, &params));
+            assert!(changes_a_locked_setting(ResetSetting::NAME, &params));
+        }
+    }
+
+    #[test]
+    fn agents_may_change_everyday_settings() {
+        let params = json!({ "key": SettingKey::Theme.name() });
+        assert!(!changes_a_locked_setting(SetSetting::NAME, &params));
+    }
+}

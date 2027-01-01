@@ -23,7 +23,7 @@ pub enum KeymapChoice {
     CopyOfSeats,
 }
 
-pub fn send_ctrl_v(keymap_choice: KeymapChoice) -> Result<(), Unavailable> {
+pub fn press_ctrl_v_like_a_real_keyboard(keymap_choice: KeymapChoice) -> Result<(), Unavailable> {
     let failed = |error: &dyn std::fmt::Display| Unavailable::Failed(error.to_string());
     let connection = Connection::connect_to_env().map_err(|error| failed(&error))?;
     let (globals, mut queue) =
@@ -50,8 +50,8 @@ pub fn send_ctrl_v(keymap_choice: KeymapChoice) -> Result<(), Unavailable> {
         KeymapChoice::CopyOfSeats => keymap.format,
     };
     keyboard.keymap(format, keymap.file.as_fd(), keymap.size);
-    let sends_modifiers = matches!(keymap_choice, KeymapChoice::CopyOfSeats);
-    let typed = type_ctrl_v(&connection, &keyboard, &keys, sends_modifiers);
+    let needs_modifiers_request = matches!(keymap_choice, KeymapChoice::CopyOfSeats);
+    let typed = type_ctrl_v(&connection, &keyboard, &keys, needs_modifiers_request);
 
     if let Err(error) = queue.roundtrip(&mut state) {
         return Err(match connection.protocol_error() {
@@ -70,11 +70,11 @@ fn type_ctrl_v(
     connection: &Connection,
     keyboard: &ZwpVirtualKeyboardV1,
     keys: &PasteKeys,
-    sends_modifiers: bool,
+    needs_modifiers_request: bool,
 ) -> Result<(), Unavailable> {
     let press = |key: u32, key_state: u32| {
         keyboard.key(0, key, key_state);
-        if sends_modifiers && key == keys.ctrl {
+        if needs_modifiers_request && key == keys.ctrl {
             let held = if key_state == PRESSED {
                 keys.ctrl_mask
             } else {

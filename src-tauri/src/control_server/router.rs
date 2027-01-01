@@ -96,3 +96,23 @@ pub(super) fn reply<M: Method>(output: M::Output) -> Result<Value, ResponseError
     serde_json::to_value(output)
         .map_err(|error| ResponseError::new(ErrorCode::Internal, error.to_string()))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::parse;
+    use mexboard_protocol::methods::app::Status;
+    use mexboard_protocol::methods::clip::GetClip;
+    use mexboard_protocol::ErrorCode;
+    use serde_json::Value;
+
+    #[test]
+    fn a_method_without_parameters_may_leave_them_out() {
+        assert!(parse::<Status>(Value::Null).is_ok());
+    }
+
+    #[test]
+    fn a_missing_parameter_is_an_invalid_request() {
+        let refusal = parse::<GetClip>(Value::Null).err().unwrap();
+        assert_eq!(refusal.data.code, ErrorCode::InvalidRequest);
+    }
+}

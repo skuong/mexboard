@@ -16,20 +16,28 @@ pub fn handle_links(app: &AppHandle) {
         let urls = event.urls();
         log::info!("Deep links opened: {:?}", redacted(&urls));
         if urls.iter().any(is_sign_in_link) {
-            let _ = app_handle
-                .notification()
-                .builder()
-                .title("Mexboard")
-                .body("Sign-in link received")
-                .show();
+            notify_of_sign_in_link_without_its_token(&app_handle);
         }
         if urls.iter().any(is_deck_link) {
-            if let Some(window) = app_handle.get_webview_window("main") {
-                let _ = window.show();
-                let _ = window.set_focus();
-            }
+            show_main_window(&app_handle);
         }
     });
+}
+
+fn notify_of_sign_in_link_without_its_token(app: &AppHandle) {
+    let _ = app
+        .notification()
+        .builder()
+        .title("Mexboard")
+        .body("Sign-in link received")
+        .show();
+}
+
+fn show_main_window(app: &AppHandle) {
+    if let Some(window) = app.get_webview_window("main") {
+        let _ = window.show();
+        let _ = window.set_focus();
+    }
 }
 
 pub fn register_all(app: &AppHandle) {

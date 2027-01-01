@@ -62,3 +62,22 @@ impl WebSocketState {
         newest
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::WebSocketState;
+
+    #[test]
+    fn the_first_connection_brings_in_no_old_clips() {
+        let opened_at = chrono::Utc::now().timestamp_millis();
+        assert!(WebSocketState::default().catch_up_since() >= opened_at);
+    }
+
+    #[test]
+    fn a_reconnect_asks_for_clips_since_the_newest_one() {
+        let connection = WebSocketState::default();
+        connection.note_clip_received_at(200);
+        connection.note_clip_received_at(100);
+        assert_eq!(connection.catch_up_since(), 200);
+    }
+}

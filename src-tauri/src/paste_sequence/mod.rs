@@ -18,16 +18,16 @@ pub struct PasteSequence {
 }
 
 impl PasteSequence {
-    pub fn reset(&self) {
-        self.state().reset();
+    pub fn end_run(&self) {
+        self.state().end_run();
     }
 
     pub fn line_up(&self, ids: Vec<u32>) {
         self.state().line_up(ids, Instant::now());
     }
 
-    pub fn mark_written(&self, hash: [u8; 32]) {
-        self.state().mark_written(hash);
+    pub fn mark_own_write(&self, hash: [u8; 32]) {
+        self.state().mark_own_write(hash);
     }
 
     pub fn observe(&self, hash: [u8; 32]) -> Observed {

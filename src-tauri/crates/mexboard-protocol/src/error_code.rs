@@ -30,13 +30,15 @@ pub enum ErrorCode {
     Internal,
 }
 
+const FIRST_SERVER_ERROR: i64 = -32000;
+
 impl ErrorCode {
     pub fn json_rpc_code(self) -> i64 {
         match self {
             Self::InvalidRequest => -32602,
             Self::UnknownMethod => -32601,
             Self::Internal => -32603,
-            other => -32000 - other.exit_code() as i64,
+            other => FIRST_SERVER_ERROR - other.exit_code() as i64,
         }
     }
 

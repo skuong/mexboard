@@ -56,7 +56,7 @@ pub async fn paste_text_to_other_app(
     manager: State<'_, ClipboardManager>,
     app_handle: AppHandle,
 ) -> Result<(), String> {
-    app_handle.state::<PasteSequence>().reset();
+    app_handle.state::<PasteSequence>().end_run();
     manager.write_text(text).await?;
 
     if let Some(window) = app_handle.get_webview_window("main") {

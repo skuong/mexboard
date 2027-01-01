@@ -1,4 +1,4 @@
-use std::{fs, process::Command};
+use std::{fs, path::Path, process::Command};
 
 use tauri::{AppHandle, Manager};
 
@@ -6,13 +6,7 @@ use crate::utils::launcher_path::launcher_path;
 
 pub fn register(app: &AppHandle, scheme: &str) -> Result<(), Box<dyn std::error::Error>> {
     let current_exe = tauri::utils::platform::current_exe()?;
-    let file_name = format!(
-        "{}-handler.desktop",
-        current_exe
-            .file_name()
-            .unwrap_or_default()
-            .to_string_lossy()
-    );
+    let file_name = file_name_of_the_plugins_handler(&current_exe);
     let exe = launcher_path(app)?;
 
     let name = app
@@ -41,6 +35,11 @@ pub fn register(app: &AppHandle, scheme: &str) -> Result<(), Box<dyn std::error:
         .status()?;
 
     Ok(())
+}
+
+fn file_name_of_the_plugins_handler(current_exe: &Path) -> String {
+    let program = current_exe.file_name().unwrap_or_default();
+    format!("{}-handler.desktop", program.to_string_lossy())
 }
 
 fn desktop_entry(name: &str, exec: &str, mime_type: &str) -> String {
@@ -88,6 +87,15 @@ fn escape_string_value(value: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn replaces_the_handler_that_the_plugin_wrote() {
+        let program = Path::new("/usr/bin/mexboard");
+        assert_eq!(
+            file_name_of_the_plugins_handler(program),
+            "mexboard-handler.desktop"
+        );
+    }
 
     #[test]
     fn leaves_a_plain_path_bare() {

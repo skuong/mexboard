@@ -12,6 +12,7 @@ pub enum OfferedType {
 
 const PORTAL_TRANSFER_MIME: &str = "application/vnd.portal.filetransfer";
 const URI_LIST_MIME: &str = "text/uri-list";
+const URI_LIST_LINE_END: &str = "\r\n";
 const GNOME_COPIED_FILES_MIME: &str = "x-special/gnome-copied-files";
 const HTML_MIME: &str = "text/html";
 
@@ -24,7 +25,10 @@ pub fn for_offer(
     if let Some(key) = portal_transfer_key {
         offered_types.push(exact(PORTAL_TRANSFER_MIME, key.to_string()));
     }
-    let uri_list: String = file_uris.iter().map(|uri| format!("{uri}\r\n")).collect();
+    let uri_list: String = file_uris
+        .iter()
+        .map(|uri| format!("{uri}{URI_LIST_LINE_END}"))
+        .collect();
     offered_types.push(exact(URI_LIST_MIME, uri_list));
     offered_types.push(exact(
         GNOME_COPIED_FILES_MIME,

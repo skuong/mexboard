@@ -6,7 +6,7 @@ use crate::schema::{InsertClipboardImages, InsertClipboards};
 use image::{DynamicImage, ImageFormat, RgbaImage};
 use std::io::Cursor;
 
-const PREVIEW_SIZE: u32 = 400;
+const PREVIEW_LONGEST_SIDE: u32 = 400;
 
 impl Database {
     pub fn insert_image(&self, params: InsertImageDbParams) -> Result<u32> {
@@ -21,7 +21,8 @@ impl Database {
             .map(DynamicImage::ImageRgba8)
             .ok_or(Error::ImageSize { width, height })?;
         let image_webp = encode_webp(&image)?;
-        let preview_webp = encode_webp(&image.thumbnail(PREVIEW_SIZE, PREVIEW_SIZE))?;
+        let preview_webp =
+            encode_webp(&image.thumbnail(PREVIEW_LONGEST_SIDE, PREVIEW_LONGEST_SIDE))?;
 
         let drizzle = self.lock()?;
         let transaction = drizzle.db.conn().unchecked_transaction()?;

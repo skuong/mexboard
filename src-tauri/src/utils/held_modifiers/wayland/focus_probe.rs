@@ -21,8 +21,12 @@ pub fn watch(timeout: Duration) -> Result<KeyRelease, String> {
     let started = Instant::now();
     let release = watch_shown_probe(&probe, &mut queue, &mut state, started, timeout);
     probe.close();
-    let _ = queue.roundtrip(&mut state);
+    wait_until_the_surface_is_gone(&mut queue, &mut state);
     release
+}
+
+fn wait_until_the_surface_is_gone(queue: &mut EventQueue<ProbeState>, state: &mut ProbeState) {
+    let _ = queue.roundtrip(state);
 }
 
 fn watch_shown_probe(

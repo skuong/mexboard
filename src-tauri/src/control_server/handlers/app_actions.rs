@@ -20,7 +20,8 @@ pub fn hello(params: HelloParams) -> HelloOutput {
 
 pub fn show_window(app: &AppHandle) -> Empty {
     if let Some(window) = app.get_webview_window("main") {
-        app.state::<crate::paste_sequence::PasteSequence>().reset();
+        app.state::<crate::paste_sequence::PasteSequence>()
+            .end_run();
         let _ = window.show();
         let _ = window.set_focus();
     }

@@ -12,6 +12,7 @@ pub fn toggle_main(app: &AppHandle, activation_token: Option<&str>) {
     if was_just_hidden_on_blur() {
         return;
     }
-    app.state::<crate::paste_sequence::PasteSequence>().reset();
+    app.state::<crate::paste_sequence::PasteSequence>()
+        .end_run();
     super::show_main(app, activation_token);
 }

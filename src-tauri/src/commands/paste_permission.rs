@@ -43,12 +43,16 @@ mod platform {
     }
 
     pub fn open_settings() -> Result<(), String> {
-        let _ = enigo::Enigo::new(&enigo::Settings::default());
+        show_system_prompt_that_lists_mexboard();
         std::process::Command::new("open")
             .arg(ACCESSIBILITY_SETTINGS)
             .spawn()
             .map(|_| ())
             .map_err(|error| format!("Failed to open System Settings: {error}"))
+    }
+
+    fn show_system_prompt_that_lists_mexboard() {
+        let _ = enigo::Enigo::new(&enigo::Settings::default());
     }
 }
 
