@@ -1,6 +1,3 @@
-//! Downloads a public deck's drawing file and checks it against the hash the
-//! server recorded when it was published.
-
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::sync::LazyLock;
@@ -20,7 +17,6 @@ pub struct DownloadedDrawing {
     pub drawing: String,
 }
 
-/// Deck ids are UUIDs made by the server; anything else never reaches the URL.
 pub fn check_deck_id(value: &str) -> Result<(), String> {
     let is_deck_id = !value.is_empty()
         && value.len() <= 64
@@ -39,14 +35,14 @@ fn sha256_hex(text: &str) -> String {
 
 pub async fn download_drawing(
     request: reqwest::RequestBuilder,
-    refusal: &str,
+    refusal_message: &str,
 ) -> Result<DownloadedDrawing, String> {
     let response = request
         .send()
         .await
         .map_err(|error| format!("Mexboard's server could not be reached: {error}"))?;
     if !response.status().is_success() {
-        return Err(refusal.to_owned());
+        return Err(refusal_message.to_owned());
     }
     let reply = response.text().await.map_err(|error| error.to_string())?;
     let download: DownloadedDrawing = serde_json::from_str(&reply)

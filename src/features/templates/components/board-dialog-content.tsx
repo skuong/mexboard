@@ -2,7 +2,6 @@ import { cn } from 'cn';
 import type { PropsWithChildren } from 'react';
 import { DialogContent } from '@/components/ui/dialog';
 
-/** A dialog that fills the window with a dotted board, like the slide library on mexboard.com. */
 export function BoardDialogContent({ children }: PropsWithChildren) {
 	return (
 		<DialogContent

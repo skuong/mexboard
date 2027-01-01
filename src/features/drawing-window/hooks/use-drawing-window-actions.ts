@@ -12,7 +12,6 @@ type ActionsOptions = {
 	askForName: () => void;
 };
 
-/** Lets the menu, name chip and start card act on the drawing without props passed down. */
 export function useDrawingWindowActions({ drawing, leaveGuard, save, askForName }: ActionsOptions) {
 	const { saveAs } = drawing;
 	const { requestDeparture } = leaveGuard;

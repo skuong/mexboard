@@ -1,6 +1,3 @@
-//! Starts a drawing from a template: a public deck Mexboard offers to
-//! everyone, signed in or not.
-
 use tauri::{command, AppHandle, Emitter};
 
 use super::drawing_download::{check_deck_id, download_drawing, HTTP};
@@ -15,7 +12,6 @@ pub struct TemplateSource {
     cover_url: String,
 }
 
-/// The template's cover stands in for the preview until the drawing is first saved.
 async fn save_cover_as_preview(
     app: &AppHandle,
     cover_url: &str,
@@ -31,7 +27,6 @@ async fn save_cover_as_preview(
     write_atomically(&thumbnail_path(app, file_name)?, &cover)
 }
 
-/// Saves a template under its title and returns the new drawing's file name.
 #[command]
 #[specta::specta]
 pub async fn create_drawing_from_template(

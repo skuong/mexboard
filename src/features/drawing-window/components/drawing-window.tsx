@@ -49,7 +49,6 @@ import { StartCardLayer } from './start-card-layer';
 keepImageColorsOnCanvas();
 setUpTextHooks();
 
-// Defined once so Excalidraw doesn't redraw its toolbar on every render.
 const renderPresentationTopRight = () => <PresentationTopRight />;
 const closeStartCard = () => useDrawingWindowStore.getState().setStartCardOpen(false);
 
@@ -65,16 +64,16 @@ export function DrawingWindow() {
 	useImagePasteFromSystemClipboard();
 
 	const drawing = useDrawingDocument(api);
-	const { error, setError, isDirty, saveAs, saveQuickly } = drawing;
+	const { error, setError, isDirty, saveAs, saveWithoutPreview } = drawing;
 	const { value: savesAutomatically = saveDrawingsAutomaticallySetting.defaultValue } =
 		useStoredSetting(saveDrawingsAutomaticallySetting);
 	const leaveGuard = useLeaveGuard({ drawing, savesAutomatically });
 	const askForName = useCallback(() => setNaming(true), []);
 	const save = useCallback(() => {
 		if (viewingSharedDeck) return;
-		if (usePresentationEditorStore.getState().drawingFileName) void saveQuickly();
+		if (usePresentationEditorStore.getState().drawingFileName) void saveWithoutPreview();
 		else askForName();
-	}, [askForName, saveQuickly, viewingSharedDeck]);
+	}, [askForName, saveWithoutPreview, viewingSharedDeck]);
 	const showDeletedNotice = useCallback(
 		() => setError('This drawing was deleted. Name it to keep a copy.'),
 		[setError],

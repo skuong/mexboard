@@ -10,9 +10,6 @@ use super::views::{to_received_deck, OpenedSharedDeck, ReceivedDeck, ReceivedDec
 use super::waiting_keys::hand_out_waiting_keys;
 use crate::sync_encryption::server_api::SyncServer;
 
-/// Decks shared with this account, newest first. Also hands the deck key of
-/// this account's own decks to anyone who can take it now, so the app calls it
-/// in the background too, whenever the server says something changed.
 #[command]
 #[specta::specta]
 pub async fn list_received_decks(
@@ -72,7 +69,6 @@ pub async fn open_received_deck(
     })
 }
 
-/// Saves an editable copy among this account's drawings, when the owner allows it.
 #[command]
 #[specta::specta]
 pub async fn save_received_deck_copy(
@@ -89,7 +85,6 @@ pub async fn save_received_deck_copy(
     Ok(file_name)
 }
 
-/// Leaves a deck someone shared, so it no longer shows here.
 #[command]
 #[specta::specta]
 pub async fn leave_received_deck(server: SyncServer, deck_id: String) -> Result<(), String> {

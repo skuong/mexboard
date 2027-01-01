@@ -3,11 +3,8 @@ use tauri::{AppHandle, Emitter, Manager};
 use super::draw_window_size::{opening_size, MIN_SIZE};
 
 enum DrawWindowContent {
-    /// A local drawing, or a new one when None.
     Drawing(Option<String>),
-    /// A deck someone shared with this account, read-only.
     SharedDeck(String),
-    /// The templates to start a drawing from.
     Templates,
 }
 

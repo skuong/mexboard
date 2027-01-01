@@ -1,13 +1,9 @@
-//! "Copy into Mexboard" on mexboard.com opens mexboard://library/<deck id>.
-//! The app downloads the deck's drawing file and saves it as a new drawing.
-
 use tauri::{command, AppHandle, Emitter};
 
 use super::drawing_download::{check_deck_id, download_drawing, HTTP};
 use crate::shared_decks::received_copy::save_as_copy;
 use crate::sync_encryption::server_api::SyncServer;
 
-/// Saves a library deck as "Copy of <title>" and returns the new drawing's file name.
 #[command]
 #[specta::specta]
 pub async fn copy_library_deck(

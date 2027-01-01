@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-/** Mexboard's own settings of a drawing, beside the parts Excalidraw keeps in the file. */
 export type DrawingSettings = { keepsColors: boolean };
 
 const drawingFileSchema = z.object({
@@ -13,8 +12,8 @@ export function drawingSettingsOf(drawingFile: unknown): DrawingSettings {
 	return drawingFileSchema.safeParse(drawingFile).data?.mexboard ?? DEFAULT_SETTINGS;
 }
 
-/** Adds the settings to a drawing's JSON without parsing it again, as big drawings save often. */
 export function withDrawingSettings(drawingJson: string, settings: DrawingSettings): string {
 	if (!settings.keepsColors) return drawingJson;
-	return `{"mexboard":${JSON.stringify(settings)},${drawingJson.slice(1)}`;
+	const jsonAfterOpeningBrace = drawingJson.slice(1);
+	return `{"mexboard":${JSON.stringify(settings)},${jsonAfterOpeningBrace}`;
 }

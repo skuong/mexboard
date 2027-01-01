@@ -18,7 +18,6 @@ const templateListSchema = z.object({ templates: z.array(templateSchema) });
 
 export type Template = z.infer<typeof templateSchema>;
 
-/** The templates anyone can use, signed in or not. */
 export async function listTemplates(): Promise<Template[]> {
 	const response = await tauriFetch(`${API_BASE_URL}/api/templates`);
 	if (!response.ok) throw new Error(`The server refused (${response.status})`);

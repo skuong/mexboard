@@ -5,7 +5,6 @@ import { runCommand } from '@/lib/run-command';
 import { API_BASE_URL, type Template } from '../lib/templates-api';
 import { closeTemplateGallery } from '../stores/template-gallery-store';
 
-/** Saves the template as a new drawing and opens it in this window. */
 export function useStartFromTemplate({ id, coverUrl }: Template) {
 	const openDrawing = useDrawingWindowStore((state) => state.actions?.openDrawing);
 	return useMutation({

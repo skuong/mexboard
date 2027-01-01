@@ -7,8 +7,8 @@ import { useSharedDeckViewStore } from '@/features/shared-decks/stores/shared-de
 import {
 	drawingOnCanvas,
 	errorMessage,
-	writeDrawing,
-	writeDrawingContent,
+	writeDrawingWithoutPreview,
+	writeDrawingWithPreview,
 } from '../lib/drawing-files';
 import { type SaveStatus, useDrawingWindowStore } from '../stores/drawing-window-store';
 
@@ -16,7 +16,6 @@ const currentFileName = () => usePresentationEditorStore.getState().drawingFileN
 const setSaveStatus = (status: SaveStatus) =>
 	useDrawingWindowStore.getState().setSaveStatus(status);
 
-/** Changes with every edit that counts as unsaved until the next save. */
 const drawingVersion = ({ elements, settings }: DrawingContent) =>
 	`${hashElementsVersion(elements)}:${settings.keepsColors}`;
 
@@ -25,7 +24,6 @@ export function useDrawingSaving(api: ExcalidrawImperativeAPI | null) {
 	const previewOutdatedRef = useRef(false);
 	const [error, setError] = useState<string | null>(null);
 
-	/** Counts what is on the canvas, or the given content, as saved under this name. */
 	const markClean = useCallback(
 		(fileName: string | null, content?: DrawingContent) => {
 			const saved = content ?? (api && drawingOnCanvas(api));
@@ -38,8 +36,8 @@ export function useDrawingSaving(api: ExcalidrawImperativeAPI | null) {
 	);
 
 	const isDirty = useCallback(() => {
-		// A deck someone shared is read-only, so there is nothing to save.
-		if (!api || useSharedDeckViewStore.getState().openedDeck) return false;
+		const isReadOnly = useSharedDeckViewStore.getState().openedDeck !== null;
+		if (!api || isReadOnly) return false;
 		const drawing = drawingOnCanvas(api);
 		if (currentFileName() === null) return getNonDeletedElements(drawing.elements).length > 0;
 		return drawingVersion(drawing) !== savedVersionRef.current;
@@ -47,7 +45,6 @@ export function useDrawingSaving(api: ExcalidrawImperativeAPI | null) {
 
 	const hasUnsavedEdits = useCallback(() => currentFileName() !== null && isDirty(), [isDirty]);
 
-	/** Whether the saved drawing still shows an older preview, as saveQuickly leaves it. */
 	const isPreviewOutdated = useCallback(
 		() => currentFileName() !== null && previewOutdatedRef.current,
 		[],
@@ -58,7 +55,7 @@ export function useDrawingSaving(api: ExcalidrawImperativeAPI | null) {
 			if (!api || !fileName) return false;
 			setSaveStatus('saving');
 			try {
-				const write = withPreview ? writeDrawing : writeDrawingContent;
+				const write = withPreview ? writeDrawingWithPreview : writeDrawingWithoutPreview;
 				markClean(fileName, await write(api, fileName));
 				previewOutdatedRef.current = !withPreview;
 				if (isDirty()) setSaveStatus('edited');
@@ -73,7 +70,6 @@ export function useDrawingSaving(api: ExcalidrawImperativeAPI | null) {
 		[api, isDirty, markClean],
 	);
 
-	/** Saves under the given file name without asking, as naming a drawing or an agent job does. */
 	const saveAs = useCallback((fileName: string) => save(fileName, { withPreview: true }), [save]);
 
 	const saveUnderCurrentName = useCallback(
@@ -81,8 +77,10 @@ export function useDrawingSaving(api: ExcalidrawImperativeAPI | null) {
 		[save],
 	);
 
-	/** Saves without holding up the pen: the preview waits until the window is left. */
-	const saveQuickly = useCallback(() => save(currentFileName(), { withPreview: false }), [save]);
+	const saveWithoutPreview = useCallback(
+		() => save(currentFileName(), { withPreview: false }),
+		[save],
+	);
 
 	return {
 		error,
@@ -93,6 +91,6 @@ export function useDrawingSaving(api: ExcalidrawImperativeAPI | null) {
 		isPreviewOutdated,
 		saveAs,
 		saveUnderCurrentName,
-		saveQuickly,
+		saveWithoutPreview,
 	};
 }

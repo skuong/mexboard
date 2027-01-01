@@ -11,10 +11,6 @@ import { drawingSettingsOf } from '@/features/kept-colors/lib/drawing-settings';
 import { DrawingJobFailure, drawingNotFound } from '../job-failure';
 import type { DrawingScene } from './drawing-scene';
 
-/**
- * The drawing as its file holds it, for when the Draw window doesn't show it.
- * Writing saves the file the way the Draw window does, preview included.
- */
 export async function openFileScene(
 	fileName: string,
 	{ createIfMissing }: { createIfMissing: boolean },
