@@ -4,7 +4,7 @@ import { type Placement, placementAt, placeShape } from './placement';
 
 export const SLIDE_WIDTH = 1600;
 
-export type FramePlacement = Placement & { slideArea: SceneRect };
+type FramePlacement = Placement & { slideArea: SceneRect };
 
 export function placementOn(frame: SceneRect): FramePlacement {
 	const scale = frame.width / SLIDE_WIDTH;

@@ -11,6 +11,7 @@ const ROOM_FOR_HALF_A_NUMBER = 16;
 export type PlotArea = {
 	left: number;
 	right: number;
+	top: number;
 	bottom: number;
 	across: (step: number) => number;
 	up: (value: number) => number;
@@ -35,6 +36,7 @@ export function plotArea(
 	return {
 		left,
 		right,
+		top: area.y,
 		bottom,
 		across: (step) => left + ((right - left) * step) / Math.max(1, stepCount - 1),
 		up: (value) => bottom - ((bottom - top) * (value - lowest)) / (highest - lowest),

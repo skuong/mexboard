@@ -1,4 +1,4 @@
-export type SpreadItem = { wishedTop: number; height: number };
+type SpreadItem = { wishedTop: number; height: number };
 type Space = { gap: number; from: number; to: number };
 
 export function spreadOut(items: readonly SpreadItem[], { gap, from, to }: Space): number[] {
