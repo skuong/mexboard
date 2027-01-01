@@ -8,10 +8,11 @@ export function playSketchIn(layer: HTMLElement, { durationMs, delayMs, easing }
 	const lines = shapes.filter(isLine);
 	const rest = shapes.filter((shape) => !isLine(shape));
 	const drawMs = durationMs * DRAW_SHARE;
+	const lengths = lines.map((line) => line.getTotalLength());
 	const eachLineMs = lines.length === 1 ? drawMs : drawMs * LINE_SHARE;
 
 	lines.forEach((line, index) => {
-		const length = line.getTotalLength();
+		const length = lengths[index];
 		const start = lines.length > 1 ? (index / (lines.length - 1)) * (drawMs - eachLineMs) : 0;
 		line.animate(
 			[
