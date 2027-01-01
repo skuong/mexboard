@@ -10,8 +10,7 @@ import { useTemplateGalleryStore } from './stores/template-gallery-store';
 
 vi.mock('@tauri-apps/plugin-http', () => ({ fetch: vi.fn() }));
 
-/** Reports its slide the way the player page on mexboard.com does, starting from slide 5. */
-const PLAYER_PAGE = `<script>
+const FAKE_PLAYER_STARTING_AT_SLIDE_5 = `<script>
 	let slide = 5;
 	const report = () =>
 		parent.postMessage({ type: 'mexboard-deck:position', slide, slideCount: 13 }, '*');
@@ -30,7 +29,7 @@ const template = (id: string, title: string, field: string, category: string) =>
 	field,
 	slideCount: 13,
 	coverUrl: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=',
-	playerUrl: `data:text/html,${encodeURIComponent(PLAYER_PAGE)}`,
+	playerUrl: `data:text/html,${encodeURIComponent(FAKE_PLAYER_STARTING_AT_SLIDE_5)}`,
 });
 
 const TEMPLATES = [

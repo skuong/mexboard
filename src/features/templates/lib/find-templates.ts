@@ -12,15 +12,13 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 export type TemplateFilter = { query: string; category: string };
 
-/** The categories to pick from. One that only a newer Mexboard knows stays under All. */
-export function categoriesOf(templates: readonly Template[]) {
+export function knownCategoriesOf(templates: readonly Template[]) {
 	const used = new Set(templates.map(({ category }) => category));
 	return Object.entries(CATEGORY_LABELS)
 		.filter(([id]) => used.has(id))
 		.map(([id, label]) => ({ id, label }));
 }
 
-/** The templates in the category whose text holds every word of the search. */
 export function findTemplates(
 	templates: readonly Template[],
 	{ query, category }: TemplateFilter,

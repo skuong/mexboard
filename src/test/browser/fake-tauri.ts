@@ -12,17 +12,12 @@ const INSTALLED_FONTS: InstalledFont[] = [
 export const TEMPLATE_FILE_NAME = 'The life of a star.excalidraw';
 const KEEPS_ITS_COLORS = JSON.stringify({ elements: [], mexboard: { keepsColors: true } });
 
-/** What the Tauri OS plugin reads when code asks which platform it runs on. */
 export function pretendToRunOnLinux() {
 	Object.assign(window, {
 		__TAURI_OS_PLUGIN_INTERNALS__: { platform: 'linux', os_type: 'linux', family: 'unix' },
 	});
 }
 
-/**
- * Stands in for Mexboard's Rust side in a browser test: the Draw window's
- * label, its settings store and its drawings folder, all in memory.
- */
 export function installFakeTauri(savedSettings: IpcArgs = {}) {
 	const settings = new Map(Object.entries(savedSettings));
 	const calls: string[] = [];

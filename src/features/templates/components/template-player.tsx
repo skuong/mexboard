@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { useDeckPlayer } from '../hooks/use-deck-player';
 import type { Template } from '../lib/templates-api';
 
+const CATCH_KEYS_BEFORE_DIALOG_STOPS_THEM = { capture: true };
+
 const CONTROL_STYLES = 'text-white hover:bg-white/15 hover:text-white';
 
 export function TemplatePlayer({ template }: { template: Template }) {
@@ -15,8 +17,7 @@ export function TemplatePlayer({ template }: { template: Template }) {
 			{ hotkey: 'ArrowLeft', callback: showPrevious },
 			{ hotkey: 'ArrowRight', callback: showNext },
 		],
-		// The dialog keeps arrow keys to itself, so they are caught on their way down to it.
-		{ capture: true },
+		CATCH_KEYS_BEFORE_DIALOG_STOPS_THEM,
 	);
 
 	return (

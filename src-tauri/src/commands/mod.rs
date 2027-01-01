@@ -150,7 +150,6 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             forget_drawing_publication,
             copy_library_deck,
             create_drawing_from_template,
-            // Start: Database
             get_all_clipboard_items,
             get_pinned_clipboard_items,
             search_clipboard_items,
@@ -163,8 +162,6 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             describe_copied_files,
             load_link_preview,
             toggle_clipboard_item_favorite,
-            // End: Database
         ])
-        // Sent to the windows as events, so not named by any command.
         .typ::<crate::drawing_jobs::job::DrawingJobRequest>()
 }

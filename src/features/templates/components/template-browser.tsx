@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTemplates } from '../hooks/use-templates';
-import { ALL_CATEGORIES, categoriesOf, findTemplates } from '../lib/find-templates';
+import { ALL_CATEGORIES, findTemplates, knownCategoriesOf } from '../lib/find-templates';
 import { PinnedTemplateCard } from './pinned-template-card';
 import { TemplateFilterBar } from './template-filter-bar';
 import { LoadingTemplates, NoTemplatesFound, TemplatesUnavailable } from './template-list-states';
@@ -15,7 +15,7 @@ export function TemplateBrowser() {
 		<>
 			<TemplateFilterBar
 				filter={filter}
-				categories={categoriesOf(templates)}
+				categories={knownCategoriesOf(templates)}
 				onFilterChange={setFilter}
 			/>
 			{isPending && <LoadingTemplates />}

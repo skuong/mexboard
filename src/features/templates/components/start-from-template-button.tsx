@@ -3,7 +3,6 @@ import { openTemplateGallery } from '../stores/template-gallery-store';
 
 const FANNED_COVER_TILTS = ['-5deg', '0deg', '5deg'];
 
-/** The start card's way into the gallery, with the first covers fanned out like cards. */
 export function StartFromTemplateButton({ disabled }: { disabled: boolean }) {
 	const { data: templates = [] } = useTemplates();
 

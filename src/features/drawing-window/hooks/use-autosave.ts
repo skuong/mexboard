@@ -11,12 +11,8 @@ type AutosaveOptions = {
 	enabled: boolean;
 };
 
-/**
- * Saves a named drawing a moment after each change, for people who turned that
- * on. Unnamed drawings wait until someone names them.
- */
 export function useAutosave({ api, drawing, enabled }: AutosaveOptions) {
-	const { hasUnsavedEdits, saveQuickly, saveUnderCurrentName } = drawing;
+	const { hasUnsavedEdits, saveWithoutPreview, saveUnderCurrentName } = drawing;
 
 	useEffect(() => {
 		if (!api || !enabled) return;
@@ -24,7 +20,7 @@ export function useAutosave({ api, drawing, enabled }: AutosaveOptions) {
 
 		const autosave = () => {
 			if (!hasUnsavedEdits()) return;
-			void (document.hasFocus() ? saveQuickly() : saveUnderCurrentName());
+			void (document.hasFocus() ? saveWithoutPreview() : saveUnderCurrentName());
 		};
 		const autosaveSoon = () => {
 			window.clearTimeout(timer);
@@ -32,7 +28,6 @@ export function useAutosave({ api, drawing, enabled }: AutosaveOptions) {
 		};
 
 		autosaveSoon();
-		// Excalidraw calls this for selection and scrolling too, so only real edits count.
 		const unsubscribe = onDrawingChange(api, () => {
 			if (hasUnsavedEdits()) autosaveSoon();
 		});
@@ -40,5 +35,5 @@ export function useAutosave({ api, drawing, enabled }: AutosaveOptions) {
 			unsubscribe();
 			window.clearTimeout(timer);
 		};
-	}, [api, enabled, hasUnsavedEdits, saveQuickly, saveUnderCurrentName]);
+	}, [api, enabled, hasUnsavedEdits, saveWithoutPreview, saveUnderCurrentName]);
 }

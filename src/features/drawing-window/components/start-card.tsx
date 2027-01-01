@@ -25,7 +25,6 @@ const isTaken = async (fileName: string) => {
 	return exists.status === 'ok' && exists.data;
 };
 
-/** A new drawing opens on this card: name it and pick what it starts as, or just start drawing. */
 export function StartCard() {
 	const api = usePresentationEditorStore((state) => state.api);
 	const nameDrawing = useDrawingWindowStore((state) => state.actions?.nameDrawing);
@@ -35,12 +34,10 @@ export function StartCard() {
 		queryFn: () => firstFreeName('Untitled drawing', isTaken),
 		gcTime: 0,
 	});
-	/** What you typed; until you type, the first name no drawing has yet. */
 	const [typedName, setTypedName] = useState<string | null>(null);
 	const name = typedName ?? freeName;
 	const nameInputId = useId();
 
-	/** Resolves to what stopped the drawing from starting under that name, or null once it has. */
 	const starting = useMutation({
 		mutationFn: async ({ choice, editor, saveAs }: StartRequest) => {
 			const nameProblem = await newFileNameProblem(name);

@@ -322,16 +322,9 @@ export const commands = {
 	 *  with them.
 	 */
 	removeSharePerson: (server: SyncServer, fileName: string, memberId: string) => typedError<DrawingShare, string>(__TAURI_INVOKE("remove_share_person", { server, fileName, memberId })),
-	/**
-	 *  Decks shared with this account, newest first. Also hands the deck key of
-	 *  this account's own decks to anyone who can take it now, so the app calls it
-	 *  in the background too, whenever the server says something changed.
-	 */
 	listReceivedDecks: (server: SyncServer) => typedError<ReceivedDecks, string>(__TAURI_INVOKE("list_received_decks", { server })),
 	openReceivedDeck: (server: SyncServer, deckId: string) => typedError<OpenedSharedDeck, string>(__TAURI_INVOKE("open_received_deck", { server, deckId })),
-	/**  Saves an editable copy among this account's drawings, when the owner allows it. */
 	saveReceivedDeckCopy: (server: SyncServer, deckId: string) => typedError<string, string>(__TAURI_INVOKE("save_received_deck_copy", { server, deckId })),
-	/**  Leaves a deck someone shared, so it no longer shows here. */
 	leaveReceivedDeck: (server: SyncServer, deckId: string) => typedError<null, string>(__TAURI_INVOKE("leave_received_deck", { server, deckId })),
 	/**  The drawing's public deck, or None when it was never published. */
 	getDrawingPublication: (fileName: string) => typedError<{
@@ -342,9 +335,7 @@ export const commands = {
 	rememberDrawingPublication: (fileName: string, deckId: string) => typedError<null, string>(__TAURI_INVOKE("remember_drawing_publication", { fileName, deckId })),
 	/**  Forgets the drawing's public deck, after it was unpublished. */
 	forgetDrawingPublication: (fileName: string) => typedError<null, string>(__TAURI_INVOKE("forget_drawing_publication", { fileName })),
-	/**  Saves a library deck as "Copy of <title>" and returns the new drawing's file name. */
 	copyLibraryDeck: (server: SyncServer, deckId: string) => typedError<string, string>(__TAURI_INVOKE("copy_library_deck", { server, deckId })),
-	/**  Saves a template under its title and returns the new drawing's file name. */
 	createDrawingFromTemplate: (template: TemplateSource) => typedError<string, string>(__TAURI_INVOKE("create_drawing_from_template", { template })),
 	/**  One page of the history: the newest clip, then the pinned ones, then the rest. */
 	getAllClipboardItems: (limit: number, offset: number) => typedError<ClipboardsResponse, string>(__TAURI_INVOKE("get_all_clipboard_items", { limit, offset })),

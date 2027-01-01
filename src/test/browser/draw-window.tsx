@@ -13,14 +13,11 @@ import { usePresentationEditorStore } from '@/features/presentation/stores/prese
 import { createQueryClient } from '@/lib/query-client';
 import { installFakeTauri } from './fake-tauri';
 
-/** Window sizes the slide bugs showed up at: the narrow one docks nothing by Excalidraw's default. */
 export const NARROW_WINDOW = { width: 1200, height: 700 } as const;
 export const WIDE_WINDOW = { width: 1600, height: 960 } as const;
 
-/** Long enough for React to redraw between pressing and letting go, as a hand does. */
-const PRESS_MS = 150;
+const HUMAN_PRESS_MS = 150;
 
-/** Opens the Draw window on a new, unnamed drawing and skips its start card. */
 export async function openNewDrawing(
 	size: { width: number; height: number },
 	savedSettings: Record<string, unknown> = {},
@@ -63,21 +60,15 @@ export function drawStrokes() {
 	api.setActiveTool({ type: 'freedraw' });
 }
 
-/** Presses and lets go of an element the way a person does, with time in between. */
 export const press = (element: Parameters<typeof userEvent.click>[0]) =>
-	userEvent.click(element, { delay: PRESS_MS });
+	userEvent.click(element, { delay: HUMAN_PRESS_MS });
 
-/** The canvas layer that takes presses, over the one Excalidraw draws the shapes on. */
 export function pressableCanvas() {
 	const canvas = document.querySelector('.excalidraw canvas.interactive');
 	if (!canvas) throw new Error('The canvas is not on the page');
 	return canvas;
 }
 
-/**
- * Whether the middle of the element is on screen with nothing laid over it. A
- * disabled button lets presses through to its parent, so that counts as well.
- */
 export function isUncovered(element: Element) {
 	const box = element.getBoundingClientRect();
 	const onTop = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);

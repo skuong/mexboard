@@ -14,7 +14,6 @@ export type DrawingContent = {
 	settings: DrawingSettings;
 };
 
-/** The text of a drawing file, with what Mexboard adds to Excalidraw's own format. */
 export function serializeDrawing({ elements, appState, files, settings }: DrawingContent): string {
 	const drawingJson = serializeAsJSON(withFontNames(elements), appState, files, 'local');
 	return withDrawingSettings(drawingJson, settings);

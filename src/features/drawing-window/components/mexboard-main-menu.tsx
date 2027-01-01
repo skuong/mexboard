@@ -13,11 +13,6 @@ import { DrawingNameDialog } from './drawing-name-dialog';
 
 type OpenDialog = 'rename' | 'copy' | null;
 
-/**
- * Mexboard's menu in place of Excalidraw's: drawings are saved in Mexboard, so
- * Excalidraw's "Open" and "Save to…" (which write elsewhere) and its links are
- * left out, and clearing the canvas comes last.
- */
 export function MexboardMainMenu() {
 	const api = usePresentationEditorStore((state) => state.api);
 	const fileName = usePresentationEditorStore((state) => state.drawingFileName);

@@ -8,7 +8,6 @@ export const saveStatus = () => useDrawingWindowStore.getState().saveStatus;
 
 type NamedDrawingOptions = { savesAutomatically: boolean };
 
-/** Opens a drawing saved as Notes while empty, then draws two strokes, with the window in use. */
 export async function drawOnNamedDrawing({ savesAutomatically }: NamedDrawingOptions) {
 	vi.spyOn(document, 'hasFocus').mockReturnValue(true);
 	const { savedDrawings, previews, calls } = await openNewDrawing(WIDE_WINDOW, {

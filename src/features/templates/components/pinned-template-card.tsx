@@ -3,18 +3,25 @@ import type { Template } from '../lib/templates-api';
 import { BoardDialogContent } from './board-dialog-content';
 import { TemplatePreview } from './template-preview';
 
-/** The slide library's angles on mexboard.com, so covers look pinned by hand. */
-const TILTS = ['-2deg', '1.4deg', '-0.8deg', '2deg', '1deg', '-1.6deg', '0.6deg', '-2.2deg'];
+const HAND_PINNED_TILTS = [
+	'-2deg',
+	'1.4deg',
+	'-0.8deg',
+	'2deg',
+	'1deg',
+	'-1.6deg',
+	'0.6deg',
+	'-2.2deg',
+];
 
 type PinnedTemplateCardProps = { template: Template; index: number };
 
-/** Opens the template's preview over the gallery. Closing that comes back to this card. */
 export function PinnedTemplateCard({ template, index }: PinnedTemplateCardProps) {
 	const { title, field, slideCount, coverUrl } = template;
 	return (
 		<Dialog>
 			<DialogTrigger
-				style={{ rotate: TILTS[index % TILTS.length] }}
+				style={{ rotate: HAND_PINNED_TILTS[index % HAND_PINNED_TILTS.length] }}
 				className="group grid w-full gap-1 rounded-xl border bg-card p-2 pb-3 text-left shadow-lg outline-none transition-[rotate,translate,box-shadow] duration-200 hover:-translate-y-1 hover:rotate-0! hover:shadow-2xl focus-visible:rotate-0! focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none"
 			>
 				<span className="relative mb-1 block aspect-video overflow-hidden rounded-lg bg-muted">

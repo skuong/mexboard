@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_CATEGORIES, categoriesOf, findTemplates } from './find-templates';
+import { ALL_CATEGORIES, findTemplates, knownCategoriesOf } from './find-templates';
 import type { Template } from './templates-api';
 
 const template = (id: string, details: Partial<Template>): Template => ({
@@ -38,8 +38,8 @@ describe('findTemplates', () => {
 	});
 });
 
-describe('categoriesOf', () => {
+describe('knownCategoriesOf', () => {
 	it('lists the categories that hold templates, without ones it has no name for', () => {
-		expect(categoriesOf(templates).map(({ id }) => id)).toEqual(['science', 'business']);
+		expect(knownCategoriesOf(templates).map(({ id }) => id)).toEqual(['science', 'business']);
 	});
 });
