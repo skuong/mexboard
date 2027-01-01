@@ -10,7 +10,8 @@ const PRESENT_KEYS = ['F5', 'Shift+F5', 'Alt+F5'];
 
 const LEFT_HALF_KEYS = LEFT_HALF_ROWS.flat().flatMap(({ code }) => {
 	const layers = [`[${code}]`, `Space+[${code}]`];
-	return code.startsWith('Key') ? [...layers, `Shift+[${code}]`] : layers;
+	const isLetter = code.startsWith('Key');
+	return isLetter ? [...layers, `Shift+[${code}]`] : layers;
 });
 
 const isExcalidrawsOwnKey = (id: CommandId) => {

@@ -7,7 +7,7 @@ import { GAP, useGifColumns } from '@/features/klipy/hooks/use-gif-columns';
 import { SHORTCUT_COUNT } from '@/features/klipy/hooks/use-gif-shortcuts';
 import { useIsWindowFocused } from '@/hooks/use-is-window-focused';
 
-const LOAD_MORE_WITHIN = 9;
+const GIFS_LEFT_WHEN_LOADING_MORE = 9;
 
 type GifGridProps = {
 	gifs: Gif[];
@@ -39,7 +39,7 @@ export function GifGrid({
 	const lastVisibleIndex = virtualItems.length > 0 ? (virtualizer.range?.endIndex ?? -1) : -1;
 
 	useEffect(() => {
-		const isNearEnd = lastVisibleIndex >= gifs.length - LOAD_MORE_WITHIN;
+		const isNearEnd = lastVisibleIndex >= gifs.length - GIFS_LEFT_WHEN_LOADING_MORE;
 		if (isNearEnd && hasNextPage && !isFetchingNextPage) onLoadMore();
 	}, [lastVisibleIndex, gifs.length, hasNextPage, isFetchingNextPage, onLoadMore]);
 

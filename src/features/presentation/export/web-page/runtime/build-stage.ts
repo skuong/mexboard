@@ -15,7 +15,7 @@ function layerElement({ frameId, stepId, morphId, rect, markup }: WebPageLayer):
 	if (morphId) element.dataset.morphId = morphId;
 	if (stepId) {
 		element.dataset.stepId = stepId;
-		element.style.opacity = '0';
+		hideUntilPlayed(element);
 	}
 	Object.assign(element.style, {
 		left: `${rect.x}px`,
@@ -25,6 +25,10 @@ function layerElement({ frameId, stepId, morphId, rect, markup }: WebPageLayer):
 	});
 	element.innerHTML = markup;
 	return element;
+}
+
+function hideUntilPlayed(element: HTMLElement) {
+	element.style.opacity = '0';
 }
 
 function requireElement(id: string): HTMLElement {

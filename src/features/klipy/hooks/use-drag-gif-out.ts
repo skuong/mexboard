@@ -2,7 +2,7 @@ import { startDrag } from '@crabnebula/tauri-plugin-drag';
 import { type PointerEvent, useRef } from 'react';
 import { commands, type Gif } from '@/bindings';
 
-const DRAG_DISTANCE = 5;
+const DRAG_DISTANCE_PX = 5;
 
 export function useDragGifOut(gif: Gif) {
 	const pressedAt = useRef<{ x: number; y: number } | null>(null);
@@ -18,7 +18,7 @@ export function useDragGifOut(gif: Gif) {
 			const origin = pressedAt.current;
 			if (!origin) return;
 			const distance = Math.hypot(event.clientX - origin.x, event.clientY - origin.y);
-			if (distance < DRAG_DISTANCE) return;
+			if (distance < DRAG_DISTANCE_PX) return;
 
 			pressedAt.current = null;
 			dragged.current = true;

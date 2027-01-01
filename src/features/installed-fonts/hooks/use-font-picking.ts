@@ -16,7 +16,6 @@ export function useFontPicking({
 }: FontPickingProps) {
 	const pointedAtRef = useRef<FontChoice | null>(null);
 
-	// Excalidraw remembers the text's own font on open, and puts it back on close.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: it goes by when the menu opens and closes
 	useEffect(() => {
 		onOpen();

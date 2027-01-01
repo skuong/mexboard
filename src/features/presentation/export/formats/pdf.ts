@@ -4,7 +4,7 @@ import { pngSize } from '../lib/png-size';
 import type { ExportOptions } from '../model/export-options';
 import type { ExportPage } from '../model/export-pages';
 
-const PAGE_WIDTH = 960;
+const PAGE_WIDTH_POINTS = 960;
 
 export async function exportPdf(
 	scene: ExportScene,
@@ -17,7 +17,7 @@ export async function exportPdf(
 	for (const page of pages) {
 		const picture = await pagePicture(scene, page, options);
 		const { width, height } = pngSize(picture);
-		const size = [PAGE_WIDTH, (PAGE_WIDTH * height) / width];
+		const size = [PAGE_WIDTH_POINTS, (PAGE_WIDTH_POINTS * height) / width];
 		const orientation = width >= height ? 'landscape' : 'portrait';
 		if (pdf) pdf.addPage(size, orientation);
 		else pdf = new jsPDF({ unit: 'pt', format: size, orientation, compress: true });

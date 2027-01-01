@@ -7,7 +7,8 @@ import { commandUsing, presetKey } from '../keys/drawing-keys';
 import { isSpaceHeld } from '../keys/held-keys-store';
 import { useDrawingKeys } from '../settings/use-drawing-keys';
 
-const RESERVED: Record<CommandPlace, Record<string, string>> = {
+const SPACE_ALONE = '[Space]' as HotkeyChord;
+const KEYS_NO_COMMAND_CAN_TAKE: Record<CommandPlace, Record<string, string>> = {
 	drawing: { 'Mod+C': 'Copy', 'Mod+X': 'Cut', 'Mod+V': 'Paste', 'Mod+S': 'Save' },
 	presenting: {
 		ArrowRight: 'Next',
@@ -24,7 +25,9 @@ const RESERVED: Record<CommandPlace, Record<string, string>> = {
 };
 
 function whyReserved(place: CommandPlace, chord: HotkeyChord): string | null {
-	const reserved = Object.entries(RESERVED[place]).find(([key]) => isSameKey(key, chord));
+	const reserved = Object.entries(KEYS_NO_COMMAND_CAN_TAKE[place]).find(([key]) =>
+		isSameKey(key, chord),
+	);
 	if (reserved) return `That key is always ${reserved[1]}.`;
 	const isDigit = /^\[Digit\d\]$/.test(chord);
 	return place === 'presenting' && isDigit ? 'Numbers jump to a slide.' : null;
@@ -47,7 +50,7 @@ export function useKeyRecorder(id: CommandId) {
 	const recorder = useHotkeyRecorder({
 		recordBy: 'code',
 		validate: (chord) => {
-			if (chord === ('[Space]' as HotkeyChord)) return false;
+			if (chord === SPACE_ALONE) return false;
 			return whyReserved(getCommand(id).place, chord) ?? true;
 		},
 		onReject: ({ message }) => setProblem(message ?? null),

@@ -17,7 +17,7 @@ const TILE_ROUNDNESS = 0.16;
 const TILE_COLORS = { onLightTile: '#ffffff', onDarkTile: '#1e1e1e' } as const;
 
 export async function logoPicture(svg: string): Promise<LogoPicture> {
-	const sized = withSize(svg);
+	const sized = withSizeWebKitNeeds(svg);
 	const image = new Image();
 	image.src = toSvgDataUri(sized.svg);
 	await image.decode();
@@ -37,7 +37,7 @@ export async function logoPicture(svg: string): Promise<LogoPicture> {
 
 type SizedSvg = { svg: string; width: number; height: number };
 
-function withSize(svg: string): SizedSvg {
+function withSizeWebKitNeeds(svg: string): SizedSvg {
 	const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
 	if (root.tagName !== 'svg') throw new Error("theSVG's file can't be read as a picture");
 	const [, , viewWidth, viewHeight] = (root.getAttribute('viewBox') ?? '').split(/[\s,]+/);

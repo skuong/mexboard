@@ -31,10 +31,8 @@ export async function readClipboardImage(
 	for (const item of items) {
 		const type = preferredImageType(item.types.filter(isPasteableImageType));
 		if (!type) continue;
-		try {
-			const blob = await item.getType(type);
-			return new File([blob], 'pasted-image', { type });
-		} catch {}
+		const blob = await item.getType(type).catch(() => null);
+		if (blob) return new File([blob], 'pasted-image', { type });
 	}
 	return null;
 }

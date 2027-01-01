@@ -6,8 +6,9 @@ const loadedFamilies = new Set<string>();
 export async function loadFontFileWhereCanvasNeedsIt(family: string) {
 	if (platform() !== 'macos' || loadedFamilies.has(family)) return;
 	const address = `installed-font://localhost/?${new URLSearchParams({ family })}`;
-	try {
-		document.fonts.add(await new FontFace(cssFontName(family), `url("${address}")`).load());
-		loadedFamilies.add(family);
-	} catch {}
+	const font = new FontFace(cssFontName(family), `url("${address}")`);
+	const loadedFont = await font.load().catch(() => null);
+	if (!loadedFont) return;
+	document.fonts.add(loadedFont);
+	loadedFamilies.add(family);
 }

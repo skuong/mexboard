@@ -42,8 +42,7 @@ export function MorphGhostLayer() {
 				const ghost = onScreen(from);
 				const target = onScreen(to);
 				return (
-					// The pairs never reorder while they show, so their place names them.
-					// biome-ignore lint/suspicious/noArrayIndexKey: see above.
+					// biome-ignore lint/suspicious/noArrayIndexKey: the pairs never reorder while they show
 					<g key={index}>
 						<rect
 							{...ghost}

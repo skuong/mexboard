@@ -20,6 +20,13 @@ function setLockedVersion(cargoLock, packageName) {
 	return cargoLock.replace(lockedVersion, newVersion);
 }
 
+function withNumericPreReleaseForWindowsInstallers(version) {
+	const [baseVersion, ...preReleaseParts] = version.split('-');
+	if (preReleaseParts.length === 0) return version;
+	const numbers = preReleaseParts.join('-').match(/\d+/g) ?? ['0'];
+	return `${baseVersion}-${numbers.join('.')}`;
+}
+
 const requestedVersion = process.argv[2] || process.env.RELEASE_VERSION;
 
 const packageJson = JSON.parse(readFileSync(packageJsonPath, 'utf-8'));
@@ -51,20 +58,7 @@ if (existsSync(cargoLockPath)) {
 
 const tauriConf = JSON.parse(readFileSync(tauriConfPath, 'utf-8'));
 
-let tauriVersion = newVersion;
-if (tauriVersion.includes('-')) {
-	const parts = tauriVersion.split('-');
-	const baseVersion = parts[0];
-	const preRelease = parts.slice(1).join('-');
-
-	const numericParts = preRelease.match(/\d+/g);
-	if (numericParts) {
-		tauriVersion = `${baseVersion}-${numericParts.join('.')}`;
-	} else {
-		tauriVersion = `${baseVersion}-0`;
-	}
-}
-
+const tauriVersion = withNumericPreReleaseForWindowsInstallers(newVersion);
 tauriConf.version = tauriVersion;
 writeFileSync(tauriConfPath, `${JSON.stringify(tauriConf, null, 2)}\n`, 'utf-8');
 console.log(`Updated tauri.conf.json version to ${tauriVersion} (sanitized from ${newVersion})`);

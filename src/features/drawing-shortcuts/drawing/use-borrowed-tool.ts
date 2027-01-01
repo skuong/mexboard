@@ -4,6 +4,9 @@ import { finishBorrowing, markBorrowedToolUsed } from './borrowed-tool';
 
 const CAPTURE = { capture: true };
 
+const onceExcalidrawEndsTheStroke = (callback: () => void) =>
+	window.addEventListener('pointerup', () => setTimeout(callback), { once: true });
+
 export function useBorrowedTool() {
 	useEffect(() => {
 		let pointerIsDown = false;
@@ -19,8 +22,7 @@ export function useBorrowedTool() {
 			const previousTool = finishBorrowing(event.code);
 			if (!previousTool) return;
 			const giveBack = () => usePresentationEditorStore.getState().api?.setActiveTool(previousTool);
-			if (pointerIsDown)
-				window.addEventListener('pointerup', () => setTimeout(giveBack), { once: true });
+			if (pointerIsDown) onceExcalidrawEndsTheStroke(giveBack);
 			else giveBack();
 		};
 

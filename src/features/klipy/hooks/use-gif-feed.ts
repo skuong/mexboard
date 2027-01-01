@@ -4,6 +4,9 @@ import { commands, type GifPage } from '@/bindings';
 import { isKlipyError } from '@/features/klipy/utils/gif-error-message';
 import { nextGifPage, uniqueBySlug } from '@/features/klipy/utils/gif-pages';
 
+const TRENDING_STAYS_FRESH_MS = 5 * 60_000;
+const LEFT_SEARCH_STAYS_CACHED_MS = 60_000;
+
 export function useGifFeed(searchQuery: string) {
 	const query = searchQuery.trim();
 
@@ -19,9 +22,9 @@ export function useGifFeed(searchQuery: string) {
 		initialPageParam: 1,
 		getNextPageParam: nextGifPage,
 		placeholderData: keepPreviousData,
-		staleTime: 5 * 60_000,
+		staleTime: TRENDING_STAYS_FRESH_MS,
 		refetchOnWindowFocus: false,
-		gcTime: 60_000,
+		gcTime: LEFT_SEARCH_STAYS_CACHED_MS,
 		retry: (failureCount, error) =>
 			failureCount < 2 && isKlipyError(error) && error.kind === 'network',
 	});

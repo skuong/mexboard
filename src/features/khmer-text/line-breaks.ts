@@ -1,5 +1,5 @@
 const KHMER = /\p{Script=Khmer}/u;
-const STACKING_SIGN = '\u17D2';
+const KHMER_STACKING_SIGN = '\u17D2';
 const ZERO_WIDTH_SPACE = '\u200B';
 const STAYS_WITH_NEXT_WORD = /[\p{Ps}\p{Pi}]$/u;
 const ONLY_PUNCTUATION = /^[\p{P}\p{S}]+$/u;
@@ -16,7 +16,9 @@ export function splitKhmerWords(run: string): string[] {
 
 export function splitKhmerLetters(word: string): string[] {
 	if (!hasKhmer(word)) return Array.from(word);
-	return joinWhere(segmentsOf(khmerLetters, word), (before) => before.endsWith(STACKING_SIGN));
+	return joinWhere(segmentsOf(khmerLetters, word), (before) =>
+		before.endsWith(KHMER_STACKING_SIGN),
+	);
 }
 
 const segmentsOf = (segmenter: Intl.Segmenter, text: string) =>
