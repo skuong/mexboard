@@ -1,4 +1,5 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
+import { isPointInShape } from '../outline/free-drawing/point-in-shape';
 import type { Edges } from './edges';
 
 export type PlacedShape = {
@@ -9,6 +10,8 @@ export type PlacedShape = {
 	plainFill: string | null;
 	paintedAt: number;
 };
+
+type Point = { x: number; y: number };
 
 export function readPlacedShape(
 	element: ExcalidrawElement,
@@ -22,11 +25,8 @@ export function readPlacedShape(
 	return [{ id, type, edges, isFilled, plainFill: isPlain ? backgroundColor : null, paintedAt }];
 }
 
-export function covers({ type, edges }: PlacedShape, x: number, y: number): boolean {
+export function coversPoint({ type, edges }: PlacedShape, { x, y }: Point): boolean {
 	const { left, right, top, bottom } = edges;
-	const across = Math.abs(x - (left + right) / 2) / ((right - left) / 2);
-	const down = Math.abs(y - (top + bottom) / 2) / ((bottom - top) / 2);
-	if (type === 'ellipse') return across ** 2 + down ** 2 <= 1;
-	if (type === 'diamond') return across + down <= 1;
-	return across <= 1 && down <= 1;
+	const area = { x: left, y: top, width: right - left, height: bottom - top };
+	return isPointInShape(type, area, [x, y]);
 }
