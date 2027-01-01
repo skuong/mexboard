@@ -1,3 +1,4 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use super::{Empty, Method};
@@ -10,33 +11,30 @@ impl Method for RunDoctor {
     type Output = DoctorReport;
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 pub struct DoctorReport {
     pub checks: Vec<Check>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum CheckStatus {
     Pass,
     Warn,
     Fail,
-    /// Doesn't apply here, such as a Wayland check on Windows.
+    #[schemars(description = "Doesn't apply here, such as a Wayland check on Windows.")]
     Skip,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 pub struct Check {
-    /// Such as `shortcuts.toggleWindow`. Stable, so scripts can look for it.
+    #[schemars(
+        description = "Such as `shortcuts.toggleWindow`. Stable, so scripts can look for it."
+    )]
     pub id: String,
     pub title: String,
     pub status: CheckStatus,
-    /// What was found, in one sentence.
     pub detail: String,
-    /// What to do when it doesn't pass.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fix: Option<String>,
 }

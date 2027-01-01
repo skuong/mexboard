@@ -1,5 +1,6 @@
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use super::Method;
@@ -12,20 +13,19 @@ impl Method for ChangeSaving {
     type Output = SavingStatus;
 }
 
-/// Whether new copies go into the history right now.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, Copy, PartialEq, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum SavingStatus {
     Saving,
-    /// Saving starts again on its own at `until_ms`, in milliseconds since the epoch.
+    #[schemars(
+        description = "Saving starts again on its own at `until_ms`, in milliseconds since the epoch."
+    )]
     #[serde(rename_all = "camelCase")]
     PausedUntil {
         until_ms: f64,
     },
     PausedUntilResumed,
-    /// Saving, except for the next new copy.
     SkippingNextCopy,
 }
 
@@ -45,8 +45,7 @@ impl SavingStatus {
     }
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, Copy, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum SavingChange {

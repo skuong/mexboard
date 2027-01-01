@@ -1,3 +1,4 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use super::saving::SavingStatus;
@@ -11,8 +12,7 @@ impl Method for Hello {
     type Output = HelloOutput;
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct HelloParams {
     pub protocol_version: u32,
@@ -21,8 +21,7 @@ pub struct HelloParams {
     pub client_kind: ClientKind,
 }
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum ClientKind {
     #[default]
@@ -30,8 +29,7 @@ pub enum ClientKind {
     Agent,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct HelloOutput {
     pub protocol_version: u32,
@@ -46,45 +44,43 @@ impl Method for Status {
     type Output = AppStatus;
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppStatus {
     pub app_version: String,
-    /// `stable` or `beta`.
+    #[schemars(description = "`stable` or `beta`.")]
     pub release_channel: String,
     pub os: String,
-    /// `wayland` or `x11` on Linux, otherwise absent.
+    #[schemars(description = "`wayland` or `x11` on Linux, otherwise absent.")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub display_server: Option<String>,
     pub signed_in: bool,
     pub sync_connected: bool,
     pub encryption: EncryptionSummary,
     pub clip_count: u32,
-    /// Whether new copies are being saved to the history.
     pub monitoring: bool,
-    /// The same with when a pause ends. Absent from older apps.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub saving: Option<SavingStatus>,
-    /// Whether "Let agents use Mexboard" is on, so `mxb mcp` may be used.
+    #[schemars(
+        description = "Whether \"Let agents use Mexboard\" is on, so `mxb mcp` may be used."
+    )]
     pub agents_allowed: bool,
     pub paths: AppPaths,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EncryptionSummary {
-    /// Such as `on`, `off`, `needs-approval` or `unknown`.
+    #[schemars(description = "Such as `on`, `off`, `needs-approval` or `unknown`.")]
     pub state: String,
-    /// The Encryption key's id in groups, the same on every device that has
-    /// the key. Never the key itself.
+    #[schemars(
+        description = "The Encryption key's id in groups, the same on every device that has the key. Never the key itself."
+    )]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub key_fingerprint: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppPaths {
     pub data_folder: String,

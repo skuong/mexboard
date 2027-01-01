@@ -1,3 +1,4 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use super::Method;
@@ -10,23 +11,22 @@ impl Method for RenderDrawing {
     type Output = RenderedDrawing;
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct RenderDrawingParams {
     pub drawing: String,
-    /// One slide: its number such as "2", its key, or its name. Left out,
-    /// the whole drawing.
+    #[schemars(
+        description = "One slide: its number such as \"2\", its key, or its name. Left out, the whole drawing."
+    )]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub slide: Option<String>,
-    /// The longest side in pixels, 200 to 2400. Default 1200.
+    #[schemars(description = "The longest side in pixels, 200 to 2400. Default 1200.")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub max_size: Option<u32>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct RenderedDrawing {

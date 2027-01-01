@@ -1,24 +1,25 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub enum DrawnShapeKind {
     Rectangle,
     Ellipse,
     Diamond,
-    /// Needs points. With a fill, it's closed into a shape.
+    #[schemars(description = "Needs points. With a fill, it's closed into a shape.")]
     Line,
-    /// Needs points, or from and to.
+    #[schemars(description = "Needs points, or from and to.")]
     Arrow,
-    /// Needs x, y and text.
+    #[schemars(description = "Needs x, y and text.")]
     Text,
-    /// Puts the slide's own title here, in place of where Mexboard would draw
-    /// it.
+    #[schemars(
+        description = "Puts the slide's own title here, in place of where Mexboard would draw it."
+    )]
     Title,
-    /// Needs an area and a drawing.
+    #[schemars(description = "Needs an area and a drawing.")]
     Picture,
-    /// Needs x, y, width and an icon.
+    #[schemars(description = "Needs x, y, width and an icon.")]
     Icon,
 }

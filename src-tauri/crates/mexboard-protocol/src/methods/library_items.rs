@@ -1,3 +1,4 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use super::Method;
@@ -10,43 +11,39 @@ impl Method for ListLibraryItems {
     type Output = LibraryItemList;
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct ListLibraryItemsParams {
-    /// Only items whose name or text has these words.
+    #[schemars(description = "Only items whose name or text has these words.")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub search: Option<String>,
-    /// How many items to return, 1 to 200. Default 50.
+    #[schemars(description = "How many items to return, 1 to 200. Default 50.")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<u32>,
-    /// How many items to skip, for the next page.
+    #[schemars(description = "How many items to skip, for the next page.")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<u32>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct LibraryItemList {
     pub items: Vec<LibraryItemView>,
-    /// How many items match in all.
     pub total: u32,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct LibraryItemView {
-    /// The name to use, such as `library:Cat`. An item without a name, or with
-    /// the same name as another item, has its id here instead.
+    #[schemars(
+        description = "The name to use, such as `library:Cat`. An item without a name, or with the same name as another item, has its id here instead."
+    )]
     pub icon: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// The words drawn in it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
     pub width: u32,
@@ -61,25 +58,24 @@ impl Method for RenderLibraryItems {
     type Output = RenderedLibraryItems;
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct RenderLibraryItemsParams {
-    /// The items to show, such as ["library:Cat"]. Left out, the ones
-    /// `search` and `offset` pick.
+    #[schemars(
+        description = "The items to show, such as [\"library:Cat\"]. Left out, the ones `search` and `offset` pick."
+    )]
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub items: Vec<String>,
-    /// Only items whose name or text has these words.
+    #[schemars(description = "Only items whose name or text has these words.")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub search: Option<String>,
-    /// How many items to skip, for the next picture.
+    #[schemars(description = "How many items to skip, for the next picture.")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<u32>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct RenderedLibraryItems {

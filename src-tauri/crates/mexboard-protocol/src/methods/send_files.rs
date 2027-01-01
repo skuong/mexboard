@@ -1,3 +1,4 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use super::{Empty, Method};
@@ -10,8 +11,7 @@ impl Method for OpenSendDialog {
     type Output = Empty;
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, JsonSchema, Serialize, Deserialize)]
 pub struct OpenSendDialogParams {
     pub paths: Vec<String>,
 }

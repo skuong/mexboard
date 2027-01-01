@@ -146,7 +146,6 @@ export const commands = {
 
 /* Types */
 export type AddLibraryParams = {
-	/**  A library's source from find_libraries, or its exact name. */
 	library: string,
 };
 
@@ -160,22 +159,16 @@ export type AddedLibrary = AddedLibrary_Serialize | AddedLibrary_Deserialize;
 export type AddedLibrary_Deserialize = {
 	name: string,
 	source: string,
-	/**  How many items were new. */
 	added: number,
-	/**  The first 30 new items, ready to use in an outline. */
 	addedItems: LibraryItemView_Deserialize[],
-	/**  Items the person's library already had. */
 	alreadyThere: number,
 };
 
 export type AddedLibrary_Serialize = {
 	name: string,
 	source: string,
-	/**  How many items were new. */
 	added: number,
-	/**  The first 30 new items, ready to use in an outline. */
 	addedItems: LibraryItemView_Serialize[],
-	/**  Items the person's library already had. */
 	alreadyThere: number,
 };
 
@@ -195,7 +188,6 @@ export type AppliedOutline_Deserialize = {
 	createdDrawing: boolean,
 	slides: AppliedSlide[],
 	saved: DrawingSave,
-	/**  What to fix on these slides. Fix the entries and apply the outline again. */
 	designProblems?: DesignProblem_Deserialize[],
 };
 
@@ -205,13 +197,11 @@ export type AppliedOutline_Serialize = {
 	createdDrawing: boolean,
 	slides: AppliedSlide[],
 	saved: DrawingSave,
-	/**  What to fix on these slides. Fix the entries and apply the outline again. */
 	designProblems: DesignProblem_Serialize[],
 };
 
 export type AppliedSlide = {
 	key: string,
-	/**  Its place in the deck, from 1. */
 	number: number,
 	change: SlideChange,
 };
@@ -219,51 +209,26 @@ export type AppliedSlide = {
 export type ApplyOutlineParams = ApplyOutlineParams_Serialize | ApplyOutlineParams_Deserialize;
 
 export type ApplyOutlineParams_Deserialize = {
-	/**
-	 *  The drawing's name, with or without `.excalidraw`. A new drawing is
-	 *  made when none has this name.
-	 */
 	drawing: string,
 	outline: DeckOutline_Deserialize,
-	/**
-	 *  The revision from your last read. The change is refused if the
-	 *  drawing has changed since.
-	 */
 	ifRevision?: string | null,
 };
 
 export type ApplyOutlineParams_Serialize = {
-	/**
-	 *  The drawing's name, with or without `.excalidraw`. A new drawing is
-	 *  made when none has this name.
-	 */
 	drawing: string,
 	outline: DeckOutline_Serialize,
-	/**
-	 *  The revision from your last read. The change is refused if the
-	 *  drawing has changed since.
-	 */
 	ifRevision?: string | null,
 };
 
-export type BulletBuild = 
-/**  Everything shows when the slide does. */
-"allAtOnce" | 
-/**
- *  Each bullet, card, bar, line, side, step or label appears on its own
- *  click.
- */
-"eachBullet";
+export type BulletBuild = "allAtOnce" | "eachBullet";
 
 export type BulletWithIcon = {
-	/**  Such as "lucide:zap", "thesvg:github" or "library:Cat". */
 	icon: string,
 	text: string,
 };
 
 export type ChartSeries = {
 	label: string,
-	/**  One number for each step. */
 	values: (number | null)[],
 };
 
@@ -308,17 +273,13 @@ export type ComparedSide = ComparedSide_Serialize | ComparedSide_Deserialize;
 
 export type ComparedSide_Deserialize = {
 	title: string,
-	/**  The figure that decides it, such as "$62,000", drawn large. */
 	value?: string | null,
-	/**  Up to four short points, in the same order on every side. */
 	points?: string[],
 };
 
 export type ComparedSide_Serialize = {
 	title: string,
-	/**  The figure that decides it, such as "$62,000", drawn large. */
 	value?: string | null,
-	/**  Up to four short points, in the same order on every side. */
 	points?: string[],
 };
 
@@ -334,38 +295,14 @@ export type CopiedFileDetails = {
 export type DeckOutline = DeckOutline_Serialize | DeckOutline_Deserialize;
 
 export type DeckOutline_Deserialize = {
-	/**
-	 *  New slides go at the end of the deck, in this order. Slides already in
-	 *  the drawing keep their place; move one with update_slide.
-	 */
 	slides: OutlineSlide_Deserialize[],
-	/**
-	 *  How the slides look. Left out, the deck keeps the theme it has, and a new
-	 *  deck is a sketch.
-	 */
 	theme?: SlideTheme | null,
-	/**
-	 *  The color of every Lucide icon in the outline. Left out, it follows the
-	 *  theme: blue in a sketch. Logos and library items keep their own colors.
-	 */
 	iconColor?: IconColor | null,
 };
 
 export type DeckOutline_Serialize = {
-	/**
-	 *  New slides go at the end of the deck, in this order. Slides already in
-	 *  the drawing keep their place; move one with update_slide.
-	 */
 	slides: OutlineSlide_Serialize[],
-	/**
-	 *  How the slides look. Left out, the deck keeps the theme it has, and a new
-	 *  deck is a sketch.
-	 */
 	theme?: SlideTheme | null,
-	/**
-	 *  The color of every Lucide icon in the outline. Left out, it follows the
-	 *  theme: blue in a sketch. Logos and library items keep their own colors.
-	 */
 	iconColor?: IconColor | null,
 };
 
@@ -374,24 +311,17 @@ export type Delivery = {
 	outcome: FileOfferOutcome,
 };
 
-/**  Something on the slides that breaks a rule of the slide design guide. */
 export type DesignProblem = DesignProblem_Serialize | DesignProblem_Deserialize;
 
-/**  Something on the slides that breaks a rule of the slide design guide. */
 export type DesignProblem_Deserialize = {
-	/**  The key of the slide to fix. Left out when it's about the whole deck. */
 	slideKey?: string | null,
 	rule: DesignRule,
-	/**  What's wrong and how to fix it. */
 	advice: string,
 };
 
-/**  Something on the slides that breaks a rule of the slide design guide. */
 export type DesignProblem_Serialize = {
-	/**  The key of the slide to fix. Left out when it's about the whole deck. */
 	slideKey?: string | null,
 	rule: DesignRule,
-	/**  What's wrong and how to fix it. */
 	advice: string,
 };
 
@@ -458,13 +388,7 @@ export type DrawingPublication = {
 	hasUnpublishedChanges: boolean,
 };
 
-/**  Whether a change reached the file. */
-export type DrawingSave = "saved" | 
-/**
- *  The drawing is open with the person's own unsaved changes, so the
- *  change is on screen and waits for them to save.
- */
-"unsavedInOpenWindow";
+export type DrawingSave = "saved" | "unsavedInOpenWindow";
 
 export type DrawingShare = {
 	deckId: string,
@@ -477,233 +401,91 @@ export type DrawingView = DrawingView_Serialize | DrawingView_Deserialize;
 
 export type DrawingView_Deserialize = {
 	drawing: string,
-	/**  Changes whenever the drawing does. Pass it as ifRevision to a change. */
 	revision: string,
-	/**  Whether it's open in the Draw window, where changes show at once. */
 	openInWindow: boolean,
-	/**  In deck order, hidden slides included. */
 	slides: SlideView_Deserialize[],
-	/**  Elements outside every frame, which no slide shows. */
 	elementsOutsideSlides: number,
-	/**  Every element, when asked for with includeElements. */
 	elements?: ElementView_Deserialize[] | null,
 };
 
 export type DrawingView_Serialize = {
 	drawing: string,
-	/**  Changes whenever the drawing does. Pass it as ifRevision to a change. */
 	revision: string,
-	/**  Whether it's open in the Draw window, where changes show at once. */
 	openInWindow: boolean,
-	/**  In deck order, hidden slides included. */
 	slides: SlideView_Serialize[],
-	/**  Elements outside every frame, which no slide shows. */
 	elementsOutsideSlides: number,
-	/**  Every element, when asked for with includeElements. */
 	elements?: ElementView_Serialize[] | null,
 };
 
 export type DrawnAlign = "left" | "center" | "right";
 
-export type DrawnEffect = 
-/**  Draws the line from its first point to its last. */
-"sketchIn" | "fade" | "rise" | "zoom" | "pop" | 
-/**  Uncovers it from left to right. */
-"wipe";
+export type DrawnEffect = "sketchIn" | "fade" | "rise" | "zoom" | "pop" | "wipe";
 
-export type DrawnFont = "hand" | "sans" | 
-/**  Heavy, for a few large words. */
-"display" | 
-/**  Every letter has the same width, for code. */
-"code";
+export type DrawnFont = "hand" | "sans" | "display" | "code";
 
-/**
- *  One thing an agent places on a slide itself. A slide is 1600 wide and 900
- *  high, and x and y count from its top left corner. Shapes later in the list
- *  lie on top.
- */
 export type DrawnShape = DrawnShape_Serialize | DrawnShape_Deserialize;
 
-export type DrawnShapeKind = "rectangle" | "ellipse" | "diamond" | 
-/**  Needs points. With a fill, it's closed into a shape. */
-"line" | 
-/**  Needs points, or from and to. */
-"arrow" | 
-/**  Needs x, y and text. */
-"text" | 
-/**
- *  Puts the slide's own title here, in place of where Mexboard would draw
- *  it.
- */
-"title" | 
-/**  Needs an area and a drawing. */
-"picture" | 
-/**  Needs x, y, width and an icon. */
-"icon";
+export type DrawnShapeKind = "rectangle" | "ellipse" | "diamond" | "line" | "arrow" | "text" | "title" | "picture" | "icon";
 
-/**
- *  One thing an agent places on a slide itself. A slide is 1600 wide and 900
- *  high, and x and y count from its top left corner. Shapes later in the list
- *  lie on top.
- */
 export type DrawnShape_Deserialize = {
 	kind: DrawnShapeKind,
-	/**
-	 *  Your name for the shape. An arrow's `from` and `to` use it, and with the
-	 *  morph transition a shape moves from the one with the same id on the slide
-	 *  before.
-	 */
 	id?: string | null,
 	x?: number | null,
 	y?: number | null,
-	/**  On text and titles, the width where lines wrap. */
 	width?: number | null,
 	height?: number | null,
-	/**  The points of a line or an arrow, such as [[100, 200], [400, 200]]. */
 	points?: ([(number | null), (number | null)])[],
-	/**
-	 *  The id of the shape an arrow starts at. Mexboard finds the edge, and the
-	 *  arrow follows when the person moves the shape.
-	 */
 	from?: string | null,
-	/**  The id of the shape an arrow points to. */
 	to?: string | null,
-	/**  Draws a line or an arrow as a smooth curve through its points. */
 	curved?: boolean,
-	/**
-	 *  The words of a text, or the words in the middle of a rectangle, ellipse
-	 *  or diamond. Mexboard measures and wraps them.
-	 */
 	text?: string | null,
-	/**  Default 36, or 64 for a title. Keep it at 28 or more, and never under 20. */
 	fontSize?: number | null,
-	/**  Left out, it follows the theme. */
 	font?: DrawnFont | null,
-	/**  Default left, or center inside a shape. */
 	align?: DrawnAlign | null,
-	/**
-	 *  The color of the words. Every color is one of the theme's own, which are
-	 *  ink, muted, accent, onAccent, soft, paper, deep, quiet and background, or
-	 *  a hex color such as "#2f9e44".
-	 */
 	color?: string | null,
-	/**  The color inside the shape. Left out, it's empty. */
 	fill?: string | null,
-	/**
-	 *  The color of the line. Left out, a shape without a fill, a line and an
-	 *  arrow are ink.
-	 */
 	stroke?: string | null,
 	strokeWidth?: number | null,
 	dashed?: boolean,
-	/**  Fills the shape with hand-drawn lines. */
 	hatched?: boolean,
 	cornerRadius?: number | null,
-	/**  From 0 to 1. */
 	opacity?: number | null,
-	/**  In degrees, clockwise around the middle of the shape. */
 	rotation?: number | null,
-	/**
-	 *  The SVG of a picture, as in `picture`. It fills the area and keeps its
-	 *  proportions.
-	 */
 	drawing?: string | null,
-	/**  The name of an icon, such as "lucide:rocket". */
 	icon?: string | null,
-	/**  Shapes with the same group name move and resize together in the editor. */
 	group?: string | null,
-	/**
-	 *  The click that shows it, from 1. Left out, it's there from the start. On
-	 *  one click Mexboard plays shapes first, then lines and arrows, then text.
-	 */
 	click?: number | null,
-	/**
-	 *  How it appears on its click. Left out, lines and arrows are drawn and the
-	 *  rest fades in.
-	 */
 	effect?: DrawnEffect | null,
 };
 
-/**
- *  One thing an agent places on a slide itself. A slide is 1600 wide and 900
- *  high, and x and y count from its top left corner. Shapes later in the list
- *  lie on top.
- */
 export type DrawnShape_Serialize = {
 	kind: DrawnShapeKind,
-	/**
-	 *  Your name for the shape. An arrow's `from` and `to` use it, and with the
-	 *  morph transition a shape moves from the one with the same id on the slide
-	 *  before.
-	 */
 	id?: string | null,
 	x?: number | null,
 	y?: number | null,
-	/**  On text and titles, the width where lines wrap. */
 	width?: number | null,
 	height?: number | null,
-	/**  The points of a line or an arrow, such as [[100, 200], [400, 200]]. */
 	points?: ([(number | null), (number | null)])[],
-	/**
-	 *  The id of the shape an arrow starts at. Mexboard finds the edge, and the
-	 *  arrow follows when the person moves the shape.
-	 */
 	from?: string | null,
-	/**  The id of the shape an arrow points to. */
 	to?: string | null,
-	/**  Draws a line or an arrow as a smooth curve through its points. */
 	curved?: boolean,
-	/**
-	 *  The words of a text, or the words in the middle of a rectangle, ellipse
-	 *  or diamond. Mexboard measures and wraps them.
-	 */
 	text?: string | null,
-	/**  Default 36, or 64 for a title. Keep it at 28 or more, and never under 20. */
 	fontSize?: number | null,
-	/**  Left out, it follows the theme. */
 	font?: DrawnFont | null,
-	/**  Default left, or center inside a shape. */
 	align?: DrawnAlign | null,
-	/**
-	 *  The color of the words. Every color is one of the theme's own, which are
-	 *  ink, muted, accent, onAccent, soft, paper, deep, quiet and background, or
-	 *  a hex color such as "#2f9e44".
-	 */
 	color?: string | null,
-	/**  The color inside the shape. Left out, it's empty. */
 	fill?: string | null,
-	/**
-	 *  The color of the line. Left out, a shape without a fill, a line and an
-	 *  arrow are ink.
-	 */
 	stroke?: string | null,
 	strokeWidth?: number | null,
 	dashed?: boolean,
-	/**  Fills the shape with hand-drawn lines. */
 	hatched?: boolean,
 	cornerRadius?: number | null,
-	/**  From 0 to 1. */
 	opacity?: number | null,
-	/**  In degrees, clockwise around the middle of the shape. */
 	rotation?: number | null,
-	/**
-	 *  The SVG of a picture, as in `picture`. It fills the area and keeps its
-	 *  proportions.
-	 */
 	drawing?: string | null,
-	/**  The name of an icon, such as "lucide:rocket". */
 	icon?: string | null,
-	/**  Shapes with the same group name move and resize together in the editor. */
 	group?: string | null,
-	/**
-	 *  The click that shows it, from 1. Left out, it's there from the start. On
-	 *  one click Mexboard plays shapes first, then lines and arrows, then text.
-	 */
 	click?: number | null,
-	/**
-	 *  How it appears on its click. Left out, lines and arrows are drawn and the
-	 *  rest fades in.
-	 */
 	effect?: DrawnEffect | null,
 };
 
@@ -711,10 +493,8 @@ export type ElementView = ElementView_Serialize | ElementView_Deserialize;
 
 export type ElementView_Deserialize = {
 	id: string,
-	/**  The Excalidraw type, such as `rectangle`, `arrow` or `text`. */
 	kind: string,
 	text?: string | null,
-	/**  The slide it's on, by number. */
 	slide?: number | null,
 	x: number,
 	y: number,
@@ -724,10 +504,8 @@ export type ElementView_Deserialize = {
 
 export type ElementView_Serialize = {
 	id: string,
-	/**  The Excalidraw type, such as `rectangle`, `arrow` or `text`. */
 	kind: string,
 	text?: string | null,
-	/**  The slide it's on, by number. */
 	slide?: number | null,
 	x: number,
 	y: number,
@@ -745,50 +523,24 @@ export type FileTransfers = {
 export type FindIconsParams = FindIconsParams_Serialize | FindIconsParams_Deserialize;
 
 export type FindIconsParams_Deserialize = {
-	/**
-	 *  One entry for each icon you need, in one or two words, such as
-	 *  ["speed", "security", "github"].
-	 */
 	queries: string[],
-	/**
-	 *  The most Lucide icons, logos and library items for each query, 1 to 20.
-	 *  Default 5.
-	 */
 	limit?: number | null,
 };
 
 export type FindIconsParams_Serialize = {
-	/**
-	 *  One entry for each icon you need, in one or two words, such as
-	 *  ["speed", "security", "github"].
-	 */
 	queries: string[],
-	/**
-	 *  The most Lucide icons, logos and library items for each query, 1 to 20.
-	 *  Default 5.
-	 */
 	limit?: number | null,
 };
 
 export type FindLibrariesParams = FindLibrariesParams_Serialize | FindLibrariesParams_Deserialize;
 
 export type FindLibrariesParams_Deserialize = {
-	/**
-	 *  A few words about the shapes you need, such as "aws architecture" or
-	 *  "stick figures".
-	 */
 	query: string,
-	/**  The most libraries to return, 1 to 20. Default 5. */
 	limit?: number | null,
 };
 
 export type FindLibrariesParams_Serialize = {
-	/**
-	 *  A few words about the shapes you need, such as "aws architecture" or
-	 *  "stick figures".
-	 */
 	query: string,
-	/**  The most libraries to return, 1 to 20. Default 5. */
 	limit?: number | null,
 };
 
@@ -796,35 +548,26 @@ export type FoundIcons = FoundIcons_Serialize | FoundIcons_Deserialize;
 
 export type FoundIcons_Deserialize = {
 	results: IconMatches_Deserialize[],
-	/**  Why logos are missing, such as no internet for theSVG's list. */
 	logosProblem?: string | null,
 };
 
 export type FoundIcons_Serialize = {
 	results: IconMatches_Serialize[],
-	/**  Why logos are missing, such as no internet for theSVG's list. */
 	logosProblem?: string | null,
 };
 
 export type FoundLibraries = FoundLibraries_Serialize | FoundLibraries_Deserialize;
 
 export type FoundLibraries_Deserialize = {
-	/**  Best match first. */
 	libraries: PublicLibrary_Deserialize[],
 };
 
 export type FoundLibraries_Serialize = {
-	/**  Best match first. */
 	libraries: PublicLibrary_Serialize[],
 };
 
 export type GetDrawingParams = {
-	/**  The drawing's name, with or without `.excalidraw`. */
 	drawing: string,
-	/**
-	 *  Also give the outline entry of each slide, and list every element with
-	 *  its place and size, for detailed edits.
-	 */
 	includeElements?: boolean,
 };
 
@@ -858,36 +601,23 @@ export type GlobalShortcutStatus = {
 	lastPressFailure: string | null,
 };
 
-/**  Excalidraw's own stroke colors. */
 export type IconColor = "black" | "gray" | "red" | "pink" | "violet" | "blue" | "cyan" | "teal" | "green" | "orange";
 
 export type IconMatches = IconMatches_Serialize | IconMatches_Deserialize;
 
 export type IconMatches_Deserialize = {
 	query: string,
-	/**  Names to use as they are, such as `lucide:gauge`, best match first. */
 	lucide?: string[],
 	logos?: LogoMatch_Deserialize[],
-	/**
-	 *  Logos that match but have brand-only or unclear license terms. The
-	 *  person shows them in Mexboard's Icons tab, under theSVG > Licenses.
-	 */
 	hiddenLogos?: string[],
-	/**  Items in the person's Excalidraw library, such as `library:Cat`. */
 	libraryItems?: string[],
 };
 
 export type IconMatches_Serialize = {
 	query: string,
-	/**  Names to use as they are, such as `lucide:gauge`, best match first. */
 	lucide?: string[],
 	logos?: LogoMatch_Serialize[],
-	/**
-	 *  Logos that match but have brand-only or unclear license terms. The
-	 *  person shows them in Mexboard's Icons tab, under theSVG > Licenses.
-	 */
 	hiddenLogos?: string[],
-	/**  Items in the person's Excalidraw library, such as `library:Cat`. */
 	libraryItems?: string[],
 };
 
@@ -934,39 +664,27 @@ export type LibraryItemList = LibraryItemList_Serialize | LibraryItemList_Deseri
 
 export type LibraryItemList_Deserialize = {
 	items: LibraryItemView_Deserialize[],
-	/**  How many items match in all. */
 	total: number,
 };
 
 export type LibraryItemList_Serialize = {
 	items: LibraryItemView_Serialize[],
-	/**  How many items match in all. */
 	total: number,
 };
 
 export type LibraryItemView = LibraryItemView_Serialize | LibraryItemView_Deserialize;
 
 export type LibraryItemView_Deserialize = {
-	/**
-	 *  The name to use, such as `library:Cat`. An item without a name, or with
-	 *  the same name as another item, has its id here instead.
-	 */
 	icon: string,
 	name?: string | null,
-	/**  The words drawn in it. */
 	text?: string | null,
 	width: number,
 	height: number,
 };
 
 export type LibraryItemView_Serialize = {
-	/**
-	 *  The name to use, such as `library:Cat`. An item without a name, or with
-	 *  the same name as another item, has its id here instead.
-	 */
 	icon: string,
 	name?: string | null,
-	/**  The words drawn in it. */
 	text?: string | null,
 	width: number,
 	height: number,
@@ -984,46 +702,32 @@ export type LinkPreview = {
 export type ListLibraryItemsParams = ListLibraryItemsParams_Serialize | ListLibraryItemsParams_Deserialize;
 
 export type ListLibraryItemsParams_Deserialize = {
-	/**  Only items whose name or text has these words. */
 	search?: string | null,
-	/**  How many items to return, 1 to 200. Default 50. */
 	limit?: number | null,
-	/**  How many items to skip, for the next page. */
 	offset?: number | null,
 };
 
 export type ListLibraryItemsParams_Serialize = {
-	/**  Only items whose name or text has these words. */
 	search?: string | null,
-	/**  How many items to return, 1 to 200. Default 50. */
 	limit?: number | null,
-	/**  How many items to skip, for the next page. */
 	offset?: number | null,
 };
 
 export type LogoMatch = LogoMatch_Serialize | LogoMatch_Deserialize;
 
 export type LogoMatch_Deserialize = {
-	/**  The name to use, such as `thesvg:github`. */
 	icon: string,
 	title: string,
-	/**  Other versions, used as `thesvg:github/wordmark`. */
 	versions?: string[],
-	/**  The license theSVG records for the logo. */
 	license?: string | null,
-	/**  The license asks for the author's credit, such as in the speaker notes. */
 	creditRequired?: boolean,
 };
 
 export type LogoMatch_Serialize = {
-	/**  The name to use, such as `thesvg:github`. */
 	icon: string,
 	title: string,
-	/**  Other versions, used as `thesvg:github/wordmark`. */
 	versions?: string[],
-	/**  The license theSVG records for the logo. */
 	license?: string | null,
-	/**  The license asks for the author's credit, such as in the speaker notes. */
 	creditRequired: boolean,
 };
 
@@ -1055,312 +759,119 @@ export type OutgoingTransfer = {
 	startedAt: number | null,
 };
 
-/**  A bullet's text, or its text with an icon in place of the dot. */
 export type OutlineBullet = string | BulletWithIcon;
 
 export type OutlineCard = OutlineCard_Serialize | OutlineCard_Deserialize;
 
 export type OutlineCard_Deserialize = {
-	/**  Such as "lucide:zap", "thesvg:github" or "library:Cat". */
 	icon?: string | null,
-	/**  A few words under the icon. */
 	title: string,
-	/**  One short sentence under the title. */
 	text?: string | null,
 };
 
 export type OutlineCard_Serialize = {
-	/**  Such as "lucide:zap", "thesvg:github" or "library:Cat". */
 	icon?: string | null,
-	/**  A few words under the icon. */
 	title: string,
-	/**  One short sentence under the title. */
 	text?: string | null,
 };
 
 export type OutlineChart = OutlineChart_Serialize | OutlineChart_Deserialize;
 
-export type OutlineChart_Deserialize = 
-/**  Compares amounts, one bar each, from zero. */
-({ kind: "bars"; 
-/**  In the order to show them, zero or more each. */
-values: ChartValue[]; 
-/**  Written with each number, such as "%", " ms" or "$". */
-unit?: string | null; 
-/**
- *  The labels that prove the slide's point. Only these get the strong
- *  color.
- */
-highlight?: string[] }) & { series?: never; steps?: never } | 
-/**  Shows how a whole is shared, as a hundred squares. */
-({ kind: "parts"; 
-/**  Two to five parts that add up to the whole. */
-values: ChartValue[]; 
-/**  Written with each number, such as "%" or "$". */
-unit?: string | null; 
-/**
- *  The labels that prove the slide's point. Only these get the strong
- *  color.
- */
-highlight?: string[] }) & { series?: never; steps?: never } | 
-/**  Shows change over time. */
-({ kind: "lines"; 
-/**  The names along the bottom, such as years or hours, evenly spaced. */
-steps: string[]; 
-/**  One line each, named where the line ends. */
-series: ChartSeries[]; 
-/**  Written with the numbers on the left, such as "%", " kW" or "$". */
-unit?: string | null; 
-/**  The labels of the lines that prove the slide's point. */
-highlight?: string[] }) & { values?: never };
+export type OutlineChart_Deserialize = ({ kind: "bars"; values: ChartValue[]; unit?: string | null; highlight?: string[] }) & { series?: never; steps?: never } | ({ kind: "parts"; values: ChartValue[]; unit?: string | null; highlight?: string[] }) & { series?: never; steps?: never } | ({ kind: "lines"; steps: string[]; series: ChartSeries[]; unit?: string | null; highlight?: string[] }) & { values?: never };
 
-export type OutlineChart_Serialize = 
-/**  Compares amounts, one bar each, from zero. */
-({ kind: "bars"; 
-/**  In the order to show them, zero or more each. */
-values: ChartValue[]; 
-/**  Written with each number, such as "%", " ms" or "$". */
-unit?: string | null; 
-/**
- *  The labels that prove the slide's point. Only these get the strong
- *  color.
- */
-highlight?: string[] }) & { series?: never; steps?: never } | 
-/**  Shows how a whole is shared, as a hundred squares. */
-({ kind: "parts"; 
-/**  Two to five parts that add up to the whole. */
-values: ChartValue[]; 
-/**  Written with each number, such as "%" or "$". */
-unit?: string | null; 
-/**
- *  The labels that prove the slide's point. Only these get the strong
- *  color.
- */
-highlight?: string[] }) & { series?: never; steps?: never } | 
-/**  Shows change over time. */
-({ kind: "lines"; 
-/**  The names along the bottom, such as years or hours, evenly spaced. */
-steps: string[]; 
-/**  One line each, named where the line ends. */
-series: ChartSeries[]; 
-/**  Written with the numbers on the left, such as "%", " kW" or "$". */
-unit?: string | null; 
-/**  The labels of the lines that prove the slide's point. */
-highlight?: string[] }) & { values?: never };
+export type OutlineChart_Serialize = ({ kind: "bars"; values: ChartValue[]; unit?: string | null; highlight?: string[] }) & { series?: never; steps?: never } | ({ kind: "parts"; values: ChartValue[]; unit?: string | null; highlight?: string[] }) & { series?: never; steps?: never } | ({ kind: "lines"; steps: string[]; series: ChartSeries[]; unit?: string | null; highlight?: string[] }) & { values?: never };
 
-/**  Two or three choices side by side. */
 export type OutlineComparison = OutlineComparison_Serialize | OutlineComparison_Deserialize;
 
-/**  Two or three choices side by side. */
 export type OutlineComparison_Deserialize = {
-	/**  Two or three. */
 	sides: ComparedSide_Deserialize[],
-	/**  The title of the side the slide argues for. It gets the strong color. */
 	highlight?: string | null,
 };
 
-/**  Two or three choices side by side. */
 export type OutlineComparison_Serialize = {
-	/**  Two or three. */
 	sides: ComparedSide_Serialize[],
-	/**  The title of the side the slide argues for. It gets the strong color. */
 	highlight?: string | null,
 };
 
-/**  One number the slide is about, drawn very large. */
 export type OutlineNumber = OutlineNumber_Serialize | OutlineNumber_Deserialize;
 
-/**  One number the slide is about, drawn very large. */
 export type OutlineNumber_Deserialize = {
-	/**  The number as people read it, such as "$18,400" or "3 in 4". */
 	value: string,
-	/**  What it counts, in a few words. */
 	label: string,
-	/**  One short line that puts it in proportion, such as "Up 12% in one year". */
 	detail?: string | null,
 };
 
-/**  One number the slide is about, drawn very large. */
 export type OutlineNumber_Serialize = {
-	/**  The number as people read it, such as "$18,400" or "3 in 4". */
 	value: string,
-	/**  What it counts, in a few words. */
 	label: string,
-	/**  One short line that puts it in proportion, such as "Up 12% in one year". */
 	detail?: string | null,
 };
 
-/**  A simple drawing whose parts have names. */
 export type OutlinePicture = OutlinePicture_Serialize | OutlinePicture_Deserialize;
 
-/**  A simple drawing whose parts have names. */
 export type OutlinePicture_Deserialize = {
-	/**
-	 *  SVG with a viewBox, made of rect, circle, ellipse, line, polyline,
-	 *  polygon, path and g. Give each part that a label names an id. Use the
-	 *  theme's colors in fill and stroke: ink, accent, soft, paper, deep and
-	 *  quiet.
-	 */
 	drawing: string,
-	/**  Up to six, or eight at the very most. Mexboard draws each line from the part to its words. */
 	labels?: PictureLabel_Deserialize[],
 };
 
-/**  A simple drawing whose parts have names. */
 export type OutlinePicture_Serialize = {
-	/**
-	 *  SVG with a viewBox, made of rect, circle, ellipse, line, polyline,
-	 *  polygon, path and g. Give each part that a label names an id. Use the
-	 *  theme's colors in fill and stroke: ink, accent, soft, paper, deep and
-	 *  quiet.
-	 */
 	drawing: string,
-	/**  Up to six, or eight at the very most. Mexboard draws each line from the part to its words. */
 	labels?: PictureLabel_Serialize[],
 };
 
 export type OutlineSlide = OutlineSlide_Serialize | OutlineSlide_Deserialize;
 
 export type OutlineSlide_Deserialize = {
-	/**
-	 *  Your own short name for the slide, such as "goals". Applying an outline
-	 *  again updates the slide with the same key instead of adding a copy.
-	 */
 	key: string,
-	/**
-	 *  How the slide is laid out. Left out, it follows the content: a picture,
-	 *  chart, number, comparison, steps, diagram, cards, bullets, your own shapes,
-	 *  or a title slide.
-	 */
 	layout?: SlideLayout | null,
 	title?: string | null,
-	/**  A line under the title, on title and section slides. */
 	subtitle?: string | null,
-	/**
-	 *  An icon above the title of a title or section slide, or beside the
-	 *  title of any other slide: "lucide:rocket", "thesvg:github" or
-	 *  "library:Cat". find_icons gives the names.
-	 */
 	icon?: string | null,
-	/**  One line each, shown under the title. Keep each under about 12 words. */
 	bullets?: OutlineBullet[],
-	/**  Two to six short points side by side, each with a large icon. */
 	cards?: OutlineCard_Deserialize[],
-	/**
-	 *  A Mermaid diagram, such as "flowchart LR\n  A[Phone] --> B[Desktop]".
-	 *  Flowcharts, sequence and class diagrams become shapes you can edit.
-	 */
 	diagram?: string | null,
-	/**  Numbers drawn as bars, lines or parts of a whole. */
 	chart?: OutlineChart_Deserialize | null,
-	/**  One number the slide is about. */
 	number?: OutlineNumber_Deserialize | null,
-	/**  Two or three choices side by side. */
 	compare?: OutlineComparison_Deserialize | null,
-	/**  Two to six steps in order, such as the dates of a plan. */
 	steps?: OutlineStep_Deserialize[],
-	/**
-	 *  A simple drawing with lines from its parts to their names. On a title
-	 *  slide it stands beside the title, without labels.
-	 */
 	picture?: OutlinePicture_Deserialize | null,
-	/**
-	 *  Anything else, placed by you: shapes, text, arrows, pictures and icons.
-	 *  They lie on top of the slide's other content, such as an arrow that
-	 *  points at a bar.
-	 */
 	shapes?: DrawnShape_Deserialize[],
-	/**  Speaker notes, shown to the presenter and on the phone remote. */
 	notes?: string | null,
-	/**  How the slide comes in from the one before it. Default fade. */
 	transition?: SlideTransition | null,
-	/**  Hidden slides stay in the drawing but are skipped when presenting. */
 	hidden?: boolean | null,
-	/**
-	 *  Whether the bullets, cards, bars, lines, sides, steps or labels appear
-	 *  one click at a time. Default all at once.
-	 */
 	build?: BulletBuild | null,
 };
 
 export type OutlineSlide_Serialize = {
-	/**
-	 *  Your own short name for the slide, such as "goals". Applying an outline
-	 *  again updates the slide with the same key instead of adding a copy.
-	 */
 	key: string,
-	/**
-	 *  How the slide is laid out. Left out, it follows the content: a picture,
-	 *  chart, number, comparison, steps, diagram, cards, bullets, your own shapes,
-	 *  or a title slide.
-	 */
 	layout?: SlideLayout | null,
 	title?: string | null,
-	/**  A line under the title, on title and section slides. */
 	subtitle?: string | null,
-	/**
-	 *  An icon above the title of a title or section slide, or beside the
-	 *  title of any other slide: "lucide:rocket", "thesvg:github" or
-	 *  "library:Cat". find_icons gives the names.
-	 */
 	icon?: string | null,
-	/**  One line each, shown under the title. Keep each under about 12 words. */
 	bullets?: OutlineBullet[],
-	/**  Two to six short points side by side, each with a large icon. */
 	cards?: OutlineCard_Serialize[],
-	/**
-	 *  A Mermaid diagram, such as "flowchart LR\n  A[Phone] --> B[Desktop]".
-	 *  Flowcharts, sequence and class diagrams become shapes you can edit.
-	 */
 	diagram?: string | null,
-	/**  Numbers drawn as bars, lines or parts of a whole. */
 	chart?: OutlineChart_Serialize | null,
-	/**  One number the slide is about. */
 	number?: OutlineNumber_Serialize | null,
-	/**  Two or three choices side by side. */
 	compare?: OutlineComparison_Serialize | null,
-	/**  Two to six steps in order, such as the dates of a plan. */
 	steps?: OutlineStep_Serialize[],
-	/**
-	 *  A simple drawing with lines from its parts to their names. On a title
-	 *  slide it stands beside the title, without labels.
-	 */
 	picture?: OutlinePicture_Serialize | null,
-	/**
-	 *  Anything else, placed by you: shapes, text, arrows, pictures and icons.
-	 *  They lie on top of the slide's other content, such as an arrow that
-	 *  points at a bar.
-	 */
 	shapes?: DrawnShape_Serialize[],
-	/**  Speaker notes, shown to the presenter and on the phone remote. */
 	notes?: string | null,
-	/**  How the slide comes in from the one before it. Default fade. */
 	transition?: SlideTransition | null,
-	/**  Hidden slides stay in the drawing but are skipped when presenting. */
 	hidden?: boolean | null,
-	/**
-	 *  Whether the bullets, cards, bars, lines, sides, steps or labels appear
-	 *  one click at a time. Default all at once.
-	 */
 	build?: BulletBuild | null,
 };
 
-/**  One step of a plan or a story, in order. */
 export type OutlineStep = OutlineStep_Serialize | OutlineStep_Deserialize;
 
-/**  One step of a plan or a story, in order. */
 export type OutlineStep_Deserialize = {
-	/**  A date or a short name, such as "March" or "Check". */
 	title: string,
-	/**  What happens, in a few words. */
 	text?: string | null,
 };
 
-/**  One step of a plan or a story, in order. */
 export type OutlineStep_Serialize = {
-	/**  A date or a short name, such as "March" or "Check". */
 	title: string,
-	/**  What happens, in a few words. */
 	text?: string | null,
 };
 
@@ -1369,20 +880,14 @@ export type PastePermission = "notNeeded" | "granted" | "missing";
 export type PictureLabel = PictureLabel_Serialize | PictureLabel_Deserialize;
 
 export type PictureLabel_Deserialize = {
-	/**  The id of the part in the drawing. */
 	part: string,
-	/**  The part's name, in one to three words. */
 	text: string,
-	/**  What it does, in a few words. */
 	detail?: string | null,
 };
 
 export type PictureLabel_Serialize = {
-	/**  The id of the part in the drawing. */
 	part: string,
-	/**  The part's name, in one to three words. */
 	text: string,
-	/**  What it does, in a few words. */
 	detail?: string | null,
 };
 
@@ -1397,26 +902,20 @@ export type PreviewLayout = "beside" | "over";
 export type PublicLibrary = PublicLibrary_Serialize | PublicLibrary_Deserialize;
 
 export type PublicLibrary_Deserialize = {
-	/**  What to pass to add_library, such as `youritjang/software-architecture.excalidrawlib`. */
 	source: string,
 	name: string,
 	description: string,
 	authors: string[],
-	/**  Some of its items' names. Older libraries don't name their items. */
 	itemNames?: string[],
-	/**  How many items it names in all. */
 	namedItems: number,
 };
 
 export type PublicLibrary_Serialize = {
-	/**  What to pass to add_library, such as `youritjang/software-architecture.excalidrawlib`. */
 	source: string,
 	name: string,
 	description: string,
 	authors: string[],
-	/**  Some of its items' names. Older libraries don't name their items. */
 	itemNames?: string[],
-	/**  How many items it names in all. */
 	namedItems: number,
 };
 
@@ -1440,49 +939,27 @@ export type RenderDrawingParams = RenderDrawingParams_Serialize | RenderDrawingP
 
 export type RenderDrawingParams_Deserialize = {
 	drawing: string,
-	/**
-	 *  One slide: its number such as "2", its key, or its name. Left out,
-	 *  the whole drawing.
-	 */
 	slide?: string | null,
-	/**  The longest side in pixels, 200 to 2400. Default 1200. */
 	maxSize?: number | null,
 };
 
 export type RenderDrawingParams_Serialize = {
 	drawing: string,
-	/**
-	 *  One slide: its number such as "2", its key, or its name. Left out,
-	 *  the whole drawing.
-	 */
 	slide?: string | null,
-	/**  The longest side in pixels, 200 to 2400. Default 1200. */
 	maxSize?: number | null,
 };
 
 export type RenderLibraryItemsParams = RenderLibraryItemsParams_Serialize | RenderLibraryItemsParams_Deserialize;
 
 export type RenderLibraryItemsParams_Deserialize = {
-	/**
-	 *  The items to show, such as ["library:Cat"]. Left out, the ones
-	 *  `search` and `offset` pick.
-	 */
 	items?: string[],
-	/**  Only items whose name or text has these words. */
 	search?: string | null,
-	/**  How many items to skip, for the next picture. */
 	offset?: number | null,
 };
 
 export type RenderLibraryItemsParams_Serialize = {
-	/**
-	 *  The items to show, such as ["library:Cat"]. Left out, the ones
-	 *  `search` and `offset` pick.
-	 */
 	items?: string[],
-	/**  Only items whose name or text has these words. */
 	search?: string | null,
-	/**  How many items to skip, for the next picture. */
 	offset?: number | null,
 };
 
@@ -1512,12 +989,7 @@ export type RenderedLibraryItems_Serialize = {
 
 export type SavingChange = { kind: "resume" } | { kind: "pauseFor"; minutes: number } | { kind: "pauseUntilResumed" } | { kind: "skipNextCopy" };
 
-/**  Whether new copies go into the history right now. */
-export type SavingStatus = { kind: "saving" } | 
-/**  Saving starts again on its own at `until_ms`, in milliseconds since the epoch. */
-{ kind: "pausedUntil"; untilMs: number | null } | { kind: "pausedUntilResumed" } | 
-/**  Saving, except for the next new copy. */
-{ kind: "skippingNextCopy" };
+export type SavingStatus = { kind: "saving" } | { kind: "pausedUntil"; untilMs: number | null } | { kind: "pausedUntilResumed" } | { kind: "skippingNextCopy" };
 
 export type SharePerson = {
 	id: string,
@@ -1536,167 +1008,81 @@ export type ShortcutOwner = "mexboard" | "desktop";
 
 export type SlideChange = "created" | "updated" | "unchanged";
 
-/**  Only the fields given change. */
 export type SlideChanges = SlideChanges_Serialize | SlideChanges_Deserialize;
 
-/**  Only the fields given change. */
 export type SlideChanges_Deserialize = {
-	/**  The slide's name in the slide rail. */
 	name?: string | null,
 	notes?: string | null,
 	transition?: SlideTransition | null,
-	/**  0 to 5000 milliseconds. */
 	transitionMs?: number | null,
-	/**  How the transition's speed changes. */
 	transitionEasing?: TransitionEasing | null,
 	hidden?: boolean | null,
-	/**  Move the slide to this place in the deck, from 1. */
 	position?: number | null,
 };
 
-/**  Only the fields given change. */
 export type SlideChanges_Serialize = {
-	/**  The slide's name in the slide rail. */
 	name?: string | null,
 	notes?: string | null,
 	transition?: SlideTransition | null,
-	/**  0 to 5000 milliseconds. */
 	transitionMs?: number | null,
-	/**  How the transition's speed changes. */
 	transitionEasing?: TransitionEasing | null,
 	hidden?: boolean | null,
-	/**  Move the slide to this place in the deck, from 1. */
 	position?: number | null,
 };
 
-export type SlideLayout = 
-/**  A large title in the middle, with an optional subtitle. */
-"title" | 
-/**  A title that starts a part of the talk, with an optional subtitle. */
-"section" | 
-/**  A title at the top and bullets under it. */
-"bullets" | 
-/**  A title at the top and cards side by side under it. */
-"cards" | 
-/**  A title at the top and the diagram filling the rest. */
-"diagram" | 
-/**  A title and a chart. */
-"chart" | 
-/**  A title and one very large number. */
-"number" | 
-/**  A title and two or three choices side by side. */
-"compare" | 
-/**  A title and steps in order. */
-"steps" | 
-/**  A title and a drawing with its parts named. */
-"picture" | 
-/**  Only the shapes you place, under the title. */
-"free";
+export type SlideLayout = "title" | "section" | "bullets" | "cards" | "diagram" | "chart" | "number" | "compare" | "steps" | "picture" | "free";
 
-/**  The fonts, colors and layout that every slide of a deck shares. */
-export type SlideTheme = 
-/**
- *  Handwriting on the drawing's own background, for team talks and ideas
- *  that are still open.
- */
-"sketch" | 
-/**
- *  Light and plain, with the title beside the content, for boards, clients
- *  and numbers.
- */
-"clean" | 
-/**  Light text on dark blue, for big rooms, science and launches. */
-"night" | 
-/**  Heavy capitals on a color band, for pitches, events and schools. */
-"poster";
+export type SlideTheme = "sketch" | "clean" | "night" | "poster";
 
-export type SlideTransition = "cut" | "fade" | "fly" | "zoom" | 
-/**  Moves shapes that appear on both slides to their new place. */
-"morph";
+export type SlideTransition = "cut" | "fade" | "fly" | "zoom" | "morph";
 
 export type SlideView = SlideView_Serialize | SlideView_Deserialize;
 
 export type SlideView_Deserialize = {
-	/**  Its place in the deck, from 1. */
 	number: number,
 	name: string,
-	/**  The outline key, for slides an outline made. */
 	key?: string | null,
 	layout?: SlideLayout | null,
-	/**  The theme an outline drew the slide in. */
 	theme?: SlideTheme | null,
 	title?: string | null,
 	subtitle?: string | null,
 	bullets?: string[],
 	cards?: OutlineCard_Deserialize[],
-	/**  Every icon an outline put on the slide, such as `lucide:rocket`. */
 	icons?: string[],
-	/**  The Mermaid source of the outline's diagram. */
 	diagram?: string | null,
-	/**
-	 *  The words of the slide's chart, number, comparison, steps, picture or
-	 *  own shapes.
-	 */
 	contentText?: string[],
-	/**
-	 *  Text on the slide that an outline didn't make, such as a label a
-	 *  person drew.
-	 */
 	otherText?: string[],
 	notes: string,
 	transition: SlideTransition,
 	transitionMs: number,
 	transitionEasing?: TransitionEasing,
 	hidden: boolean,
-	/**  Clicks it takes to show everything that animates in. */
 	clicks: number,
 	elementCount: number,
-	/**
-	 *  The outline entry the slide was made from, when asked for with
-	 *  includeElements. Change it and apply it again to change the slide.
-	 */
 	outline?: OutlineSlide_Deserialize | null,
 };
 
 export type SlideView_Serialize = {
-	/**  Its place in the deck, from 1. */
 	number: number,
 	name: string,
-	/**  The outline key, for slides an outline made. */
 	key?: string | null,
 	layout?: SlideLayout | null,
-	/**  The theme an outline drew the slide in. */
 	theme?: SlideTheme | null,
 	title?: string | null,
 	subtitle?: string | null,
 	bullets?: string[],
 	cards?: OutlineCard_Serialize[],
-	/**  Every icon an outline put on the slide, such as `lucide:rocket`. */
 	icons?: string[],
-	/**  The Mermaid source of the outline's diagram. */
 	diagram?: string | null,
-	/**
-	 *  The words of the slide's chart, number, comparison, steps, picture or
-	 *  own shapes.
-	 */
 	contentText?: string[],
-	/**
-	 *  Text on the slide that an outline didn't make, such as a label a
-	 *  person drew.
-	 */
 	otherText?: string[],
 	notes: string,
 	transition: SlideTransition,
 	transitionMs: number,
 	transitionEasing: TransitionEasing,
 	hidden: boolean,
-	/**  Clicks it takes to show everything that animates in. */
 	clicks: number,
 	elementCount: number,
-	/**
-	 *  The outline entry the slide was made from, when asked for with
-	 *  includeElements. Change it and apply it again to change the slide.
-	 */
 	outline?: OutlineSlide_Serialize | null,
 };
 
@@ -1739,23 +1125,12 @@ export type TransferFile = {
 	mimeType: string,
 };
 
-export type TransitionEasing = 
-/**  The curve that suits the transition. */
-"automatic" | 
-/**  Starts and ends slowly, for things that move from place to place. */
-"easeInOut" | 
-/**  Starts fast and slows down, for things that arrive. */
-"easeOut" | 
-/**  Starts slowly and speeds up, for things that leave. */
-"easeIn" | 
-/**  The same speed all the way. */
-"linear";
+export type TransitionEasing = "automatic" | "easeInOut" | "easeOut" | "easeIn" | "linear";
 
 export type UpdateSlideParams = UpdateSlideParams_Serialize | UpdateSlideParams_Deserialize;
 
 export type UpdateSlideParams_Deserialize = {
 	drawing: string,
-	/**  The slide's number in deck order such as "2", its key, or its name. */
 	slide: string,
 	changes: SlideChanges_Deserialize,
 	ifRevision?: string | null,
@@ -1763,7 +1138,6 @@ export type UpdateSlideParams_Deserialize = {
 
 export type UpdateSlideParams_Serialize = {
 	drawing: string,
-	/**  The slide's number in deck order such as "2", its key, or its name. */
 	slide: string,
 	changes: SlideChanges_Serialize,
 	ifRevision?: string | null,

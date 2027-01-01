@@ -27,6 +27,7 @@ pub mod slide_layout;
 pub mod slide_theme;
 pub mod slide_transition;
 
+use schemars::JsonSchema;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
@@ -36,7 +37,6 @@ pub trait Method {
     type Output: Serialize + DeserializeOwned;
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[derive(Debug, Clone, Default, JsonSchema, Serialize, Deserialize, PartialEq, Eq)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 pub struct Empty {}
