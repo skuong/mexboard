@@ -22,13 +22,13 @@ pub async fn paste_clips_to_other_app(
     }
 
     let sequence = app_handle.state::<PasteSequence>();
-    sequence.reset();
+    sequence.end_run();
     if let Some(window) = app_handle.get_webview_window("main") {
         let _ = window.hide();
     }
     let mut delay = FOCUS_DELAY;
     for content in join_neighboring_texts(contents, separator.text()) {
-        sequence.mark_written(content.hash());
+        sequence.mark_own_write(content.hash());
         content
             .write_to(&app_handle.state::<ClipboardManager>())
             .await?;

@@ -14,10 +14,15 @@ pub async fn simulate_ctrl_v() -> Result<(), String> {
 pub async fn simulate_ctrl_v_after(delay: Duration) -> Result<(), String> {
     sleep(delay).await;
     #[cfg(target_os = "linux")]
-    if is_cosmic_on_wayland() {
+    if enigo_leaves_ctrl_held() {
         return press_with_virtual_keyboard().await;
     }
     enigo_keys::press_ctrl_v().await
+}
+
+#[cfg(target_os = "linux")]
+fn enigo_leaves_ctrl_held() -> bool {
+    is_cosmic_on_wayland()
 }
 
 #[cfg(target_os = "linux")]

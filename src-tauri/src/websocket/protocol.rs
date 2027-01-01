@@ -58,3 +58,19 @@ pub fn relay_frame(payload: &str, to_device_ids: Option<&[String]>) -> String {
     }
     frame.to_string()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::relay_frame;
+    use serde_json::{json, Value};
+
+    #[test]
+    fn a_relay_frame_names_its_devices_or_goes_to_all_of_them() {
+        let to_all: Value = serde_json::from_str(&relay_frame("sealed", None)).unwrap();
+        assert_eq!(to_all, json!({ "type": "relay", "payload": "sealed" }));
+
+        let phone = ["phone".to_string()];
+        let to_phone: Value = serde_json::from_str(&relay_frame("sealed", Some(&phone))).unwrap();
+        assert_eq!(to_phone["toDeviceIds"], json!(["phone"]));
+    }
+}

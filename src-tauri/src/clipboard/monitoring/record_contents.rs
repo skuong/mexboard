@@ -23,7 +23,7 @@ pub enum ReadOutcome {
 pub async fn record_clipboard_contents(app: &AppHandle) -> ReadOutcome {
     if is_marked_password(app) {
         log::info!("Left out a copy that its app marked as a password");
-        skips_this_copy(app);
+        take_skip_next_copy(app);
         return ReadOutcome::Finished;
     }
 
@@ -42,13 +42,13 @@ pub async fn record_clipboard_contents(app: &AppHandle) -> ReadOutcome {
     }
 
     match clipboard.read_text().await {
-        Ok(Some(text)) if !is_new_content(app, text.as_bytes()) || skips_this_copy(app) => {}
+        Ok(Some(text)) if !is_new_content(app, text.as_bytes()) || take_skip_next_copy(app) => {}
         Ok(Some(text)) => match record_and_share_text(app, text).await {
             Ok(_) => notify_history_changed(app),
             Err(error) => log::error!("Failed to save copied text: {error}"),
         },
         Ok(None) => match clipboard.read_image().await {
-            Ok(Some(image)) if !is_new_content(app, &image.rgba) || skips_this_copy(app) => {}
+            Ok(Some(image)) if !is_new_content(app, &image.rgba) || take_skip_next_copy(app) => {}
             Ok(Some(image)) => match record_copied_image(image, &database) {
                 Ok(_) => notify_history_changed(app),
                 Err(error) => log::error!("Failed to save copied image: {error}"),
@@ -71,7 +71,7 @@ fn is_marked_password(app: &AppHandle) -> bool {
     settings_registry::is_on(app, SettingKey::SkipMarkedPasswords) && clipboard_has_secret_mark()
 }
 
-fn skips_this_copy(app: &AppHandle) -> bool {
+fn take_skip_next_copy(app: &AppHandle) -> bool {
     let is_skipping = app.state::<MonitorState>().status() == SavingStatus::SkippingNextCopy;
     if is_skipping {
         log::info!("Left out the copy that \"Skip the next copy\" was asked for");
@@ -102,7 +102,7 @@ fn record_new_files(
     paths: &[std::path::PathBuf],
 ) -> Option<Recorded> {
     let hash = *copied_files_hash(paths).as_bytes();
-    if !should_record(paths) || !is_new_content_hash(app, hash) || skips_this_copy(app) {
+    if !should_record(paths) || !is_new_content_hash(app, hash) || take_skip_next_copy(app) {
         return None;
     }
     record_copied_files(paths, database)

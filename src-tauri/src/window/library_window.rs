@@ -12,7 +12,7 @@ pub fn open_draw_window_link(app: &AppHandle, url: &Url) -> NewWindowResponse<ta
     if !is_library_site(url) {
         return open_new_window_in_browser(app, url);
     }
-    show_library_window_later(app, url);
+    show_library_window_outside_webview_callback(app, url);
     NewWindowResponse::Deny
 }
 
@@ -26,7 +26,7 @@ fn is_library_site(url: &Url) -> bool {
     url.scheme() == "https" && url.host_str() == Some(LIBRARY_SITE_HOST)
 }
 
-fn show_library_window_later(app: &AppHandle, url: &Url) {
+fn show_library_window_outside_webview_callback(app: &AppHandle, url: &Url) {
     let (app, url) = (app.clone(), url.clone());
     tauri::async_runtime::spawn(async move { show_library_window(&app, url) });
 }
@@ -55,7 +55,7 @@ fn show_library_window(app: &AppHandle, url: Url) {
         .on_new_window(move |url, _features| {
             if !hand_back_library(&new_window_app, &url) {
                 if is_library_site(&url) {
-                    show_library_window_later(&new_window_app, &url);
+                    show_library_window_outside_webview_callback(&new_window_app, &url);
                 } else {
                     open_in_browser(&new_window_app, &url);
                 }

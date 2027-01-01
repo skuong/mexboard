@@ -84,3 +84,7 @@ fn current_user_id() -> u32 {
     // SAFETY: geteuid has no preconditions and can't fail.
     unsafe { libc::geteuid() }
 }
+
+#[cfg(test)]
+#[path = "listener_unix_tests.rs"]
+mod tests;

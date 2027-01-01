@@ -48,7 +48,7 @@ pub fn start(app: &AppHandle) {
     tauri::async_runtime::spawn(async move {
         let mut poll_timer = interval(POLL_INTERVAL);
         poll_timer.set_missed_tick_behavior(MissedTickBehavior::Delay);
-        let mut last_read_change: Option<u64> = None;
+        let mut last_handled_change: Option<u64> = None;
         loop {
             poll_timer.tick().await;
             let change_before_read = change_signal.change_number();
@@ -56,14 +56,14 @@ pub fn start(app: &AppHandle) {
             if status.has_pause_ended() {
                 set_status(&app, SavingStatus::Saving);
             } else if !status.is_saving() {
-                last_read_change = change_before_read;
+                last_handled_change = change_before_read;
                 continue;
             }
-            if change_before_read.is_some() && change_before_read == last_read_change {
+            if change_before_read.is_some() && change_before_read == last_handled_change {
                 continue;
             }
             if record_clipboard_contents(&app).await == ReadOutcome::Finished {
-                last_read_change = change_before_read;
+                last_handled_change = change_before_read;
             }
         }
     });

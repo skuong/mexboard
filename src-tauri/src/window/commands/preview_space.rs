@@ -61,11 +61,11 @@ pub fn close_preview_space(app: AppHandle) -> Result<(), String> {
 }
 
 fn pin_width(window: &WebviewWindow, scale: f64, width: f64) -> Result<(), String> {
-    let pinned = Some(PixelUnit::Logical(LogicalUnit::new(width)));
+    let only_width_the_desktop_may_use = Some(PixelUnit::Logical(LogicalUnit::new(width)));
     window
         .set_size_constraints(WindowSizeConstraints {
-            min_width: pinned,
-            max_width: pinned,
+            min_width: only_width_the_desktop_may_use,
+            max_width: only_width_the_desktop_may_use,
             ..Default::default()
         })
         .map_err(|e| e.to_string())?;

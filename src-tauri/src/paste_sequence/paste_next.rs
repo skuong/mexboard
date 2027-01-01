@@ -45,7 +45,7 @@ pub async fn paste_next<R: Runtime>(app: &AppHandle<R>, arrived: Instant) -> Res
     };
 
     let content = HistoryContent::load(&database, id)?;
-    sequence.state().mark_written(content.hash());
+    sequence.state().mark_own_write(content.hash());
     content.write_to(&app.state::<ClipboardManager>()).await?;
 
     let delay = match app.get_webview_window("main") {

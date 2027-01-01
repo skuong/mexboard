@@ -71,7 +71,7 @@ impl RunState {
     }
 
     pub fn line_up(&mut self, ids: Vec<u32>, now: Instant) {
-        self.reset();
+        self.end_run();
         self.run = Some(Run {
             ids,
             next: 0,
@@ -80,7 +80,7 @@ impl RunState {
         });
     }
 
-    pub fn mark_written(&mut self, hash: ContentHash) {
+    pub fn mark_own_write(&mut self, hash: ContentHash) {
         self.own_writes.retain(|own| *own != hash);
         self.own_writes.push_back(hash);
         while self.own_writes.len() > OWN_WRITES_KEPT {
@@ -106,11 +106,11 @@ impl RunState {
         if !is_new {
             return Observed::Unchanged;
         }
-        self.reset();
+        self.end_run();
         Observed::Changed
     }
 
-    pub fn reset(&mut self) {
+    pub fn end_run(&mut self) {
         self.run = None;
         self.own_writes.clear();
     }
@@ -166,10 +166,10 @@ mod tests {
         let now = Instant::now();
         assert_eq!(state.observe(hash(1)), Observed::Changed);
         state.next_id(now, ids(&[1, 2, 3])).unwrap();
-        state.mark_written(hash(1));
+        state.mark_own_write(hash(1));
         assert_eq!(state.observe(hash(1)), Observed::OwnWrite);
         state.next_id(now, ids(&[])).unwrap();
-        state.mark_written(hash(2));
+        state.mark_own_write(hash(2));
         assert_eq!(state.observe(hash(1)), Observed::OwnWrite);
         assert_eq!(state.observe(hash(2)), Observed::OwnWrite);
         assert_eq!(state.observe(hash(2)), Observed::OwnWrite);
@@ -191,10 +191,10 @@ mod tests {
         let mut state = RunState::default();
         let now = Instant::now();
         assert_eq!(state.next_id(now, ids(&[1, 2])), Ok(Some(1)));
-        state.mark_written(hash(1));
+        state.mark_own_write(hash(1));
         assert_eq!(state.observe(hash(1)), Observed::OwnWrite);
         let received_clip = hash(9);
-        state.mark_written(received_clip);
+        state.mark_own_write(received_clip);
         assert_eq!(state.observe(received_clip), Observed::OwnWrite);
         assert_eq!(state.next_id(now, ids(&[9, 1, 2])), Ok(Some(2)));
     }
@@ -205,7 +205,7 @@ mod tests {
         let now = Instant::now();
         for (id, byte) in [(1, 1), (2, 2), (3, 3)] {
             assert_eq!(state.next_id(now, ids(&[1, 2, 3, 4])), Ok(Some(id)));
-            state.mark_written(hash(byte));
+            state.mark_own_write(hash(byte));
             assert_eq!(state.observe(hash(byte)), Observed::OwnWrite);
         }
         assert_eq!(state.observe(hash(1)), Observed::Changed);
@@ -217,7 +217,7 @@ mod tests {
         let mut state = RunState::default();
         let now = Instant::now();
         state.next_id(now, ids(&[1, 2, 3])).unwrap();
-        state.mark_written(hash(1));
+        state.mark_own_write(hash(1));
         assert_eq!(state.observe(hash(1)), Observed::OwnWrite);
         assert_eq!(state.observe(hash(7)), Observed::Changed);
         assert_eq!(state.observe(hash(1)), Observed::Changed);
@@ -225,12 +225,12 @@ mod tests {
     }
 
     #[test]
-    fn reset_starts_from_the_newest_again() {
+    fn a_press_after_a_run_ended_starts_from_the_newest_again() {
         let mut state = RunState::default();
         let now = Instant::now();
         state.next_id(now, ids(&[1, 2])).unwrap();
-        state.mark_written(hash(1));
-        state.reset();
+        state.mark_own_write(hash(1));
+        state.end_run();
         assert_eq!(state.observe(hash(1)), Observed::Changed);
         assert_eq!(state.next_id(now, ids(&[1, 2])), Ok(Some(1)));
     }

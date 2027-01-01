@@ -66,3 +66,14 @@ fn pad_row(cells: impl Iterator<Item = String>, widths: &[usize]) -> String {
         .collect::<Vec<_>>()
         .join("  ")
 }
+
+#[cfg(test)]
+mod tests {
+    use super::pad_row;
+
+    #[test]
+    fn a_long_last_column_adds_no_trailing_spaces() {
+        let row = pad_row(["12", "short"].map(String::from).into_iter(), &[5, 60]);
+        assert_eq!(row, "12     short");
+    }
+}

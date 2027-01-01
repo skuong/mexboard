@@ -29,6 +29,10 @@ fn api_key() -> Result<String, KlipyError> {
         .ok_or(KlipyError::MissingApiKey)
 }
 
+fn network_error_without_the_key_in_its_url(error: reqwest::Error) -> KlipyError {
+    KlipyError::Network(error.without_url().to_string())
+}
+
 pub async fn fetch_page(feed: Feed<'_>, page: u32) -> Result<GifPage, KlipyError> {
     let key = api_key()?;
     let (endpoint, search_query) = match feed {
@@ -53,7 +57,7 @@ pub async fn fetch_page(feed: Feed<'_>, page: u32) -> Result<GifPage, KlipyError
         .query(&query)
         .send()
         .await
-        .map_err(|error| KlipyError::Network(error.without_url().to_string()))?;
+        .map_err(network_error_without_the_key_in_its_url)?;
 
     match response.status() {
         StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN => return Err(KlipyError::InvalidApiKey),
@@ -67,9 +71,25 @@ pub async fn fetch_page(feed: Feed<'_>, page: u32) -> Result<GifPage, KlipyError
     let body = response
         .bytes()
         .await
-        .map_err(|error| KlipyError::Network(error.without_url().to_string()))?;
+        .map_err(network_error_without_the_key_in_its_url)?;
     serde_json::from_slice::<Response>(&body)
         .map_err(|error| KlipyError::BadResponse(error.to_string()))?
         .into_page(page)
         .ok_or_else(|| KlipyError::BadResponse("KLIPY reported a failure".into()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::network_error_without_the_key_in_its_url;
+
+    #[tokio::test]
+    async fn a_network_error_never_shows_the_key() {
+        let nobody_listens = "http://127.0.0.1:1/the-key/gifs/trending";
+        let error = reqwest::get(nobody_listens).await.unwrap_err();
+        assert!(error.to_string().contains("the-key"));
+
+        let shown = format!("{:?}", network_error_without_the_key_in_its_url(error));
+
+        assert!(!shown.contains("the-key"), "{shown}");
+    }
 }

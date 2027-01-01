@@ -56,8 +56,67 @@ fn readable_text(encryption: &SyncEncryptionState, clip: SyncedClip) -> Option<S
 
 async fn copy_received_text(app: &AppHandle, text: String) {
     let content = HistoryContent::Text(text);
-    app.state::<PasteSequence>().mark_written(content.hash());
+    app.state::<PasteSequence>().mark_own_write(content.hash());
     if let Err(error) = content.write_to(&app.state::<ClipboardManager>()).await {
         log::warn!("Couldn't copy a clip from another device: {error}");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{readable_text, SyncedClip};
+    use crate::sync_encryption::sealed_clip::seal_clip;
+    use crate::sync_encryption::state::AccountEncryption;
+    use crate::sync_encryption::{SyncEncryptionState, SyncKey};
+
+    fn clip(content: &str, encrypted: bool) -> SyncedClip {
+        SyncedClip {
+            content: content.to_string(),
+            encrypted,
+            created_at: 1,
+        }
+    }
+
+    fn state_with_key(key: &SyncKey) -> SyncEncryptionState {
+        let state = SyncEncryptionState::default();
+        state.set_local_key(Some(key.clone()));
+        state.set_account(AccountEncryption::On {
+            key_id: key.key_id(),
+        });
+        state
+    }
+
+    #[test]
+    fn opens_a_clip_sealed_with_the_accounts_key() {
+        let key = SyncKey::generate();
+        let sealed = seal_clip(&key, "hello").unwrap();
+
+        let text = readable_text(&state_with_key(&key), clip(&sealed, true));
+
+        assert_eq!(text.as_deref(), Some("hello"));
+    }
+
+    #[test]
+    fn drops_plain_text_the_server_slips_in_while_encryption_is_on() {
+        let state = state_with_key(&SyncKey::generate());
+        assert_eq!(readable_text(&state, clip("slipped in", false)), None);
+    }
+
+    #[test]
+    fn takes_plain_text_once_the_user_turned_encryption_off_here() {
+        let state = SyncEncryptionState::default();
+        state.set_turned_off_here(true);
+        state.set_account(AccountEncryption::Off);
+
+        let text = readable_text(&state, clip("hello", false));
+
+        assert_eq!(text.as_deref(), Some("hello"));
+    }
+
+    #[test]
+    fn drops_a_sealed_clip_while_this_device_waits_for_the_key() {
+        let sealed = seal_clip(&SyncKey::generate(), "hello").unwrap();
+        let state = SyncEncryptionState::default();
+        assert_eq!(readable_text(&state, clip(&sealed, true)), None);
     }
 }

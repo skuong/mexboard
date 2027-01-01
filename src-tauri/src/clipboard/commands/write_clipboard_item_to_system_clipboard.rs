@@ -10,7 +10,7 @@ pub async fn write_clipboard_item_to_system_clipboard(
     id: u32,
     app_handle: AppHandle,
 ) -> Result<(), String> {
-    app_handle.state::<PasteSequence>().reset();
+    app_handle.state::<PasteSequence>().end_run();
     let content = HistoryContent::load(&app_handle.state::<Database>(), id)?;
     content
         .write_to(&app_handle.state::<ClipboardManager>())

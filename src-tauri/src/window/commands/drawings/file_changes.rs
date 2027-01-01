@@ -18,3 +18,22 @@ pub(super) fn remove_if_exists(path: &Path) -> Result<(), String> {
         Err(error) => Err(error.to_string()),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::write_atomically;
+
+    #[test]
+    fn replaces_the_old_file_and_leaves_no_half_written_one() {
+        let folder = std::env::temp_dir().join(format!("mexboard-write-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let drawing = folder.join("Notes.excalidraw");
+        std::fs::write(&drawing, b"old").unwrap();
+
+        write_atomically(&drawing, b"new").unwrap();
+
+        assert_eq!(std::fs::read(&drawing).unwrap(), b"new");
+        assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+        std::fs::remove_dir_all(&folder).unwrap();
+    }
+}
