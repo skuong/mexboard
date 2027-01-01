@@ -11,8 +11,9 @@ use crate::error::{CliError, CliResult};
 
 #[derive(Debug, Args)]
 pub struct AddArgs {
-    /// The text to copy. Use - or leave it out to read from stdin, where one
-    /// line break at the end, as `echo` adds, is left out
+    #[arg(
+        help = "The text to copy. Use - or leave it out to read from stdin, where one line break at the end, as `echo` adds, is left out"
+    )]
     pub text: Option<String>,
 }
 

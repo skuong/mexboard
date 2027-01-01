@@ -18,14 +18,14 @@ pub enum AgentApp {
 
 #[derive(Debug, Args)]
 pub struct InstallArgs {
-    /// The agent to set up
-    #[arg(long, value_enum)]
+    #[arg(long, value_enum, help = "The agent to set up")]
     pub client: AgentApp,
-    /// Write the agent's config file instead of only printing the change
-    #[arg(long)]
+    #[arg(
+        long,
+        help = "Write the agent's config file instead of only printing the change"
+    )]
     pub write: bool,
-    /// Write without asking first
-    #[arg(long)]
+    #[arg(long, help = "Write without asking first")]
     pub yes: bool,
 }
 

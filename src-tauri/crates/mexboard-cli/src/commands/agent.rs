@@ -8,11 +8,11 @@ const DOCS_HOME: &str = "https://mexboard.com/docs";
 
 #[derive(Debug, Subcommand)]
 pub enum AgentCommand {
-    /// Print the guide for AI agents that matches this version of mxb
+    #[command(about = "Print the guide for AI agents that matches this version of mxb")]
     Guide,
-    /// Print how to write a deck outline for `mxb slides apply`
+    #[command(about = "Print how to write a deck outline for `mxb slides apply`")]
     Outline,
-    /// Print the design rules for slides that agents make
+    #[command(about = "Print the design rules for slides that agents make")]
     Design,
 }
 

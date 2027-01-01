@@ -12,17 +12,29 @@ use crate::error::CliResult;
 #[command(after_help = "Examples:\n  mxb library render -o library.png\n  \
     mxb library render library:Cat library:Dog -o pets.png")]
 pub struct RenderArgs {
-    /// The items to show, up to 24; left out, --search and --offset pick them
-    #[arg(value_name = "ICON")]
+    #[arg(
+        value_name = "ICON",
+        help = "The items to show, up to 24; left out, --search and --offset pick them"
+    )]
     pub items: Vec<String>,
-    /// Show only items whose name or text has these words
-    #[arg(short, long)]
+    #[arg(
+        short,
+        long,
+        help = "Show only items whose name or text has these words"
+    )]
     pub search: Option<String>,
-    /// Skip this many items first, for the next picture
-    #[arg(long, default_value_t = 0)]
+    #[arg(
+        long,
+        default_value_t = 0,
+        help = "Skip this many items first, for the next picture"
+    )]
     pub offset: u32,
-    /// Where to save the PNG; `-` writes it to stdout
-    #[arg(short, long, value_name = "PATH")]
+    #[arg(
+        short,
+        long,
+        value_name = "PATH",
+        help = "Where to save the PNG; `-` writes it to stdout"
+    )]
     pub output: PathBuf,
 }
 

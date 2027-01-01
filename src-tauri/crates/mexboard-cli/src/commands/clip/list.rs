@@ -10,17 +10,17 @@ use crate::output::{time, Format};
 
 #[derive(Debug, Args)]
 pub struct ListArgs {
-    /// How many clips to show, 1 to 100
-    #[arg(short = 'n', long, default_value_t = 20, value_parser = clap::value_parser!(u8).range(1..=100))]
+    #[arg(short = 'n', long, default_value_t = 20, value_parser = clap::value_parser!(u8).range(1..=100), help = "How many clips to show, 1 to 100")]
     pub limit: u8,
-    /// Skip this many clips first, for the next page
-    #[arg(long, default_value_t = 0)]
+    #[arg(
+        long,
+        default_value_t = 0,
+        help = "Skip this many clips first, for the next page"
+    )]
     pub offset: u32,
-    /// Show only clips whose text contains every word
-    #[arg(short, long)]
+    #[arg(short, long, help = "Show only clips whose text contains every word")]
     pub search: Option<String>,
-    /// Show only pinned clips
-    #[arg(long, alias = "favorites")]
+    #[arg(long, alias = "favorites", help = "Show only pinned clips")]
     pub pinned: bool,
 }
 

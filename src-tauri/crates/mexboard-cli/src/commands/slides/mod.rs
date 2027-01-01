@@ -8,9 +8,9 @@ use crate::error::CliResult;
 
 #[derive(Debug, Subcommand)]
 pub enum SlidesCommand {
-    /// Make or update slides from a deck outline in JSON
+    #[command(about = "Make or update slides from a deck outline in JSON")]
     Apply(apply::ApplyArgs),
-    /// Change one slide's name, notes, transition, visibility or place
+    #[command(about = "Change one slide's name, notes, transition, visibility or place")]
     Set(set::SetArgs),
 }
 

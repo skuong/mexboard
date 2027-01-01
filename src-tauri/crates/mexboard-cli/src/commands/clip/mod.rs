@@ -15,32 +15,29 @@ use crate::error::CliResult;
 
 #[derive(Debug, Subcommand)]
 pub enum ClipCommand {
-    /// List clips, newest first
-    #[command(visible_alias = "ls")]
+    #[command(visible_alias = "ls", about = "List clips, newest first")]
     List(list::ListArgs),
-    /// Print a clip's full content
+    #[command(about = "Print a clip's full content")]
     Get(get::GetArgs),
-    /// Copy text to the clipboard and save it in the history
+    #[command(about = "Copy text to the clipboard and save it in the history")]
     Add(add::AddArgs),
-    /// Copy an older clip back to the clipboard
+    #[command(about = "Copy an older clip back to the clipboard")]
     Copy(OneClip),
-    /// Paste one or more clips into the focused app, in the order given
+    #[command(about = "Paste one or more clips into the focused app, in the order given")]
     Paste(paste::PasteArgs),
-    /// Pin a clip, so clearing the history keeps it
+    #[command(about = "Pin a clip, so clearing the history keeps it")]
     Pin(OneClip),
-    /// Unpin a clip
+    #[command(about = "Unpin a clip")]
     Unpin(OneClip),
-    /// Delete one clip
-    #[command(visible_alias = "rm")]
+    #[command(visible_alias = "rm", about = "Delete one clip")]
     Delete(OneClip),
-    /// Delete the history. Pinned clips are kept unless you add --include-pinned
+    #[command(about = "Delete the history. Pinned clips are kept unless you add --include-pinned")]
     Clear(clear::ClearArgs),
 }
 
 #[derive(Debug, Args)]
 pub struct OneClip {
-    /// The clip's id, such as 412, or its place in the history, such as @1
-    #[arg(value_parser = parse_clip_ref)]
+    #[arg(value_parser = parse_clip_ref, help = "The clip's id, such as 412, or its place in the history, such as @1")]
     pub clip: ClipRef,
 }
 

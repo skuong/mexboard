@@ -12,10 +12,12 @@ use crate::output::Format;
 
 #[derive(Debug, Args)]
 pub struct ShowArgs {
-    /// The drawing's name, with or without .excalidraw
+    #[arg(help = "The drawing's name, with or without .excalidraw")]
     pub drawing: String,
-    /// Also list every element with its place and size (with --json)
-    #[arg(long)]
+    #[arg(
+        long,
+        help = "Also list every element with its place and size (with --json)"
+    )]
     pub elements: bool,
 }
 

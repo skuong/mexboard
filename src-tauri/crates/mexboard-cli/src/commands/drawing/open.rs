@@ -7,13 +7,18 @@ use crate::error::CliResult;
 
 #[derive(Debug, Args)]
 pub struct PresentArgs {
-    /// The drawing's name, with or without .excalidraw
+    #[arg(help = "The drawing's name, with or without .excalidraw")]
     pub drawing: String,
-    /// The slide to start from: its number, its outline key, or its name
-    #[arg(long)]
+    #[arg(
+        long,
+        help = "The slide to start from: its number, its outline key, or its name"
+    )]
     pub slide: Option<String>,
-    /// Rehearse alone in the presenter view, timing each slide, from the first slide
-    #[arg(long, conflicts_with = "slide")]
+    #[arg(
+        long,
+        conflicts_with = "slide",
+        help = "Rehearse alone in the presenter view, timing each slide, from the first slide"
+    )]
     pub rehearse: bool,
 }
 

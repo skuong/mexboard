@@ -10,14 +10,19 @@ use crate::output::table::Table;
 
 #[derive(Debug, Args)]
 pub struct ListArgs {
-    /// Show only items whose name or text has these words
-    #[arg(short, long)]
+    #[arg(
+        short,
+        long,
+        help = "Show only items whose name or text has these words"
+    )]
     pub search: Option<String>,
-    /// How many items to show, 1 to 200
-    #[arg(short = 'n', long, default_value_t = 50, value_parser = clap::value_parser!(u32).range(1..=200))]
+    #[arg(short = 'n', long, default_value_t = 50, value_parser = clap::value_parser!(u32).range(1..=200), help = "How many items to show, 1 to 200")]
     pub limit: u32,
-    /// Skip this many items first, for the next page
-    #[arg(long, default_value_t = 0)]
+    #[arg(
+        long,
+        default_value_t = 0,
+        help = "Skip this many items first, for the next page"
+    )]
     pub offset: u32,
 }
 

@@ -8,7 +8,7 @@ use crate::output::table::Table;
 
 #[derive(Debug, Subcommand)]
 pub enum IconCommand {
-    /// Find Lucide icons, theSVG logos and library items to use on slides
+    #[command(about = "Find Lucide icons, theSVG logos and library items to use on slides")]
     Find(FindArgs),
 }
 
@@ -17,11 +17,13 @@ pub enum IconCommand {
     mxb icon find \"open source\" --limit 10\n\n\
     Use a name in a deck outline, such as \"icon\": \"lucide:gauge\".")]
 pub struct FindArgs {
-    /// One or two words for each icon; quote words that belong together
-    #[arg(required = true, value_name = "QUERY")]
+    #[arg(
+        required = true,
+        value_name = "QUERY",
+        help = "One or two words for each icon; quote words that belong together"
+    )]
     pub queries: Vec<String>,
-    /// The most icons, logos and library items for each query, 1 to 20
-    #[arg(short = 'n', long, default_value_t = 5, value_parser = clap::value_parser!(u32).range(1..=20))]
+    #[arg(short = 'n', long, default_value_t = 5, value_parser = clap::value_parser!(u32).range(1..=20), help = "The most icons, logos and library items for each query, 1 to 20")]
     pub limit: u32,
 }
 

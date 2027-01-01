@@ -13,12 +13,9 @@ const SECONDS_PER_CLIP: u64 = 2;
 #[derive(Debug, Args)]
 #[command(after_help = "Examples:\n  mxb clip paste @1\n  mxb clip paste 4 7 9 --separator comma")]
 pub struct PasteArgs {
-    /// Clip ids, such as 412, or places in the history, such as @1
-    #[arg(required = true, value_name = "CLIP", value_parser = parse_clip_ref)]
+    #[arg(required = true, value_name = "CLIP", value_parser = parse_clip_ref, help = "Clip ids, such as 412, or places in the history, such as @1")]
     pub clips: Vec<ClipRef>,
-    /// What goes between texts. Uses your last choice in Mexboard's window
-    /// when left out
-    #[arg(short, long, value_parser = separator_name())]
+    #[arg(short, long, value_parser = separator_name(), help = "What goes between texts. Uses your last choice in Mexboard's window when left out")]
     pub separator: Option<ClipSeparator>,
 }
 
