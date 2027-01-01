@@ -6,7 +6,6 @@ const ICON_HEIGHT = 150;
 const GAP_UNDER_ICON = 50;
 const GAP_UNDER_TITLE = 40;
 
-/** An icon, a title and a subtitle in the middle of a title or section slide. */
 export function centeredTitle(
 	slide: OutlineSlide_Serialize,
 	titleSize: number,

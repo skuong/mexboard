@@ -15,7 +15,6 @@ function layerElement({ frameId, stepId, morphId, rect, markup }: WebPageLayer):
 	if (morphId) element.dataset.morphId = morphId;
 	if (stepId) {
 		element.dataset.stepId = stepId;
-		// Pictures that animate start hidden; playback shows them as the deck moves.
 		element.style.opacity = '0';
 	}
 	Object.assign(element.style, {
@@ -24,7 +23,6 @@ function layerElement({ frameId, stepId, morphId, rect, markup }: WebPageLayer):
 		width: `${rect.width}px`,
 		height: `${rect.height}px`,
 	});
-	// The markup is Excalidraw's own export of the drawing this page was saved from.
 	element.innerHTML = markup;
 	return element;
 }

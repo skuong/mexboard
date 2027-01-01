@@ -1,9 +1,5 @@
 #!/usr/bin/env node
 
-/**
- * Syncs package, Cargo, and Tauri versions for release builds.
- */
-
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,7 +22,6 @@ function setLockedVersion(cargoLock, packageName) {
 
 const requestedVersion = process.argv[2] || process.env.RELEASE_VERSION;
 
-// Read current version from package.json
 const packageJson = JSON.parse(readFileSync(packageJsonPath, 'utf-8'));
 const newVersion = requestedVersion || packageJson.version;
 
@@ -41,7 +36,6 @@ if (requestedVersion) {
 	console.log(`Updated package.json version to ${requestedVersion}`);
 }
 
-// Update Cargo.toml
 const cargoToml = readFileSync(cargoTomlPath, 'utf-8');
 const updatedCargoToml = cargoToml.replace(/^version = ".*"$/m, `version = "${newVersion}"`);
 writeFileSync(cargoTomlPath, updatedCargoToml, 'utf-8');
@@ -55,12 +49,8 @@ if (existsSync(cargoLockPath)) {
 	console.log(`Updated Cargo.lock version to ${newVersion}`);
 }
 
-// Update tauri.conf.json
 const tauriConf = JSON.parse(readFileSync(tauriConfPath, 'utf-8'));
 
-// Sanitize version for Tauri (especially Windows MSI/NSIS)
-// Windows requires numeric-only pre-release identifiers
-// 1.2.3-beta.1 -> 1.2.3-1
 let tauriVersion = newVersion;
 if (tauriVersion.includes('-')) {
 	const parts = tauriVersion.split('-');

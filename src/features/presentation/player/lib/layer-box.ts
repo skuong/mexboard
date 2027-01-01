@@ -1,19 +1,16 @@
 import type { SceneRect } from '../../model/deck';
 
-/** A browser draws nothing in a box without a width or height, so a straight line gets this much. */
 const THINNEST_SIDE = 1;
 
 type Bounds = readonly [minX: number, minY: number, maxX: number, maxY: number];
 
 export type LayerBox = {
 	node: HTMLElement;
-	/** Where the layer sits, in scene coordinates. */
 	rect: SceneRect;
 	opacity: number;
 	morphId: string | null;
 };
 
-/** Reads a layer's place from its own style, which is in scene units, unrounded. */
 export function layerBox(node: HTMLElement): LayerBox {
 	const read = (value: string) => Number.parseFloat(value) || 0;
 	return {
@@ -61,11 +58,6 @@ export function mapRect(rect: SceneRect, from: SceneRect, to: SceneRect): SceneR
 
 const canScale = (from: number, to: number) => from > THINNEST_SIDE && to > THINNEST_SIDE;
 
-/**
- * The box to draw a picture in when it moves from one box to another. Browsers
- * draw a moving picture once and then stretch it, which turns a small dot into
- * a blurry square, so it's drawn at the larger size and only ever shrinks.
- */
 export function sharpBox(start: SceneRect, end: SceneRect): SceneRect {
 	const side = (from: number, to: number) => (canScale(from, to) ? Math.max(from, to) : from);
 	return {
@@ -75,11 +67,6 @@ export function sharpBox(start: SceneRect, end: SceneRect): SceneRect {
 	};
 }
 
-/**
- * The CSS transform that moves a box placed at `start` onto `end`, with the
- * transform origin at its top-left corner. A side too thin to measure, such
- * as the height of a straight line, keeps its size.
- */
 export function transformBetween(start: SceneRect, end: SceneRect): string {
 	const scale = (from: number, to: number) => (canScale(from, to) ? to / from : 1);
 	const dx = end.x - start.x;

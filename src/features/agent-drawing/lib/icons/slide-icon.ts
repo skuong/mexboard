@@ -4,10 +4,8 @@ import type { SceneRect } from '@/features/presentation/model/deck';
 
 export type DrawnIcon = { elements: ExcalidrawElement[]; files: BinaryFiles };
 
-/** An icon that is loaded and ready to be drawn, in the middle of any area. */
 export type SlideIcon = { drawIn: (area: SceneRect) => DrawnIcon };
 
-/** Why an icon can't be used, in words for the agent that named it. */
 export type IconProblem = { problem: string; hint?: string };
 
 export function listClosest(names: readonly string[]): string {

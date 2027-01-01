@@ -26,7 +26,6 @@ describe.each([
 			.toBeVisible();
 		expect(calls).not.toContain(commandWhenLeft);
 
-		// Save has the focus, so Enter is enough for someone on the keyboard.
 		await expect.element(savePrompt().getByRole('button', { name: 'Save' })).toHaveFocus();
 		await userEvent.keyboard('{Enter}');
 		await expect.poll(() => calls).toContain(commandWhenLeft);

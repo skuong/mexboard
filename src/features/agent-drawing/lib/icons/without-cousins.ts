@@ -1,4 +1,3 @@
-/** Lets "bug" stand for "bug-off" and "bug-play" too, which leaves room for other ideas. */
 export function withoutCousins(names: readonly string[]): string[] {
 	const kept: string[] = [];
 	for (const name of names) {

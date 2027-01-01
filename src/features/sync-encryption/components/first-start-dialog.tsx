@@ -16,7 +16,6 @@ const POINTS = [
 	'Built to stay safe against quantum computers',
 ];
 
-/** Shown once, when this computer made the account's key and turned encryption on. */
 export function FirstStartDialog() {
 	const isOpen = useSyncEncryptionStore((state) => state.isFirstStartNoticeOpen);
 	const setOpen = useSyncEncryptionStore((state) => state.setFirstStartNoticeOpen);

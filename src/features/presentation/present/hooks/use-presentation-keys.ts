@@ -17,11 +17,6 @@ const ACTION_BY_KEY: Record<string, () => void> = {
 	Escape: () => void presentationActions.end(),
 };
 
-/**
- * The keys every presenter and clicker counts on, which can't be changed.
- * Typing a slide number and Enter jumps to that slide. The letters are in
- * usePresentingShortcuts.
- */
 export function usePresentationKeys() {
 	useEffect(() => {
 		let typedNumber = '';

@@ -6,10 +6,6 @@ export type TimedStep = {
 	startMs: number;
 };
 
-/**
- * The steps that one press of "next" plays. A slide's first click (index 0)
- * plays by itself when the slide appears and may have no steps.
- */
 export type SlideClick = {
 	steps: TimedStep[];
 };

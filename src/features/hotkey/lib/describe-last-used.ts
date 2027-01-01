@@ -1,7 +1,3 @@
-/**
- * When a shortcut last worked, from the YYYY-MM-DD day Mexboard saves: "today",
- * "yesterday" or the date.
- */
 export function describeLastUsed(day: string, today = new Date()): string {
 	const [year, month, date] = day.split('-').map(Number);
 	const lastUsed = new Date(year, month - 1, date);

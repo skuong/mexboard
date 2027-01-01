@@ -7,7 +7,6 @@
 	outline: none;
 }
 
-/* Each press of Enter starts a new line, as it did when notes were plain text. */
 .notes-content p {
 	margin: 0;
 	min-height: 1lh;

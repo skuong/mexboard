@@ -7,12 +7,6 @@ export type FakeClip = { id: number; content: string; is_favorite: boolean };
 type PasteTogetherArgs = { ids: number[]; separator: ClipSeparator };
 export type PageArgs = { query: string; pinnedOnly: boolean; limit: number; offset: number };
 
-/**
- * Stands in for the Rust side of the clipboard list. `clips` are the saved
- * ones, newest first, and tests read the rest to see what was pasted. A page
- * of clips is answered once `beforeRead` resolves, and can't be read when it
- * rejects with a message, as a Rust command does.
- */
 export function installFakeClipboardHistory(
 	clips: FakeClip[],
 	beforeRead: (request: PageArgs) => Promise<void> = () => Promise.resolve(),

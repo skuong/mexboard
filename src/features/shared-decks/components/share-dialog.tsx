@@ -62,7 +62,6 @@ function ShareDialogFooter() {
 	);
 }
 
-/** Asks once more, because stopping takes the deck away from everyone. */
 function StopSharingConfirmation({ onCancel }: { onCancel: () => void }) {
 	const { stopSharing } = useShareActions(useShareDialogFileName());
 	return (

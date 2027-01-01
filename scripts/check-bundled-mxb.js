@@ -18,7 +18,6 @@ const installersDir = join(rootDir, 'src-tauri', 'target', 'release', 'bundle');
 
 const run = (command, args, cwd) => execFileSync(command, args, { cwd, encoding: 'utf-8' });
 
-// The dmg isn't here because it holds the same app as the .app.tar.gz.
 const unpackersByFileEnding = {
 	'.deb': (installer, folder) => run('dpkg-deb', ['--extract', installer, folder]),
 	'.rpm': (installer, folder) =>

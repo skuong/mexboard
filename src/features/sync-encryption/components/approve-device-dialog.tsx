@@ -18,7 +18,6 @@ import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server'
 import { toErrorMessage } from '@/features/sync-encryption/lib/to-error-message';
 import { useSyncEncryptionStore } from '@/features/sync-encryption/stores/sync-encryption-store';
 
-/** Opens when a new device asks for the key, one request at a time. */
 export function ApproveDeviceDialog() {
 	const prompt = useSyncEncryptionStore((state) => state.keyRequestPrompts[0]);
 	return prompt ? <ApproveDeviceDialogContent key={prompt.id} prompt={prompt} /> : null;
@@ -42,7 +41,6 @@ function ApproveDeviceDialogContent({ prompt }: { prompt: KeyRequestPrompt }) {
 		removePrompt(prompt.id);
 	};
 
-	// Closing only hides the request; it stays open on the server until it expires.
 	return (
 		<Dialog open onOpenChange={(open) => !open && removePrompt(prompt.id)}>
 			<DialogContent>

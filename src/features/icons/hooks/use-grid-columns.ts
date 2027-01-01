@@ -2,11 +2,6 @@ import { type RefObject, useEffect, useState } from 'react';
 
 type GridColumns = { columnCount: number; cellWidth: number };
 
-/**
- * Fits as many columns of at least `minCellWidth` as the element's content
- * width allows, then stretches them to fill it. Works out the same columns as
- * CSS `repeat(auto-fill, minmax(minCellWidth, 1fr))`.
- */
 export function useGridColumns(
 	containerRef: RefObject<HTMLElement | null>,
 	minCellWidth: number,

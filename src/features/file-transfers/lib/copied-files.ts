@@ -1,6 +1,5 @@
 import type { Clipboard } from '@/bindings';
 
-/** The `mime` of a history item that holds files copied in a file manager. Matches copied_files.rs. */
 export const COPIED_FILES_MIME = 'text/uri-list';
 
 export function isCopiedFiles(item: Clipboard): boolean {

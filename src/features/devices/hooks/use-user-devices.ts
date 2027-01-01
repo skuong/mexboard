@@ -4,7 +4,6 @@ import { fetchUserDevices } from '@/features/devices/lib/fetch-user-devices';
 import { readThisDeviceId } from '@/features/devices/lib/read-this-device-id';
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 
-/** The account's devices, with this computer first. Refreshes while Settings is open. */
 export function useUserDevices() {
 	const server = useSyncServer();
 

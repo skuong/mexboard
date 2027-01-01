@@ -1,7 +1,6 @@
 import type { SceneRect } from '@/features/presentation/model/deck';
 import type { PartRole } from '../outline-part';
 
-/** Excalidraw's line height for its hand-drawn font. */
 export const LINE_HEIGHT = 1.25;
 
 export type WrapText = (text: string, fontSize: number, maxWidth: number) => string[];
@@ -12,13 +11,10 @@ export type PlacedText = {
 	fontSize: number;
 	x: number;
 	y: number;
-	/** Centered text is moved into place once its width is measured. */
 	centerIn: SceneRect | null;
-	/** The bullet or card it belongs to, from 0. */
 	item?: number;
 };
 
-/** An icon goes in the middle of its area, as large as fits. */
 export type PlacedIcon = { icon: string; area: SceneRect; item?: number };
 
 export type PlacedParts = { texts: PlacedText[]; icons: PlacedIcon[] };

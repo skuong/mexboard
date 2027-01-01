@@ -16,13 +16,10 @@ import { StageLayers } from './stage-layers';
 type StageProps = {
 	show: PreparedShow;
 	position: DeckPosition;
-	/** False for previews: each position shows as it ends, with no motion. */
 	animated?: boolean;
 	pointsLaser?: boolean;
-	/** True draws only the position's slide, which is lighter for small previews. */
 	slideOnly?: boolean;
 	takesPresenterTools?: boolean;
-	/** True outlines the slide, for a stage that sits on the app's background instead of black. */
 	framed?: boolean;
 	className?: string;
 };

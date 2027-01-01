@@ -20,7 +20,6 @@ export function useSyncEncryptionEvents() {
 	useWindowEvent<KeyRequestPrompt>('sync-encryption::key-request', addKeyRequestPrompt);
 	useWindowEvent<string>('sync-encryption::key-request-closed', removeKeyRequestPrompt);
 
-	// Requests made while this computer was away arrive only through this list.
 	useEffect(() => {
 		if (!server || !isOn) return;
 		void commands.listSyncKeyRequests(server).then((result) => {

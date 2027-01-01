@@ -6,10 +6,6 @@ import { ALWAYS_ON_TAB, type TabValue } from '@/features/tab/lib/tab-catalog';
 
 type BottomBarProps = { tabs: TabValue[]; activeTab: TabValue };
 
-/**
- * The tab bar, or the picked clips' bar while clips are being picked. The tab
- * bar keeps its place underneath, so the list above doesn't move.
- */
 export function BottomBar({ tabs, activeTab }: BottomBarProps) {
 	const isPicking = useIsPickingClips();
 	const showsPickedClips = isPicking && activeTab === ALWAYS_ON_TAB;

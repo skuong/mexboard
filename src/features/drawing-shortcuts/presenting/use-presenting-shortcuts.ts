@@ -7,7 +7,6 @@ import { useShortcutKeys } from '../keys/use-shortcut-keys';
 import { useDrawingKeys } from '../settings/use-drawing-keys';
 import { runPresentingCommand } from './run-presenting-command';
 
-/** What works in the room's window too. The rest needs the presenter's tools on screen. */
 const WORKS_FOR_AUDIENCE = new Set<CommandId | null>([
 	'nextStep',
 	'previousStep',

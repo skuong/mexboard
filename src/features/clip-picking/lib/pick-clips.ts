@@ -19,7 +19,6 @@ export function pickUpTo(id: number): void {
 	select(id);
 }
 
-/** Moves the keyboard selection one clip and picks both the clip it left and the one it reached. */
 export function pickWhileStepping(step: SelectionStep): void {
 	const { selectedId, stepSelection } = useSelectedClipboardItemStore.getState();
 	stepSelection(step);

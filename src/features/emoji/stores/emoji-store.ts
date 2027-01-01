@@ -15,7 +15,6 @@ const SKIN_TONES: readonly SkinTone[] = [
 ];
 
 type EmojiState = {
-	/** Pasted emoji, newest first, as pasted (with their skin tone). */
 	recentEmojis: string[];
 	skinTone: SkinTone;
 	hydrateEmojiSettings: () => Promise<void>;
@@ -52,9 +51,7 @@ export const useEmojiStore = create<EmojiState>()((set, get) => ({
 						: toRecentEmojis(savedRecents),
 					skinTone: isSkinTone(savedSkinTone) ? savedSkinTone : state.skinTone,
 				}));
-			} catch {
-				// The picker stays usable when saved settings can't be read.
-			}
+			} catch {}
 		})();
 		return hydration;
 	},

@@ -8,7 +8,6 @@ type ShortcutViewState = {
 	setChangeKeysOpen: (open: boolean) => void;
 };
 
-/** What this window shows about the keys. The keys themselves are a setting. */
 export const useShortcutViewStore = create<ShortcutViewState>()((set) => ({
 	lastCommand: null,
 	changeKeysOpen: false,

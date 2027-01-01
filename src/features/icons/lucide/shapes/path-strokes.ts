@@ -10,15 +10,12 @@ import {
 } from './bezier-points';
 import { linesAndCurves } from './path-commands';
 
-/** One pen stroke: bent all along, or made of straight pieces. A single point is a dot. */
 export type Stroke = { points: Point[]; curved: boolean };
 
-/** Lucide draws a dot as a line too short to see, with round ends. */
 const DOT_LENGTH = 0.05;
 const SHARP_TURN = Math.PI / 7;
 const LONG_LINE = 3;
 
-/** Cuts a path at its sharp corners, so curves stay smooth and corners stay crisp. */
 export function pathStrokes(pathData: string): Stroke[] {
 	const strokes: Stroke[] = [];
 	let stroke: Stroke = { points: [], curved: false };
@@ -71,7 +68,6 @@ export function pathStrokes(pathData: string): Stroke[] {
 	return strokes;
 }
 
-/** A curve through points bends its straight parts, unless they have points of their own. */
 function linePoints(from: Point, to: Point): Point[] {
 	if (distanceBetween(from, to) < LONG_LINE) return [to];
 	const between = (t: number): Point => [

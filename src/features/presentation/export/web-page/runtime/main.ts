@@ -1,7 +1,3 @@
-/**
- * The player inside an exported web page. It is bundled into the page as one
- * script, so it uses the app's own stage code and nothing from React or Tauri.
- */
 import { isSamePosition } from '../../../model/deck-position';
 import { createStageCamera } from '../../../player/lib/stage-camera';
 import { createStagePlayback } from '../../../player/lib/stage-playback';

@@ -71,7 +71,6 @@ export function SettingsPage() {
 				>
 					<CloudSettings />
 				</TabsContent>
-				{/* The key starts each of its pages at the top, not where the last one was scrolled to. */}
 				<TabsContent key={shortcutsPage} value="shortcuts" className={SECTION_CONTENT_CLASS_NAME}>
 					<ShortcutsSettings />
 				</TabsContent>

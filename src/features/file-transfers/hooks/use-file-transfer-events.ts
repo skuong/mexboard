@@ -4,10 +4,8 @@ import { useAutoDownloadSettingStore } from '@/features/file-transfers/stores/au
 import { useFileTransfersStore } from '@/features/file-transfers/stores/file-transfers-store';
 import { useWindowEvent } from '@/hooks/use-window-event';
 
-/** Matches publish.rs. */
 const CHANGED_EVENT = 'file-transfers::changed';
 
-/** Keeps the window's list of transfers in step with Rust. Mount once. */
 export function useFileTransferEvents() {
 	const replace = useFileTransfersStore((state) => state.replace);
 	const loadAutoDownloadSetting = useAutoDownloadSettingStore((state) => state.load);

@@ -9,12 +9,10 @@ import {
 
 let latestSnapshot: PresentationSnapshot | null = null;
 
-/** Keeps the drawing that the presentation windows ask for when they open. */
 export function setPresentationSnapshot(snapshot: PresentationSnapshot) {
 	latestSnapshot = snapshot;
 }
 
-/** In the drawing window: answers presentation windows and takes focus back when they end. */
 export function usePresentationHost() {
 	useWindowEvent<SceneRequest>(PresentationEvent.sceneRequest, ({ from }) => {
 		if (latestSnapshot) void emitTo(from, PresentationEvent.scene, latestSnapshot);

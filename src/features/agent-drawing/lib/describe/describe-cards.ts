@@ -5,7 +5,6 @@ import { readText } from './read-text';
 
 type CardPiece = { element: ExcalidrawElement; part: OutlinePart | null };
 
-/** The slide's cards as an outline would write them, in order. */
 export function describeCards(pieces: readonly CardPiece[]): OutlineCard_Deserialize[] {
 	const titles = pieces.filter(({ part }) => part?.role === 'cardTitle');
 	return titles.map(({ element, part: titlePart }) => {

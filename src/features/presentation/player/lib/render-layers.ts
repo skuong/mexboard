@@ -14,11 +14,6 @@ type RenderOptions = {
 	theme: 'light' | 'dark';
 };
 
-/**
- * Draws each layer with Excalidraw's own SVG export, so shapes look exactly as
- * on the canvas. They're drawn in light colors: the stage puts the dark theme's
- * filter on all of them at once, and images are recolored to come through it.
- */
 export async function renderLayers(
 	plans: readonly LayerPlan[],
 	{ elements, files, theme }: RenderOptions,

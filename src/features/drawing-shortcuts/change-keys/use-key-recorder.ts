@@ -7,7 +7,6 @@ import { commandUsing, presetKey } from '../keys/drawing-keys';
 import { isSpaceHeld } from '../keys/held-keys-store';
 import { useDrawingKeys } from '../settings/use-drawing-keys';
 
-/** Keys that mean the same everywhere, so no command can take them. */
 const RESERVED: Record<CommandPlace, Record<string, string>> = {
 	drawing: { 'Mod+C': 'Copy', 'Mod+X': 'Cut', 'Mod+V': 'Paste', 'Mod+S': 'Save' },
 	presenting: {
@@ -48,7 +47,6 @@ export function useKeyRecorder(id: CommandId) {
 	const recorder = useHotkeyRecorder({
 		recordBy: 'code',
 		validate: (chord) => {
-			// Space is held for the key that follows, so it is never a key by itself.
 			if (chord === ('[Space]' as HotkeyChord)) return false;
 			return whyReserved(getCommand(id).place, chord) ?? true;
 		},

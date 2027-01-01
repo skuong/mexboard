@@ -23,10 +23,6 @@ const STATUS_DOT: Record<SaveStatus, string> = {
 	failed: 'bg-destructive',
 };
 
-/**
- * The drawing's name and where its save stands, in the canvas footer. Pressing
- * it names an unnamed drawing, or renames a named one.
- */
 export function DrawingStatusChip() {
 	const fileName = usePresentationEditorStore((state) => state.drawingFileName);
 	const saveStatus = useDrawingWindowStore((state) => state.saveStatus);

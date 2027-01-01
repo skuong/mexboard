@@ -5,9 +5,7 @@ import { playMorph } from './morph-transition';
 import type { StageCamera } from './stage-camera';
 
 export type SlideTransitionRun = {
-	/** Resolves when the new slide is fully in view, or when the move was replaced. */
 	finished: Promise<void>;
-	/** Stops the move where it is; the camera's next move takes over from there. */
 	cancel: () => void;
 };
 

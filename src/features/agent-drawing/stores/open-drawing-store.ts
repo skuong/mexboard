@@ -3,7 +3,6 @@ import { create } from 'zustand';
 export type OpenDrawingSession = {
 	fileName: string;
 	hasUnsavedChanges: () => boolean;
-	/** Resolves to false when saving failed. */
 	save: () => Promise<boolean>;
 };
 

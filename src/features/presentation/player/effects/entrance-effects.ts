@@ -4,11 +4,9 @@ import { playSketchIn } from './sketch-in';
 export type EffectTiming = {
 	durationMs: number;
 	delayMs: number;
-	/** A CSS easing function. */
 	easing: string;
 };
 
-/** Leaves room for strokes and arrowheads, which are drawn past the edges of their box. */
 const WIPED_IN = 'inset(-48px)';
 const WIPED_AWAY = 'inset(-48px calc(100% + 48px) -48px -48px)';
 
@@ -32,10 +30,6 @@ const LAYER_KEYFRAMES: Record<Exclude<BuildEffect, 'sketchIn'>, Keyframe[]> = {
 	],
 };
 
-/**
- * Plays an entrance on a layer that is already shown in its final state.
- * The keyframes hold the start while the delay runs, so nothing flashes early.
- */
 export function playEntrance(layer: HTMLElement, effect: BuildEffect, timing: EffectTiming) {
 	if (effect === 'sketchIn') {
 		playSketchIn(layer, timing);

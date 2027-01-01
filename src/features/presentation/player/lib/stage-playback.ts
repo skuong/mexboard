@@ -7,16 +7,9 @@ import type { StageCamera } from './stage-camera';
 import { playClick, settleLayers } from './stage-layers';
 
 export type StagePlayback = {
-	/**
-	 * Moves the stage to a position. One step forward plays that click; arriving
-	 * on a slide plays its transition and then its automatic steps; any other move,
-	 * such as going back, shows the new position at once. With `animated` false,
-	 * every move shows its position at once, as in a preview.
-	 */
 	moveTo: (position: DeckPosition, animated: boolean) => void;
 };
 
-/** Shared by the app and exported web pages. */
 export function createStagePlayback(
 	getWorld: () => HTMLElement | null,
 	camera: StageCamera,
@@ -25,7 +18,6 @@ export function createStagePlayback(
 ): StagePlayback {
 	let previous: DeckPosition | null = null;
 	let transition: SlideTransitionRun | null = null;
-	// Each move bumps this, so a transition that ends late doesn't play an old slide's steps.
 	let run = 0;
 
 	const moveTo = (position: DeckPosition, animated: boolean) => {

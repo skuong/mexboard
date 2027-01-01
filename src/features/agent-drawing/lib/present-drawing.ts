@@ -8,7 +8,6 @@ import { usePresentationEditorStore } from '@/features/presentation/stores/prese
 import { findSlide } from './find-slide';
 import { DrawingJobFailure } from './job-failure';
 
-/** Presents or rehearses the drawing the Draw window shows, as its Present menu does. */
 export async function presentDrawing({ slide, rehearse }: PresentParams): Promise<void> {
 	const api = usePresentationEditorStore.getState().api;
 	if (!api) throw new DrawingJobFailure('internal', "The Draw window isn't ready to present.");

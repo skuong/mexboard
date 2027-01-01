@@ -8,7 +8,6 @@ import { useSyncEncryptionStore } from '@/features/sync-encryption/stores/sync-e
 
 type RemoveDeviceDialogProps = { device: UserDevice; onClose: () => void };
 
-/** Says what removing the device does and can't do, before doing it. */
 export function RemoveDeviceDialog({ device, onClose }: RemoveDeviceDialogProps) {
 	const encryptionState = useSyncEncryptionStore((state) => state.status.state);
 	const { mutateAsync: removeDevice } = useRemoveDevice();

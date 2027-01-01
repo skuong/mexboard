@@ -5,7 +5,6 @@ import { useEmailProof } from '../hooks/use-email-proof';
 
 const CODE_LENGTH = 6;
 
-/** Codes are often pasted with a space or the words around them. */
 const digitsOf = (text: string) => text.replace(/\D/g, '').slice(0, CODE_LENGTH);
 
 type ConfirmEmailFormProps = {

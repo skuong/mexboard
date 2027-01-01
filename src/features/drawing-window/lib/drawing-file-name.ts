@@ -1,11 +1,6 @@
 const EXTENSION = /\.excalidraw$/i;
 const NOT_ALLOWED_IN_NAMES = /[\\/:*?"<>|]/;
 
-/**
- * The file name for a name someone typed, with the `.excalidraw` extension, or
- * null when it can't be a file name. An extension already typed keeps its
- * casing, so files made elsewhere round-trip.
- */
 export function toDrawingFileName(requestedName: string): string | null {
 	const trimmed = requestedName.trim();
 	const typedExtension = trimmed.match(EXTENSION)?.[0];
@@ -15,7 +10,6 @@ export function toDrawingFileName(requestedName: string): string | null {
 	return `${stem}${extension}`;
 }
 
-/** A date and time name for a drawing saved before anyone named it. */
 export function timestampDrawingName(date = new Date()): string {
 	const pad = (value: number) => String(value).padStart(2, '0');
 	const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
@@ -23,7 +17,6 @@ export function timestampDrawingName(date = new Date()): string {
 	return `${day}_${time}`;
 }
 
-/** "Untitled drawing", or "Untitled drawing 2" and so on when that name is taken. */
 export async function firstFreeName(
 	baseName: string,
 	isTaken: (fileName: string) => Promise<boolean>,

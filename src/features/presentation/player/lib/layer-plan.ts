@@ -1,11 +1,6 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import { type DeckSlide, effectiveBuildStep } from '../../model/deck';
 
-/**
- * A run of elements drawn as one picture. Elements that animate get their own
- * runs, so they can move on their own; still elements next to each other in
- * z-order share one, so there are few pictures to draw.
- */
 export type LayerPlan = {
 	key: string;
 	frameId: string;
@@ -14,10 +9,6 @@ export type LayerPlan = {
 	elementIds: string[];
 };
 
-/**
- * Splits the slides' elements into layers, in z-order. Only elements inside
- * slides are kept. Each of `morphingIds` gets a layer of its own (with its label).
- */
 export function planLayers(
 	elements: readonly ExcalidrawElement[],
 	slides: readonly DeckSlide[],
@@ -32,7 +23,6 @@ export function planLayers(
 	const layers: LayerPlan[] = [];
 	const layerOfElement = new Map<string, LayerPlan>();
 	for (const element of onSlides) {
-		// A label must be drawn with its shape, so it joins the shape's layer below.
 		if (isBoundText(element, byId)) continue;
 		const stepId = effectiveBuildStep(element, byId)?.id ?? null;
 		const morphId = morphingIds.has(element.id) ? element.id : null;

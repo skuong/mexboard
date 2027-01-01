@@ -6,7 +6,6 @@ import { useDrawingKeys } from '../settings/use-drawing-keys';
 import { commandsByCode } from './key-layers';
 import { Keycap } from './keycap';
 
-/** How far each row sits to the right of the number row, in key widths. */
 const ROW_OFFSETS = [0, 0.5, 0.75, 1.25];
 const KEYBOARD_WIDTH = 6.25;
 

@@ -1,9 +1,5 @@
 type ExcalidrawKey = { key: string; code: string; ctrl?: boolean; shift?: boolean };
 
-/**
- * Excalidraw's own keys for what its API can't do, such as undo. They are the
- * ones in its help, and a test catches one that changes in an update.
- */
 export const EXCALIDRAW_KEYS = {
 	undo: { key: 'z', code: 'KeyZ', ctrl: true },
 	redo: { key: 'Z', code: 'KeyZ', ctrl: true, shift: true },
@@ -29,7 +25,6 @@ const isMac = /Mac/.test(navigator.platform);
 
 let isPressing = false;
 
-/** True while a key meant for Excalidraw is on its way, so Mexboard's own shortcuts let it pass. */
 export const isPressMeantForExcalidraw = () => isPressing;
 
 export function pressExcalidrawKey(name: keyof typeof EXCALIDRAW_KEYS) {

@@ -6,7 +6,6 @@ import { useAgentAccessStore } from '@/features/agents/stores/agent-access-store
 import { SettingsGroup } from '@/features/preferences/components/settings-group';
 import { SettingsRow } from '@/features/preferences/components/settings-row';
 
-/** The switch that lets AI agents use Mexboard through `mxb mcp`, and what they did. */
 export function AgentSettingsGroup() {
 	const isAllowed = useAgentAccessStore((state) => state.isAllowed);
 	const setAllowed = useAgentAccessStore((state) => state.setAllowed);

@@ -5,10 +5,6 @@ import { DARK_THEME_FILTER } from '../../player/lib/dark-theme-filter';
 import { usePresentationEditorStore } from '../../stores/presentation-editor-store';
 import { useSlideThumbnail } from '../hooks/use-slide-thumbnail';
 
-/**
- * A bitmap, because as SVG every stroke on the slide is painted again whenever
- * the canvas beside it changes, which slows the pen down.
- */
 export function SlideThumbnail({ slide, className }: { slide: DeckSlide; className?: string }) {
 	const imageRef = useRef<HTMLImageElement>(null);
 	const thumbnail = useSlideThumbnail(slide, imageRef);

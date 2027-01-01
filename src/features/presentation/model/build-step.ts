@@ -9,12 +9,10 @@ export type BuildEffect = (typeof BUILD_EFFECTS)[number];
 export const BUILD_TRIGGERS = ['click', 'withPrevious', 'afterPrevious'] as const;
 export type BuildTrigger = (typeof BUILD_TRIGGERS)[number];
 
-/** What happens to the element on the click after it appears. */
 export const BUILD_EXITS = ['stay', 'fadeOut', 'dim'] as const;
 export type BuildExit = (typeof BUILD_EXITS)[number];
 
 export type BuildStep = {
-	/** Shared by every element that animates together, such as a selection. */
 	id: string;
 	order: number;
 	trigger: BuildTrigger;

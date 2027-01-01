@@ -6,11 +6,6 @@ import type { StageCamera } from '../lib/stage-camera';
 
 const ZOOM_GLIDE = { durationMs: 380, curve: EASING_CURVES.easeInOut };
 
-/**
- * Glides the camera into the part of the slide the presenter zoomed into, and
- * back out to the whole slide. Moving to another click also zooms out, but
- * then the playback moves the camera, so this leaves it alone.
- */
 export function useStageZoom(
 	camera: StageCamera,
 	slideRect: SceneRect | undefined,

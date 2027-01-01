@@ -5,7 +5,6 @@ import { LIBRARY_FILES_URL, LIBRARY_SITE_URL } from './library-links';
 const LIBRARY_CATALOG_URL = `${LIBRARY_SITE_URL}/libraries.json`;
 
 const catalogEntrySchema = z.object({
-	/** The file's place on the site, such as "someone/arrows.excalidrawlib". */
 	source: z.string().min(1),
 	name: z.string(),
 	description: z.string().catch(''),
@@ -15,7 +14,6 @@ const catalogEntrySchema = z.object({
 
 export type CatalogLibrary = z.infer<typeof catalogEntrySchema>;
 
-/** The public libraries listed on libraries.excalidraw.com. */
 export async function downloadLibraryCatalog(): Promise<CatalogLibrary[]> {
 	const response = await tauriFetch(LIBRARY_CATALOG_URL);
 	if (!response.ok) throw new Error(`Could not download the library list (${response.status}).`);
@@ -23,7 +21,6 @@ export async function downloadLibraryCatalog(): Promise<CatalogLibrary[]> {
 	return entries.flatMap((entry) => catalogEntrySchema.safeParse(entry).data ?? []);
 }
 
-/** A library by its source, its file's address, or its exact name. */
 export function findCatalogLibrary(
 	catalog: readonly CatalogLibrary[],
 	wanted: string,

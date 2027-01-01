@@ -1,12 +1,7 @@
 import type { DeckSlide, SceneRect } from './deck';
 
-/** The part of the canvas no panel covers, in scene coordinates. */
 export type VisibleScene = SceneRect;
 
-/**
- * The slide the view is on: the one whose frame holds the middle of what's
- * visible, else the visible one nearest to it, else null when none shows.
- */
 export function slideInView(slides: readonly DeckSlide[], view: VisibleScene): DeckSlide | null {
 	const centerX = view.x + view.width / 2;
 	const centerY = view.y + view.height / 2;

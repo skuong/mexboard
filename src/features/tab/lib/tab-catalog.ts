@@ -11,7 +11,6 @@ export type TabDefinition = {
 	hotkeyAction: HotkeyAction;
 };
 
-/** The tab that is always shown, so the window never has nothing to open. */
 export const ALWAYS_ON_TAB: TabValue = 'clipboard';
 
 export const TAB_CATALOG: readonly TabDefinition[] = [

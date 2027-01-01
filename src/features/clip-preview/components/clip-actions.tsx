@@ -31,7 +31,6 @@ export function CopyClipButton() {
 	);
 }
 
-/** Pastes the clip into the app the user came from, as Enter does unless clips are being picked. */
 export function PasteClipButton() {
 	const item = useClipboardItem();
 	const isPicking = useIsPickingClips();

@@ -7,20 +7,10 @@ import {
 import { measureCanvasOffsets } from '../lib/editor-ui-offsets';
 import { selectedSlideId } from '../lib/selection-target';
 
-/**
- * The longest a picked slide waits for the camera. On a busy computer the
- * glide can take far longer than it should, so the pick waits until the slide
- * shows rather than for a fixed glide time, but not forever.
- */
 const LONGEST_GLIDE_MS = 3000;
 
 type EditorState = ReturnType<typeof usePresentationEditorStore.getState>;
 
-/**
- * Works out the current slide once a frame, when the deck, the selection, the
- * view or the pick changes, so the slide rail, the panel and the slide bar
- * read one answer instead of each measuring the canvas while you draw.
- */
 export function useCurrentSlideTracking() {
 	useEffect(() => {
 		let pendingFrame: number | null = null;

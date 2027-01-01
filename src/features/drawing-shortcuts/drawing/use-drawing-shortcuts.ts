@@ -12,7 +12,6 @@ import { useBorrowedTool } from './use-borrowed-tool';
 
 const REPEATS_WHILE_HELD: DrawingCommandId[] = ['undo', 'redo', 'zoomIn', 'zoomOut'];
 
-/** What still makes sense on a deck someone shared, which can only be looked at. */
 const WORKS_READ_ONLY = new Set<DrawingCommandId>([
 	'zoomIn',
 	'zoomOut',

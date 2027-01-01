@@ -17,7 +17,6 @@ import { loadLibraryCatalog } from './load-library-catalog';
 
 const SHOWN_ITEMS = 30;
 
-/** Adds a public library to the person's own, from the one site libraries may come from. */
 export async function addLibrary({ library }: AddLibraryParams): Promise<AddedLibrary_Deserialize> {
 	const catalog = await loadLibraryCatalog();
 	const found = findCatalogLibrary(catalog, library);

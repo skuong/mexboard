@@ -42,13 +42,11 @@ export function describeSlide(
 		transitionMs: slide.settings.transitionMs,
 		transitionEasing: slide.settings.transitionEasing,
 		hidden: slide.settings.hidden,
-		// The first click plays by itself when the slide appears.
 		clicks: Math.max(0, slide.clicks.length - 1),
 		elementCount: slide.elementIds.length,
 	};
 }
 
-/** Each icon once, though it's usually made of several shapes in one group. */
 function iconNames(pieces: readonly SlidePiece[]): string[] {
 	const namesByGroup = new Map<string | undefined, string>();
 	for (const { element, part } of pieces) {

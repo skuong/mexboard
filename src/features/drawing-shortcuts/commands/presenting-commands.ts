@@ -1,9 +1,5 @@
 import { commandGroup } from './command';
 
-/**
- * Arrows, Space, a clicker, slide numbers and Esc always work while presenting,
- * whatever the keys here are.
- */
 export const PRESENTING_COMMANDS = commandGroup('presenting', 'While presenting', {
 	nextStep: { label: 'Next', keyLabel: 'Next', standard: null, leftHand: '[KeyF]' },
 	previousStep: { label: 'Previous', keyLabel: 'Previous', standard: null, leftHand: '[KeyS]' },

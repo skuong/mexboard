@@ -7,14 +7,11 @@ import { isSlideGridOpen, isSomethingOpen } from './press-target';
 
 type ShortcutKeysOptions<Id> = {
 	handled: HandledKey[];
-	/** Repeats while its key is held, as undo does. */
 	repeats?: readonly Id[];
-	/** Closes the grid of all slides as well as opening it. */
 	togglesSlideGrid: Id;
 	run: (id: Id, event: KeyboardEvent) => void;
 };
 
-/** Registers the handled keys ahead of everything else in the window. */
 export function useShortcutKeys<Id extends HandledKey['command']>({
 	handled,
 	repeats = [],
@@ -32,7 +29,6 @@ export function useShortcutKeys<Id extends HandledKey['command']>({
 				if (!event.repeat || repeats.includes(id)) run(id, event);
 			},
 			options: {
-				// F5 reloads the page where nothing takes it, so it is always taken, even from a text box.
 				ignoreInputs: !isFunctionKey(binding),
 				enabled: () =>
 					!isPressMeantForExcalidraw() &&

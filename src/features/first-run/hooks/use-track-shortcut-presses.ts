@@ -5,7 +5,6 @@ import {
 } from '@/features/hotkey/hooks/use-global-shortcut-status';
 import { useWindowEvent } from '@/hooks/use-window-event';
 
-/** Notes each shortcut that reaches Mexboard while the setup is open. Use it once. */
 export function useTrackShortcutPresses() {
 	const markPressed = usePressedShortcutsStore((state) => state.markPressed);
 

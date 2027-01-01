@@ -6,13 +6,11 @@ import { buttonAt, isTyping } from './press-target';
 
 const CAPTURE = { capture: true };
 
-/** Follows which keys are down, first in line for every press in the window. */
 export function useHeldKeys() {
 	useEffect(() => {
 		const { press, release, releaseAll } = useHeldKeysStore.getState();
 		let clickedButton: HTMLElement | null = null;
 
-		/** Space presses a button reached with the keyboard, but not one that was just clicked. */
 		const pressesButton = ({ code, target }: KeyboardEvent) => {
 			const button = buttonAt(target);
 			if (code !== 'Space' || !button || 'recordingHotkey' in button.dataset) return false;

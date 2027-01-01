@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import type { SlideLayout } from '@/bindings';
 
-/** Key under an element's `customData` that marks what an outline made. */
 export const OUTLINE_PART_KEY = 'mexboardOutline';
 
 export const PART_ROLES = [
@@ -16,20 +15,13 @@ export const PART_ROLES = [
 ] as const;
 export type PartRole = (typeof PART_ROLES)[number];
 
-/**
- * What an outline made. The frame carries `slide`, with the layout, the
- * diagram's source and a fingerprint of its outline, so an unchanged outline
- * changes nothing. Text, icon and diagram elements carry their own role.
- */
 export type OutlinePart = {
 	slideKey: string;
 	role: PartRole;
 	layout?: SlideLayout;
 	diagram?: string;
 	fingerprint?: string;
-	/** The icon's name in the outline, such as "lucide:zap". */
 	icon?: string;
-	/** The bullet or card it belongs to, from 0. */
 	item?: number;
 };
 

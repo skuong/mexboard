@@ -1,4 +1,3 @@
-/** A 6-digit pairing code, drawn as two groups of three so it's easy to compare. */
 export function PairingCode({ code }: { code: string }) {
 	const digits = code.split('');
 	return (

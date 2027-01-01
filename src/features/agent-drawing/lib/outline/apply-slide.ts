@@ -24,7 +24,6 @@ export function isUnchanged(
 	return frame !== null && readOutlinePart(frame)?.fingerprint === fingerprint;
 }
 
-/** Updates the slide with the same key, or adds a new one at the end of the deck. */
 export async function applySlide(
 	elements: ExcalidrawElement[],
 	outline: SlideOutline,
@@ -38,7 +37,6 @@ export async function applySlide(
 		const content = await slideElements(slide, { id: frame.id, rect: frame }, icons);
 		const kept = deleteOutlineParts(elements, slide.key);
 		const frameIndex = kept.findIndex((element) => element.id === frame.id);
-		// A frame's own elements sit just below it in z-order.
 		kept.splice(frameIndex, 1, ...content.elements, frame);
 		return { elements: kept, files: content.files, change: 'updated' };
 	}

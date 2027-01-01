@@ -14,7 +14,6 @@ import {
 } from './presentation-events';
 import { openPresenterWindow } from './presentation-windows';
 
-/** Changes what every presentation window shows: here at once, the others by event. */
 function changeShared(change: (shared: SharedPresentationState) => SharedPresentationState) {
 	const store = usePresentationSessionStore.getState();
 	const shared = change(store.shared);
@@ -42,10 +41,6 @@ export const presentationActions = {
 	toggleBlackout: () => changeShared((shared) => ({ ...shared, blackout: !shared.blackout })),
 	toggleLaser: () => changeShared((shared) => ({ ...shared, laserOn: !shared.laserOn })),
 	setLaserOn: (laserOn: boolean) => changeShared((shared) => ({ ...shared, laserOn })),
-	/**
-	 * Moves the laser to a point in scene coordinates, here and in the other
-	 * windows. A point that glides moves the dot smoothly, for the phone remote.
-	 */
 	pointLaser: (point: { x: number; y: number }, glides = false) => {
 		usePresentationSessionStore.getState().setLaser({ ...point, glides, at: Date.now() });
 		const message: LaserMessage = { from: getCurrentWindow().label, ...point, glides };
@@ -55,7 +50,6 @@ export const presentationActions = {
 		changeShared((shared) => ({ ...shared, timer: togglePause(shared.timer, Date.now()) })),
 	resetTimer: () =>
 		changeShared((shared) => ({ ...shared, timer: resetTimer(shared.timer, Date.now()) })),
-	/** Sends this window's state to the others, such as to a window that just opened. */
 	shareState: () => changeShared((shared) => shared),
 	openPresenter: () => void openPresenterWindow(),
 	end: async () => {

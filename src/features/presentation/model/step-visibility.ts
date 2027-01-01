@@ -10,10 +10,6 @@ export const VISIBILITY_OPACITY: Record<StepVisibility, number> = {
 	dimmed: 0.25,
 };
 
-/**
- * How one step looks. Steps are named by slide and id together, because a
- * shape copied to another slide keeps its step id.
- */
 export type StepState = { frameId: string; stepId: string; visibility: StepVisibility };
 
 export function visibilityAtClick(
@@ -26,12 +22,6 @@ export function visibilityAtClick(
 	return exit === 'dim' ? 'dimmed' : 'hidden';
 }
 
-/**
- * How every step in the deck looks once the presentation has settled at a
- * position. Slides already shown keep their last click; slides still to come
- * show nothing that animates, so the camera flying past them gives nothing away.
- * A click index of -1 on the current slide means "before its automatic steps".
- */
 export function stepVisibilities(
 	slides: readonly DeckSlide[],
 	position: DeckPosition,

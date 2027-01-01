@@ -1,6 +1,5 @@
 import { type RefObject, useLayoutEffect, useState } from 'react';
 
-/** The element's content width (inside its padding), kept up to date as it resizes. */
 export function useElementWidth(ref: RefObject<HTMLElement | null>) {
 	const [width, setWidth] = useState(0);
 

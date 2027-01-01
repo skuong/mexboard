@@ -10,11 +10,6 @@ import { runCommand } from '@/lib/run-command';
 
 type PendingChange = 'turn-on' | 'turn-off' | null;
 
-/**
- * The server says encryption is off, but it wasn't turned off on this
- * computer. Nothing syncs until the user turns it off here too, so a server
- * that only claims it's off can't get clips sent as plain text.
- */
 export function TurnedOffElsewhereSection() {
 	const server = useSyncServer();
 	const [pendingChange, setPendingChange] = useState<PendingChange>(null);

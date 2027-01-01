@@ -11,7 +11,6 @@ type FontList = {
 	query: string;
 };
 
-/** The font menu's rows. A search looks through every font, whichever list is showing. */
 export function groupFonts({ installed, inDrawing, onlyKhmer, query }: FontList): FontGroup[] {
 	const idsInDrawing = new Set(inDrawing.map((font) => font.id));
 	const notInDrawing = (font: FontChoice) => !idsInDrawing.has(font.id);
@@ -35,7 +34,6 @@ export function groupFonts({ installed, inDrawing, onlyKhmer, query }: FontList)
 	);
 }
 
-/** Leaves out installed copies of Excalidraw's fonts, which would show twice. */
 export function installedChoices(installed: InstalledFont[]): FontChoice[] {
 	const names = new Set([...DRAWING_FONTS, ...RETIRED_FONTS].map((font) => font.family));
 	return installed

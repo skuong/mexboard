@@ -9,11 +9,6 @@ import {
 } from '@/features/clipboard/utils/clipboard-list-key-target';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 
-/**
- * The preview shortcut, and Space outside the search box, show or hide the
- * preview of the selected clip (the top one when none is selected). Escape
- * closes an open preview before it reaches the search box.
- */
 export function usePreviewPaneShortcuts(listRef: RefObject<HTMLElement | null>, ids: number[]) {
 	const { hotkeys } = useHotkeysConfig();
 	const isOnTabs = useRouterState({ select: (state) => state.location.pathname === '/' });

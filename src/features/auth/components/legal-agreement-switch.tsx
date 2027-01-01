@@ -8,10 +8,6 @@ type LegalAgreementSwitchProps = {
 	onHasAgreedChange: (hasAgreed: boolean) => void;
 };
 
-/**
- * "I agree to the Terms of use and Privacy policy", with a switch that starts
- * off. The links open the pages in the browser and don't flip the switch.
- */
 export function LegalAgreementSwitch({ hasAgreed, onHasAgreedChange }: LegalAgreementSwitchProps) {
 	const labelId = useId();
 

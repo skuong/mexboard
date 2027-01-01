@@ -24,7 +24,6 @@ export function ClipboardSearchBox({ className }: ComponentProps<'div'>) {
 		searchQueryDebouncer.maybeExecute(query);
 	};
 
-	// Drop a search still waiting on the delay, so it can't bring old text back.
 	const clearSearchNow = useCallback(() => {
 		searchQueryDebouncer.cancel();
 		clearSearch();

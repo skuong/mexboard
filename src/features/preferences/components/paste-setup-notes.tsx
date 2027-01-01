@@ -3,16 +3,10 @@ import { commands } from '@/bindings';
 import { Button } from '@/components/ui/button';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 
-/**
- * What the system needs before "Paste history in order" (and pasting from the
- * window) can work: Accessibility on macOS. The Wayland shortcut rows say what
- * to do there.
- */
 export function PasteSetupNotes() {
 	const { data: permission, refetch } = useQuery({
 		queryKey: [QUERY_KEY.PASTE_PERMISSION],
 		queryFn: () => commands.getPastePermission(),
-		// The user grants it in System Settings, outside Mexboard.
 		refetchOnWindowFocus: 'always',
 		refetchInterval: (query) => (query.state.data === 'missing' ? 2000 : false),
 	});

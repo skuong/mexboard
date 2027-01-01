@@ -8,7 +8,6 @@ import { useStoredSetting } from '@/features/preferences/hooks/use-stored-settin
 
 const LABEL = 'Share directly on the same network';
 
-/** Off on Windows and macOS, where nobody has tried it yet. */
 export function ShareDirectlySettingRow() {
 	if (platform() !== 'linux') return null;
 	return <ShareDirectlySwitchRow />;

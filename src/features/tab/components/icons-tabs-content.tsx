@@ -5,7 +5,6 @@ import { IconSearchBox } from '@/features/icons/components/icon-search-box';
 import { useIconPreferencesStore } from '@/features/icons/stores/icon-preferences-store';
 import { useRecentIconsStore } from '@/features/icons/stores/recent-icons-store';
 
-// Each provider's icons load only when that provider is shown.
 const LucideIconPane = lazy(() => import('@/features/icons/components/lucide-icon-pane'));
 const ThesvgIconPane = lazy(() => import('@/features/icons/components/thesvg-icon-pane'));
 

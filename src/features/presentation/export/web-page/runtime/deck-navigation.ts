@@ -23,7 +23,6 @@ export function positionAfter(
 	return last ? { slideIndex: lastSlide, clickIndex: lastClickIndex(last) } : position;
 }
 
-/** The address part that names a slide, counted from 1, such as "#3". */
 export function slideHash(position: DeckPosition): string {
 	return `#${position.slideIndex + 1}`;
 }

@@ -6,7 +6,6 @@ export const DOWNLOAD_FOLDER_QUERY_KEY = ['download-folder'];
 
 type FolderChange = 'choose-folder' | 'back-to-downloads';
 
-/** Resolves to the new folder, or null when the user closes the picker. */
 function changeFolder(change: FolderChange): Promise<DownloadFolder | null> {
 	return change === 'choose-folder'
 		? runCommand(commands.chooseDownloadFolder())
@@ -26,7 +25,6 @@ export function useDownloadFolder() {
 
 	return {
 		folder: folderQuery.data,
-		/** Only the last change's error, so a later success clears it. */
 		errorMessage: (change.error ?? folderQuery.error)?.message,
 		isChanging: change.isPending,
 		chooseFolder: () => change.mutate('choose-folder'),

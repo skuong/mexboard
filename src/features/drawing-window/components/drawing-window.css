@@ -1,12 +1,7 @@
-/* The bar above the canvas shortens its buttons by the width Excalidraw leaves it,
-   which a docked sidebar narrows. */
 .excalidraw .layer-ui__wrapper {
 	container: canvas / inline-size;
 }
 
-/* Too narrow for the menu, the tools and the buttons on one row, as in a narrow window
-   with the slides panel open, the buttons move to a second row on the right, so the
-   panel never covers them, and the tool hint moves below that row. */
 @container canvas (max-width: 63rem) {
 	.excalidraw .App-menu_top {
 		grid-template-columns: auto 1fr;

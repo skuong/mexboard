@@ -13,7 +13,6 @@ export function FontRow({ font, drawing }: FontRowProps) {
 		<ComboboxItem
 			value={font}
 			aria-label={[font.family, label === font.family ? null : label].filter(Boolean).join(', ')}
-			// Rows out of sight draw nothing, so the webview loads only the fonts on screen.
 			className="h-10.5 py-0 [contain-intrinsic-height:auto_42px] [content-visibility:auto]"
 		>
 			<span

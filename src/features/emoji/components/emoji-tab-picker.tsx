@@ -53,7 +53,6 @@ export function EmojiTabPicker() {
 
 	return (
 		<EmojiPicker
-			// The picker reads its emoji list once, so it starts over to show new recent emoji.
 			key={recentEmojis.join(' ')}
 			columns={COLUMNS}
 			skinTone={skinTone}

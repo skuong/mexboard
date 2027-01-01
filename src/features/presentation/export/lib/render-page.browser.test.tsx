@@ -18,7 +18,6 @@ import { renderPagePng } from './render-page';
 const DARK_PAPER = [18, 18, 18];
 const WHITE_PAPER = [255, 255, 255];
 
-/** A slide with an image in its middle and bare paper around it. */
 function darkScene(): ExportScene {
 	const photo = plainImageFile('photo');
 	const [image, frame] = convertToExcalidrawElements([
@@ -48,7 +47,6 @@ async function exportedColors(background: ExportBackground) {
 	return { paper: colorAt(8, 8), image: colorAt(80, 45) };
 }
 
-/** Web views round the dark theme's filter differently. */
 function expectColor(color: number[], expected: number[]) {
 	color.forEach((channel, index) => {
 		expect(Math.abs(channel - expected[index])).toBeLessThanOrEqual(2);

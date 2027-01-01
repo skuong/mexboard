@@ -2,7 +2,6 @@ import type { DesktopShortcutSetup } from '@/bindings';
 
 export type DesktopShortcutPage = { desktopName: string; settingsPath: string };
 
-/** Where each desktop that Mexboard adds shortcuts to keeps them, for doing it by hand. */
 export const DESKTOP_SHORTCUT_PAGES: Partial<Record<DesktopShortcutSetup, DesktopShortcutPage>> = {
 	cosmic: {
 		desktopName: 'COSMIC',

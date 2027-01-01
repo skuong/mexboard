@@ -3,7 +3,6 @@ import { CircleCheck, LoaderCircle } from 'lucide-react';
 import type { GlobalShortcutAction } from '@/bindings';
 import { usePressedShortcutsStore } from '@/features/first-run/stores/pressed-shortcuts-store';
 
-/** Waits for the shortcut to reach Mexboard, which is the only proof that it works. */
 export function PressStatus({ action, keys }: { action: GlobalShortcutAction; keys: string }) {
 	const isPressed = usePressedShortcutsStore((state) => state.pressed.includes(action));
 

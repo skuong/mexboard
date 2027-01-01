@@ -5,13 +5,11 @@ import type { DeckVisibility } from '../lib/slide-library-api';
 export const PUBLISH_STEPS = ['details', 'audience', 'check'] as const;
 export type PublishStep = (typeof PUBLISH_STEPS)[number];
 
-/** Everything the three steps ask for, kept here so each step reads and edits it directly. */
 export type PublishForm = {
 	title: string;
 	description: string;
 	tags: string[];
 	coverSlideIndex: number;
-	/** Asked only the first time someone publishes. */
 	handle: string;
 	displayName: string;
 	visibility: DeckVisibility;
@@ -22,7 +20,6 @@ export type PublishForm = {
 
 type PublishDialogState = {
 	fileName: string | null;
-	/** The drawing as it was when the dialog opened. */
 	scene: ExportScene | null;
 	step: PublishStep;
 	form: PublishForm;

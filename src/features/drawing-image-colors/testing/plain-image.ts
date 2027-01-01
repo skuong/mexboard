@@ -7,7 +7,6 @@ type Box = { x: number; y: number; width: number; height: number };
 
 export const IMAGE_COLOR = [41, 60, 90];
 
-/** The color an image of `IMAGE_COLOR` needs so that the dark theme's filter shows it right. */
 export function recoloredImageColor() {
 	const pixel = new Uint8ClampedArray([...IMAGE_COLOR, 255]);
 	undoDarkTheme(pixel);

@@ -7,15 +7,10 @@ import { useSelectedIconStore } from '@/features/icons/stores/selected-icon-stor
 type IconSheetFrameProps = {
 	isOpen: boolean;
 	title: string;
-	/** Run by Enter, unless a button or field has focus. */
 	onPaste: () => void;
 	children: ReactNode;
 };
 
-/**
- * The bottom sheet an icon opens in. Enter pastes, Escape closes, and the
- * left and right arrows step to the neighbouring icon in the grid.
- */
 export function IconSheetFrame({ isOpen, title, onPaste, children }: IconSheetFrameProps) {
 	const closeIcon = useSelectedIconStore((state) => state.closeIcon);
 	const openNeighborIcon = useSelectedIconStore((state) => state.openNeighborIcon);

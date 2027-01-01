@@ -20,7 +20,6 @@ export function AudienceView({ show }: { show: PreparedShow }) {
 	}, []);
 
 	return (
-		// The keys are handled for the whole window, so the stage is a plain button for the mouse.
 		<button
 			type="button"
 			aria-label="Next"

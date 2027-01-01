@@ -1,10 +1,8 @@
 import { create } from 'zustand';
 
 type PickedClipsState = {
-	/** The clips to paste together, in the order the user picked them. */
 	pickedIds: number[];
 	togglePick: (id: number) => void;
-	/** Picks these clips too. Ones already picked keep their place. */
 	addPicks: (ids: number[]) => void;
 	removePick: (id: number) => void;
 	clearPicks: () => void;

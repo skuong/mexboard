@@ -6,7 +6,6 @@ import { isInstalledFontId } from '../lib/font-id';
 
 type FontPickingProps = Omit<FontMenuProps, 'isOpened' | 'hoveredFontFamily'>;
 
-/** Shows the selected text in the font someone points at, until they pick one or leave. */
 export function useFontPicking({
 	selectedFontFamily,
 	onHover,

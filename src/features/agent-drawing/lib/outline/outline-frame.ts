@@ -12,7 +12,6 @@ import {
 import { readOutlinePart, withOutlinePart } from './outline-part';
 import { slideLayout } from './slide-layout';
 
-/** A slide as an outline describes it, with the fingerprint that tells whether it changed. */
 export type SlideOutline = { slide: OutlineSlide_Serialize; fingerprint: string };
 
 export function findOutlineFrame(
@@ -50,7 +49,6 @@ function frameFields(
 	return { name: slide.title?.trim() || slide.key, customData };
 }
 
-/** A new, empty frame for the slide. `order` is set when the deck keeps a saved order. */
 export function newOutlineFrame(outline: SlideOutline, rect: SceneRect, order: number | null) {
 	const [frame] = convertToExcalidrawElements([
 		{ type: 'frame', children: [], ...rect, ...frameFields({}, outline, order) },
@@ -62,7 +60,6 @@ export function updatedOutlineFrame(frame: ExcalidrawFrameLikeElement, outline: 
 	return newElementWith(frame, frameFields(frame, outline, null));
 }
 
-/** Marks what an outline made inside the slide as deleted, leaving a person's own drawing. */
 export function deleteOutlineParts(
 	elements: readonly ExcalidrawElement[],
 	slideKey: string,

@@ -10,6 +10,5 @@ export function openPresentationPanel(part: PresentationPanelPart, frameId: stri
 	if (!api) return;
 	setPanelPartToReveal(part);
 	api.toggleSidebar({ name: PRESENTATION_SIDEBAR_NAME, force: true });
-	// The panel may now cover the slide, so fit it in the canvas that's left.
 	goToSlide(api, frameId);
 }

@@ -4,12 +4,10 @@ import { isCommandId } from '../commands';
 import type { DrawingKeys, KeyChanges } from '../keys/drawing-keys';
 
 export type DrawingKeysSetting = DrawingKeys & {
-	/** Whether a tool goes back once the key held for it is let go. */
 	borrowsHeldTools: boolean;
 	showsKeyMap: boolean;
 };
 
-/** Leaves out commands this version doesn't have, such as one from a newer Mexboard. */
 const keyChanges = z
 	.record(z.string(), z.string().nullable())
 	.transform(
@@ -24,7 +22,6 @@ const savedDrawingKeys = z.object({
 	showsKeyMap: z.boolean(),
 });
 
-/** The keys for drawing and presenting, one setting so that every window reads them together. */
 export const drawingKeysSetting: StoredSetting<DrawingKeysSetting> = {
 	fileKey: 'drawingKeys',
 	defaultValue: {

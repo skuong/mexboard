@@ -62,10 +62,6 @@ function settingChanges(changes: SlideChanges_Serialize): Partial<SlideSettings>
 	return settings;
 }
 
-/**
- * Every slide's new place, with the target at `position` (from 1). Moving
- * saves the whole deck's order, as dragging in the slide rail does.
- */
 function movedOrder(deck: readonly DeckSlide[], target: DeckSlide, position: number) {
 	const order = deck.filter((slide) => slide !== target);
 	order.splice(Math.min(Math.max(position, 1), deck.length) - 1, 0, target);

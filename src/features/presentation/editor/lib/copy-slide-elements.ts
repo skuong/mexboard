@@ -4,16 +4,10 @@ import type { SceneRect } from '../../model/deck';
 import { readMorphKey, withMorphKey } from '../../model/morph-key';
 import { withSlideSettings } from '../../model/slide-settings';
 
-/** A morph needs longer than a fade to follow the shapes moving. */
 const MORPH_MS = 1000;
 
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 
-/**
- * Each copied shape carries the morph name of its original, so the copy arrives
- * by Morph with every shape paired. Animations are left off the copies, so
- * every shape is already showing and has something to morph from.
- */
 export function copySlideElements(
 	elements: readonly ExcalidrawElement[],
 	frameId: string,

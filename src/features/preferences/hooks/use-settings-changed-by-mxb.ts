@@ -16,16 +16,13 @@ import { copyReceivedClipsSetting } from '@/features/sync/settings/copy-received
 import { useAutoConnectSettingStore } from '@/features/sync/stores/auto-connect-setting-store';
 import { useTabSettingsStore } from '@/features/tab/stores/tab-settings-store';
 
-/** Sent by the app after `mxb settings set` or `reset` saved a setting. */
 const SETTING_CHANGED_EVENT = 'settings::changed';
 
 type ChangedSetting = {
-	/** The setting's `mxb` name, such as `clipboard.perPage`. */
 	key: string;
 	value: unknown;
 };
 
-/** Shows settings that `mxb` changed, without waiting for the window to reopen. */
 export function useSettingsChangedByMxb() {
 	const queryClient = useQueryClient();
 
@@ -62,7 +59,6 @@ export function useSettingsChangedByMxb() {
 					void announceStoredSettingChange(clipSeparatorSetting.fileKey);
 					return;
 				case 'appearance.theme':
-					// Every window shows the theme, so tell them all.
 					void announceStoredSettingChange(themeSetting.fileKey);
 					return;
 				case 'clipboard.skipPasswords':

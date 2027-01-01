@@ -9,14 +9,8 @@ export type CurrentSlideClues = {
 	view: VisibleScene;
 };
 
-/** Once this much of a picked slide shows, it has arrived, and stays current until it scrolls away. */
 const SHOWING_ENOUGH = 0.5;
 
-/**
- * The slide being worked on: the selection's slide, else the one picked while
- * the camera is on its way to it or while enough of it shows, else the one the
- * view is on, else the one last picked, else the first.
- */
 export function findCurrentSlideId(clues: CurrentSlideClues): string | null {
 	const { slides, selectedSlideId, pickedSlideId, pickIsOnItsWay, view } = clues;
 	if (selectedSlideId) return selectedSlideId;

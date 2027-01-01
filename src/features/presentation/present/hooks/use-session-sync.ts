@@ -35,7 +35,6 @@ export function useSessionSync() {
 				await appWindow.destroy();
 			}),
 		];
-		// A window opened partway through, like the presenter view, catches up.
 		void Promise.all(listening).then(() =>
 			emit(PresentationEvent.stateRequest, { from: appWindow.label }),
 		);

@@ -9,7 +9,6 @@ type FieldMillisecondsProps = {
 	onChange: (valueMs: number) => void;
 };
 
-/** Takes seconds from the person and gives milliseconds to the code. */
 export function FieldMilliseconds({ label, valueMs, onChange }: FieldMillisecondsProps) {
 	const id = useId();
 	const [typedSeconds, setTypedSeconds] = useState<string | null>(null);

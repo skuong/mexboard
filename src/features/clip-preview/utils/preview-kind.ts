@@ -4,7 +4,6 @@ import { isCopiedFiles } from '@/features/file-transfers/lib/copied-files';
 
 export type ContentKind = 'files' | 'image' | 'color' | 'link' | 'text';
 
-/** One web address and nothing else, as copied from a browser's address bar. */
 export function isLinkText(text: string): boolean {
 	return /^https?:\/\/\S+$/i.test(text.trim());
 }

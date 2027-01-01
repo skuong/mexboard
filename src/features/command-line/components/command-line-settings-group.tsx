@@ -12,7 +12,6 @@ const STATUS_DESCRIPTIONS: Record<MxbLinkStatus, string> = {
 	appNotInstalled: 'Move Mexboard to your Applications folder first, then open it from there',
 };
 
-/** Settings > General > Command line, on a Mac only. */
 export function CommandLineSettingsGroup() {
 	const { status, errorMessage, isChanging, addLink, removeLink } = useMxbLink();
 	if (!status) return null;

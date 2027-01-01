@@ -1,4 +1,3 @@
-/** Kept in session storage: it outlives a refresh of the page, but not Mexboard. */
 const TURNED_OFF_KEY = 'isSyncTurnedOff';
 
 export const isSyncTurnedOff = () => sessionStorage.getItem(TURNED_OFF_KEY) !== null;

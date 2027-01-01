@@ -12,7 +12,6 @@ const touchPad = (point: { x: number; y: number } | null) =>
 const dot = () => page.getByTestId('laser-dot');
 const slideBox = () => dot().element().parentElement?.getBoundingClientRect() ?? new DOMRect();
 
-/** Where the middle of the dot is on the slide, from 0 to 1 across and down. */
 function dotPlace() {
 	const box = dot().element().getBoundingClientRect();
 	const slide = slideBox();

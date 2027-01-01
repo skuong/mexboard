@@ -16,9 +16,7 @@ type ConfirmDialogProps = {
 	title: string;
 	description: string;
 	confirmLabel: string;
-	/** Runs the change. A thrown error is shown in the dialog, which stays open. */
 	onConfirm: () => Promise<void>;
-	/** Choices that go with the change, shown under the description. */
 	children?: ReactNode;
 };
 

@@ -42,7 +42,6 @@ describe.each([
 		await press(slideRail().getByRole('button', { name: '1', exact: true }));
 
 		await expect.poll(currentSlideName).toBe('Slide 1');
-		// The slide stays picked once the camera has finished gliding to it.
 		await new Promise((resolve) => setTimeout(resolve, 1000));
 		expect(currentSlideName()).toBe('Slide 1');
 	});

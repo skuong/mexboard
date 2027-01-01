@@ -7,10 +7,8 @@ import { useSelectedIconStore } from '@/features/icons/stores/selected-icon-stor
 
 type IconCellProps = {
 	provider: IconProviderId;
-	/** The Lucide component name or theSVG slug the sheet opens. */
 	iconName: string;
 	label: string;
-	/** Right-click menu items, a shortcut for copying without the sheet. */
 	menuItems: ReactNode;
 	children: ReactNode;
 	className?: string;

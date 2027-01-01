@@ -21,7 +21,6 @@ const ACTIONS: Record<RunnableCommandId, () => void> = {
 	openPresenter: presentationActions.openPresenter,
 };
 
-/** Runs any presenting command but showing the key map, which is a setting. */
 export function runPresentingCommand(id: RunnableCommandId) {
 	useShortcutViewStore.getState().setLastCommand(id);
 	ACTIONS[id]();

@@ -27,7 +27,6 @@ export function GifTab() {
 		[pastingSlug],
 	);
 
-	// The faded results of the last search get no numbers, so Ctrl+1 never pastes one of them.
 	const shortcutGifs = feed.isShowingPreviousResults ? [] : feed.gifs;
 	const { showShortcutNumbers } = useGifShortcuts(shortcutGifs, pasteGif);
 
@@ -51,7 +50,6 @@ export function GifTab() {
 				<GifFeedEmpty isSearching={feed.isSearching} />
 			) : (
 				<GifGrid
-					// A new search starts at the top with a fresh layout.
 					key={searchQuery.trim()}
 					gifs={feed.gifs}
 					hasNextPage={feed.hasNextPage}

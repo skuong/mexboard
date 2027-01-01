@@ -5,7 +5,6 @@ import { runCommand } from '@/lib/run-command';
 import { unpublishDeck } from '../lib/slide-library-api';
 import { drawingPublicationKey } from './use-drawing-publication';
 
-/** Takes the drawing's deck off mexboard.com; its page stops working. */
 export function useUnpublishDrawing(fileName: string | null) {
 	const server = useSyncServer();
 	const queryClient = useQueryClient();

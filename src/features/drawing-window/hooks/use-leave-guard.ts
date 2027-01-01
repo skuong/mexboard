@@ -12,11 +12,6 @@ export type Departure =
 
 type LeaveGuardOptions = { drawing: DrawingDocument; savesAutomatically: boolean };
 
-/**
- * Closes the window, quits or opens another drawing once the current one is
- * safe. It asks about unsaved work, unless the drawing has a name and drawings
- * save automatically.
- */
 export function useLeaveGuard({ drawing, savesAutomatically }: LeaveGuardOptions) {
 	const {
 		isDirty,
@@ -34,7 +29,6 @@ export function useLeaveGuard({ drawing, savesAutomatically }: LeaveGuardOptions
 		pendingRef.current = null;
 		setSavePromptOpen(false);
 		if (!departure) return;
-		// destroy() skips the close-requested handler, so it won't ask again.
 		if (departure.type === 'close') await getCurrentWindow().destroy();
 		else if (departure.type === 'leave-app') await commands.leaveApp(departure.exit);
 		else if (departure.type === 'open-shared-deck') await loadSharedDeck(departure.deckId);

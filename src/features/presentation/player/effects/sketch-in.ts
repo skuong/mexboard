@@ -1,14 +1,8 @@
 import type { EffectTiming } from './entrance-effects';
 
-/** Share of the duration spent drawing lines; fills and text fade in over the rest. */
 const DRAW_SHARE = 0.7;
-/** Share of the drawing time each line takes when there are several, so they overlap. */
 const LINE_SHARE = 0.4;
 
-/**
- * Draws a layer's lines stroke by stroke, as if sketched by hand, then fades
- * in what can't be drawn as a line: fills, text and pictures.
- */
 export function playSketchIn(layer: HTMLElement, { durationMs, delayMs, easing }: EffectTiming) {
 	const shapes = [...layer.querySelectorAll<SVGGraphicsElement>('path, text, use, image')];
 	const lines = shapes.filter(isLine);

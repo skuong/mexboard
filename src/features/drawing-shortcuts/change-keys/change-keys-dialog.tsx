@@ -17,7 +17,6 @@ export function ChangeKeysDialog() {
 		<Dialog
 			open={open}
 			onOpenChange={(isOpen, { event }) => {
-				// A key being recorded takes Escape for itself, to cancel.
 				if (!event.defaultPrevented) setOpen(isOpen);
 			}}
 		>

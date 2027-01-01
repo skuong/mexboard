@@ -8,7 +8,6 @@ type OpenOptions = { preset: Preset; changes?: KeyChanges } & Partial<
 	Pick<DrawingKeysSetting, 'showsKeyMap' | 'borrowsHeldTools'>
 >;
 
-/** Opens a new drawing with these keys saved, and clicks the canvas as someone about to draw. */
 export async function openWithKeys({ preset, changes = {}, ...options }: OpenOptions) {
 	const { defaultValue, fileKey } = drawingKeysSetting;
 	const saved: DrawingKeysSetting = {

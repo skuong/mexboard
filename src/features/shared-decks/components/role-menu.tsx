@@ -13,7 +13,6 @@ type RoleMenuProps = {
 	role: GrantableRole;
 	disabled?: boolean;
 	onChange: (role: GrantableRole) => void;
-	/** Shows a Remove item under the roles, for people already on the deck. */
 	onRemove?: () => void;
 };
 

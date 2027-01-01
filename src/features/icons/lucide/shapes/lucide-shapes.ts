@@ -7,15 +7,11 @@ import type { SvgShape } from './svg-shapes';
 export type IconInk = { strokeColor: string; strokeWidth: number };
 export type IconSquare = { x: number; y: number; size: number };
 
-/** Lucide draws every icon on a 24 x 24 grid. */
 const GRID_SIZE = 24;
 const LARGEST_DOT_RADIUS = 0.6;
-/** So small that the outline alone fills it. */
 const DOT_SIZE_IN_STROKES = 0.6;
-/** Excalidraw rounds a corner by at most a quarter of the shape's shorter side. */
 const MOST_ROUNDED = 0.25;
 
-/** Redraws the shapes of a Lucide icon as Excalidraw lines, ellipses and rectangles. */
 export function lucideShapes(
 	shapes: readonly SvgShape[],
 	square: IconSquare,

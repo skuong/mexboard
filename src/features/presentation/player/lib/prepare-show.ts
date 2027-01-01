@@ -8,7 +8,6 @@ import { type RenderedLayer, renderLayers } from './render-layers';
 import { loadSceneFonts } from './scene-fonts';
 
 export type PreparedShow = {
-	/** The slides that play, hidden ones left out. */
 	slides: DeckSlide[];
 	layers: RenderedLayer[];
 	morphs: MorphPlans;
@@ -35,7 +34,6 @@ export async function prepareShow(snapshot: PresentationSnapshot): Promise<Prepa
 	};
 }
 
-/** Starting from a hidden slide starts on the next one that plays. */
 function startIndex(allSlides: DeckSlide[], slides: DeckSlide[], startFrameId: string | null) {
 	const from = allSlides.findIndex((slide) => slide.frameId === startFrameId);
 	if (from < 0) return 0;

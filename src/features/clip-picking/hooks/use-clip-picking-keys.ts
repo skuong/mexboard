@@ -8,16 +8,10 @@ import {
 import { useIsClipboardListActive } from '@/features/clipboard/hooks/use-is-clipboard-list-active';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 
-/** The same key with Shift, or nothing when the user's shortcut already uses Shift. */
 function withShift(hotkey: HotkeyChord): HotkeyChord[] {
 	return hotkey.includes('Shift') ? [] : [`Shift+${hotkey}` as HotkeyChord];
 }
 
-/**
- * While the clipboard tab shows: X (by default) or Shift+Enter picks or
- * unpicks the selected clip, the keys that move through the list pick clips
- * on the way while Shift is held, and Escape drops every pick.
- */
 export function useClipPickingKeys(tabRef: RefObject<HTMLElement | null>) {
 	const { hotkeys } = useHotkeysConfig();
 	const isTabActive = useIsClipboardListActive(tabRef);

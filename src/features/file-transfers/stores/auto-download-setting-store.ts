@@ -1,11 +1,9 @@
 import { load } from '@tauri-apps/plugin-store';
 import { create } from 'zustand';
 
-/** Read by Rust too (auto_download_setting.rs), which downloads offered files. */
 const SETTING_KEY = 'fileTransfersAutoDownloadSmall';
 
 type AutoDownloadSettingState = {
-	/** On by default: files under 25 MB from the user's devices download on their own. */
 	downloadsSmallFiles: boolean;
 	load: () => Promise<void>;
 	setDownloadsSmallFiles: (value: boolean) => void;

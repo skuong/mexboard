@@ -11,10 +11,6 @@ export function fontIdsIn(elements: readonly ExcalidrawElement[]): number[] {
 	return Array.from(new Set(ids));
 }
 
-/**
- * A font the drawing uses that isn't installed is listed too, marked missing.
- * Installed is undefined while the fonts are being read.
- */
 export function fontChoicesFor(
 	ids: number[],
 	installed: InstalledFont[] | undefined,
@@ -29,7 +25,6 @@ export function fontChoicesFor(
 	});
 }
 
-/** Null for a number this window has no name for. */
 export function fontNameOf(id: number): string | null {
 	const fromExcalidraw = [...DRAWING_FONTS, ...RETIRED_FONTS].find((font) => font.id === id);
 	return fromExcalidraw?.family ?? addedFont(id)?.family ?? null;

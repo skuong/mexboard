@@ -12,7 +12,6 @@ const removeButton = () => page.getByRole('button', { name: 'Remove…' });
 
 type FakeMac = {
 	status: MxbLinkStatus | null;
-	/** What closing the password prompt or typing the password leads to. */
 	addLink?: () => MxbLinkStatus;
 };
 

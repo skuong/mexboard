@@ -1,6 +1,5 @@
 import type { Transition } from 'motion/react';
 
-/** One motion language for the drawing window, the slide editor and the presenter. */
 export const DURATION = {
 	press: 0.08,
 	reveal: 0.16,

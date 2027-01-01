@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DRAWING_UI_OPTIONS } from './drawing-ui-options';
 
-/** Excalidraw's own rule: a sidebar docks only while the canvas is wider than the breakpoint. */
 const panelDocksAt = (canvasWidth: number) =>
 	canvasWidth > DRAWING_UI_OPTIONS.dockedSidebarBreakpoint;
 

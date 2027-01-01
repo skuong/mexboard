@@ -2,7 +2,6 @@ import type { BuildEffect, BuildStep } from '../../model/build-step';
 import type { Easing } from '../../model/easing';
 import type { SlideSettings, SlideTransition } from '../../model/slide-settings';
 
-/** The two control points of a cubic Bézier curve, as in CSS `cubic-bezier()`. */
 export type EasingCurve = readonly [x1: number, y1: number, x2: number, y2: number];
 
 export type EasedMotion = { durationMs: number; curve: EasingCurve };

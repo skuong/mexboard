@@ -9,7 +9,6 @@ const SCROLL_DOWN = { delta: { y: 40 } };
 const viewport = () => usePresentationEditorStore.getState().viewport;
 const transitionPicker = () => page.getByRole('button', { name: /^Arrives with/ });
 
-/** Leaves the camera where it is, so only the test's own scrolling moves the canvas. */
 async function openDrawingWithSlide() {
 	await openNewDrawing(WIDE_WINDOW);
 	const { api, slides } = usePresentationEditorStore.getState();

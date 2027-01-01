@@ -9,7 +9,6 @@ import { describeFiles } from '@/features/file-transfers/lib/describe-files';
 type TransferCardProps = {
 	files: TransferFile[];
 	summary: ReactNode;
-	/** Takes a finished transfer off the list. Left out while it runs or waits on the user. */
 	onDismiss?: () => void;
 	children?: ReactNode;
 };

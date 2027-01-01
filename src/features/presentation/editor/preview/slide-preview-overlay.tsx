@@ -34,7 +34,6 @@ export function SlidePreviewOverlay() {
 
 	return (
 		<>
-			{/* Catches clicks and scrolling, so the canvas can't move under the preview. */}
 			<div
 				className="pointer-events-auto absolute inset-0 z-[5]"
 				onPointerDown={stopPreview}

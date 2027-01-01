@@ -10,6 +10,5 @@ export function ThesvgLogoSheet() {
 
 	if (!icon) return null;
 
-	// Keyed by slug so the chosen version starts fresh for each logo.
 	return <ThesvgLogoSheetBody key={icon.slug} icon={icon} isOpen={isOpen} />;
 }

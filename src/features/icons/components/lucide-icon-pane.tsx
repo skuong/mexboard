@@ -20,7 +20,6 @@ const TILE_MIN_WIDTH = 52;
 const TILE_GAP = 8;
 const getComponentName = (icon: LucideCatalogIcon) => icon.componentName;
 
-/** Lucide's icons. Loaded as its own chunk, only when the Icons tab shows Lucide. */
 export default function LucideIconPane() {
 	const searchQuery = useIconSearchQueryStore((state) => state.searchQuery);
 	const lucideStyle = useIconPreferencesStore((state) => state.lucideStyle);

@@ -19,7 +19,6 @@ describe('findHotkeyConflict', () => {
 	});
 
 	it('treats the same keys written in another order as the same', () => {
-		// Saved shortcuts are plain strings, so one may not be in the usual order.
 		const reordered = 'Alt+Control+V' as HotkeyChord;
 		expect(findHotkeyConflict(hotkeys, 'openSettings', reordered)).toBe('pasteHistoryInOrder');
 	});

@@ -26,7 +26,6 @@ export function IconSearchBox({ className }: ComponentProps<'div'>) {
 	useFocusSearchShortcut(searchInputRef);
 	useSearchBoxEscape({ searchInputRef, hasText: typedQuery !== '', clearSearch });
 
-	// The box starts empty each time the tab opens, so the results should too.
 	useEffect(() => () => setSearchQuery(''), [setSearchQuery]);
 
 	return (

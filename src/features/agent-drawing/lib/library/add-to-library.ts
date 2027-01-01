@@ -6,10 +6,6 @@ import { usePresentationEditorStore } from '@/features/presentation/stores/prese
 
 type UpdatedLibrary = { added: LibraryItems; library: LibraryItems };
 
-/**
- * Adds the items the library doesn't have yet. An open Draw window keeps its
- * own copy of the library, so there Excalidraw adds them and saves the file.
- */
 export function addToLibrary(items: LibraryItems): Promise<UpdatedLibrary> {
 	return getCurrentWindow().label === 'draw' ? addOnCanvas(items) : addToFile(items);
 }

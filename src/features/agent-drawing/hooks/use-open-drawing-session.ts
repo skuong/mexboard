@@ -5,14 +5,9 @@ import { useOpenDrawingStore } from '../stores/open-drawing-store';
 
 type SessionActions = {
 	hasUnsavedChanges: () => boolean;
-	/** Saves the canvas under the given file name, without asking. */
 	saveAs: (fileName: string) => Promise<boolean>;
 };
 
-/**
- * Lends the Draw window's drawing to agent jobs, and tells the app which
- * drawing it shows, so jobs for it come here and show at once.
- */
 export function useOpenDrawingSession({ hasUnsavedChanges, saveAs }: SessionActions) {
 	const fileName = usePresentationEditorStore((state) => state.drawingFileName);
 

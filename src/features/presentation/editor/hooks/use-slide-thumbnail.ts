@@ -7,7 +7,6 @@ import { isMidGesture } from '../lib/scene-sync-pace';
 
 const FIRST_DRAW_DELAY_MS = 300;
 
-/** Drawing a full slide takes long enough to hold up the pen, so it waits for a rest. */
 const REDRAW_DELAY_MS = 1000;
 
 export function useSlideThumbnail(
@@ -48,7 +47,6 @@ export function useSlideThumbnail(
 	return thumbnail;
 }
 
-/** Text rather than an object, so the thumbnail draws again only when the slide itself changes. */
 function versionOfSlide(elements: readonly ExcalidrawElement[], slide: DeckSlide): string {
 	const ids = new Set([slide.frameId, ...slide.elementIds]);
 	return elements

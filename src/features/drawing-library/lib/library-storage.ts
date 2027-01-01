@@ -6,7 +6,6 @@ import { addSavedFonts, withFontNames } from '@/features/installed-fonts/lib/sav
 const LIBRARY_FILE_NAME = 'drawing-library.json';
 const LIBRARY_ITEMS_KEY = 'libraryItems';
 
-/** Keeps the drawing library in its own file, apart from the settings. */
 export const libraryStorage: LibraryPersistenceAdapter = {
 	async load() {
 		const store = await load(LIBRARY_FILE_NAME);

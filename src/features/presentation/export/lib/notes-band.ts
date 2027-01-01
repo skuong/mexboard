@@ -4,10 +4,6 @@ const BAND_COLOR = '#ffffff';
 const RULE_COLOR = '#e4e4e7';
 const TEXT_COLOR = '#3f3f46';
 
-/**
- * Puts the speaker notes in a white band under a page's picture. The notes are
- * drawn with the system's fonts, so text in any language shows as typed.
- */
 export async function withNotesBand(picture: Blob, notes: string): Promise<Blob> {
 	const image = await createImageBitmap(picture);
 	const fontSize = Math.round(image.width * TEXT_SIZE_SHARE);
@@ -52,8 +48,6 @@ function wrapText(text: string, font: string, maxWidth: number): string[] {
 	return text.split('\n').flatMap((paragraph) => wrapParagraph(paragraph, fits));
 }
 
-// Words split where the language breaks them, which also works for languages
-// written without spaces. A word wider than the page splits between letters.
 const words = new Intl.Segmenter(undefined, { granularity: 'word' });
 const letters = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 

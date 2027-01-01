@@ -5,7 +5,6 @@ import { EDITED_FILES, type EditedFile } from './edits';
 const editedFileAt = (path: string) =>
 	EDITED_FILES.find((file) => path.split('?')[0].replace(/\\/g, '/').endsWith(file.path));
 
-/** Fails the build when an Excalidraw update moved the code, so no hook is lost unnoticed. */
 export function applyEdits(source: string, { path, edits, append }: EditedFile): string {
 	const edited = edits.reduce((code, { find, replaceWith }) => {
 		const [before, after, ...more] = code.split(find);
@@ -17,11 +16,6 @@ export function applyEdits(source: string, { path, edits, append }: EditedFile):
 	return edited + append;
 }
 
-/**
- * Lets the app decide where Excalidraw breaks words, add fonts and show its own
- * font menu, none of which Excalidraw offers. `src/lib/excalidraw-text-hooks.ts`
- * is the app's side.
- */
 export function excalidrawTextHooks(): Plugin {
 	return {
 		name: 'mexboard:excalidraw-text-hooks',
@@ -39,7 +33,6 @@ type EsbuildPlugin = NonNullable<
 	NonNullable<NonNullable<import('vite').UserConfig['optimizeDeps']>['esbuildOptions']>['plugins']
 >[number];
 
-/** The dev server bundles dependencies with esbuild before Vite's transforms see them. */
 const editWhilePrebundling: EsbuildPlugin = {
 	name: 'mexboard:excalidraw-text-hooks',
 	setup(build) {

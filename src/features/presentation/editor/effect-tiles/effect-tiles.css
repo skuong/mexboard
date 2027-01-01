@@ -1,8 +1,3 @@
-/*
- * Small samples of each build effect and slide arrival. A picked tile plays twice
- * and rests, since one that never stops keeps the whole window repainting while
- * someone draws. A tile loops only while the pointer or keyboard is on it.
- */
 .effect-sample,
 .arrival-sample {
 	animation-iteration-count: 2;

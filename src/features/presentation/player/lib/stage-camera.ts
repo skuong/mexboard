@@ -4,11 +4,8 @@ import { fitRect, lerpRect, overviewRect, screenToScene } from './camera';
 import { cssEasing, type EasedMotion } from './easing-curve';
 
 export type StageNodes = {
-	/** The whole area the stage may use; letterboxing fills what the slide leaves. */
 	viewport: HTMLElement;
-	/** The slide's box on screen; it clips whatever lies outside the slide. */
 	screen: HTMLElement;
-	/** Holds the layers in scene coordinates; the camera scales and moves it. */
 	world: HTMLElement;
 };
 
@@ -21,15 +18,9 @@ export type StageCamera = {
 	toScene: (point: { x: number; y: number }) => { x: number; y: number } | null;
 };
 
-/**
- * Points a stage at a part of the scene. The slide fills the viewport as far
- * as it fits. Works on plain DOM nodes, so the app and an exported web page
- * share it; `getNodes` returns null while the stage isn't mounted.
- */
 export function createStageCamera(getNodes: () => StageNodes | null): StageCamera {
 	let sceneRect: SceneRect | null = null;
 	let screenRect: SceneRect | null = null;
-	// Each move bumps this, so a flight still running sees it was replaced and stops.
 	let generation = 0;
 
 	const apply = (rect: SceneRect) => {

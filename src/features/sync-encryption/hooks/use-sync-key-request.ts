@@ -6,17 +6,10 @@ import { toErrorMessage } from '@/features/sync-encryption/lib/to-error-message'
 
 export type SyncKeyRequest = {
 	request: WaitingForApproval | null;
-	/** Set when the request was denied or failed, so the user can ask again. */
 	problem: string | null;
 	askAgain: () => void;
 };
 
-/**
- * Asks the user's other devices for the sync key, once. If this device is
- * already waiting on a request that hasn't expired, that one is shown again
- * instead of sending a new one, so reopening the screen doesn't prompt the
- * other devices a second time. A new request is only sent when the user asks.
- */
 export function useSyncKeyRequest(): SyncKeyRequest {
 	const server = useSyncServer();
 	const [request, setRequest] = useState<WaitingForApproval | null>(null);

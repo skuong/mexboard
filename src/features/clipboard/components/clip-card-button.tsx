@@ -3,7 +3,6 @@ import type { ComponentProps } from 'react';
 
 type ClipCardButtonProps = Omit<ComponentProps<'button'>, 'aria-label' | 'title' | 'type'> & {
 	label: string;
-	/** Otherwise it shows while the pointer is over the card. */
 	isAlwaysShown: boolean;
 };
 

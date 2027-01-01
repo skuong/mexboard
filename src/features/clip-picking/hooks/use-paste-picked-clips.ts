@@ -10,7 +10,6 @@ export function usePastePickedClips() {
 		const { pickedIds } = usePickedClipsStore.getState();
 		const [firstId, ...otherIds] = pickedIds;
 		if (firstId === undefined) return;
-		// A single clip pastes as it does outside a selection, which also moves it to the top.
 		if (otherIds.length === 0) void commands.pasteClipboardToOtherApp(firstId);
 		else void commands.pasteClipsToOtherApp(pickedIds, separator);
 	}, [separator]);

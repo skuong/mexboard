@@ -7,7 +7,6 @@ async function countClips(isPinnedOnly: boolean): Promise<number> {
 	return page.total;
 }
 
-/** Whether the history holds clips that clearing it would remove, which leaves out pinned ones. */
 export function useHasUnpinnedClips(): boolean {
 	const { data } = useQuery({
 		queryKey: [QUERY_KEY.CLIPBOARDS, 'has-unpinned'],

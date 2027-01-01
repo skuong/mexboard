@@ -9,10 +9,8 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
-	// Run in every window (main and draw), so each one shows the same theme and settings.
 	useStoredSettingChanges();
 	useAppTheme();
-	// Agents' drawing work runs in the window that can do it; see drawing_jobs.
 	useDrawingJobRunner();
 
 	return (

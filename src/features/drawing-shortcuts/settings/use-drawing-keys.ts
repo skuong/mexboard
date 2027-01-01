@@ -9,7 +9,6 @@ export function useDrawingKeys() {
 
 	return {
 		keys,
-		/** The left-hand keys are new to everyone, so picking them shows the key map too. */
 		pickPreset: (next: Preset) =>
 			setValue({ ...keys, preset: next, showsKeyMap: next === 'leftHand' }),
 		changeKeys: (keyChanges: KeyChanges) =>

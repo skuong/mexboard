@@ -5,9 +5,7 @@ import { fontIdsIn } from './fonts-in-drawing';
 
 export type OpenDrawingText = {
 	fontIds: number[];
-	/** The first line of the text whose font is being picked. */
 	selectedLine: string;
-	/** Khmer is in the drawing, or is the computer's language. */
 	usesKhmer: boolean;
 };
 

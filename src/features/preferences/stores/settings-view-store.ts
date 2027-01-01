@@ -2,10 +2,8 @@ import { create } from 'zustand';
 
 export type SettingsSection = 'general' | 'cloud' | 'shortcuts' | 'about';
 
-/** A page inside the Cloud section that opens from one of its rows. */
 export type CloudPage = 'overview' | 'encryption';
 
-/** A page inside the Shortcuts section that opens from one of its rows. */
 export type ShortcutsPage = 'overview' | 'drawing';
 
 type SettingsViewState = {

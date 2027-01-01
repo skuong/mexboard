@@ -22,7 +22,6 @@ const CELL = 200;
 const ITEM_SIZE = 140;
 const NUMBER_SIZE = 20;
 
-/** A picture of library items in a grid, each with its number under it. */
 export async function renderLibraryItems({
 	items = [],
 	search,

@@ -14,12 +14,6 @@ type ClipboardSearchKeysOptions = {
 	clearSearch: () => void;
 };
 
-/**
- * Keys pressed in the clipboard search box: Up and Down move the list's
- * selection, Enter pastes, Shift+Enter picks a clip, and Escape clears the text or, on an empty box,
- * leaves it so the list's own keys work. Nothing fires while an input method
- * is composing.
- */
 export function useClipboardSearchKeys({
 	searchInputRef,
 	typedQuery,

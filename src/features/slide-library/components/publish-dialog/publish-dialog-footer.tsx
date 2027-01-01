@@ -40,7 +40,6 @@ export function PublishDialogFooter() {
 	);
 }
 
-/** Waits for the rules box, and for details that a jump straight to this step skipped. */
 function PublishButton() {
 	const canPublish = useDetailsProblem() === null;
 	const accepted = usePublishDialogStore((state) => state.form.acceptedLibraryRules);

@@ -4,15 +4,11 @@ import { createRequire } from 'node:module';
 import { dirname, join, relative, sep } from 'node:path';
 import type { Plugin } from 'vite';
 
-/** Where the app serves Excalidraw's assets. Excalidraw adds `fonts/<Family>/<file>`. */
 const ASSET_URL_PATH = '/excalidraw-assets/';
 
-// The hand-drawn Chinese, Japanese and Korean font is 13 MB. Excalidraw falls back to its
-// CDN for any font it can't find here, so that one still loads when the computer is online.
 const LEFT_OUT_FAMILIES = new Set(['Xiaolai']);
 
 function excalidrawFontsFolder() {
-	// The package exports no package.json, so find its production build and look beside it.
 	const productionEntry = createRequire(import.meta.url).resolve('@excalidraw/excalidraw');
 	return join(dirname(productionEntry), 'fonts');
 }
@@ -33,15 +29,9 @@ async function listFontFiles(folder: string): Promise<string[]> {
 	return perFamily.flat();
 }
 
-/** `/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-….woff2` for a file in the package. */
 const urlPathOf = (fontsFolder: string, file: string) =>
 	`${ASSET_URL_PATH}fonts/${relative(fontsFolder, file).split(sep).join('/')}`;
 
-/**
- * Ships Excalidraw's fonts with the app and points Excalidraw at them, so
- * drawings, slides and exports keep their hand-drawn look offline. Without it
- * Excalidraw fetches every font from esm.sh.
- */
 export function excalidrawFonts(): Plugin {
 	const fontsFolder = excalidrawFontsFolder();
 	const fontFiles = listFontFiles(fontsFolder);
@@ -49,7 +39,6 @@ export function excalidrawFonts(): Plugin {
 		name: 'mexboard:excalidraw-fonts',
 		transformIndexHtml: () => [
 			{
-				// Set before any module runs, so Excalidraw reads it when it first loads.
 				tag: 'script',
 				children: `window.EXCALIDRAW_ASSET_PATH = ${JSON.stringify(ASSET_URL_PATH)};`,
 				injectTo: 'head-prepend',

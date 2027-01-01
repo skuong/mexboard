@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 
-/** Seconds until `expiresAt` (milliseconds since the epoch), updated every second. */
 export function useSecondsLeft(expiresAt: number | null): number {
 	const [now, setNow] = useState(Date.now());
 	useEffect(() => {

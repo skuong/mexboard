@@ -22,7 +22,6 @@ export function getThesvgCopyFormats(icon: ThesvgIcon, variant: string): CopyFor
 	];
 }
 
-/** `![GitHub](https://thesvg.org/icons/github/default.svg)`, with brackets in the title escaped. */
 export function thesvgMarkdown(title: string, url: string): string {
 	return `![${title.replace(/[[\]]/g, '\\$&')}](${url})`;
 }

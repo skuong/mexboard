@@ -1,5 +1,4 @@
 export type PresentationTimer = {
-	/** When the timer started, moved forward by the time spent paused. */
 	startedAt: number;
 	pausedAt: number | null;
 };

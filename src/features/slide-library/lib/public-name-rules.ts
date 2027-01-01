@@ -1,4 +1,3 @@
-/** The same rules the server applies, checked here so people see problems as they type. */
 const HANDLE_PATTERN = /^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){2,29}$/;
 const RESERVED_HANDLES = new Set([
 	'admin',
@@ -22,7 +21,6 @@ export function handleProblem(handle: string): string | null {
 	return null;
 }
 
-/** The tag as the library stores it, or null when it can't be one. */
 export function normalizeTag(text: string): string | null {
 	const tag = text.trim().toLowerCase().replace(/^#/, '');
 	return /^[\p{L}\p{M}\p{N}-]{1,24}$/u.test(tag) ? tag : null;

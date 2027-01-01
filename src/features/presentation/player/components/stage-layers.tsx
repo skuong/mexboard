@@ -1,10 +1,6 @@
 import { memo } from 'react';
 import type { RenderedLayer } from '../lib/render-layers';
 
-/**
- * Every layer of the deck in scene coordinates. Layers that animate start
- * hidden; the playback hook shows them as the presentation moves.
- */
 export const StageLayers = memo(function StageLayers({ layers }: { layers: RenderedLayer[] }) {
 	return layers.map((layer) => (
 		<div

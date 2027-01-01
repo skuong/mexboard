@@ -1,9 +1,5 @@
 export type SelectionStep = 'next' | 'previous';
 
-/**
- * The id one step away from `selectedId` in `ids`. With nothing selected,
- * either step starts at the top. Stops at the ends instead of wrapping.
- */
 export function stepSelection(
 	ids: readonly number[],
 	selectedId: number | null,

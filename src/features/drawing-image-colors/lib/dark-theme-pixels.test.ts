@@ -9,7 +9,6 @@ function recolored(color: Color, alpha = 255) {
 	return pixels;
 }
 
-/** The CSS filter `invert(93%) hue-rotate(180deg)`, step by step. */
 function shownInDarkTheme([red, green, blue]: ArrayLike<number> & Iterable<number>) {
 	const inverted = [red, green, blue].map((channel) => 0.93 * 255 - 0.86 * channel);
 	const luminance = 0.213 * inverted[0] + 0.715 * inverted[1] + 0.072 * inverted[2];

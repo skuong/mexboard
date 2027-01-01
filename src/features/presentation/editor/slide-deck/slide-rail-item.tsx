@@ -12,7 +12,6 @@ import { ClickDots, TransitionGlyph } from './transition-glyph';
 type SlideRailItemProps = {
 	slide: DeckSlide;
 	index: number;
-	/** The number it shows when presenting, or null when it is skipped. */
 	number: number | null;
 	isCurrent: boolean;
 	canReorder: boolean;

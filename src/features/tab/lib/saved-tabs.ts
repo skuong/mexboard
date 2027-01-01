@@ -3,10 +3,6 @@ import { getTabDefinition, isTabValue, type TabValue } from '@/features/tab/lib/
 
 const SAVED_TABS_KEY = 'tabs';
 
-/**
- * How the tab bar is saved in the settings file. Older versions wrote this
- * shape and still read it, so it is kept even though only `value` is used.
- */
 type SavedTab = { label: string; value: TabValue; icon: string };
 
 const LEGACY_ICON_NAMES: Record<TabValue, string> = {
@@ -17,7 +13,6 @@ const LEGACY_ICON_NAMES: Record<TabValue, string> = {
 	draw: 'draw',
 };
 
-/** The tabs shown in the tab bar, in order, or null if none were saved yet. */
 export async function readSavedTabs(): Promise<TabValue[] | null> {
 	const settingsStore = await load(import.meta.env.VITE_SETTINGS_FILE_NAME);
 	const savedTabs = await settingsStore.get<SavedTab[]>(SAVED_TABS_KEY);

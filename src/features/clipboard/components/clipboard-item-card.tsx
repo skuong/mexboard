@@ -13,10 +13,6 @@ import { QuickPasteKey } from '@/features/clipboard/components/quick-paste-key';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
 
-/**
- * One clip in the list. Pressing it pastes, or picks it while clips are being
- * picked. Ctrl or Cmd starts picking, and Shift picks everything in between.
- */
 export const ClipboardItemCard = memo(function ClipboardItemCard() {
 	const cardRef = useRef<HTMLDivElement>(null);
 	const item = useClipboardItem();
