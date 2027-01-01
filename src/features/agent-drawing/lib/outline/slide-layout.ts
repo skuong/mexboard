@@ -1,8 +1,12 @@
 import type { OutlineSlide_Serialize, SlideLayout, SlideTheme } from '@/bindings';
 import type { SceneRect } from '@/features/presentation/model/deck';
+import { bigNumber } from './layout/blocks/big-number';
+import { comparison } from './layout/blocks/comparison';
+import { stepList } from './layout/blocks/step-list';
 import { bulletList } from './layout/bullet-list';
 import { cardGrid } from './layout/card-grid';
 import { centeredTitle } from './layout/centered-title';
+import { placeChart } from './layout/charts/chart';
 import { headingOnBand } from './layout/heading/heading-on-band';
 import { headingOnTop } from './layout/heading/heading-on-top';
 import { headingBesideContent, headingUnderRule } from './layout/heading/heading-with-rule';
@@ -22,6 +26,10 @@ const FILL_THE_WHOLE_WIDTH: readonly SlideLayout[] = ['title', 'section', 'cards
 
 export function slideLayout(slide: OutlineSlide_Serialize): SlideLayout {
 	if (slide.layout) return slide.layout;
+	if (slide.chart) return 'chart';
+	if (slide.number) return 'number';
+	if (slide.compare) return 'compare';
+	if (slide.steps?.length) return 'steps';
 	if (slide.diagram) return 'diagram';
 	if (slide.cards?.length) return 'cards';
 	return slide.bullets?.length ? 'bullets' : 'title';
@@ -83,8 +91,13 @@ function slideContent(
 	ruler: TextRuler,
 ): PlacedParts {
 	const wrap = wrapIn(theme.bodyFont, ruler);
-	if (layout === 'cards') return cardGrid(slide.cards ?? [], area, wrap);
-	if (layout === 'bullets') return bulletList(slide.bullets ?? [], area, wrap);
+	const { cards = [], bullets = [], chart, number, compare, steps = [] } = slide;
+	if (layout === 'cards') return cardGrid(cards, area, wrap);
+	if (layout === 'bullets') return bulletList(bullets, area, wrap);
+	if (layout === 'chart' && chart) return placeChart(chart, area, theme, ruler);
+	if (layout === 'number' && number) return bigNumber(number, area, theme, ruler);
+	if (layout === 'compare' && compare) return comparison(compare, area, theme, ruler);
+	if (layout === 'steps' && steps.length > 0) return stepList(steps, area, theme, ruler);
 	return noParts();
 }
 

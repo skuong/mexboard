@@ -33,6 +33,7 @@ export function placeOnFrame(parts: PlacedParts, placement: FramePlacement): Pla
 			...placement.point(text.x, text.y),
 			fontSize: text.fontSize * placement.scale,
 			centerIn: text.centerIn && placement.rect(text.centerIn),
+			...(text.rightEdge !== undefined && { rightEdge: placement.point(text.rightEdge, 0).x }),
 		})),
 		icons: parts.icons.map((icon) => ({ ...icon, area: placement.rect(icon.area) })),
 		shapes: parts.shapes.map((placed) => ({

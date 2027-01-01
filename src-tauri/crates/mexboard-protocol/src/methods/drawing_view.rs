@@ -53,6 +53,9 @@ pub struct SlideView {
     /// The Mermaid source of the outline's diagram.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub diagram: Option<String>,
+    /// The words of the slide's chart, number, comparison or steps.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub content_text: Vec<String>,
     /// Text on the slide that an outline didn't make, such as a label a
     /// person drew.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]

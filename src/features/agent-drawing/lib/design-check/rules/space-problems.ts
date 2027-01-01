@@ -1,17 +1,20 @@
+import type { PartRole } from '../../outline/outline-part';
 import {
 	BOTTOM_EDGE_KEPT_EMPTY,
 	LOWEST_BULLET_ON_AN_EMPTY_SLIDE,
 	SLIDE_HEIGHT,
 	SLIDE_WIDTH,
 	SMALLEST_BODY_TEXT,
-	SMALLEST_DIAGRAM_TEXT,
+	SMALLEST_LABEL_TEXT,
 } from '../design-limits';
 import type { DrawnSlide, DrawnText, SlideProblem } from '../drawn-slide';
+
+const LABEL_ROLES: readonly PartRole[] = ['diagram', 'chart'];
 
 export function spaceProblems({ texts }: DrawnSlide): SlideProblem[] {
 	const problems: SlideProblem[] = [];
 	const diagramTexts = texts.filter(({ role }) => role === 'diagram');
-	const bodyTexts = texts.filter(({ role }) => role !== 'diagram');
+	const bodyTexts = texts.filter(({ role }) => !LABEL_ROLES.includes(role));
 	if (bodyTexts.some(({ fontSize }) => isSmaller(fontSize, SMALLEST_BODY_TEXT))) {
 		problems.push({
 			rule: 'smallText',
@@ -19,7 +22,7 @@ export function spaceProblems({ texts }: DrawnSlide): SlideProblem[] {
 				"Mexboard had to shrink the text, so people at the back can't read it. Use fewer words or split the slide.",
 		});
 	}
-	if (diagramTexts.some(({ fontSize }) => isSmaller(fontSize, SMALLEST_DIAGRAM_TEXT))) {
+	if (diagramTexts.some(({ fontSize }) => isSmaller(fontSize, SMALLEST_LABEL_TEXT))) {
 		problems.push({
 			rule: 'smallText',
 			advice:

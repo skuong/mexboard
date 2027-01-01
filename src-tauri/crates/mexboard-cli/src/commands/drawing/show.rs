@@ -77,6 +77,7 @@ fn print_text(slide: &SlideView, context: &Context) {
         .chain(slide.cards.iter().map(card_line))
         .chain(diagram)
         .chain(icons)
+        .chain(slide.content_text.iter().cloned())
         .chain(slide.other_text.iter().cloned())
         .collect();
     if lines.is_empty() {

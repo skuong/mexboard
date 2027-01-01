@@ -1,5 +1,7 @@
 use serde::{Deserialize, Serialize};
 
+use super::outline_blocks::{OutlineComparison, OutlineNumber, OutlineStep};
+use super::outline_chart::OutlineChart;
 use super::outline_icons::{IconColor, OutlineBullet, OutlineCard};
 use super::slide_theme::SlideTheme;
 
@@ -29,8 +31,8 @@ pub struct OutlineSlide {
     /// Your own short name for the slide, such as "goals". Applying an outline
     /// again updates the slide with the same key instead of adding a copy.
     pub key: String,
-    /// How the slide is laid out. Left out, it follows the content: a diagram,
-    /// cards, bullets, or a title slide.
+    /// How the slide is laid out. Left out, it follows the content: a chart,
+    /// number, comparison, steps, diagram, cards, bullets, or a title slide.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub layout: Option<SlideLayout>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -53,6 +55,18 @@ pub struct OutlineSlide {
     /// Flowcharts, sequence and class diagrams become shapes you can edit.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub diagram: Option<String>,
+    /// Numbers drawn as bars, lines or parts of a whole.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chart: Option<OutlineChart>,
+    /// One number the slide is about.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub number: Option<OutlineNumber>,
+    /// Two or three choices side by side.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub compare: Option<OutlineComparison>,
+    /// Two to six steps in order, such as the dates of a plan.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub steps: Vec<OutlineStep>,
     /// Speaker notes, shown to the presenter and on the phone remote.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
@@ -62,7 +76,8 @@ pub struct OutlineSlide {
     /// Hidden slides stay in the drawing but are skipped when presenting.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hidden: Option<bool>,
-    /// Whether the bullets or cards appear one click at a time. Default all at once.
+    /// Whether the bullets, cards, bars, lines, sides or steps appear one
+    /// click at a time. Default all at once.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub build: Option<BulletBuild>,
 }
@@ -82,6 +97,14 @@ pub enum SlideLayout {
     Cards,
     /// A title at the top and the diagram filling the rest.
     Diagram,
+    /// A title and a chart.
+    Chart,
+    /// A title and one very large number.
+    Number,
+    /// A title and two or three choices side by side.
+    Compare,
+    /// A title and steps in order.
+    Steps,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -120,8 +143,9 @@ pub enum TransitionEasing {
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub enum BulletBuild {
-    /// Every bullet or card shows when the slide does.
+    /// Everything shows when the slide does.
     AllAtOnce,
-    /// Each bullet or card appears on its own click.
+    /// Each bullet, card, bar, line, side or step appears on its own
+    /// click.
     EachBullet,
 }
