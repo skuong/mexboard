@@ -27,7 +27,7 @@ describe('checkOutline', () => {
 	});
 
 	it('compares two or three sides', () => {
-		expect(checking({ compare: { sides: [{ title: 'Buy' }] } })).toThrow('two or 3 sides');
+		expect(checking({ compare: { sides: [{ title: 'Buy' }] } })).toThrow('2 or 3 sides');
 		expect(checking({ compare: { sides: [{ title: 'Buy' }, { title: 'Rent' }] } })).not.toThrow();
 	});
 });

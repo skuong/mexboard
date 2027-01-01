@@ -43,7 +43,7 @@ function chartProblem(chart: OutlineChart_Serialize): string | null {
 
 function comparisonProblem({ sides }: OutlineComparison_Serialize): string | null {
 	if (sides.length >= 2 && sides.length <= MOST_SIDES) return null;
-	return `compare needs two or ${MOST_SIDES} sides, and this one has ${sides.length}.`;
+	return `compare needs 2 or ${MOST_SIDES} sides, and this one has ${sides.length}.`;
 }
 
 function invalid(message: string): DrawingJobFailure {

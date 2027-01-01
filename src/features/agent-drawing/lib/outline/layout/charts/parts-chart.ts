@@ -10,6 +10,7 @@ import { partsLegend } from './parts-legend';
 
 const WIDEST_GRID = 0.48;
 const GAP_AFTER_GRID = 70;
+const ROOMY_ROW = 120;
 
 export function partsChart(
 	{ values, unit, highlight }: ValueChart,
@@ -29,7 +30,8 @@ export function partsChart(
 	const gridSize = Math.min(area.height, area.width * WIDEST_GRID);
 	const legendLeft = area.x + gridSize + GAP_AFTER_GRID;
 	const legendWidth = area.x + area.width - legendLeft;
-	const legendArea = { x: legendLeft, y: area.y, width: legendWidth, height: gridSize };
+	const legendHeight = Math.max(gridSize, Math.min(area.height, parts.length * ROOMY_ROW));
+	const legendArea = { x: legendLeft, y: area.y, width: legendWidth, height: legendHeight };
 	return joinParts(
 		hundredSquares(parts, { x: area.x, y: area.y, size: gridSize }),
 		partsLegend(parts, legendArea, theme, ruler),
