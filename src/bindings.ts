@@ -250,7 +250,7 @@ export type BulletBuild =
 /**  Everything shows when the slide does. */
 "allAtOnce" | 
 /**
- *  Each bullet, card, bar, line, side or step appears on its own
+ *  Each bullet, card, bar, line, side, step or label appears on its own
  *  click.
  */
 "eachBullet";
@@ -395,7 +395,7 @@ export type DesignProblem_Serialize = {
 	advice: string,
 };
 
-export type DesignRule = "missingTitle" | "longTitle" | "topicTitle" | "tooManyBullets" | "longBullet" | "crowdedSlide" | "tooManyCards" | "mixedIcons" | "crowdedChart" | "chartWithoutHighlight" | "unevenSides" | "tooManySteps" | "hiddenContent" | "largeDiagram" | "smallText" | "textPastEdge" | "mostlyEmpty" | "tooManyClicks" | "missingNotes" | "unsourcedFigure" | "missingTitleSlide" | "repeatedTitle" | "repeatedLayout" | "tooMuchMotion";
+export type DesignRule = "missingTitle" | "longTitle" | "topicTitle" | "tooManyBullets" | "longBullet" | "crowdedSlide" | "tooManyCards" | "mixedIcons" | "crowdedChart" | "chartWithoutHighlight" | "unevenSides" | "tooManySteps" | "crowdedPicture" | "hiddenContent" | "largeDiagram" | "smallText" | "textPastEdge" | "mostlyEmpty" | "tooManyClicks" | "missingNotes" | "unsourcedFigure" | "missingTitleSlide" | "repeatedTitle" | "repeatedLayout" | "tooMuchMotion";
 
 export type DesktopShortcutSetup = "cosmic" | "portal" | "gnomeSettings" | "byHand";
 
@@ -983,6 +983,35 @@ export type OutlineNumber_Serialize = {
 	detail?: string | null,
 };
 
+/**  A simple drawing whose parts have names. */
+export type OutlinePicture = OutlinePicture_Serialize | OutlinePicture_Deserialize;
+
+/**  A simple drawing whose parts have names. */
+export type OutlinePicture_Deserialize = {
+	/**
+	 *  SVG with a viewBox, made of rect, circle, ellipse, line, polyline,
+	 *  polygon, path and g. Give each part that a label names an id. Use the
+	 *  theme's colors in fill and stroke: ink, accent, soft, paper, deep and
+	 *  quiet.
+	 */
+	drawing: string,
+	/**  Up to six, or eight at the very most. Mexboard draws each line from the part to its words. */
+	labels?: PictureLabel_Deserialize[],
+};
+
+/**  A simple drawing whose parts have names. */
+export type OutlinePicture_Serialize = {
+	/**
+	 *  SVG with a viewBox, made of rect, circle, ellipse, line, polyline,
+	 *  polygon, path and g. Give each part that a label names an id. Use the
+	 *  theme's colors in fill and stroke: ink, accent, soft, paper, deep and
+	 *  quiet.
+	 */
+	drawing: string,
+	/**  Up to six, or eight at the very most. Mexboard draws each line from the part to its words. */
+	labels?: PictureLabel_Serialize[],
+};
+
 export type OutlineSlide = OutlineSlide_Serialize | OutlineSlide_Deserialize;
 
 export type OutlineSlide_Deserialize = {
@@ -992,8 +1021,9 @@ export type OutlineSlide_Deserialize = {
 	 */
 	key: string,
 	/**
-	 *  How the slide is laid out. Left out, it follows the content: a chart,
-	 *  number, comparison, steps, diagram, cards, bullets, or a title slide.
+	 *  How the slide is laid out. Left out, it follows the content: a picture,
+	 *  chart, number, comparison, steps, diagram, cards, bullets, or a title
+	 *  slide.
 	 */
 	layout?: SlideLayout | null,
 	title?: string | null,
@@ -1022,6 +1052,11 @@ export type OutlineSlide_Deserialize = {
 	compare?: OutlineComparison_Deserialize | null,
 	/**  Two to six steps in order, such as the dates of a plan. */
 	steps?: OutlineStep_Deserialize[],
+	/**
+	 *  A simple drawing with lines from its parts to their names. On a title
+	 *  slide it stands beside the title, without labels.
+	 */
+	picture?: OutlinePicture_Deserialize | null,
 	/**  Speaker notes, shown to the presenter and on the phone remote. */
 	notes?: string | null,
 	/**  How the slide comes in from the one before it. Default fade. */
@@ -1029,8 +1064,8 @@ export type OutlineSlide_Deserialize = {
 	/**  Hidden slides stay in the drawing but are skipped when presenting. */
 	hidden?: boolean | null,
 	/**
-	 *  Whether the bullets, cards, bars, lines, sides or steps appear one
-	 *  click at a time. Default all at once.
+	 *  Whether the bullets, cards, bars, lines, sides, steps or labels appear
+	 *  one click at a time. Default all at once.
 	 */
 	build?: BulletBuild | null,
 };
@@ -1042,8 +1077,9 @@ export type OutlineSlide_Serialize = {
 	 */
 	key: string,
 	/**
-	 *  How the slide is laid out. Left out, it follows the content: a chart,
-	 *  number, comparison, steps, diagram, cards, bullets, or a title slide.
+	 *  How the slide is laid out. Left out, it follows the content: a picture,
+	 *  chart, number, comparison, steps, diagram, cards, bullets, or a title
+	 *  slide.
 	 */
 	layout?: SlideLayout | null,
 	title?: string | null,
@@ -1072,6 +1108,11 @@ export type OutlineSlide_Serialize = {
 	compare?: OutlineComparison_Serialize | null,
 	/**  Two to six steps in order, such as the dates of a plan. */
 	steps?: OutlineStep_Serialize[],
+	/**
+	 *  A simple drawing with lines from its parts to their names. On a title
+	 *  slide it stands beside the title, without labels.
+	 */
+	picture?: OutlinePicture_Serialize | null,
 	/**  Speaker notes, shown to the presenter and on the phone remote. */
 	notes?: string | null,
 	/**  How the slide comes in from the one before it. Default fade. */
@@ -1079,8 +1120,8 @@ export type OutlineSlide_Serialize = {
 	/**  Hidden slides stay in the drawing but are skipped when presenting. */
 	hidden?: boolean | null,
 	/**
-	 *  Whether the bullets, cards, bars, lines, sides or steps appear one
-	 *  click at a time. Default all at once.
+	 *  Whether the bullets, cards, bars, lines, sides, steps or labels appear
+	 *  one click at a time. Default all at once.
 	 */
 	build?: BulletBuild | null,
 };
@@ -1105,6 +1146,26 @@ export type OutlineStep_Serialize = {
 };
 
 export type PastePermission = "notNeeded" | "granted" | "missing";
+
+export type PictureLabel = PictureLabel_Serialize | PictureLabel_Deserialize;
+
+export type PictureLabel_Deserialize = {
+	/**  The id of the part in the drawing. */
+	part: string,
+	/**  The part's name, in one to three words. */
+	text: string,
+	/**  What it does, in a few words. */
+	detail?: string | null,
+};
+
+export type PictureLabel_Serialize = {
+	/**  The id of the part in the drawing. */
+	part: string,
+	/**  The part's name, in one to three words. */
+	text: string,
+	/**  What it does, in a few words. */
+	detail?: string | null,
+};
 
 export type PresentParams = {
 	drawing: string,
@@ -1307,7 +1368,9 @@ export type SlideLayout =
 /**  A title and two or three choices side by side. */
 "compare" | 
 /**  A title and steps in order. */
-"steps";
+"steps" | 
+/**  A title and a drawing with its parts named. */
+"picture";
 
 /**  The fonts, colors and layout that every slide of a deck shares. */
 export type SlideTheme = 

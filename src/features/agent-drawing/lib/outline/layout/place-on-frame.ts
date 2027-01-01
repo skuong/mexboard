@@ -1,28 +1,16 @@
 import type { SceneRect } from '@/features/presentation/model/deck';
 import type { PlacedParts } from './placed-parts';
-import type { SlideShape } from './slide-shape';
+import { type Placement, placementAt, placeShape } from './placement';
 
 export const SLIDE_WIDTH = 1600;
 
-export type FramePlacement = {
-	scale: number;
-	slideArea: SceneRect;
-	rect: (rect: SceneRect) => SceneRect;
-	point: (x: number, y: number) => { x: number; y: number };
-};
+export type FramePlacement = Placement & { slideArea: SceneRect };
 
 export function placementOn(frame: SceneRect): FramePlacement {
 	const scale = frame.width / SLIDE_WIDTH;
-	const point = (x: number, y: number) => ({ x: frame.x + x * scale, y: frame.y + y * scale });
 	return {
-		scale,
+		...placementAt(frame, scale),
 		slideArea: { x: 0, y: 0, width: SLIDE_WIDTH, height: frame.height / scale },
-		point,
-		rect: ({ x, y, width, height }) => ({
-			...point(x, y),
-			width: width * scale,
-			height: height * scale,
-		}),
 	};
 }
 
@@ -41,18 +29,4 @@ export function placeOnFrame(parts: PlacedParts, placement: FramePlacement): Pla
 			shape: placeShape(placed.shape, placement),
 		})),
 	};
-}
-
-function placeShape(shape: SlideShape, { scale, point, rect }: FramePlacement): SlideShape {
-	const lineWidth = shape.lineWidth && shape.lineWidth * scale;
-	if (shape.kind === 'line') {
-		const points = shape.points.map(([pointX, pointY]) => {
-			const { x, y } = point(pointX, pointY);
-			return [x, y] as const;
-		});
-		return { ...shape, lineWidth, points };
-	}
-	if (shape.kind === 'ellipse') return { ...shape, lineWidth, ...rect(shape) };
-	const cornerRadius = shape.cornerRadius && shape.cornerRadius * scale;
-	return { ...shape, lineWidth, cornerRadius, ...rect(shape) };
 }

@@ -13,8 +13,11 @@ import { headingBesideContent, headingUnderRule } from './layout/heading/heading
 import type { PlaceHeading } from './layout/heading/slide-heading';
 import { SLIDE_MARGIN } from './layout/heading/slide-heading';
 import { leftAlignedTitle } from './layout/left-aligned-title';
+import { labeledPicture } from './layout/picture/labeled-picture';
 import { placementOn, placeOnFrame } from './layout/place-on-frame';
 import { joinParts, noParts, type PlacedParts, type WrapText } from './layout/placed-parts';
+import { titleBesidePicture } from './layout/title-beside-picture';
+import { readPicture } from './picture/read-picture';
 import type { TextRuler } from './text-ruler';
 import { inThemeStyle } from './theme/in-theme-style';
 import { THEME_STYLES, type ThemeStyle } from './theme/slide-themes';
@@ -22,10 +25,17 @@ import { THEME_STYLES, type ThemeStyle } from './theme/slide-themes';
 export type SlidePlan = PlacedParts & { diagramArea: SceneRect | null };
 
 const TITLE_SIZES = { title: 96, section: 80 };
-const FILL_THE_WHOLE_WIDTH: readonly SlideLayout[] = ['title', 'section', 'cards', 'diagram'];
+const FILL_THE_WHOLE_WIDTH: readonly SlideLayout[] = [
+	'title',
+	'section',
+	'cards',
+	'diagram',
+	'picture',
+];
 
 export function slideLayout(slide: OutlineSlide_Serialize): SlideLayout {
 	if (slide.layout) return slide.layout;
+	if (slide.picture) return 'picture';
 	if (slide.chart) return 'chart';
 	if (slide.number) return 'number';
 	if (slide.compare) return 'compare';
@@ -66,6 +76,7 @@ function titleSlide(
 	theme: ThemeStyle,
 	ruler: TextRuler,
 ): PlacedParts {
+	if (slide.picture) return titleBesidePicture(slide, titleSize, slideArea, theme, ruler);
 	if (theme.isDrawnByHand) {
 		return centeredTitle(slide, titleSize, slideArea, wrapIn(theme.titleFont, ruler));
 	}
@@ -91,12 +102,16 @@ function slideContent(
 	ruler: TextRuler,
 ): PlacedParts {
 	const wrap = wrapIn(theme.bodyFont, ruler);
-	const { cards = [], bullets = [], chart, number, compare, steps = [] } = slide;
+	const { cards = [], bullets = [], chart, number, compare, steps = [], picture } = slide;
 	if (layout === 'cards') return cardGrid(cards, area, wrap);
 	if (layout === 'bullets') return bulletList(bullets, area, wrap);
 	if (layout === 'chart' && chart) return placeChart(chart, area, theme, ruler);
 	if (layout === 'number' && number) return bigNumber(number, area, theme, ruler);
 	if (layout === 'compare' && compare) return comparison(compare, area, theme, ruler);
+	if (layout === 'picture' && picture) {
+		const drawing = readPicture(picture.drawing);
+		return labeledPicture(drawing, picture.labels ?? [], area, theme, ruler);
+	}
 	if (layout === 'steps' && steps.length > 0) return stepList(steps, area, theme, ruler);
 	return noParts();
 }

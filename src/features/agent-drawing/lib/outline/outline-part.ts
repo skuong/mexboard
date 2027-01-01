@@ -19,8 +19,10 @@ export const PART_ROLES = [
 	'side',
 	'step',
 	'stepNumber',
+	'picture',
+	'label',
 ] as const;
-export const CONTENT_ROLES: readonly PartRole[] = ['chart', 'number', 'side', 'step'];
+export const CONTENT_ROLES: readonly PartRole[] = ['chart', 'number', 'side', 'step', 'label'];
 export type PartRole = (typeof PART_ROLES)[number];
 
 export type OutlinePart = {
@@ -49,6 +51,7 @@ const outlinePartSchema = z.object({
 			'number',
 			'compare',
 			'steps',
+			'picture',
 		])
 		.optional(),
 	theme: z.enum(['sketch', 'clean', 'night', 'poster']).optional(),

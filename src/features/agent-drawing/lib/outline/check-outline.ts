@@ -4,17 +4,21 @@ import type {
 	OutlineSlide_Serialize,
 } from '@/bindings';
 import { DrawingJobFailure } from '../job-failure';
+import { pictureProblem } from './check-picture';
 
 const MOST_SIDES = 3;
 
 export function checkOutline(slides: readonly OutlineSlide_Serialize[]) {
 	const seenKeys = new Set<string>();
 	for (const slide of slides) {
-		const { key, chart, compare } = slide;
+		const { key, chart, compare, picture } = slide;
 		if (!key.trim()) throw invalid('Every outline slide needs a key.');
 		if (seenKeys.has(key)) throw invalid(`Two outline slides share the key "${key}".`);
 		seenKeys.add(key);
-		const problem = (chart && chartProblem(chart)) || (compare && comparisonProblem(compare));
+		const problem =
+			(chart && chartProblem(chart)) ||
+			(compare && comparisonProblem(compare)) ||
+			(picture && pictureProblem(picture));
 		if (problem) throw invalid(`Slide "${key}": ${problem}`);
 	}
 }
