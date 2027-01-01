@@ -1,6 +1,5 @@
 import { createLucideIcon } from 'lucide-react';
 
-/** Lucide's own pin stands upright and turns into a dark blob when filled at button size. */
 export const PinIcon = createLucideIcon('tilted-pin', [
 	['path', { d: 'M14.8 2.8 21.2 9.2', key: 'cap' }],
 	[

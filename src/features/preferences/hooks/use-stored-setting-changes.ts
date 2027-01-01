@@ -5,7 +5,6 @@ import {
 } from '@/features/preferences/lib/stored-setting';
 import { useWindowEvent } from '@/hooks/use-window-event';
 
-/** Reads a stored setting again when any window, or `mxb`, changed it. Runs once per window. */
 export function useStoredSettingChanges() {
 	const queryClient = useQueryClient();
 

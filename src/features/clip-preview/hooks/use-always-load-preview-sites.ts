@@ -15,7 +15,6 @@ async function saveSites(sites: string[]) {
 	await store.save();
 }
 
-/** Sites whose link previews the user chose to load without pressing Load preview. */
 export function useAlwaysLoadPreviewSites() {
 	const queryClient = useQueryClient();
 	const { data: sites = [] } = useQuery({

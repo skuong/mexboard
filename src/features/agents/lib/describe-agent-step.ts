@@ -1,4 +1,3 @@
-/** What each socket method did, in the words Settings shows. Never the clip's content. */
 const STEP_DESCRIPTIONS: Record<string, string> = {
 	'app.status': 'Checked the status',
 	'window.show': 'Showed the window',

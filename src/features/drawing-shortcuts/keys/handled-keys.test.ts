@@ -7,7 +7,6 @@ const keysOf = (preset: Preset, changes: KeyChanges = {}): DrawingKeys => ({
 	preset,
 	changes: { standard: {}, leftHand: {}, [preset]: changes },
 });
-/** What Mexboard does with a key: a command, null for nothing, undefined when Excalidraw gets it. */
 const commandOn = (keys: DrawingKeys, binding: string) =>
 	handledKeys(keys, 'drawing').find((handled) => isSameKey(handled.binding, binding))?.command;
 
@@ -24,7 +23,6 @@ describe('the keys Mexboard handles in the Draw window', () => {
 		expect(commandOn(changed, '4')).toBe('draw');
 		expect(commandOn(changed, 'P')).toBeNull();
 		expect(commandOn(changed, 'Z')).toBe('undo');
-		// Ctrl+Z undoes everywhere, so it stays as well.
 		expect(commandOn(changed, 'Mod+Z')).toBeUndefined();
 	});
 

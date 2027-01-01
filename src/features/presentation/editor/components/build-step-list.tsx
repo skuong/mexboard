@@ -23,7 +23,6 @@ export function BuildStepList({ slide }: { slide: DeckSlide }) {
 		<ol className="flex flex-col gap-3">
 			{slide.clicks.map((click, clickIndex) =>
 				click.steps.length === 0 ? null : (
-					// Clicks have no id of their own, so each is named by its first step.
 					<li
 						key={click.steps[0].step.id}
 						className={cn(

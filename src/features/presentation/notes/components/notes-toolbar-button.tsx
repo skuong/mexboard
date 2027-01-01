@@ -17,7 +17,6 @@ export function NotesToolbarButton({ editor, button, pressed }: NotesToolbarButt
 						aria-label={button.label}
 						aria-pressed={pressed}
 						className={cn(pressed ? 'bg-background dark:bg-input/50' : 'text-muted-foreground')}
-						// Keeps the selection in the notes while the button is pressed.
 						onMouseDown={(event) => event.preventDefault()}
 						onClick={() => button.toggle(editor)}
 					>

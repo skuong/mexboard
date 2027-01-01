@@ -16,7 +16,6 @@ export function usePreviewKeys(active: boolean) {
 			stopAutoplay();
 			stepPreview(forward ? 1 : -1);
 		};
-		// Captured before Excalidraw's own shortcuts get these keys.
 		window.addEventListener('keydown', handleKeyDown, { capture: true });
 		return () => window.removeEventListener('keydown', handleKeyDown, { capture: true });
 	}, [active]);

@@ -3,7 +3,6 @@ import { DialogFooter } from '@/components/ui/dialog';
 import { usePanelPublication } from '../../hooks/use-panel-publication';
 import { useUnpublishDrawing } from '../../hooks/use-unpublish-drawing';
 
-/** Asks once more, because unpublishing breaks the link for everyone who has it. */
 export function UnpublishConfirmation({ onCancel }: { onCancel: () => void }) {
 	const { fileName, deck } = usePanelPublication();
 	const unpublish = useUnpublishDrawing(fileName);

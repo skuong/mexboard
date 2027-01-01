@@ -7,22 +7,16 @@ import type {
 	SharedPresentationState,
 } from '../present/lib/presentation-events';
 
-/**
- * The laser pointer's last point, in scene coordinates. Points from the phone
- * remote come a few times a second, so the dot glides between them.
- */
 export type LaserPoint = { x: number; y: number; at: number; glides: boolean };
 
 type PresentationSessionState = {
 	show: PreparedShow | null;
-	/** The drawing the show was drawn from, for pictures of a slide such as the phone remote's. */
 	snapshot: PresentationSnapshot | null;
 	loadError: string | null;
 	shared: SharedPresentationState;
 	laser: LaserPoint | null;
 	setShow: (show: PreparedShow, snapshot: PresentationSnapshot) => void;
 	setLoadError: (message: string) => void;
-	/** Changes the shared state here only; the sync hook tells the other windows. */
 	setShared: (shared: SharedPresentationState) => void;
 	setLaser: (laser: LaserPoint | null) => void;
 };

@@ -6,7 +6,6 @@ export type WebPageLayer = {
 	stepId: string | null;
 	morphId: string | null;
 	rect: SceneRect;
-	/** Excalidraw's own SVG export of the picture's shapes. */
 	markup: string;
 };
 
@@ -16,9 +15,7 @@ export type WebPageDeck = {
 	background: string;
 	slides: DeckSlide[];
 	layers: WebPageLayer[];
-	/** Which shapes turn into which on each slide that arrives by Morph. */
 	morphs: MorphPlans;
-	/** @font-face rules for the drawing's hand-drawn fonts, with the fonts inlined. */
 	fontFaces: string;
 };
 

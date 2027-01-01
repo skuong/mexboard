@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { IconSectionHeading } from '@/features/icons/components/icon-section-heading';
 
 type IconPaneSectionsProps = {
-	/** The recently used row, or null while searching or before anything was used. */
 	recentRow: ReactNode | null;
 	gridTitle: string;
 	gridDetail: string;

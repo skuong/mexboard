@@ -2,10 +2,6 @@ import { check, type Update } from '@tauri-apps/plugin-updater';
 import { create } from 'zustand';
 import { commands } from '@/bindings';
 
-/**
- * Where the update flow is. Nothing is downloaded until the user asks:
- * checking only reads the release manifest.
- */
 export type UpdateStatus =
 	| { step: 'idle' }
 	| { step: 'checking' }
@@ -22,8 +18,6 @@ type AppUpdateState = {
 	restartToFinish: () => Promise<void>;
 };
 
-// Kept in a store rather than component state so a download in progress
-// survives closing the settings sheet or switching tabs.
 export const useAppUpdateStore = create<AppUpdateState>()((set, get) => ({
 	status: { step: 'idle' },
 
@@ -61,7 +55,6 @@ export const useAppUpdateStore = create<AppUpdateState>()((set, get) => ({
 					});
 				}
 			});
-			// On Windows the installer closes Mexboard itself, so this is only reached elsewhere.
 			set({ status: { step: 'ready-to-restart', update } });
 		} catch (error) {
 			set({ status: { step: 'failed', message: `Couldn't install the update: ${String(error)}` } });

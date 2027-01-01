@@ -7,10 +7,6 @@ import { usePreviewedClip } from '@/features/clip-preview/hooks/use-previewed-cl
 import { usePreviewPaneStore } from '@/features/clip-preview/stores/preview-pane-store';
 import { ClipboardItemContextProvider } from '@/features/clipboard/components/clipboard-item-context-provider';
 
-/**
- * The selected clip in full: beside the list in the widened window, or over
- * the list when the window couldn't widen.
- */
 export function ClipPreviewPane() {
 	const isOpen = usePreviewPaneStore((state) => state.isOpen);
 	const layout = usePreviewLayout();

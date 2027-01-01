@@ -1,4 +1,3 @@
-/** Query and fragment names that usually carry a sign-in or access secret. */
 const SECRET_NAMES = new Set([
 	'token',
 	'access_token',
@@ -31,7 +30,6 @@ const SECRET_NAMES = new Set([
 	'x-goog-signature',
 ]);
 
-/** Path words of sign-in, reset, invite and confirmation links. "sign" covers "sign-in". */
 const SIGN_IN_PATH_WORDS = new Set([
 	'auth',
 	'login',
@@ -59,7 +57,6 @@ export function isSecretName(name: string): boolean {
 	return SECRET_NAMES.has(lowered) || lowered.endsWith('token');
 }
 
-/** A long run of mixed letters and digits, like a token, rather than a word or a number. */
 export function isSecretValue(value: string): boolean {
 	const hasLetter = /[a-z]/i.test(value);
 	const hasDigit = /\d/.test(value);

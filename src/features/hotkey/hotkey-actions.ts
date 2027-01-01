@@ -12,10 +12,6 @@ function getToggleWindowDefault(): HotkeyChord {
 	}
 }
 
-/**
- * Where a shortcut works: inside the Mexboard window, or in every app. `everywhere`
- * shortcuts are registered with the system by the Rust side.
- */
 export type HotkeyGroup = 'window' | 'openTab' | 'everywhere';
 
 export type HotkeyMeta = {
@@ -74,7 +70,6 @@ export const HOTKEY_META = {
 	},
 	pasteHistoryInOrder: {
 		label: 'Paste history in order',
-		// Control+Option+V on macOS. Must match DEFAULT_PASTE_IN_ORDER_ACCELERATOR in shortcuts.rs.
 		defaultKey: 'Control+Alt+V',
 		group: 'everywhere',
 		description:
@@ -95,7 +90,6 @@ export function getHotkeyActionsInGroup(group: HotkeyGroup): HotkeyAction[] {
 	return HOTKEY_ACTIONS.filter((action) => getHotkeyMeta(action).group === group);
 }
 
-/** The action's id on the Rust side, or `null` for a shortcut that only works in Mexboard. */
 export function toGlobalShortcutAction(action: HotkeyAction): GlobalShortcutAction | null {
 	return getHotkeyMeta(action).group === 'everywhere' ? (action as GlobalShortcutAction) : null;
 }

@@ -1,4 +1,3 @@
-/** Time spent on each slide during a rehearsal, by slide index. */
 export type RehearsalTimings = Record<number, number>;
 
 export function withTimeOnSlide(

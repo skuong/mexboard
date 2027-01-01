@@ -2,7 +2,6 @@ import { type ClipboardsResponse, commands } from '@/bindings';
 import { runCommand } from '@/lib/run-command';
 
 export type ClipboardListFilter = {
-	/** Already normalized. An empty query doesn't narrow the list. */
 	searchQuery: string;
 	isPinnedOnly: boolean;
 };

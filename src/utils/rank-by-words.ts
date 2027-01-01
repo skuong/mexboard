@@ -8,7 +8,6 @@ const WORD_STARTS_TERM = 2;
 const PER_EXTRA_NAME_WORD = -0.4;
 const SHORTEST_PREFIX = 4;
 
-/** Best matches first. Any word may match, so "speed up sync" still finds something. */
 export function rankByWords<Item>(
 	items: readonly Item[],
 	query: string,
@@ -23,7 +22,6 @@ export function rankByWords<Item>(
 		.map(({ item }) => item);
 }
 
-/** Lowercase words with a plural "s" dropped, so "users" finds "user". */
 export function toWords(text: string): string[] {
 	return text
 		.toLowerCase()

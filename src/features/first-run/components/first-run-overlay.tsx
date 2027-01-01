@@ -13,7 +13,6 @@ const STEPS: { action: GlobalShortcutAction; next: string }[] = [
 	{ action: 'pasteHistoryInOrder', next: 'Done' },
 ];
 
-/** The setup Mexboard shows the first time it opens, so its shortcuts work from day one. */
 export function FirstRunOverlay() {
 	const { isShowing, finish } = useFirstRun();
 	if (!isShowing) return null;
@@ -53,7 +52,6 @@ function FirstRunSteps({ onFinish }: { onFinish: () => void }) {
 	);
 }
 
-/** While the setup is open, the show-or-hide shortcut shows Mexboard and never hides it. */
 function useShowOnShortcutPress() {
 	useEffect(() => {
 		void commands.setShortcutPressCheck(true);

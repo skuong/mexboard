@@ -10,7 +10,6 @@ export type EditorViewport = {
 	scrollX: number;
 	scrollY: number;
 	zoom: number;
-	/** The canvas size in screen pixels. */
 	width: number;
 	height: number;
 };
@@ -24,19 +23,14 @@ export type EditorScene = {
 
 type PresentationEditorState = EditorScene & {
 	api: ExcalidrawImperativeAPI | null;
-	/** Every frame as a slide, in deck order, hidden ones included. */
 	slides: DeckSlide[];
 	selectedElementIds: string[];
 	viewport: EditorViewport;
 	sidebarOpen: boolean;
-	/** The part of the open panel to bring into view, until the panel has done so. */
 	panelPartToReveal: PresentationPanelPart | null;
-	/** The slide being worked on, which useCurrentSlideTracking keeps up to date. */
 	currentSlideId: string | null;
 	pickedSlideId: string | null;
-	/** When it was picked, so the current slide can wait while the camera glides to it. */
 	pickedAt: number;
-	/** The drawing's file name, or null while it is a new, unsaved drawing. */
 	drawingFileName: string | null;
 	slideGridOpen: boolean;
 	setApi: (api: ExcalidrawImperativeAPI | null) => void;

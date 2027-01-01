@@ -6,10 +6,6 @@ import { sendRelayMessage } from './relay';
 import { createRemoteSlideImages } from './remote-slide-images';
 import { buildRemoteState } from './remote-state';
 
-/**
- * Tells the user's phones where the presentation is. A state that a newer
- * one overtook while its picture was drawn isn't sent.
- */
 export function createRemoteBroadcaster(
 	sessionId: string,
 	snapshot: PresentationSnapshot,

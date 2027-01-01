@@ -2,7 +2,6 @@ import { create } from 'zustand';
 
 type SendFilesDialogState = {
 	paths: string[] | null;
-	/** Devices picked before the dialog opened, such as from a clip's Send to menu. */
 	initialDeviceIds: string[];
 	error: string | null;
 	open: (paths: string[], options?: { deviceIds?: string[]; error?: string }) => void;

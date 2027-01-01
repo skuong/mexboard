@@ -25,7 +25,6 @@ export function BuildEffectTiles({ value, easing, onChange }: BuildEffectTilesPr
 						picked={picked}
 						onPick={() => onChange(effect)}
 					>
-						{/* The key makes the sample play again when the easing changes. */}
 						<EffectSample key={sampleEasing} effect={effect} easing={sampleEasing} />
 					</TileButton>
 				);

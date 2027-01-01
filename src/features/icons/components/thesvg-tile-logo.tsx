@@ -4,12 +4,6 @@ import { useIconTheme } from '@/features/icons/hooks/use-icon-theme';
 import { getThemeVariant, isDrawnOnlyIn } from '@/features/icons/thesvg/thesvg-backdrop';
 import { toSvgDataUri, useThesvgSvg } from '@/features/icons/thesvg/use-thesvg-svg';
 
-/**
- * A logo on a tile of the current theme. It uses the version theSVG made for
- * that background when there is one. A logo drawn only in black (or only in
- * white) would vanish on a dark (or light) tile, so its shape is drawn in the
- * theme's text colour instead.
- */
 export function ThesvgTileLogo({ icon, className }: { icon: ThesvgIcon; className?: string }) {
 	const theme = useIconTheme();
 	const variant = getThemeVariant(icon.variants, theme);

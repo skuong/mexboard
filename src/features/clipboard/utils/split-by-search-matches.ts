@@ -5,16 +5,10 @@ import {
 
 export type TextPart = { text: string; isMatch: boolean };
 
-/**
- * Lowercases English letters only, the same way the Rust search does, so a
- * part is highlighted exactly when the search counted it as a match. Keeps
- * the length, so positions in the result are positions in `text`.
- */
 function lowercaseEnglishLetters(text: string): string {
 	return text.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
 }
 
-/** Finds the word also where invisible spaces stand between its letters. */
 function toWordPattern(word: string): RegExp {
 	const letters = Array.from(word, (letter) => letter.replace(/[\\^$.*+?()[\]{}|]/, '\\$&'));
 	return new RegExp(letters.join(`${ZERO_WIDTH_SPACE}*`), 'g');
@@ -26,7 +20,6 @@ function findMatchRanges(text: string, words: string[]): [number, number][] {
 		const pattern = toWordPattern(word);
 		for (let match = pattern.exec(text); match; match = pattern.exec(text)) {
 			ranges.push([match.index, match.index + match[0].length]);
-			// The next match may start inside this one.
 			pattern.lastIndex = match.index + 1;
 		}
 	}

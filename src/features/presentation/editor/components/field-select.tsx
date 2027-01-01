@@ -10,7 +10,6 @@ type FieldSelectProps<Value extends string> = {
 	onChange: (value: Value) => void;
 };
 
-/** A labelled native dropdown, which works the same inside Excalidraw's sidebar. */
 export function FieldSelect<Value extends string>({
 	label,
 	value,

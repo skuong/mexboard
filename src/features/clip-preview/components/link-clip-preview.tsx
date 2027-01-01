@@ -12,7 +12,6 @@ import { TextPreview } from '@/features/clip-preview/components/text-preview';
 import { analyzeLink } from '@/features/clip-preview/utils/link-analysis';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 
-/** A link, read on the device: nothing is sent to its site from here. */
 export function LinkClipPreview() {
 	const address = (useClipboardItem().content ?? '').trim();
 	const link = useMemo(() => analyzeLink(address), [address]);

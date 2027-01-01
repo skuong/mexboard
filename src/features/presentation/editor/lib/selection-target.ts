@@ -7,7 +7,6 @@ export type SelectionTarget =
 	| { kind: 'outsideSlide' }
 	| { kind: 'elements'; slide: DeckSlide; elementIds: string[]; step: BuildStep | null }
 	| { kind: 'mixed'; slide: DeckSlide; elementIds: string[] }
-	/** One shape on each of two slides, which can be paired for Morph. */
 	| { kind: 'morphPair'; earlier: MorphEnd; later: MorphEnd };
 
 export type MorphEnd = { element: ExcalidrawElement; slide: DeckSlide; slideIndex: number };
@@ -19,7 +18,6 @@ export function selectionTarget(
 ): SelectionTarget {
 	const byId = new Map(elements.map((element) => [element.id, element]));
 	const selectedIdSet = new Set(selectedIds);
-	// A label goes with its shape, so it counts only when selected without it.
 	const selected = selectedIds
 		.map((id) => byId.get(id))
 		.filter((element): element is ExcalidrawElement => !!element && !isFrameElement(element))

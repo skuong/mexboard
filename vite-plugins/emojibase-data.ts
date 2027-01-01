@@ -4,7 +4,6 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import type { Plugin } from 'vite';
 
-/** Where the app serves the list. The emoji picker reads `${EMOJIBASE_URL}/en/data.json`. */
 const EMOJIBASE_URL = '/emojibase-data';
 const SHIPPED_FILES = ['en/data.json', 'en/messages.json'];
 const URL_MODULE_ID = 'virtual:emojibase-url';
@@ -16,11 +15,6 @@ function emojibaseDataFolder() {
 
 const urlPathOf = (file: string) => `${EMOJIBASE_URL}/${file}`;
 
-/**
- * Ships the Emojibase emoji list with the app, so the emoji picker works
- * offline, and tells the picker where it is through `virtual:emojibase-url`.
- * Without it the picker fetches the list from a CDN.
- */
 export function emojibaseData(): Plugin {
 	const dataFolder = emojibaseDataFolder();
 	return {

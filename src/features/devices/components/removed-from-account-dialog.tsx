@@ -11,7 +11,6 @@ import {
 import { endSignInHere } from '@/features/auth/lib/sign-out';
 import { useWindowEvent } from '@/hooks/use-window-event';
 
-/** Signs this computer out when another device removes it, and says why it stopped syncing. */
 export function RemovedFromAccountDialog() {
 	const [isOpen, setIsOpen] = useState(false);
 

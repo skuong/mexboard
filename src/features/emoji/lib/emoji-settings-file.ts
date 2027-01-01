@@ -7,11 +7,6 @@ export async function readEmojiSetting(key: string): Promise<unknown> {
 
 let pendingWrite: Promise<void> = Promise.resolve();
 
-/**
- * Saves a value in Mexboard's settings file. Writes run one after another so
- * a quick series of changes can't finish out of order. A failed write is
- * ignored: the tab still works, it just won't remember the change.
- */
 export function saveEmojiSetting(key: string, value: unknown): void {
 	pendingWrite = pendingWrite
 		.catch(() => undefined)

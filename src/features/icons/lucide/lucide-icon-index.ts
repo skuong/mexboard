@@ -10,14 +10,12 @@ import {
 } from '@/features/icons/lucide/lucide-tags';
 
 export type IndexedLucideIcon = Pick<LucideCatalogIcon, 'Component' | 'aliases'> & {
-	/** The id Lucide's website uses, such as "arrow-up-right". */
 	id: string;
 	tags: readonly string[];
 };
 
 export type LucideIconIndex = {
 	icons: readonly IndexedLucideIcon[];
-	/** Finds an icon by its id, or by a name Lucide has since changed. */
 	findByName: (name: string) => IndexedLucideIcon | undefined;
 };
 

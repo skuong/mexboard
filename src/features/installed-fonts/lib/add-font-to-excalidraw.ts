@@ -6,15 +6,12 @@ import { loadFontFileWhereCanvasNeedsIt } from './font-file';
 import { fontIdOf } from './font-id';
 import { measureFontMetrics } from './font-metrics';
 
-/** What a drawing keeps of an installed font, so another computer knows which one it was. */
 export type SavedFont = Pick<InstalledFont, 'family' | 'drawsKhmer'>;
 
 const addedFonts = new Map<number, SavedFont>();
 
-/** Null for Excalidraw's own fonts. */
 export const addedFont = (id: number) => addedFonts.get(id) ?? null;
 
-/** Makes the font usable on the canvas and returns the number Excalidraw knows it by. */
 export async function addFontToExcalidraw({ family, drawsKhmer }: SavedFont): Promise<number> {
 	const id = fontIdOf(family);
 	await loadFontFileWhereCanvasNeedsIt(family);

@@ -18,7 +18,6 @@ export function slideLayout(slide: OutlineSlide_Serialize): SlideLayout {
 	return slide.bullets?.length ? 'bullets' : 'title';
 }
 
-/** Where each piece of the slide goes, sized for a 1600 x 900 frame and scaled to this one. */
 export function planSlide(
 	slide: OutlineSlide_Serialize,
 	rect: SceneRect,
@@ -51,7 +50,6 @@ export function planSlide(
 	};
 }
 
-/** The title at the top of the slide, with its icon to the left. */
 function placeHeading(
 	{ title, icon }: OutlineSlide_Serialize,
 	rect: SceneRect,

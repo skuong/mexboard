@@ -12,7 +12,6 @@ import { RehearsalSummary } from './rehearsal-summary';
 
 type PresenterEndProps = {
 	show: PreparedShow;
-	/** The time on each slide, after a rehearsal; null after a real presentation. */
 	rehearsalTimings: RehearsalTimings | null;
 };
 

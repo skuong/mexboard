@@ -5,7 +5,6 @@ import { useHasUnpinnedClips } from '@/features/clipboard/hooks/use-has-unpinned
 import { SettingsButtonRow } from '@/features/preferences/components/settings-row';
 import { ConfirmDialog } from '@/features/sync-encryption/components/confirm-dialog';
 
-/** Clears the unpinned clips after the user confirms, since it can't be undone. */
 export function ClearHistoryRow() {
 	const hasClipsToClear = useHasUnpinnedClips();
 	const clearHistory = useClearClipboardHistory();

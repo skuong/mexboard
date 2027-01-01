@@ -8,7 +8,6 @@ import { RenameDrawingDialog } from './rename-drawing-dialog';
 
 type SavedDrawingsListProps = {
 	searchQuery: string;
-	/** Opens the drawing, or a new one for `null`. */
 	onOpen: (fileName: string | null) => void;
 };
 

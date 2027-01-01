@@ -19,14 +19,12 @@ export const useAuthBearerTokenStore = create<AuthBearerTokenState>()((set) => (
 		set({ token: saved.status === 'ok' ? saved.data : null, hydrated: true });
 	},
 
-	// The session works even if saving fails, until Mexboard quits.
 	set: async (token) => {
 		set({ token });
 		const saved = await commands.saveSessionToken(token);
 		if (saved.status === 'error') console.error('Could not save the sign-in:', saved.error);
 	},
 
-	// Throws when the keyring still holds the token, which would sign this device in again at the next start.
 	clear: async () => {
 		set({ token: null, hydrated: false });
 		const deleted = await commands.deleteSessionToken();

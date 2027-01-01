@@ -5,7 +5,6 @@ import { ClipCardButton } from '@/features/clipboard/components/clip-card-button
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 import { useSelectedClipboardItemStore } from '@/features/clipboard/stores/selected-clipboard-item-store';
 
-/** The eye on a clip card: shows that clip in the preview pane. Pressing it never pastes. */
 export function PreviewButton({ isSelected }: { isSelected: boolean }) {
 	const item = useClipboardItem();
 

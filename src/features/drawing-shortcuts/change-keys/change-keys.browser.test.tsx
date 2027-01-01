@@ -6,7 +6,6 @@ import { activeTool, openWithKeys } from '../testing/draw-with-keys';
 
 const { keyboard } = userEvent;
 const dialog = () => page.getByRole('dialog', { name: 'Drawing and presenting keys' });
-/** The command's row. Drawing comes first when presenting has one with the same name. */
 const row = (label: string) => dialog().getByRole('listitem', { name: label, exact: true }).first();
 const rowText = (label: string) => row(label).element().textContent;
 const button = (name: string | RegExp) => dialog().getByRole('button', { name });
@@ -18,7 +17,6 @@ async function openChangeKeys() {
 	return opened;
 }
 
-/** Records a new key for the command, as someone pressing its key button does. */
 async function record(label: string, key: string) {
 	await press(row(label).getByRole('button', { name: `Change the key for ${label}` }));
 	await keyboard(key);

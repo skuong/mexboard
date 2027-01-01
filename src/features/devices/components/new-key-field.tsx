@@ -7,7 +7,6 @@ type NewKeyFieldProps = {
 	onChange: (makesNewKey: boolean) => void;
 };
 
-/** Whether removing a device also replaces the encryption key it holds. */
 export function NewKeyField({ makesNewKey, onChange }: NewKeyFieldProps) {
 	const switchId = useId();
 	const hintId = useId();

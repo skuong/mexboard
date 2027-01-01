@@ -1,6 +1,5 @@
 import type { SvgShape } from './svg-shapes';
 
-/** An SVG line, polyline, polygon or path as path data. */
 export function outlinePath(tag: string, attributes: SvgShape['attributes']): string {
 	if (tag === 'line') {
 		return `M${attributes.x1} ${attributes.y1}L${attributes.x2} ${attributes.y2}`;

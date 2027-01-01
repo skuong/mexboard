@@ -6,11 +6,6 @@ import type { LinkAnalysis } from '@/features/clip-preview/utils/link-analysis';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { runCommand } from '@/lib/run-command';
 
-/**
- * The link's preview, loaded only after the user presses Load preview, or at
- * once for a site they chose to always load, unless the link looks like a
- * sign-in link. A loaded preview stays in memory, never in the history.
- */
 export function useLinkPreview(address: string, link: LinkAnalysis) {
 	const { sites, setAlwaysLoads } = useAlwaysLoadPreviewSites();
 	const [wasRequested, setWasRequested] = useState(false);

@@ -14,7 +14,6 @@ function fakeApi() {
 	};
 }
 
-/** Excalidraw's bar above the canvas ending 60 px down and its sidebar docked 304 px wide on the right. */
 const PANELS: Record<string, { getBoundingClientRect: () => Partial<DOMRect> }> = {
 	'.excalidraw .App-menu_top': { getBoundingClientRect: () => ({ bottom: 60 }) },
 	'.excalidraw .sidebar': { getBoundingClientRect: () => ({ left: 976 }) },

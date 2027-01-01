@@ -4,7 +4,6 @@ import { finishBorrowing, markBorrowedToolUsed } from './borrowed-tool';
 
 const CAPTURE = { capture: true };
 
-/** Gives a borrowed tool back when its key is let go, after a stroke still under way. */
 export function useBorrowedTool() {
 	useEffect(() => {
 		let pointerIsDown = false;
@@ -20,7 +19,6 @@ export function useBorrowedTool() {
 			const previousTool = finishBorrowing(event.code);
 			if (!previousTool) return;
 			const giveBack = () => usePresentationEditorStore.getState().api?.setActiveTool(previousTool);
-			// Excalidraw finishes the stroke on the same event, so the tool changes right after it.
 			if (pointerIsDown)
 				window.addEventListener('pointerup', () => setTimeout(giveBack), { once: true });
 			else giveBack();

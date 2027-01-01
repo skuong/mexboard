@@ -1,6 +1,5 @@
 export type DeckLinkKind = 'library' | 'shared';
 
-/** The deck id in a mexboard://<kind>/<deck id> link, or null for any other link. */
 export function deckIdFromLink(link: string, kind: DeckLinkKind): string | null {
 	let url: URL;
 	try {

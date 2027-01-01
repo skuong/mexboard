@@ -3,9 +3,7 @@ import type { KeyRequestPrompt, SyncEncryptionStatus } from '@/bindings';
 
 type SyncEncryptionState = {
 	status: SyncEncryptionStatus;
-	/** New devices waiting for this computer to approve sharing the key. */
 	keyRequestPrompts: KeyRequestPrompt[];
-	/** True right after this computer turned encryption on for the account. */
 	isFirstStartNoticeOpen: boolean;
 	setStatus: (status: SyncEncryptionStatus) => void;
 	addKeyRequestPrompt: (prompt: KeyRequestPrompt) => void;

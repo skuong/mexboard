@@ -13,7 +13,6 @@ export function addSlide(api: ExcalidrawImperativeAPI, slides: readonly DeckSlid
 			children: [],
 			name: `Slide ${slides.length + 1}`,
 			...rect,
-			// Once the deck has a saved order, a new slide must join it at the end.
 			customData: hasSavedOrder ? withSlideSettings({}, { order: slides.length }) : undefined,
 		},
 	]);

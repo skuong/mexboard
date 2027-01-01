@@ -5,7 +5,6 @@ export type PublicProfile = { handle: string; displayName: string };
 
 export type DeckVisibility = 'listed' | 'unlisted';
 
-/** One of this account's public decks, as GET /api/public-decks/:id returns it. */
 export type OwnedPublicDeck = {
 	id: string;
 	slug: string;
@@ -43,7 +42,6 @@ export function savePublicProfile(server: SyncServer, profile: PublicProfile) {
 	});
 }
 
-/** The deck, or null when the server no longer has it, such as after unpublishing on the site. */
 export async function fetchOwnedDeck(server: SyncServer, deckId: string) {
 	try {
 		return (await callApi<{ deck: OwnedPublicDeck }>(server, `/api/public-decks/${deckId}`)).deck;

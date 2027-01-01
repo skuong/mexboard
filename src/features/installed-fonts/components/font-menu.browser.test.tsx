@@ -38,7 +38,6 @@ async function openFontMenu() {
 }
 const fontRow = (name: string) => page.getByRole('option', { name });
 
-/** Leaves the fonts unread until the test calls what this returns. */
 function holdBackFontList() {
 	let finishReading = (_fonts: InstalledFont[]) => {};
 	const list = new Promise<{ status: 'ok'; data: InstalledFont[] }>((resolve) => {

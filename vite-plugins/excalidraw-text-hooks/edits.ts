@@ -1,11 +1,9 @@
 type Edit = { find: string; replaceWith: string };
 
-/** Excalidraw's file, by the end of its path, and what changes in it. */
 export type EditedFile = { path: string; edits: Edit[]; append: string };
 
 const DIST = '@excalidraw/excalidraw/dist';
 
-/** The hooks `src/features/installed-fonts` and `src/features/khmer-text` fill in. */
 const declareHooks = (fontsClass: string) => `
 export const textHooks = { splitWords: null, splitLetters: null, FontMenu: null };
 export { ${fontsClass} as FontRegistry };
@@ -15,7 +13,6 @@ export { textHooks, FontRegistry } from "./${chunk}";
 import { textHooks as mexboardTextHooks } from "./${chunk}";
 `;
 
-/** Excalidraw 0.18.1 ships a readable development build and a minified production one. */
 export const EDITED_FILES: EditedFile[] = [
 	{
 		path: `${DIST}/dev/chunk-4FTI6OG3.js`,

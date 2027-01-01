@@ -3,10 +3,6 @@ import { Button } from '@/components/ui/button';
 import { PressStatus } from '@/features/first-run/components/press-status';
 import { usePortalShortcuts } from '@/features/hotkey/hooks/use-portal-shortcuts';
 
-/**
- * On desktops with a shortcuts portal, such as GNOME 48 and KDE Plasma, the desktop asks
- * the user in its own dialog. Both of Mexboard's shortcuts are asked for at once.
- */
 export function PortalSetup({
 	action,
 	status,

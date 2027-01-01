@@ -5,7 +5,6 @@ type RecentIconsRowProps<Icon> = {
 	icons: readonly Icon[];
 	getKey: (icon: Icon) => string;
 	renderIcon: (icon: Icon) => ReactNode;
-	/** The same sizes as the grid below, so the row lines up with it. */
 	minCellWidth: number;
 	gap: number;
 	rowHeight?: number;

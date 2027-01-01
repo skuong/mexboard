@@ -48,7 +48,6 @@ export function looksSameOnPhone(a: ShownOnPhone, b: ShownOnPhone): boolean {
 	return isSamePosition(a.position, b.position) && isSameTimer(a.timer, b.timer);
 }
 
-/** The next click's first step, such as "Laptop rises", or the next slide's name. */
 function nextLabel(
 	slides: readonly DeckSlide[],
 	elements: readonly ExcalidrawElement[],

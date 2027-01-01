@@ -1,4 +1,3 @@
-/** Where a command's key works. The same key may mean something else in the other place. */
 export type CommandPlace = 'drawing' | 'presenting';
 
 export type Command = {
@@ -6,9 +5,7 @@ export type Command = {
 	keyLabel: string;
 	place: CommandPlace;
 	group: string;
-	/** The key it always had, or null when it had none. */
 	standard: string | null;
-	/** `Space+` means "while Space is held". `[KeyD]` is a key's place, whatever it types. */
 	leftHand: string | null;
 };
 

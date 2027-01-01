@@ -4,10 +4,6 @@ import { PressStatus } from '@/features/first-run/components/press-status';
 import { RecordKeysButton } from '@/features/hotkey/components/record-keys-button';
 import { useHotkeysConfig } from '@/features/hotkey/hooks/use-hotkeys-config';
 
-/**
- * On Windows, macOS and X11, Mexboard registers the keys itself. The system says no when
- * another app has them, and then the user picks others.
- */
 export function RegisteredShortcutSetup({
 	action,
 	status,

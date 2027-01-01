@@ -6,7 +6,6 @@ import { useWindowEvent } from './use-window-event';
 
 const heard: string[] = [];
 
-/** Notes each clip the app announces, under the name of whoever listens right now. */
 function useNotedClips({ listener } = { listener: 'first' }) {
 	useWindowEvent<string>('clip-copied', (clip) => heard.push(`${listener}: ${clip}`));
 }

@@ -24,7 +24,6 @@ import {
 
 const MAIN_WINDOW = { width: 400, height: 600 } as const;
 
-/** Opens the clipboard tab over these saved clips, listed newest first. */
 export async function openClipboardTab(
 	clips: FakeClip[],
 	beforeRead?: (request: PageArgs) => Promise<void>,
@@ -58,7 +57,6 @@ function ClipboardWindow() {
 	);
 }
 
-/** The headings and clips in the list, top to bottom, as the user reads them. */
 export function listedTexts() {
 	return Array.from(document.querySelectorAll('ul h2, ul pre'), (element) => element.textContent);
 }

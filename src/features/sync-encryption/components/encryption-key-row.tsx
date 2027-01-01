@@ -1,9 +1,5 @@
 const SAME_ON_ALL_DEVICES = 'The same on all your devices. If one shows a different key, reset it.';
 
-/**
- * Shows the short code made from the key's id, labelled "Encryption key".
- * Every device with the same key shows the same code; the key itself never shows.
- */
 export function EncryptionKeyRow({
 	code,
 	description = SAME_ON_ALL_DEVICES,

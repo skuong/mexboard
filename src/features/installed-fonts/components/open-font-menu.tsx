@@ -16,12 +16,10 @@ type OpenFontMenuProps = Omit<FontMenuProps, 'isOpened'> & {
 	anchor: RefObject<HTMLElement | null>;
 };
 
-/** Base UI takes 'always', for results that arrive after the typing, but its types leave it out. */
 const HIGHLIGHT_LATE_RESULTS_TOO = 'always' as unknown as boolean;
 
 export function OpenFontMenu({ anchor, ...picking }: OpenFontMenuProps) {
 	const { data: installed } = useInstalledFonts();
-	// Read once, since previews change the drawing while the menu is open.
 	const [drawing] = useState(readOpenDrawing);
 	const [onlyKhmer, setOnlyKhmer] = useState(hasKhmer(drawing.selectedLine));
 	const [query, setQuery] = useState('');
@@ -70,11 +68,9 @@ export function OpenFontMenu({ anchor, ...picking }: OpenFontMenuProps) {
 	);
 }
 
-/** Excalidraw's button closes the menu itself, and would open it again if it were closed here. */
 const isOnFontButton = (target: EventTarget | null) =>
 	target instanceof Element && target.closest('.FontPicker__container') !== null;
 
-/** Back to the text being typed, or to the canvas so its shortcuts work again. */
 function canvasFocusTarget(menuAnchor: HTMLElement | null) {
 	const excalidraw = menuAnchor?.closest<HTMLElement>('.excalidraw') ?? null;
 	return excalidraw?.querySelector<HTMLElement>('.excalidraw-wysiwyg') ?? excalidraw;

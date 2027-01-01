@@ -4,7 +4,6 @@ import {
 	pickerViewportOf,
 } from '@/features/emoji/lib/emoji-picker-viewport';
 
-/** Follows which group shows at the top of the picker that holds `elementRef`. */
 export function useCategoryAtTop(elementRef: RefObject<HTMLElement | null>): number {
 	const [position, setPosition] = useState(0);
 

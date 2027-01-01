@@ -6,10 +6,6 @@ import type { LinkAnalysis } from '@/features/clip-preview/utils/link-analysis';
 
 type LinkPreviewPanelProps = { address: string; link: LinkAnalysis };
 
-/**
- * Where the link's own preview goes. Until the user asks, it says that
- * nothing was sent to the site, and offers Load preview.
- */
 export function LinkPreviewPanel({ address, link }: LinkPreviewPanelProps) {
 	const preview = useLinkPreview(address, link);
 

@@ -5,7 +5,6 @@ import { readIconSetting, saveIconSetting } from '@/features/icons/stores/settin
 const RECENT_ICONS_SETTING_KEY = 'iconsRecentlyUsed';
 const MAX_RECENT_ICONS_PER_PROVIDER = 12;
 
-/** Icon names (Lucide component names, theSVG slugs), most recent first. */
 type RecentIconNames = Record<IconProviderId, string[]>;
 
 type RecentIconsState = {
@@ -20,7 +19,6 @@ export const useRecentIconsStore = create<RecentIconsState>()((set, get) => ({
 	hasLoadedSavedRecentIcons: false,
 
 	loadSavedRecentIcons: async () => {
-		// Later visits keep what is in memory, which is never older than the file.
 		if (get().hasLoadedSavedRecentIcons) return;
 		try {
 			const saved = await readIconSetting(RECENT_ICONS_SETTING_KEY);
@@ -35,7 +33,6 @@ export const useRecentIconsStore = create<RecentIconsState>()((set, get) => ({
 				},
 			});
 		} catch {
-			// Start with no recent icons if the settings file can't be read.
 		} finally {
 			set({ hasLoadedSavedRecentIcons: true });
 		}

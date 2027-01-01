@@ -3,15 +3,9 @@ import type { DeckSlide } from '../../model/deck';
 import type { DeckPosition } from '../../model/deck-position';
 import type { PresentationSnapshot } from '../../present/lib/presentation-events';
 
-/** Small enough to send with every click, large enough to read on a phone. */
 const IMAGE_LONG_SIDE = 640;
-/** Pictures larger than this, as a data URL, are left out, to keep each message small. */
 const MAX_IMAGE_LENGTH = 400_000;
 
-/**
- * Draws the slide as it shows at a position, for the phone remote. Each
- * position is drawn once and kept, so going back and forth costs nothing.
- */
 export function createRemoteSlideImages(
 	snapshot: PresentationSnapshot,
 	slides: readonly DeckSlide[],

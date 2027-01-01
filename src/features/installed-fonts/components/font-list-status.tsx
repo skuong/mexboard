@@ -5,7 +5,6 @@ import { useInstalledFonts } from '../hooks/use-installed-fonts';
 
 type FontListStatusProps = { onlyKhmer: boolean; query: string };
 
-/** What stands under the fonts, or in their place, when some or all are not there. */
 export function FontListStatus({ onlyKhmer, query }: FontListStatusProps) {
 	const { isPending, isFetching, isError, refetch } = useInstalledFonts();
 	const lookAgain = (

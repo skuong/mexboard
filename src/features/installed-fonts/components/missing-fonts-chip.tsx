@@ -4,7 +4,6 @@ import { usePresentationEditorStore } from '@/features/presentation/stores/prese
 import { useMissingFonts } from '../hooks/use-missing-fonts';
 import type { FontChoice } from '../lib/drawing-fonts';
 
-/** In the canvas footer while the drawing uses fonts this computer doesn't have. */
 export function MissingFontsChip() {
 	const missingFonts = useMissingFonts();
 	if (missingFonts.length === 0) return null;

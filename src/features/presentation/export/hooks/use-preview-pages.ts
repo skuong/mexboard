@@ -3,7 +3,6 @@ import { FORMAT_CAPABILITIES } from '../model/export-options';
 import { type ExportPage, exportPages } from '../model/export-pages';
 import { useExportDialogStore } from '../stores/export-dialog-store';
 
-/** Formats without pages, such as the web page, preview each slide as it ends. */
 export function usePreviewPages(): ExportPage[] {
 	const slides = useExportDialogStore((state) => state.scene?.slides);
 	const format = useExportDialogStore((state) => state.options.format);

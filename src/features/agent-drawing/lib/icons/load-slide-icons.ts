@@ -10,7 +10,6 @@ import type { IconProblem, SlideIcon } from './slide-icon';
 
 export type SlideIcons = ReadonlyMap<string, SlideIcon>;
 
-/** Loads every icon an outline names, or fails with all the names that don't work. */
 export async function loadSlideIcons(
 	names: Iterable<string>,
 	color: IconColor,

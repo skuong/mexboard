@@ -5,13 +5,8 @@ import {
 } from '../../stores/presentation-session-store';
 
 const FADE_AFTER_MS = 1500;
-/**
- * How long the dot takes to glide to a point from the phone remote: about the
- * time between two of its points, so it moves steadily instead of jumping.
- */
 const GLIDE_MS = 80;
 
-/** Drawn beside the slide instead of in it, so moving the dot doesn't draw the slide again. */
 export function LaserDot({ colorFilter }: { colorFilter?: string }) {
 	const laser = usePresentationSessionStore((state) => state.laser);
 	const laserOn = usePresentationSessionStore((state) => state.shared.laserOn);

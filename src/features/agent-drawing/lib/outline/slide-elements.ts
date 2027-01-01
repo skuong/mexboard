@@ -61,7 +61,6 @@ export async function slideElements(
 	};
 }
 
-/** The bullet or card's own click, shared by its text and its icon. */
 function clickToShow(item: number | undefined, stepIds: Map<number, string>) {
 	if (item === undefined) return null;
 	const id = stepIds.get(item) ?? crypto.randomUUID();

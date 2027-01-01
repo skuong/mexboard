@@ -23,7 +23,6 @@ export function SyncSettingsGroup() {
 	const { isConnected, isConnecting, connect, disconnect, refresh } = useSyncConnectionStore();
 	const { connectAutomatically, setConnectAutomatically } = useAutoConnectSettingStore();
 	const { data: customerState, isSuccess } = useCustomerState();
-	// The server only syncs accounts with a plan. Every account gets the free one.
 	const hasNoPlan = isSuccess && describePlan(customerState) === 'none' && !isConnected;
 
 	useEffect(() => {

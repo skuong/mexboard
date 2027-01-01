@@ -10,7 +10,6 @@ import { TOOLS } from './tools';
 
 const isKeyOf = <T extends object>(table: T, id: PropertyKey): id is keyof T => id in table;
 
-/** Runs any drawing command but showing the key map, which is a setting. */
 export function runDrawingCommand(id: Exclude<DrawingCommandId, 'showKeys'>) {
 	const { api } = usePresentationEditorStore.getState();
 	if (!api) return;

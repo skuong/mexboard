@@ -17,7 +17,6 @@ export function duplicateSlide(
 	const frameCopy = copies[0];
 	if (!frameCopy) return null;
 
-	// The copy joins the deck right after its original, so every slide saves its place.
 	const order = slides.flatMap((slide) =>
 		slide.frameId === frameId ? [slide.frameId, frameCopy.id] : [slide.frameId],
 	);

@@ -1,4 +1,3 @@
-/** Bytes turned to text this many at a time, which stays well under the call stack's limit. */
 const CHUNK_SIZE = 0x8000;
 
 export function toBase64(bytes: Uint8Array): string {

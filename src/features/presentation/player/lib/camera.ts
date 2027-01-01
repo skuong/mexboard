@@ -30,10 +30,6 @@ export function screenToScene(
 
 const OVERVIEW_MARGIN = 0.08;
 
-/**
- * The view that shows both slides at once, with a margin around them, shaped
- * like `to` so the slide's box on screen keeps its size while zooming.
- */
 export function overviewRect(from: SceneRect, to: SceneRect): SceneRect {
 	const left = Math.min(from.x, to.x);
 	const top = Math.min(from.y, to.y);

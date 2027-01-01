@@ -43,7 +43,6 @@ async function placeClipboard(api: ExcalidrawImperativeAPI) {
 	addToScene(api, [element]);
 }
 
-/** Draws Mermaid as shapes in the middle of the view. Returns false when it isn't valid Mermaid. */
 async function placeDiagram(api: ExcalidrawImperativeAPI, source: string) {
 	try {
 		const { elements, files } = await mermaidDiagram(source, middleOfView(api));

@@ -17,7 +17,6 @@ export function distanceBetween(from: Point, to: Point): number {
 	return Math.hypot(to[0] - from[0], to[1] - from[1]);
 }
 
-/** Points along the curve after its start, more of them where it bends more. */
 export function curvePoints(curve: CubicCurve): Point[] {
 	const [from, control1, control2, to] = curve;
 	const { start, end } = curveDirections(curve);

@@ -11,12 +11,10 @@ const PREFERENCES_SETTING_KEY = 'iconTabPreferences';
 type IconPreferences = {
 	provider: IconProviderId;
 	lucideStyle: LucideIconStyle;
-	/** Show theSVG logos whose license is brand-only, copyleft or unknown. */
 	showRestrictedLogos: boolean;
 };
 
 type IconPreferencesState = IconPreferences & {
-	/** False until the saved preferences have been read, so the tab doesn't flash the defaults. */
 	hasLoadedSavedPreferences: boolean;
 	loadSavedPreferences: () => Promise<void>;
 	setProvider: (provider: IconProviderId) => void;
@@ -42,12 +40,10 @@ export const useIconPreferencesStore = create<IconPreferencesState>()((set, get)
 		hasLoadedSavedPreferences: false,
 
 		loadSavedPreferences: async () => {
-			// Later visits keep what is in memory, which is never older than the file.
 			if (get().hasLoadedSavedPreferences) return;
 			try {
 				set(parsePreferences(await readIconSetting(PREFERENCES_SETTING_KEY)));
 			} catch {
-				// Keep the defaults if the settings file can't be read.
 			} finally {
 				set({ hasLoadedSavedPreferences: true });
 			}
@@ -58,12 +54,10 @@ export const useIconPreferencesStore = create<IconPreferencesState>()((set, get)
 	};
 });
 
-/** Whether the person chose to see logos with restricted licenses, as saved now. */
 export async function areRestrictedLogosShown(): Promise<boolean> {
 	return parsePreferences(await readIconSetting(PREFERENCES_SETTING_KEY)).showRestrictedLogos;
 }
 
-/** Saved settings come from disk, so check each field instead of trusting the shape. */
 function parsePreferences(saved: unknown): IconPreferences {
 	if (typeof saved !== 'object' || saved === null) return DEFAULT_PREFERENCES;
 	const { provider, lucideStyle, showRestrictedLogos } = saved as Record<string, unknown>;

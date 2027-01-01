@@ -14,7 +14,6 @@ import { useSyncKeyRequest } from '@/features/sync-encryption/hooks/use-sync-key
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 import { runCommand } from '@/lib/run-command';
 
-/** This computer has no key yet: it shows a code to approve on another device. */
 export function WaitingForApprovalSection() {
 	const server = useSyncServer();
 	const { request, problem, askAgain } = useSyncKeyRequest();

@@ -1,11 +1,9 @@
 import { load } from '@tauri-apps/plugin-store';
 import { create } from 'zustand';
 
-/** Read by Rust too (agent_access), which refuses agents while this is off. */
 const SETTING_KEY = 'agentsAllowed';
 
 type AgentAccessState = {
-	/** Off by default: agents may use Mexboard only after the user turns this on. */
 	isAllowed: boolean;
 	load: () => Promise<void>;
 	setAllowed: (isAllowed: boolean) => void;

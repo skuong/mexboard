@@ -4,19 +4,13 @@ import { pngSize } from '../lib/png-size';
 import type { ExportOptions } from '../model/export-options';
 import type { ExportPage } from '../model/export-pages';
 
-/** Width of every PDF page, in points: about the size of a printed slide. */
 const PAGE_WIDTH = 960;
 
-/**
- * A PDF with a page for each export page, each a sharp picture of the slide.
- * Pages take each slide's own shape, made taller where notes sit under them.
- */
 export async function exportPdf(
 	scene: ExportScene,
 	pages: readonly ExportPage[],
 	options: ExportOptions,
 ): Promise<Uint8Array> {
-	// Loaded only when someone exports a PDF, so the drawing window opens fast.
 	const { jsPDF } = await import('jspdf');
 	let pdf: InstanceType<typeof jsPDF> | null = null;
 

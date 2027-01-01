@@ -8,7 +8,6 @@ type InviteOutcomeNoticeProps = {
 	onInviteAgain: () => void;
 };
 
-/** Shown when people were added without an email, with what the sharer can do about it. */
 export function InviteOutcomeNotice({
 	result,
 	isInviting,

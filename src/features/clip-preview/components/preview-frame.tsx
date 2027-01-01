@@ -13,7 +13,6 @@ type PreviewFrameProps = PropsWithChildren<{
 	title: string;
 	tools?: ReactNode;
 	facts?: ReactNode;
-	/** Buttons at the bottom right. Copy and Paste when left out. */
 	actions?: ReactNode;
 }>;
 
@@ -55,7 +54,6 @@ export function PreviewFrame({
 	);
 }
 
-/** "From Firefox · 2 minutes ago", or as much of it as is known. */
 function describeOrigin(sourceApp: string | null, copiedAt: Date | null): string {
 	const copiedWhen = copiedAt ? formatTime(copiedAt) : null;
 	if (sourceApp && copiedWhen) return `From ${sourceApp} · ${copiedWhen}`;

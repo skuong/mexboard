@@ -2,7 +2,6 @@ import { getCommonBounds } from '@excalidraw/excalidraw';
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { SceneRect } from '@/features/presentation/model/deck';
 
-/** Scales the elements together to fit the area, and centers them in it. */
 export function fitInto(
 	elements: readonly ExcalidrawElement[],
 	area: SceneRect,

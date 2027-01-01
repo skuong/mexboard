@@ -8,11 +8,6 @@ import {
 import { useCurrentSlide } from '../hooks/use-current-slide';
 import { useSlidePreviewStore } from '../preview/slide-preview-store';
 
-/**
- * While the Presentation panel is open on a slide that arrives by Morph: a dashed
- * outline where each carried shape sat on the slide before, and an arrow to
- * where it goes.
- */
 export function MorphGhostLayer() {
 	const slide = useCurrentSlide();
 	const elements = usePresentationEditorStore((state) => state.elements);

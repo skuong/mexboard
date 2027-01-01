@@ -6,16 +6,13 @@ import {
 	type LucideIconStyle,
 } from '@/features/icons/lucide/lucide-icon-style';
 
-/** The SVG markup lucide-react renders for the icon, one element per line. */
 export function lucideIconToSvg(Component: LucideIcon, style: LucideIconStyle): string {
 	const markup = renderToStaticMarkup(
 		createElement(Component, { size: style.size, strokeWidth: style.strokeWidth }),
 	);
-	// Lucide icons are flat: one <svg> holding paths, circles and so on.
 	return markup.replace(/></g, '>\n  <').replace(/\n {2}<\/svg>$/, '\n</svg>');
 }
 
-/** `<House />`, with the size and stroke props only when they differ from Lucide's defaults. */
 export function lucideJsxSnippet(componentName: string, style: LucideIconStyle): string {
 	const props = [
 		style.size === DEFAULT_LUCIDE_ICON_STYLE.size ? undefined : `size={${style.size}}`,

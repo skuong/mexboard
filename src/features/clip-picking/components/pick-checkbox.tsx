@@ -3,10 +3,6 @@ import { togglePick } from '@/features/clip-picking/lib/pick-clips';
 import { usePickedClipsStore } from '@/features/clip-picking/stores/picked-clips-store';
 import { useClipboardItem } from '@/features/clipboard/hooks/use-clipboard-item';
 
-/**
- * Whether the clip is picked, with its place in the paste order. The mouse
- * goes through it to the card, which picks on any press.
- */
 export function PickCheckbox() {
 	const item = useClipboardItem();
 	const position = usePickedClipsStore((state) => state.pickedIds.indexOf(item.id) + 1);

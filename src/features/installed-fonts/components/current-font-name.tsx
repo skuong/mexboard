@@ -4,12 +4,10 @@ import { useMissingFonts } from '../hooks/use-missing-fonts';
 import { fontNameOf } from '../lib/fonts-in-drawing';
 
 type CurrentFontNameProps = {
-	/** Null when the selected texts use different fonts. */
 	fontId: number | null;
 	ref: Ref<HTMLDivElement>;
 };
 
-/** Names the font under Excalidraw's buttons, which show only a letter. */
 export function CurrentFontName({ fontId, ref }: CurrentFontNameProps) {
 	const missingFonts = useMissingFonts();
 	const isMissing = missingFonts.some((font) => font.id === fontId);

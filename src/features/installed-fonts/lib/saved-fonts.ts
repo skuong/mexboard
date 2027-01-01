@@ -10,7 +10,6 @@ const savedFontSchema = z.object({
 	drawsKhmer: z.boolean().catch(false),
 });
 
-/** The elements with each installed font's name on its text, to save or send to another window. */
 export function withFontNames<Element extends ExcalidrawElement>(
 	elements: readonly Element[],
 ): Element[] {
@@ -23,7 +22,6 @@ export function withFontNames<Element extends ExcalidrawElement>(
 	});
 }
 
-/** Call before Excalidraw draws elements that were saved or came from another window. */
 export async function addSavedFonts(elements: readonly ExcalidrawElement[]) {
 	const fonts = new Map(
 		elements.flatMap((element) => {
@@ -34,7 +32,6 @@ export async function addSavedFonts(elements: readonly ExcalidrawElement[]) {
 	await Promise.all(Array.from(fonts.values(), addFontToExcalidraw));
 }
 
-/** Null when the text has changed to another font since its font's name was saved. */
 function savedFontOf(element: ExcalidrawElement): SavedFont | null {
 	if (element.type !== 'text') return null;
 	const { data: font } = savedFontSchema.safeParse(element.customData?.[SAVED_FONT_KEY]);

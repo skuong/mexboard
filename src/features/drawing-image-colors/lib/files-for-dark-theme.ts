@@ -8,7 +8,6 @@ const JPEG_QUALITY = 0.92;
 
 const recoloredFiles = new WeakMap<BinaryFileData, Promise<BinaryFileData>>();
 
-/** For showing only: a saved drawing must keep the original files. */
 export async function filesForDarkTheme(
 	elements: readonly ExcalidrawElement[],
 	files: BinaryFiles,
@@ -33,7 +32,6 @@ function recolorOnce(file: BinaryFileData): Promise<BinaryFileData> {
 }
 
 async function recolorFile(file: BinaryFileData): Promise<BinaryFileData> {
-	// Excalidraw lets the dark theme change an SVG's colors, like the shapes around it.
 	if (file.mimeType === 'image/svg+xml') return file;
 	const image = new Image();
 	image.src = file.dataURL;

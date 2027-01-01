@@ -2,11 +2,9 @@ import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { LibraryItem, LibraryItems } from '@excalidraw/excalidraw/types';
 
 export type LibraryEntry = {
-	/** What names the item: its name when no other item shares it, or its id. */
 	key: string;
 	id: string;
 	name: string | null;
-	/** The words drawn in it. */
 	text: string;
 	elements: readonly ExcalidrawElement[];
 };

@@ -7,7 +7,6 @@ import { PublishedPanelActions } from './published-panel-actions';
 import { PublishedStats } from './published-stats';
 import { PublishedStatusLine } from './published-status-line';
 
-/** What Share › Publish to slide library opens once the drawing is published. */
 export function PublishedPanel() {
 	const fileName = usePublishedPanelStore((state) => state.fileName);
 	const closePanel = usePublishedPanelStore((state) => state.closePanel);

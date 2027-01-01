@@ -11,7 +11,6 @@ export function AppUpdateCard() {
 	const restartToFinish = useAppUpdateStore((state) => state.restartToFinish);
 	const installedVersion = useInstalledVersion();
 
-	// Checking is cheap and downloads nothing, so do it when the card first shows.
 	useEffect(() => {
 		if (useAppUpdateStore.getState().status.step === 'idle') {
 			void checkForUpdate();

@@ -9,7 +9,6 @@ const ICON_IN_FONT_SIZES = 1.35;
 const DOT_IN_FONT_SIZES = 0.92;
 const WRAPPED_LINE_INDENT = '   ';
 
-/** Shrinks the text, down to 24 px on a full-size frame, until every bullet fits. */
 export function bulletList(
 	bullets: readonly OutlineBullet[],
 	area: SceneRect,

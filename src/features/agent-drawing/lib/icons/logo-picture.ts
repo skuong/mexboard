@@ -16,10 +16,6 @@ const TILE_PADDING = 0.14;
 const TILE_ROUNDNESS = 0.16;
 const TILE_COLORS = { onLightTile: '#ffffff', onDarkTile: '#1e1e1e' } as const;
 
-/**
- * A logo as a picture for a drawing. Excalidraw turns SVGs around in the dark
- * theme and leaves PNGs alone, so black logos stay SVG and colorful ones become PNG.
- */
 export async function logoPicture(svg: string): Promise<LogoPicture> {
 	const sized = withSize(svg);
 	const image = new Image();
@@ -41,7 +37,6 @@ export async function logoPicture(svg: string): Promise<LogoPicture> {
 
 type SizedSvg = { svg: string; width: number; height: number };
 
-/** WebKit draws an SVG without a width and height as nothing. */
 function withSize(svg: string): SizedSvg {
 	const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
 	if (root.tagName !== 'svg') throw new Error("theSVG's file can't be read as a picture");

@@ -4,15 +4,11 @@ import type { DrawingSave } from '@/bindings';
 
 export type DrawingScene = {
 	fileName: string;
-	/** False for a drawing an outline is about to create. */
 	exists: boolean;
 	openInWindow: boolean;
-	/** Whether the drawing is saved as it is now, for a job that changes nothing. */
 	currentSaveState: DrawingSave;
-	/** Every element, deleted ones included, in z-order. */
 	elements: readonly ExcalidrawElement[];
 	files: BinaryFiles;
 	appState: Partial<AppState>;
-	/** Puts the new elements in place and saves them where it can. */
 	write: (elements: readonly ExcalidrawElement[], newFiles?: BinaryFiles) => Promise<DrawingSave>;
 };

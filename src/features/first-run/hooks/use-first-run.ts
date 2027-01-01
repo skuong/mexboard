@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { load } from '@tauri-apps/plugin-store';
 
-/** Set once the user finishes or skips the first-run setup, so it shows only once. */
 const FINISHED_KEY = 'firstRunFinished';
 const QUERY_KEY = ['first-run-finished'];
 

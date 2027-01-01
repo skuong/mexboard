@@ -19,10 +19,6 @@ import { outlineFingerprint } from './outline-fingerprint';
 import { findOutlineFrame } from './outline-frame';
 import { iconNamesOn } from './outline-icons';
 
-/**
- * Makes or updates one slide per outline slide, matched by key. New slides go
- * at the end of the deck; slides already there keep their place.
- */
 export async function applyOutline(
 	scene: DrawingScene,
 	params: ApplyOutlineParams_Serialize,

@@ -6,10 +6,6 @@ import { getHotkeyMeta } from '@/features/hotkey/hotkey-actions';
 import { DesktopShortcutControls } from '@/features/preferences/components/desktop-shortcut-controls';
 import { DesktopShortcutHealth } from '@/features/preferences/components/desktop-shortcut-health';
 
-/**
- * A shortcut that the desktop runs, as on Wayland. A press coming through is what
- * shows that it works, since Mexboard can't always see the keys.
- */
 export function DesktopShortcutRow({ action }: { action: GlobalShortcutAction }) {
 	const { label } = getHotkeyMeta(action);
 	const { data: status } = useGlobalShortcutStatus(action);

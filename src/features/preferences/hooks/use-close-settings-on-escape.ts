@@ -1,7 +1,6 @@
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
 
-/** Something else owns Escape: an open dialog, or a shortcut being recorded. */
 function isEscapeTakenElsewhere(): boolean {
 	return (
 		document.querySelector('[role="dialog"], [role="alertdialog"], [data-recording-hotkey]') !==
@@ -9,7 +8,6 @@ function isEscapeTakenElsewhere(): boolean {
 	);
 }
 
-/** Escape leaves Settings and goes back to the tabs, as the old settings sheet did. */
 export function useCloseSettingsOnEscape() {
 	const navigate = useNavigate();
 

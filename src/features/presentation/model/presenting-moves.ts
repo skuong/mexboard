@@ -8,7 +8,6 @@ import {
 	slideStartPosition,
 } from './deck-position';
 
-/** Moving on lifts the black screen and the zoom. Ink stays until the slide changes. */
 function moveTo(shared: SharedPresentationState, position: DeckPosition): SharedPresentationState {
 	const sameSlide = position.slideIndex === shared.position.slideIndex;
 	return {

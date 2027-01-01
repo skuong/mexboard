@@ -4,7 +4,6 @@ import type { PreparedShow } from '../../player/lib/prepare-show';
 
 type SlidePreview = {
 	frameId: string;
-	/** Null while the slides are still being drawn for the preview. */
 	show: PreparedShow | null;
 	position: DeckPosition;
 	autoPlaying: boolean;

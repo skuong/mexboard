@@ -96,7 +96,6 @@ describe('the left-hand keys in the Draw window', () => {
 		await pressKhmer({ types: 'េ', code: 'KeyE' });
 		await khmerKeyUp(space);
 		await expect.poll(() => canvasState().zoom.value).toBeGreaterThan(1);
-		// Keys on the right half are Excalidraw's own.
 		await pressKhmer({ types: 'ល', code: 'KeyL' });
 		await expect.poll(activeTool).toBe('line');
 	});

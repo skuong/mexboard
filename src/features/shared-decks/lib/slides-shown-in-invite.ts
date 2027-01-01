@@ -4,10 +4,8 @@ import { blobBytes } from '@/features/presentation/export/lib/export-file';
 import type { ExportScene } from '@/features/presentation/export/lib/export-scene';
 import { renderFinishedSlidePng } from '@/features/presentation/export/lib/render-finished-slide';
 
-/** The server refuses larger pictures, to keep invite emails quick to open. */
 export const MAX_FIRST_SLIDE_BYTES = 400 * 1024;
 
-/** Tried from sharp to small, because a slide full of photos makes a heavy picture. */
 const LONG_SIDES = [960, 720, 480];
 
 async function firstSlidePicture(scene: ExportScene): Promise<string | null> {
@@ -18,7 +16,6 @@ async function firstSlidePicture(scene: ExportScene): Promise<string | null> {
 	return null;
 }
 
-/** What an invite email shows of the slides, or null for a drawing without any. */
 export async function slidesShownInInvite(scene: ExportScene): Promise<SlidesShownInInvite | null> {
 	if (scene.slides.length === 0) return null;
 	return {

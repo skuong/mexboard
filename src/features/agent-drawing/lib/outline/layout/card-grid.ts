@@ -11,7 +11,6 @@ const TITLE_SIZE = 44;
 const TEXT_SIZE = 32;
 const SMALLEST_SCALE = 0.6;
 
-/** Cards side by side, in the middle of the area, smaller when they don't fit. */
 export function cardGrid(
 	cards: readonly OutlineCard_Serialize[],
 	area: SceneRect,

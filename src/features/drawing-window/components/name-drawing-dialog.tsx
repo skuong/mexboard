@@ -5,7 +5,6 @@ import { useDrawingWindowStore } from '../stores/drawing-window-store';
 import { DrawingNameDialog } from './drawing-name-dialog';
 
 type NameDrawingDialogProps = {
-	/** A close or an open that waits on this name goes on once the drawing is saved. */
 	leaveGuard: LeaveGuard;
 	onClose: () => void;
 };

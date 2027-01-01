@@ -2,7 +2,6 @@ import type { IconColor } from '@/bindings';
 
 export const DEFAULT_ICON_COLOR: IconColor = 'blue';
 
-/** Excalidraw's own stroke colors. It doesn't export its palette. */
 export const ICON_COLORS: Record<IconColor, string> = {
 	black: '#1e1e1e',
 	gray: '#343a40',

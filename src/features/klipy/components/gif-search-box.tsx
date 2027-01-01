@@ -16,7 +16,6 @@ export function GifSearchBox({ className }: ComponentProps<'div'>) {
 	const { typedQuery, changeQuery, clearSearch } = useDebouncedSearch({
 		setSearchQuery,
 		waitMs: SEARCH_DELAY_MS,
-		// The tab unmounts when you switch away; show the last search when it comes back.
 		initialQuery: useGifSearchQueryStore.getState().searchQuery,
 	});
 

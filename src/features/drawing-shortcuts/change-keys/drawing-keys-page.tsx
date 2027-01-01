@@ -8,11 +8,9 @@ import { PresetPicker } from './preset-picker';
 import { SearchBar } from './search-bar';
 import { useKeySearch } from './use-key-search';
 
-/** The same keys in Mexboard's own narrow window, a page inside Settings > Shortcuts. */
 export function DrawingKeysPage() {
 	const openShortcutsPage = useSettingsViewStore((state) => state.openShortcutsPage);
 	const search = useKeySearch();
-	// Follows Space, so that a key pressed while it is held can be recorded.
 	useHeldKeys();
 
 	return (

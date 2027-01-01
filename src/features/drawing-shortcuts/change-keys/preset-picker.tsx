@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { PRESET_IDS, PRESETS } from '../keys/drawing-keys';
 import { useDrawingKeys } from '../settings/use-drawing-keys';
 
-/** Switches the whole keyboard at once. Each preset remembers its own changes. */
 export function PresetPicker() {
 	const { keys, pickPreset, resetPreset } = useDrawingKeys();
 	const groupName = useId();

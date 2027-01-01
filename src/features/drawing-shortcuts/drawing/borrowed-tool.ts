@@ -4,12 +4,10 @@ import type { ToolCommandId } from './tools';
 
 type ActiveTool = Parameters<ExcalidrawImperativeAPI['setActiveTool']>[0];
 
-/** A key let go sooner than this was a tap, even if the stroke had already begun. */
 const SHORTEST_HOLD_MS = 300;
 
 type Borrowed = {
 	command: ToolCommandId;
-	/** The place of the key held for it, such as `KeyE`. */
 	code: string;
 	pressedAt: number;
 	giveBack: ActiveTool;
@@ -31,11 +29,6 @@ export function markBorrowedToolUsed() {
 	if (borrowed) setBorrowed({ ...borrowed, used: true });
 }
 
-/**
- * Ends the loan when its key is let go, and returns the tool to go back to. A
- * quick tap, or a hold that drew nothing, keeps the new tool, so nobody loses
- * a tool they meant to pick.
- */
 export function finishBorrowing(code: string): ActiveTool | null {
 	const { borrowed } = useBorrowedToolStore.getState();
 	if (borrowed?.code !== code) return null;

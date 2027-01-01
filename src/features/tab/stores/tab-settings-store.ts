@@ -6,7 +6,6 @@ import { type TabSetting, toTabSettings } from '@/features/tab/lib/to-tab-settin
 export type { TabSetting };
 
 type TabSettingsState = {
-	/** Every tab, in the order the user chose. Hidden tabs follow the shown ones. */
 	tabs: TabSetting[];
 	load: () => Promise<void>;
 	setTabShown: (value: TabValue, isShown: boolean) => void;

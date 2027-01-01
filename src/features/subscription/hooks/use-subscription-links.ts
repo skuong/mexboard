@@ -11,7 +11,6 @@ function toUrl({ data, error }: PolarLinkResult): string {
 	return data.url;
 }
 
-/** Opens Polar's checkout or customer portal in the browser, and keeps why it failed. */
 export function useSubscriptionLinks() {
 	const [isOpening, setIsOpening] = useState(false);
 	const [problem, setProblem] = useState<string | null>(null);

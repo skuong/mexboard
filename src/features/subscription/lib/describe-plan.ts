@@ -1,9 +1,5 @@
 import type { CustomerState } from '@polar-sh/sdk/models/components/customerstate';
 
-/**
- * Every account gets the free plan, which is enough to sync. Focus is the
- * paid plan people take to support Mexboard; it is the one with a price.
- */
 export type Plan = 'focus' | 'free' | 'none';
 
 export function describePlan(customerState: CustomerState | null | undefined): Plan {

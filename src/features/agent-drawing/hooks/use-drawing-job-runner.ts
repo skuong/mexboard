@@ -4,11 +4,6 @@ import { commands, type DrawingJobRequest_Serialize } from '@/bindings';
 
 const JOB_EVENT = 'agent-drawing::job';
 
-/**
- * Takes the drawing jobs the app hands this window, one at a time, so two
- * jobs never change the same drawing at once. The Draw window gets only jobs
- * for the drawing it shows, and libraries to add.
- */
 export function useDrawingJobRunner() {
 	useEffect(() => {
 		const window = getCurrentWindow();

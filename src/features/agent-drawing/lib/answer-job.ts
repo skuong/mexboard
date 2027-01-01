@@ -6,7 +6,6 @@ import {
 import { DrawingJobFailure } from './job-failure';
 import { runJob } from './run-job';
 
-/** Runs the job and always answers, so the app never waits for a lost job. */
 export async function answerJob({ jobId, job }: DrawingJobRequest_Serialize): Promise<void> {
 	let outcome: DrawingJobOutcome_Deserialize;
 	try {

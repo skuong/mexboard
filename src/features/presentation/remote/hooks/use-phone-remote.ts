@@ -7,14 +7,8 @@ import { listenForRelayMessages } from '../lib/relay';
 import { createRemoteBroadcaster } from '../lib/remote-broadcaster';
 import { phoneMessageSchema } from '../model/remote-messages';
 
-/** Sent again this often, so a phone knows the presentation is still on. */
 const HEARTBEAT_MS = 20_000;
 
-/**
- * Lets the user's Mexboard phone work as a remote: tells it whenever something
- * it shows changes, and moves the deck or the laser when it asks. Runs in one
- * presentation window only, the audience's.
- */
 export function usePhoneRemote(enabled: boolean) {
 	const show = usePresentationSessionStore((state) => state.show);
 	const snapshot = usePresentationSessionStore((state) => state.snapshot);

@@ -16,7 +16,6 @@ export function updateSlideSettings(
 	);
 }
 
-/** Saves the deck order on every frame, so it no longer follows canvas position. */
 export function saveSlideOrder(api: ExcalidrawImperativeAPI, frameIds: readonly string[]) {
 	const orderById = new Map(frameIds.map((id, order) => [id, order]));
 	updateCustomData(

@@ -9,10 +9,6 @@ import { runCommand } from '@/lib/run-command';
 
 type DeviceRemoval = { device: UserDevice; makesNewKey: boolean };
 
-/**
- * Removes another device, then replaces the encryption key if asked. In that
- * order, so the removed device never hears about the new key.
- */
 export function useRemoveDevice() {
 	const server = useSyncServer();
 	const queryClient = useQueryClient();

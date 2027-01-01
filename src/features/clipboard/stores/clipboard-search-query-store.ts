@@ -2,7 +2,6 @@ import { create } from 'zustand';
 
 type ClipboardSearchQueryState = {
 	typedQuery: string;
-	/** The query the list searches with. Follows `typedQuery` after a short pause. */
 	searchQuery: string;
 	setTypedQuery: (query: string) => void;
 	setSearchQuery: (query: string) => void;

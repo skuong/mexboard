@@ -12,7 +12,6 @@ import {
 
 const thumbnail = () => slideRail().element().querySelector<HTMLImageElement>('li img');
 
-/** Opens the panel on two slides, the second of which fades in. */
 async function openTwoSlides() {
 	await openNewDrawing(WIDE_WINDOW);
 	await press(slidesPanelToggle());

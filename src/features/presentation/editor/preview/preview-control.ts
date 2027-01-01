@@ -6,7 +6,6 @@ import { useSlidePreviewStore } from './slide-preview-store';
 
 const store = () => useSlidePreviewStore.getState();
 
-/** Skipped slides aren't part of the prepared show, so they can't be previewed. */
 export async function startPreview(api: ExcalidrawImperativeAPI, frameId: string) {
 	store().setPreview({
 		frameId,
@@ -18,7 +17,6 @@ export async function startPreview(api: ExcalidrawImperativeAPI, frameId: string
 	const slideIndex = show.slides.findIndex((slide) => slide.frameId === frameId);
 	if (store().preview?.frameId !== frameId || slideIndex < 0) return;
 	const previous = show.slides[slideIndex - 1];
-	// Start on the end of the slide before, so the arrival plays too.
 	const start = previous
 		? { slideIndex: slideIndex - 1, clickIndex: lastClickIndex(previous) }
 		: { slideIndex, clickIndex: 0 };

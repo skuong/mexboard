@@ -7,7 +7,6 @@ import { StatusBadge } from '@/features/sync-encryption/components/status-badge'
 import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 import { toErrorMessage } from '@/features/sync-encryption/lib/to-error-message';
 
-/** Shown after the user turned encryption off. Turning it on makes a fresh key. */
 export function EncryptionOffSection() {
 	const server = useSyncServer();
 	const [isWorking, setIsWorking] = useState(false);

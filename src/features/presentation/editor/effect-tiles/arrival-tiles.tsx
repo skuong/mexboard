@@ -31,7 +31,6 @@ export function ArrivalTiles({ value, easing, onChange }: ArrivalTilesProps) {
 						picked={picked}
 						onPick={() => onChange(transition)}
 					>
-						{/* The key makes the sample play again when the easing changes. */}
 						<ArrivalSample key={sampleEasing} transition={transition} easing={sampleEasing} />
 					</TileButton>
 				);

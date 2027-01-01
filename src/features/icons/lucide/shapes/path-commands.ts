@@ -12,7 +12,6 @@ type LineOrCurve = Extract<
 	}
 >;
 
-/** The path in absolute points, with its arcs and other shorthands written as cubic curves. */
 export function linesAndCurves(pathData: string): LineOrCurve[] {
 	const path = new SVGPathData(pathData).toAbs().normalizeHVZ(false).normalizeST().qtToC().aToC();
 	return path.commands as LineOrCurve[];

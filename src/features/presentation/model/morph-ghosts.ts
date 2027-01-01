@@ -2,7 +2,6 @@ import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { DeckSlide, SceneRect } from './deck';
 import { planMorphs } from './morph-pairs';
 
-/** Where a shape was on the slide before, laid over this slide, and where it ends up. */
 export type MorphGhost = { from: SceneRect; to: SceneRect };
 
 export function morphGhosts(

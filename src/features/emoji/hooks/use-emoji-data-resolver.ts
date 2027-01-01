@@ -5,10 +5,6 @@ import { withRecentlyUsed } from '@/features/emoji/lib/with-recently-used';
 import { useEmojiCategoriesStore } from '@/features/emoji/stores/emoji-categories-store';
 import { useEmojiStore } from '@/features/emoji/stores/emoji-store';
 
-/**
- * Loads the full Emojibase list shipped with the app, with the recently used
- * emoji in front, and tells the category bar which groups it lists.
- */
 export function useEmojiDataResolver(): EmojiDataResolver {
 	const recentEmojis = useEmojiStore((state) => state.recentEmojis);
 	const setListedCategories = useEmojiCategoriesStore((state) => state.setListedCategories);

@@ -17,7 +17,6 @@ function loadSettingsStore() {
 	return load(import.meta.env.VITE_SETTINGS_FILE_NAME);
 }
 
-/** Saved shortcuts, each under its action's name (the Rust side reads the global ones there). */
 async function loadHotkeys(): Promise<HotkeyConfig> {
 	const store = await loadSettingsStore();
 	const hotkeys = getDefaultHotkeys();
@@ -31,7 +30,6 @@ async function loadHotkeys(): Promise<HotkeyConfig> {
 async function saveHotkey({ action, hotkey }: { action: HotkeyAction; hotkey: HotkeyChord }) {
 	const globalAction = toGlobalShortcutAction(action);
 	if (globalAction) {
-		// Register first, so a combo another app owns isn't saved.
 		const result = await commands.setGlobalShortcut(globalAction, hotkey);
 		if (result.status === 'error') {
 			throw new Error(`${formatForDisplay(hotkey)} couldn't be used: ${result.error}`);

@@ -15,10 +15,8 @@ export function HotkeyRow({ action }: { action: HotkeyAction }) {
 	const hotkey = hotkeys[action];
 	const isCustom = hotkey !== defaultKey;
 
-	// Why the last keys pressed weren't taken. Recording goes on, so the user can try others.
 	const [rejection, setRejection] = useState<string | null>(null);
 
-	// Starting one recorder cancels any other, so only one row records at a time.
 	const recorder = useHotkeyRecorder({
 		validate: (recorded) => {
 			const usedBy = findHotkeyConflict(hotkeys, action, recorded);

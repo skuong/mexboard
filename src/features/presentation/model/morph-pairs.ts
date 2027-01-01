@@ -4,16 +4,10 @@ import { morphTextKey, readMorphKey } from './morph-key';
 
 export type MorphPair = { fromId: string; toId: string };
 
-/** The pairs of each slide that arrives by Morph, by that slide's frame id. */
 export type MorphPlans = Record<string, MorphPair[]>;
 
 type MorphItem = { id: string; keys: [string, string | null] };
 
-/**
- * Pairs the shapes of every slide that arrives by Morph with the slide before
- * it. Shapes pair by morph name first, then by the text they show. A name or
- * text used twice on one slide pairs nothing, since it can't say which is which.
- */
 export function planMorphs(
 	elements: readonly ExcalidrawElement[],
 	slides: readonly DeckSlide[],
@@ -35,7 +29,6 @@ export function morphingElementIds(plans: MorphPlans): Set<string> {
 function morphItems(slide: DeckSlide, byId: ReadonlyMap<string, ExcalidrawElement>): MorphItem[] {
 	return slide.elementIds.flatMap((id) => {
 		const element = byId.get(id);
-		// A label morphs with its shape, so it is never paired on its own.
 		if (!element || (element.type === 'text' && element.containerId)) return [];
 		return [{ id, keys: [readMorphKey(element), morphTextKey(element, byId)] }];
 	});

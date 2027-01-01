@@ -7,7 +7,6 @@ import {
 
 const SPACE_PREFIX = 'Space+';
 
-/** A key as saved: `[KeyD]`, `Shift+[KeyR]`, or `Space+[KeyE]` for one pressed while Space is held. */
 export type KeyBinding = string;
 
 export const needsSpace = (binding: KeyBinding) => binding.startsWith(SPACE_PREFIX);
@@ -29,7 +28,6 @@ function codeOfCharacter(character: string) {
 	return PUNCTUATION_CODES[character] ?? `Key${character}`;
 }
 
-/** `D` and `[KeyD]` are the same key to the person pressing it. */
 function byPosition(chord: HotkeyChord): HotkeyChord {
 	const character = /(?:^|\+)([A-Z\d[\]=-])$/.exec(chord)?.[1];
 	if (!character) return chord;
@@ -55,13 +53,11 @@ export function keycapsOf(binding: KeyBinding): string[] {
 	return needsSpace(binding) ? ['Space', ...keycaps] : keycaps;
 }
 
-/** The place of the binding's last key on the keyboard, such as `KeyE`. */
 export const codeOf = (binding: KeyBinding) =>
 	parseHotkey(byPosition(chordOf(binding))).code ?? null;
 
 export type KeyLayer = 'press' | 'shift' | 'space';
 
-/** The layer the binding is in, or null for one with Ctrl or a named key such as F5. */
 export function layerOf(binding: KeyBinding): KeyLayer | null {
 	if (needsSpace(binding)) return 'space';
 	const chord = byPosition(chordOf(binding));

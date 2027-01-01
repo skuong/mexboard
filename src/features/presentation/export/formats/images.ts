@@ -16,6 +16,5 @@ export async function exportImages(
 		const name = pagePictureName(page, scene.slides.length, options.pageMode);
 		pictures[name] = await blobBytes(await renderPagePng(scene, page, options.background));
 	}
-	// PNG pictures are compressed already, so the zip only stores them.
 	return zipSync(pictures, { level: 0 });
 }

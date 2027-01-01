@@ -7,7 +7,6 @@ const WHITE: Color = [255, 255, 255];
 const BLUE: Color = [40, 90, 220];
 const SIZE = 24;
 
-/** A square logo with a border of one color around another, on nothing. */
 function logo(border: Color, middle: Color): Pixels {
 	const data: number[] = [];
 	for (let y = 0; y < SIZE; y++) {

@@ -9,7 +9,6 @@ type DeviceChipProps = {
 	onToggle: () => void;
 };
 
-/** A device the user can pick in the send dialog. An app too old for files can't be picked. */
 export function DeviceChip({ device, isPicked, onToggle }: DeviceChipProps) {
 	const Icon = PLATFORM_ICON[device.platform];
 	const canReceive = device.canReceiveFiles;

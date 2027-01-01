@@ -5,11 +5,6 @@ import { useOpenDrawingStore } from '../../stores/open-drawing-store';
 import { DrawingJobFailure } from '../job-failure';
 import type { DrawingScene } from './drawing-scene';
 
-/**
- * The drawing on the Draw window's canvas. A change shows at once and can be
- * undone. It is saved only when the person had nothing unsaved, so their own
- * work is never saved without them.
- */
 export function openLiveScene(fileName: string): DrawingScene {
 	const api = usePresentationEditorStore.getState().api;
 	const session = useOpenDrawingStore.getState().session;

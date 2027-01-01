@@ -1,7 +1,6 @@
 import { fetch as tauriFetch } from '@tauri-apps/plugin-http';
 import type { SyncServer } from '@/bindings';
 
-/** Calls the API as the signed-in account. A refusal throws the API's own message. */
 export async function callApi<Reply>(
 	server: SyncServer,
 	path: string,

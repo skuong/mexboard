@@ -1,4 +1,3 @@
-/** How a logo stays readable on both light and dark slides. */
 export type LogoTreatment = 'oneInk' | 'keepsColors' | 'onLightTile' | 'onDarkTile';
 
 export type Pixels = { data: ArrayLike<number>; width: number; height: number };
@@ -11,7 +10,6 @@ const COLORFUL = 40;
 const NEARLY_ALL = 0.97;
 const NOTICEABLE = 0.15;
 
-/** Looks at the logo's outer edge, since only the edge can melt into the slide behind it. */
 export function chooseLogoTreatment({ data, width, height }: Pixels): LogoTreatment {
 	const alphaAt = (x: number, y: number) =>
 		x < 0 || y < 0 || x >= width || y >= height ? 0 : (data[(y * width + x) * 4 + 3] ?? 0);

@@ -6,11 +6,6 @@ import { sceneVersionKey, viewportOf } from '../lib/scene-snapshot';
 import { isMidEdit, SCENE_SYNC_WHILE_EDITING_MS } from '../lib/scene-sync-pace';
 import { PRESENTATION_SIDEBAR_NAME } from '../lib/sidebar-name';
 
-/**
- * Copies what the presentation tools need from the canvas into the store,
- * at most once per frame, and only the parts that changed. The scene itself
- * goes less often while someone draws, drags or writes notes.
- */
 export function useSceneSync(api: ExcalidrawImperativeAPI | null) {
 	useEffect(() => {
 		const { setApi, setScene, setSelection, setSidebarOpen, setViewport } =

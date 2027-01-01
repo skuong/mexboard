@@ -5,11 +5,6 @@ import { blobToBase64 } from './blob-to-base64';
 
 const THUMBNAIL_MAX_SIZE = 1280;
 
-/**
- * Renders a PNG preview of the scene as base64, or null for an empty canvas.
- * Always uses the light theme so previews look the same whatever the app theme.
- * A failed preview must never block the save.
- */
 export async function createThumbnail(
 	elements: readonly ExcalidrawElement[],
 	appState: Partial<AppState>,

@@ -10,15 +10,8 @@ import {
 	transformBetween,
 } from './layer-box';
 
-/** A morph that is playing; `cancel` ends it at once, leaving the new slide as it settled. */
 export type RunningMorph = { finished: Promise<void>; cancel: () => void };
 
-/**
- * Turns the slide before into the slide that arrives. The camera is already on
- * the new slide; copies of the old slide's layers are laid over it where they
- * sat on screen. Paired shapes move and resize into place while they
- * cross-fade, the old slide's other shapes fade out and the new ones fade in.
- */
 export function playMorph(
 	world: HTMLElement,
 	from: DeckSlide,
@@ -109,7 +102,6 @@ function byMorphId(layers: LayerBox[]) {
 	return new Map(layers.flatMap((layer) => (layer.morphId ? [[layer.morphId, layer]] : [])));
 }
 
-/** A copy of a layer's picture that playback can't mistake for the layer itself. */
 function copyLayer(overlay: HTMLElement, layer: LayerBox, rect: SceneRect): HTMLElement {
 	const copy = layer.node.cloneNode(true) as HTMLElement;
 	for (const name of ['data-frame-id', 'data-step-id', 'data-morph-id']) copy.removeAttribute(name);

@@ -21,10 +21,6 @@ function pasteOrPickClipAt(position: number) {
 	else void commands.pasteClipboardToOtherApp(id);
 }
 
-/**
- * Ctrl+1 to Ctrl+9 paste the first to ninth clip in the list, also while
- * typing a search. While clips are being picked, they pick that clip instead.
- */
 export function useQuickPasteShortcuts(listRef: RefObject<HTMLElement | null>) {
 	const isListActive = useIsClipboardListActive(listRef);
 

@@ -2,10 +2,6 @@ import { cn } from 'cn';
 import type { GlobalShortcutStatus } from '@/bindings';
 import { describeLastUsed } from '@/features/hotkey/lib/describe-last-used';
 
-/**
- * Whether a desktop's shortcut works. A press reaching Mexboard is the only sign,
- * unless the press then did nothing, as when a paste didn't go through.
- */
 export function DesktopShortcutHealth({ status }: { status: GlobalShortcutStatus | undefined }) {
 	const failure = status?.lastPressFailure;
 	if (failure) {

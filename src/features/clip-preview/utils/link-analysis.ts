@@ -13,14 +13,12 @@ export type LinkAnalysis = {
 	path: string;
 	values: LinkValue[];
 	hiddenCount: number;
-	/** A secret in a link to a sign-in, reset or invite page, or a password in the address. */
 	looksLikeSignIn: boolean;
 	youtubeVideoId: string | null;
 };
 
 const HIDDEN_PATH_PART = '•••';
 
-/** What the link says about itself, read on the device without visiting it. */
 export function analyzeLink(text: string): LinkAnalysis | null {
 	let url: URL;
 	try {

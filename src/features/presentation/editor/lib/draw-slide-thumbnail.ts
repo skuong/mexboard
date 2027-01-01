@@ -2,10 +2,6 @@ import { exportToCanvas } from '@excalidraw/excalidraw';
 import { filesForDarkTheme } from '@/features/drawing-image-colors/lib/files-for-dark-theme';
 import type { EditorScene } from '../../stores/presentation-editor-store';
 
-/**
- * Always drawn in light colors: in the dark theme a CSS filter darkens the
- * thumbnail, and the images are prepared for that filter.
- */
 export async function drawSlideThumbnail(
 	{ elements, files, viewBackgroundColor, theme }: EditorScene,
 	frameId: string,

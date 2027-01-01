@@ -12,7 +12,6 @@ export type NotesEditorHandle = { focusEnd: () => void };
 
 type NotesEditorProps = {
 	ref?: Ref<NotesEditorHandle>;
-	/** The notes when the editor opens; later changes to it are not picked up. */
 	initialContent: JSONContent;
 	placeholder: string;
 	label: string;

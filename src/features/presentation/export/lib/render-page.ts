@@ -11,7 +11,6 @@ import type { ExportPage } from '../model/export-pages';
 import { pageElements } from '../model/page-elements';
 import type { ExportScene } from './export-scene';
 
-/** Longest side of an exported picture, in pixels: sharp on a 4K screen or in print. */
 const PICTURE_LONG_SIDE = 2560;
 
 export async function renderPageSvg(
@@ -26,7 +25,6 @@ export async function renderPageSvg(
 	return svg;
 }
 
-/** Draws a page as a PNG picture, sharp enough to export unless a smaller size is asked for. */
 export async function renderPagePng(
 	scene: ExportScene,
 	page: ExportPage,
@@ -42,12 +40,10 @@ export async function renderPagePng(
 	return canvasToBlob(canvas);
 }
 
-/** Excalidraw darkens a picture with a canvas filter, which WebKit doesn't have. */
 function hasCanvasFilters() {
 	return 'filter' in CanvasRenderingContext2D.prototype;
 }
 
-/** The page in its light colors, with images that come through the dark theme's filter right. */
 async function readyToDarken<Drawing extends ReturnType<typeof pageExport>>(drawing: Drawing) {
 	return {
 		...drawing,
@@ -56,7 +52,6 @@ async function readyToDarken<Drawing extends ReturnType<typeof pageExport>>(draw
 	};
 }
 
-/** What both drawings share: the page's shapes, cropped to its frame, on the chosen background. */
 function pageExport(scene: ExportScene, page: ExportPage, background: ExportBackground) {
 	const elements = pageElements(scene.elements, scene.slides, page);
 	const frame = elements.find(

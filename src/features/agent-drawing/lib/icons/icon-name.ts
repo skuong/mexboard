@@ -1,6 +1,5 @@
 export type IconSource = 'lucide' | 'thesvg' | 'library';
 
-/** An icon as an outline names it: "lucide:zap", "thesvg:github/wordmark" or "library:Cat". */
 export type IconName = { source: IconSource; name: string };
 
 const ICON_NAME = /^(lucide|thesvg|library):(.+)$/s;

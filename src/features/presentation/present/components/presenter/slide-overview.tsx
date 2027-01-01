@@ -10,13 +10,11 @@ import { usePresentationSessionStore } from '../../../stores/presentation-sessio
 import { presentationActions } from '../../lib/presentation-actions';
 import { usePresenterToolStore } from '../../stores/presenter-tool-store';
 
-/** The room keeps its slide until the presenter picks one. */
 export function SlideOverview({ show }: { show: PreparedShow }) {
 	const setOverviewOpen = usePresenterToolStore((state) => state.setOverviewOpen);
 	const close = () => setOverviewOpen(false);
 	const currentIndex = usePresentationSessionStore((state) => state.shared.position.slideIndex);
 
-	// Taken before the presentation's own Escape, which would end the show.
 	useHotkey('Escape', close, { capture: true });
 
 	return (

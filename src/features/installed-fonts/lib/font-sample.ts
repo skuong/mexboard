@@ -6,13 +6,10 @@ const EVERYDAY_KHMER = 'ភាសាខ្មែរ';
 
 type FontSample = {
 	text: string;
-	/** Shown beside the sample, in the app's own font. */
 	label: string | null;
-	/** False for a font of symbols, whose own letters nobody could read. */
 	inItsOwnFont: boolean;
 };
 
-/** The person's own Khmer words where the font draws them, and otherwise the font's name. */
 export function sampleOf(font: FontChoice, drawing: OpenDrawingText): FontSample {
 	const { family, drawsKhmer, drawsLatin } = font;
 	if (font.missing) return { text: family, label: 'Not installed', inItsOwnFont: false };

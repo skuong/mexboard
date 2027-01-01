@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 
 type HeldKeysState = {
-	/** Places of the keys that are down now, such as `KeyD`. */
 	codes: string[];
 	press: (code: string) => void;
 	release: (code: string) => void;

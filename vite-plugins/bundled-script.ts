@@ -5,11 +5,6 @@ import type { Plugin } from 'vite';
 const SUFFIX = '?bundled-script';
 const PREFIX = '\0bundled-script:';
 
-/**
- * Lets the app import a script, bundled and minified, as a string:
- * `import code from './main?bundled-script'`. The presentation export puts
- * that code into the web pages it saves, so they play offline.
- */
 export function bundledScript(alias: Record<string, string>): Plugin {
 	return {
 		name: 'mexboard:bundled-script',
@@ -33,8 +28,6 @@ export function bundledScript(alias: Record<string, string>): Plugin {
 				metafile: true,
 				write: false,
 			});
-			// Rebuild the script when any file it is made from changes. The metafile
-			// names files relative to the working folder, so they are made absolute.
 			for (const input of Object.keys(result.metafile.inputs)) this.addWatchFile(resolve(input));
 			return `export default ${JSON.stringify(result.outputFiles[0]?.text ?? '')};`;
 		},
