@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { analyzeLink } from '@/features/clip-preview/utils/link-analysis';
+import {
+	analyzeLink,
+	mayLoadPreviewWithoutAsking,
+} from '@/features/clip-preview/utils/link-analysis';
 
 describe('analyzeLink', () => {
 	it('hides a token and warns about a sign-in link', () => {
@@ -49,5 +52,25 @@ describe('analyzeLink', () => {
 
 	it('gives nothing for text that is no address', () => {
 		expect(analyzeLink('not a link')).toBeNull();
+	});
+});
+
+describe('mayLoadPreviewWithoutAsking', () => {
+	const mayLoad = (address: string) => {
+		const link = analyzeLink(address);
+		return link !== null && mayLoadPreviewWithoutAsking(link, ['example.com']);
+	};
+
+	it('visits a site by itself only once the user chose that for the site', () => {
+		expect(mayLoad('https://example.com/news')).toBe(true);
+		expect(mayLoad('https://another.com/news')).toBe(false);
+	});
+
+	it('never visits a sign-in link by itself, as a visit can use it up', () => {
+		expect(mayLoad('https://example.com/login?token=abc123def456ghi789')).toBe(false);
+	});
+
+	it('never visits an unprotected address by itself', () => {
+		expect(mayLoad('http://example.com/news')).toBe(false);
 	});
 });

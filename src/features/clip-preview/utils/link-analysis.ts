@@ -47,3 +47,10 @@ export function analyzeLink(text: string): LinkAnalysis | null {
 		youtubeVideoId: youtubeVideoIdOf(url),
 	};
 }
+
+export function mayLoadPreviewWithoutAsking(
+	link: LinkAnalysis,
+	alwaysLoadSites: string[],
+): boolean {
+	return alwaysLoadSites.includes(link.site) && !link.looksLikeSignIn && link.isSecure;
+}

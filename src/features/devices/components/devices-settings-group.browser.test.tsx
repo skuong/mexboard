@@ -68,6 +68,18 @@ describe('removing a device', () => {
 		expect(madeNewKey()).toBe(true);
 	});
 
+	it('removes the device first, so it never hears about the new key', async () => {
+		const { madeNewKey } = await openDevices();
+		let hadNewKeyWhenRemoved: boolean | undefined;
+		vi.mocked(removeUserDevice).mockImplementation(async () => {
+			hadNewKeyWhenRemoved = madeNewKey();
+		});
+		await removeLostPhone().click();
+		await confirmRemoval().click();
+		await expect.poll(madeNewKey).toBe(true);
+		expect(hadNewKeyWhenRemoved).toBe(false);
+	});
+
 	it('keeps the encryption key when asked to', async () => {
 		const { madeNewKey } = await openDevices();
 		await removeLostPhone().click();

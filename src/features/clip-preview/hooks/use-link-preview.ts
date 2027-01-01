@@ -2,7 +2,10 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { commands } from '@/bindings';
 import { useAlwaysLoadPreviewSites } from '@/features/clip-preview/hooks/use-always-load-preview-sites';
-import type { LinkAnalysis } from '@/features/clip-preview/utils/link-analysis';
+import {
+	type LinkAnalysis,
+	mayLoadPreviewWithoutAsking,
+} from '@/features/clip-preview/utils/link-analysis';
 import { QUERY_KEY } from '@/features/clipboard/constant/query-key';
 import { runCommand } from '@/lib/run-command';
 
@@ -10,11 +13,10 @@ export function useLinkPreview(address: string, link: LinkAnalysis) {
 	const { sites, setAlwaysLoads } = useAlwaysLoadPreviewSites();
 	const [wasRequested, setWasRequested] = useState(false);
 	const isAlwaysLoadSite = sites.includes(link.site);
-	const loadsByItself = isAlwaysLoadSite && !link.looksLikeSignIn && link.isSecure;
 
 	const query = useQuery({
 		queryKey: [QUERY_KEY.LINK_PREVIEW, address],
-		enabled: wasRequested || loadsByItself,
+		enabled: wasRequested || mayLoadPreviewWithoutAsking(link, sites),
 		staleTime: Number.POSITIVE_INFINITY,
 		retry: false,
 		queryFn: () => runCommand(commands.loadLinkPreview(address)),
