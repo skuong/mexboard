@@ -1,6 +1,6 @@
 use clap::{ArgGroup, Args};
-use mexboard_protocol::methods::deck_outline::{SlideTransition, TransitionEasing};
 use mexboard_protocol::methods::drawing_changes::{SlideChanges, UpdateSlide, UpdateSlideParams};
+use mexboard_protocol::methods::slide_transition::{SlideTransition, TransitionEasing};
 use serde_json::Value;
 
 use crate::commands::drawing::DRAWING_TIMEOUT_SECONDS;

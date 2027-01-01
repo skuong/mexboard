@@ -1,8 +1,10 @@
 use serde::{Deserialize, Serialize};
 
-use super::deck_outline::{OutlineSlide, SlideLayout, SlideTransition, TransitionEasing};
+use super::deck_outline::OutlineSlide;
 use super::outline_icons::OutlineCard;
+use super::slide_layout::SlideLayout;
 use super::slide_theme::SlideTheme;
+use super::slide_transition::{SlideTransition, TransitionEasing};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
