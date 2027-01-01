@@ -33,7 +33,8 @@ impl MexboardServer {
     #[tool(
         description = "Reads a drawing as slides: each slide's number, key, title, bullets, \
             cards, icons, Mermaid source, other text, notes and settings, and a revision to \
-            pass to changes. Set includeElements to also get every element's place and size.",
+            pass to changes. Set includeElements to also get each slide's \
+            outline entry and every element's place and size.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn get_drawing(
