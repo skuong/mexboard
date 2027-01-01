@@ -1,6 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::deck_outline::{DeckOutline, SlideTransition, TransitionEasing};
+use super::design_check::DesignProblem;
 use super::drawing_view::SlideView;
 use super::Method;
 
@@ -37,6 +38,9 @@ pub struct AppliedOutline {
     pub created_drawing: bool,
     pub slides: Vec<AppliedSlide>,
     pub saved: DrawingSave,
+    /// What to fix on these slides. Fix the entries and apply the outline again.
+    #[serde(default)]
+    pub design_problems: Vec<DesignProblem>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

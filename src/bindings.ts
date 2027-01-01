@@ -187,12 +187,26 @@ export type AgentStep = {
 
 export type AppExit = "quit" | "restart";
 
-export type AppliedOutline = {
+export type AppliedOutline = AppliedOutline_Serialize | AppliedOutline_Deserialize;
+
+export type AppliedOutline_Deserialize = {
 	drawing: string,
 	revision: string,
 	createdDrawing: boolean,
 	slides: AppliedSlide[],
 	saved: DrawingSave,
+	/**  What to fix on these slides. Fix the entries and apply the outline again. */
+	designProblems?: DesignProblem_Deserialize[],
+};
+
+export type AppliedOutline_Serialize = {
+	drawing: string,
+	revision: string,
+	createdDrawing: boolean,
+	slides: AppliedSlide[],
+	saved: DrawingSave,
+	/**  What to fix on these slides. Fix the entries and apply the outline again. */
+	designProblems: DesignProblem_Serialize[],
 };
 
 export type AppliedSlide = {
@@ -318,6 +332,29 @@ export type Delivery = {
 	outcome: FileOfferOutcome,
 };
 
+/**  Something on the slides that breaks a rule of the slide design guide. */
+export type DesignProblem = DesignProblem_Serialize | DesignProblem_Deserialize;
+
+/**  Something on the slides that breaks a rule of the slide design guide. */
+export type DesignProblem_Deserialize = {
+	/**  The key of the slide to fix. Left out when it's about the whole deck. */
+	slideKey?: string | null,
+	rule: DesignRule,
+	/**  What's wrong and how to fix it. */
+	advice: string,
+};
+
+/**  Something on the slides that breaks a rule of the slide design guide. */
+export type DesignProblem_Serialize = {
+	/**  The key of the slide to fix. Left out when it's about the whole deck. */
+	slideKey?: string | null,
+	rule: DesignRule,
+	/**  What's wrong and how to fix it. */
+	advice: string,
+};
+
+export type DesignRule = "missingTitle" | "longTitle" | "topicTitle" | "tooManyBullets" | "longBullet" | "crowdedSlide" | "tooManyCards" | "mixedIcons" | "largeDiagram" | "smallText" | "textPastEdge" | "mostlyEmpty" | "tooManyClicks" | "missingNotes" | "unsourcedFigure" | "missingTitleSlide" | "repeatedTitle" | "repeatedLayout" | "tooMuchMotion";
+
 export type DesktopShortcutSetup = "cosmic" | "portal" | "gnomeSettings" | "byHand";
 
 export type DownloadFolder = {
@@ -340,9 +377,9 @@ export type DrawingJob = DrawingJob_Serialize | DrawingJob_Deserialize;
 
 export type DrawingJobAnswer = DrawingJobAnswer_Serialize | DrawingJobAnswer_Deserialize;
 
-export type DrawingJobAnswer_Deserialize = { kind: "described"; value: DrawingView_Deserialize } | { kind: "appliedOutline"; value: AppliedOutline } | { kind: "updatedSlide"; value: UpdatedSlide_Deserialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never } | { kind: "foundIcons"; value: FoundIcons_Deserialize } | { kind: "foundLibraries"; value: FoundLibraries_Deserialize } | { kind: "addedLibrary"; value: AddedLibrary_Deserialize } | { kind: "listedLibraryItems"; value: LibraryItemList_Deserialize } | { kind: "renderedLibraryItems"; value: RenderedLibraryItems_Deserialize };
+export type DrawingJobAnswer_Deserialize = { kind: "described"; value: DrawingView_Deserialize } | { kind: "appliedOutline"; value: AppliedOutline_Deserialize } | { kind: "updatedSlide"; value: UpdatedSlide_Deserialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never } | { kind: "foundIcons"; value: FoundIcons_Deserialize } | { kind: "foundLibraries"; value: FoundLibraries_Deserialize } | { kind: "addedLibrary"; value: AddedLibrary_Deserialize } | { kind: "listedLibraryItems"; value: LibraryItemList_Deserialize } | { kind: "renderedLibraryItems"; value: RenderedLibraryItems_Deserialize };
 
-export type DrawingJobAnswer_Serialize = { kind: "described"; value: DrawingView_Serialize } | { kind: "appliedOutline"; value: AppliedOutline } | { kind: "updatedSlide"; value: UpdatedSlide_Serialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never } | { kind: "foundIcons"; value: FoundIcons_Serialize } | { kind: "foundLibraries"; value: FoundLibraries_Serialize } | { kind: "addedLibrary"; value: AddedLibrary_Serialize } | { kind: "listedLibraryItems"; value: LibraryItemList_Serialize } | { kind: "renderedLibraryItems"; value: RenderedLibraryItems_Serialize };
+export type DrawingJobAnswer_Serialize = { kind: "described"; value: DrawingView_Serialize } | { kind: "appliedOutline"; value: AppliedOutline_Serialize } | { kind: "updatedSlide"; value: UpdatedSlide_Serialize } | { kind: "rendered"; value: RenderedDrawing } | ({ kind: "presenting" }) & { value?: never } | { kind: "foundIcons"; value: FoundIcons_Serialize } | { kind: "foundLibraries"; value: FoundLibraries_Serialize } | { kind: "addedLibrary"; value: AddedLibrary_Serialize } | { kind: "listedLibraryItems"; value: LibraryItemList_Serialize } | { kind: "renderedLibraryItems"; value: RenderedLibraryItems_Serialize };
 
 export type DrawingJobError = {
 	code: DrawingJobErrorCode,

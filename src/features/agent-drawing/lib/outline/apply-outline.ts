@@ -9,6 +9,7 @@ import type {
 	SlideChange,
 } from '@/bindings';
 import { buildDeck } from '@/features/presentation/model/deck';
+import { findDesignProblems } from '../design-check/find-design-problems';
 import { checkRevision, drawingRevision } from '../drawing-revision';
 import { DEFAULT_ICON_COLOR } from '../icons/icon-colors';
 import { loadSlideIcons } from '../icons/load-slide-icons';
@@ -55,6 +56,7 @@ export async function applyOutline(
 		createdDrawing: !scene.exists,
 		slides: numberSlides(finalElements, changes),
 		saved,
+		designProblems: findDesignProblems(finalElements, params.outline.slides),
 	};
 }
 
