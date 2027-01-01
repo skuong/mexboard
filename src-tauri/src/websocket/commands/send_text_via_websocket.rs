@@ -4,10 +4,6 @@ use crate::websocket::protocol::clip_frame;
 use crate::websocket::WebSocketState;
 use tauri::{command, State};
 
-/// Shares text with the user's other devices, sealed when encryption is on.
-/// Nothing is sent while this device waits for approval, as it has no key to
-/// seal with, and plain text goes out only if the user turned encryption off
-/// on this device: the server saying it is off isn't enough.
 #[command]
 #[specta::specta]
 pub async fn send_text_via_websocket(

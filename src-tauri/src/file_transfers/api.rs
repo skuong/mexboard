@@ -1,6 +1,3 @@
-//! Calls to the server's /api/file-transfers routes. The server only stores
-//! and passes on sealed bytes.
-
 use reqwest::{Method, RequestBuilder, Response};
 use serde::Deserialize;
 use serde_json::Value;
@@ -9,7 +6,6 @@ use std::time::Duration;
 
 use crate::sync_encryption::server_api::SyncServer;
 
-/// A chunk is up to 4 MiB, so allow far longer than the encryption routes' 15 seconds.
 static HTTP: LazyLock<reqwest::Client> = LazyLock::new(|| {
     reqwest::Client::builder()
         .timeout(Duration::from_secs(120))
@@ -17,7 +13,6 @@ static HTTP: LazyLock<reqwest::Client> = LazyLock::new(|| {
         .expect("a client with only a timeout set always builds")
 });
 
-/// Why the server turned a request down, as its `reason` names it.
 #[derive(Debug, thiserror::Error)]
 pub enum FileTransferApiError {
     #[error("the server could not be reached: {0}")]

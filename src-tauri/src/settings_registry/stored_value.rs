@@ -1,6 +1,3 @@
-//! Reads and changes each setting where it lives: mostly the settings file,
-//! and for some settings the feature they belong to.
-
 use std::path::Path;
 
 use mexboard_protocol::{ErrorCode, ResponseError};
@@ -35,7 +32,6 @@ pub fn default_value(app: &AppHandle, key: SettingKey) -> Value {
     }
 }
 
-/// The value must already be checked by `parse_value`.
 pub fn write(app: &AppHandle, key: SettingKey, value: Value) -> Result<(), ResponseError> {
     match key {
         SettingKey::SavingNewCopies => {
@@ -78,7 +74,6 @@ fn pause_or_resume(app: &AppHandle, value: &Value) {
     change_saving(app, change);
 }
 
-/// Comes before saving, so a shortcut the system refuses isn't saved.
 fn register_shortcut(app: &AppHandle, key: SettingKey, value: &Value) -> Result<(), ResponseError> {
     let (Some(action), Some(accelerator)) = (key.shortcut_action(), value.as_str()) else {
         return Ok(());

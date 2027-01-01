@@ -1,6 +1,3 @@
-//! The extra rules for agents. The app checks them, not `mxb`, so every
-//! client that says it is an agent meets the same limits.
-
 use mexboard_protocol::methods::app::{Hello, PasteNext};
 use mexboard_protocol::methods::clip_actions::{ClearClips, PasteClip};
 use mexboard_protocol::methods::paste_clips::PasteClips;
@@ -13,8 +10,6 @@ use super::caller::Caller;
 use crate::agent_access;
 use crate::settings_registry::definitions::SettingKey;
 
-/// Steps agents never take: clearing the history, and pasting into
-/// whatever app happens to be focused.
 const NOT_FOR_AGENTS: [&str; 4] = [
     ClearClips::NAME,
     PasteClip::NAME,
@@ -22,7 +17,6 @@ const NOT_FOR_AGENTS: [&str; 4] = [
     PasteNext::NAME,
 ];
 
-/// Refuses what an agent may not do, and records what it may.
 pub fn check(
     app: &AppHandle,
     caller: &Caller,

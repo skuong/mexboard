@@ -19,7 +19,6 @@ pub fn phones_to_offer(app: &AppHandle, recipients: &[RecipientDevice]) -> Vec<S
     phones.map(|device| device.id.clone()).collect()
 }
 
-/// Returns false when the phone still needs the files from the server.
 pub async fn send_directly(
     app: &AppHandle,
     transfer: &Arc<SealedTransfer>,
@@ -51,7 +50,6 @@ fn change_card(app: &AppHandle, id: &str, change: impl FnOnce(&mut OutgoingEntry
     publish(app);
 }
 
-/// Every device is sent all the files, so the progress starts over for each.
 pub fn restart_progress(app: &AppHandle, id: &str, is_direct: bool) {
     change_card(app, id, |entry| {
         entry.view.is_direct = is_direct;

@@ -19,8 +19,6 @@ pub async fn receive_new_clip(app: &AppHandle, clip: SyncedClip) {
     }
 }
 
-/// Clips sent while this device was away are saved but not copied: by now the
-/// clipboard may hold something the user copied after they were sent.
 pub fn receive_missed_clips(app: &AppHandle, clips: Vec<SyncedClip>) {
     for clip in clips {
         save_clip(app, clip);
@@ -39,9 +37,6 @@ fn save_clip(app: &AppHandle, clip: SyncedClip) -> Option<String> {
     Some(text)
 }
 
-/// Opens a sealed clip. One that doesn't open is dropped, and so is plain text
-/// unless the user turned encryption off here, so the server can't slip text
-/// onto this device.
 fn readable_text(encryption: &SyncEncryptionState, clip: SyncedClip) -> Option<String> {
     if !clip.encrypted {
         if encryption.allows_plain_text() {
@@ -61,8 +56,6 @@ fn readable_text(encryption: &SyncEncryptionState, clip: SyncedClip) -> Option<S
 
 async fn copy_received_text(app: &AppHandle, text: String) {
     let content = HistoryContent::Text(text);
-    // Marked before writing, so the monitor doesn't take it for the user's own
-    // copy, which would end "paste in order" or use up "Skip the next copy".
     app.state::<PasteSequence>().mark_written(content.hash());
     if let Err(error) = content.write_to(&app.state::<ClipboardManager>()).await {
         log::warn!("Couldn't copy a clip from another device: {error}");

@@ -11,16 +11,10 @@ use crate::utils::simulate_ctrl_v::{simulate_ctrl_v_after, FOCUS_DELAY};
 
 const MAX_ITEMS: usize = 500;
 
-/// How long to wait for the user to let go of the shortcut's modifiers
-/// before giving up on a press.
 const RELEASE_TIMEOUT: Duration = Duration::from_secs(3);
 
-/// Lets the new clipboard content settle before pasting when no window had
-/// to give up focus.
 const SETTLE_DELAY: Duration = Duration::from_millis(40);
 
-/// Pastes the run's next item. An `Err` says, in the user's words, why
-/// nothing was pasted.
 pub async fn paste_next<R: Runtime>(app: &AppHandle<R>, arrived: Instant) -> Result<(), String> {
     let sequence = app.state::<PasteSequence>();
     let _turn = sequence.presses.lock().await;
@@ -51,7 +45,6 @@ pub async fn paste_next<R: Runtime>(app: &AppHandle<R>, arrived: Instant) -> Res
     };
 
     let content = HistoryContent::load(&database, id)?;
-    // Marked before writing, so the monitor never mistakes it for a new copy.
     sequence.state().mark_written(content.hash());
     content.write_to(&app.state::<ClipboardManager>()).await?;
 

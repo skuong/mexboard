@@ -1,12 +1,8 @@
-//! Handing a deck's key to people who couldn't take it when they were added,
-//! such as someone who has since set up Mexboard.
-
 use super::api_types::{DeckMember, ShareRole};
 use super::deck_access::open_deck_key;
 use super::member_keys::changes_for_waiting_members;
 use super::sharing_context::SharingContext;
 
-/// True when someone could take the deck key now but doesn't hold it.
 pub fn anyone_waiting_with_a_key(members: &[DeckMember]) -> bool {
     members.iter().any(|member| {
         member.role != ShareRole::Owner
@@ -15,8 +11,6 @@ pub fn anyone_waiting_with_a_key(members: &[DeckMember]) -> bool {
     })
 }
 
-/// Seals the current deck key to everyone waiting who can take it. Returns
-/// whether anything changed.
 pub async fn hand_out_waiting_keys(
     context: &SharingContext<'_>,
     deck_id: &str,

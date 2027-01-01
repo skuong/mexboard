@@ -1,9 +1,3 @@
-//! `mxb mcp`: an MCP server on stdin and stdout, started by an AI agent.
-//!
-//! Each tool call opens its own connection to the app, as an agent, so the
-//! app applies the agent rules and a restart of Mexboard doesn't break the
-//! server. Nothing but MCP messages may go to stdout.
-
 mod app_call;
 mod clip_piece;
 mod params;

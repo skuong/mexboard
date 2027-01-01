@@ -9,15 +9,12 @@ use crate::sync_encryption::base64url;
 
 const MAX_SILENCE: Duration = Duration::from_secs(30);
 
-/// The one device a transfer is with. It shows a token in each request, and the
-/// transfer ends when it stays silent.
 pub struct OtherDevice {
     token_digest: [u8; 32],
     give_up_at: Mutex<Instant>,
 }
 
 impl OtherDevice {
-    /// Also returns the token to give to the device.
     pub fn expect_within(max_wait: Duration) -> (Self, String) {
         let mut token = [0u8; 32];
         OsRng.fill_bytes(&mut token);
@@ -29,7 +26,6 @@ impl OtherDevice {
         (device, token)
     }
 
-    /// Compares digests, so the time it takes says nothing about the token.
     pub fn has_token(&self, token: &str) -> bool {
         <[u8; 32]>::from(Sha256::digest(token)) == self.token_digest
     }

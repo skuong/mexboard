@@ -1,11 +1,6 @@
-//! Names that are safe to save a received file under. The name came from
-//! another of the user's devices, but it must never reach outside its folder.
-//! Must match the phone app's safe-file-name.ts.
-
 const MAX_NAME_LENGTH: usize = 120;
 const UNSAFE: &[char] = &['/', '\\', ':', '*', '?', '"', '<', '>', '|'];
 
-/// No folders, no hidden or reserved names, not too long.
 pub fn safe_file_name(name: &str) -> String {
     let replaced: String = name
         .chars()
@@ -31,7 +26,6 @@ pub fn safe_file_name(name: &str) -> String {
     }
 }
 
-/// Adds " (2)", " (3)" before the extension until the name isn't taken.
 pub fn unique_file_name(name: &str, is_taken: impl Fn(&str) -> bool) -> String {
     if !is_taken(name) {
         return name.to_owned();

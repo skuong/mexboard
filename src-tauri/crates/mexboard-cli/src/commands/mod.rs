@@ -1,5 +1,3 @@
-//! One module per command. Each one asks the app and prints the answer.
-
 pub mod agent;
 pub mod clip;
 mod doctor;
@@ -29,33 +27,26 @@ use crate::connection::{AppConnection, WhenNotRunning};
 use crate::error::CliResult;
 use crate::output::Output;
 
-/// What every command gets: the global options and where to print.
 pub struct Context<'a> {
     pub options: &'a GlobalOptions,
     pub output: &'a Output,
 }
 
 impl Context<'_> {
-    /// Connects to the app, starting it if it isn't running.
     pub fn connect(&self) -> CliResult<AppConnection> {
         AppConnection::open(self.options, WhenNotRunning::StartIt)
     }
 
-    /// Connects only if the app is already running. For commands that report
-    /// on the app, which shouldn't change what they report on.
     pub fn connect_if_running(&self) -> CliResult<AppConnection> {
         AppConnection::open(self.options, WhenNotRunning::Fail)
     }
 
-    /// Connects, waiting at least this long for each answer, for slow work.
     pub fn connect_with_timeout(&self, seconds: u64) -> CliResult<AppConnection> {
         let options = self.options.with_timeout_at_least(seconds);
         AppConnection::open(&options, WhenNotRunning::StartIt)
     }
 }
 
-/// Runs a command and gives the exit code for success. Most commands give 0;
-/// `doctor` gives 1 when a check fails.
 pub fn run(command: Command, options: &GlobalOptions, output: &Output) -> CliResult<u8> {
     let context = Context { options, output };
     match command {

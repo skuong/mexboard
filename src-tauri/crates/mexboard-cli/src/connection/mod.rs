@@ -25,7 +25,6 @@ pub enum WhenNotRunning {
     Fail,
 }
 
-/// One connection to the app, after the version handshake.
 pub struct AppConnection {
     reader: BufReader<Box<dyn Read>>,
     writer: Box<dyn Write>,
@@ -35,13 +34,10 @@ pub struct AppConnection {
 }
 
 impl AppConnection {
-    /// Connects for the command line, starting the app first unless
-    /// `--no-start` or `policy` says not to.
     pub fn open(options: &GlobalOptions, policy: WhenNotRunning) -> CliResult<Self> {
         Self::open_as(options, policy, &Client::command_line())
     }
 
-    /// Connects on behalf of `client`, which the app may hold to tighter rules.
     pub fn open_as(
         options: &GlobalOptions,
         policy: WhenNotRunning,

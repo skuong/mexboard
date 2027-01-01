@@ -4,14 +4,8 @@ use std::time::Duration;
 use tokio::io::AsyncWriteExt;
 
 const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(30);
-/// KLIPY's biggest GIFs are a few MB.
 const MAX_DOWNLOAD_BYTES: u64 = 25 * 1024 * 1024;
 
-/// Downloads `url` to `destination`, streamed to disk and capped in size.
-///
-/// The file is written under a temporary name and renamed when complete, so
-/// two downloads of the same GIF at once never leave a half-written file
-/// where the clipboard points.
 pub async fn fetch_to_file(url: url::Url, destination: &Path) -> Result<(), String> {
     ensure_public_web_address(&url)?;
     let client = reqwest::Client::builder()
@@ -45,7 +39,6 @@ pub async fn fetch_to_file(url: url::Url, destination: &Path) -> Result<(), Stri
     renamed
 }
 
-/// A name beside `destination` that no other download in progress uses.
 fn unique_partial_path(destination: &Path) -> PathBuf {
     static NEXT_DOWNLOAD: AtomicU64 = AtomicU64::new(0);
     let download_number = NEXT_DOWNLOAD.fetch_add(1, Ordering::Relaxed);
@@ -73,9 +66,6 @@ async fn write_body(response: &mut reqwest::Response, path: &Path) -> Result<(),
     file.flush().await.map_err(|error| error.to_string())
 }
 
-/// Only `https` addresses on the internet: the command that downloads is
-/// callable from the webview, so it mustn't reach this computer or its
-/// local network.
 fn ensure_public_web_address(url: &url::Url) -> Result<(), String> {
     if url.scheme() != "https" {
         return Err("Only https downloads are allowed".into());

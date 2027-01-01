@@ -7,7 +7,6 @@ use tokio::sync::watch;
 use super::job::DrawingJob;
 use super::DrawingJobs;
 
-/// The main window loads with the app; the Draw window may still be opening.
 const WINDOW_WAIT: Duration = Duration::from_secs(15);
 
 pub(super) const MAIN_WINDOW: &str = "main";
@@ -17,7 +16,6 @@ pub(super) const DRAW_WINDOW: &str = "draw";
 struct WindowState {
     main_ready: bool,
     draw_ready: bool,
-    /// The drawing the Draw window shows, once it has loaded.
     open_drawing: Option<String>,
 }
 
@@ -51,8 +49,6 @@ impl WindowStates {
         self.0.borrow().open_drawing.as_deref() == Some(file_name)
     }
 
-    /// The Draw window when it shows the drawing, or the main window.
-    /// Presenting needs the Draw window, so it waits for it to load.
     pub(super) async fn window_for(
         &self,
         app: &AppHandle,
@@ -94,7 +90,6 @@ impl WindowStates {
     }
 }
 
-/// Called when the Draw window closes, so jobs go to the main window again.
 pub fn forget_open_drawing(app: &AppHandle) {
     let jobs = app.state::<DrawingJobs>();
     jobs.windows.set_open_drawing(None);

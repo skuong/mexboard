@@ -12,8 +12,6 @@ pub struct RegisteredShortcuts(Mutex<HashMap<GlobalShortcutAction, Shortcut>>);
 
 pub fn register(app: &AppHandle) {
     if is_wayland_session() {
-        // The grab would go to XWayland, which says yes but only passes the
-        // keys on while an X11 window has focus.
         log::info!("Not registering shortcuts on Wayland. {WAYLAND_HINT}");
         return;
     }
@@ -28,7 +26,6 @@ pub fn register(app: &AppHandle) {
     }
 }
 
-/// Registers `accelerator` for `action`, replacing its previous shortcut.
 pub fn apply(
     app: &AppHandle,
     action: GlobalShortcutAction,
@@ -44,8 +41,6 @@ pub fn apply(
     let global_shortcut = app.global_shortcut();
     let state = app.state::<RegisteredShortcuts>();
 
-    // Holding the lock throughout keeps two concurrent calls from both
-    // registering. Poisoning can't leave the map invalid.
     let mut registered = state.0.lock().unwrap_or_else(PoisonError::into_inner);
     if registered.get(&action) == Some(&shortcut) {
         return Ok(());

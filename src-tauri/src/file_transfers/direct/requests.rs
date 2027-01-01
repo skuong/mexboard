@@ -53,7 +53,6 @@ pub async fn answer_request(
     Ok(match session.handle(request).await {
         Ok(answer) => answer,
         Err(refusal) => {
-            // There is no second try: the files go through the server instead.
             log::debug!("A direct transfer stopped: {}", refusal.reason);
             session.give_up().await;
             refuse(&refusal)

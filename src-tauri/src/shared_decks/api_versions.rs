@@ -68,7 +68,6 @@ impl SharedDecksApi<'_> {
         Self::send(request).await.map(drop)
     }
 
-    /// Adds people and emails those who don't have an invite to this deck yet.
     pub async fn invite_members(
         &self,
         deck_id: &str,

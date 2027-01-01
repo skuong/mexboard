@@ -9,7 +9,6 @@ use mexboard_protocol::methods::saving::{ChangeSaving, SavingStatus};
 use mexboard_protocol::{ErrorCode, Method, Request, Response, ResponseError, PROTOCOL_VERSION};
 use serde_json::json;
 
-/// Answers on a control socket like Mexboard, and passes on what it's asked.
 pub struct FakeApp {
     pub socket: PathBuf,
     pub requests: Receiver<Request>,

@@ -1,6 +1,3 @@
-//! Finding icons for slides: Lucide icons, theSVG logos and the items in the
-//! person's Excalidraw library.
-
 use serde::{Deserialize, Serialize};
 
 use super::Method;

@@ -2,7 +2,6 @@ use mexboard_protocol::methods::paste_clips::ClipSeparator;
 use tauri::AppHandle;
 use tauri_plugin_store::StoreExt;
 
-/// The field in the settings file, shared with the window's separator menu.
 const FILE_FIELD: &str = "clipSeparator";
 
 pub fn last_chosen_separator(app: &AppHandle) -> ClipSeparator {

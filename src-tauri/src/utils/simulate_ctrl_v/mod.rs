@@ -1,9 +1,3 @@
-//! Pressing Ctrl+V (Cmd+V on macOS) in the focused app, to paste what Mexboard
-//! just put on the clipboard.
-//!
-//! On COSMIC the keys go through the compositor's virtual keyboard as real key
-//! presses (see `virtual_keyboard`). Everywhere else enigo sends them.
-
 mod enigo_keys;
 #[cfg(target_os = "linux")]
 mod virtual_keyboard;
@@ -11,7 +5,6 @@ mod virtual_keyboard;
 use std::time::Duration;
 use tokio::time::sleep;
 
-/// Gives the app underneath time to take focus after Mexboard hides.
 pub const FOCUS_DELAY: Duration = Duration::from_millis(150);
 
 pub async fn simulate_ctrl_v() -> Result<(), String> {

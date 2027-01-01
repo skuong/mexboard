@@ -10,7 +10,6 @@ use rmcp::{tool_handler, ErrorData, RoleServer, ServerHandler};
 use super::{prompts, resources};
 use crate::args::GlobalOptions;
 
-/// The MCP server. Its tools live in the `tools_*` files beside it.
 #[derive(Clone)]
 pub struct MexboardServer {
     pub(super) options: GlobalOptions,

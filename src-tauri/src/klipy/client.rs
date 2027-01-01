@@ -7,7 +7,6 @@ use std::time::Duration;
 
 const API_BASE_URL: &str = "https://api.klipy.com/api/v1";
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
-/// GIFs per page. KLIPY allows up to 50; 24 fills a few screens of the grid.
 pub const PER_PAGE: u32 = 24;
 
 static HTTP: LazyLock<reqwest::Client> = LazyLock::new(|| {
@@ -22,8 +21,6 @@ pub enum Feed<'a> {
     Search(&'a str),
 }
 
-/// The KLIPY key. Release builds get it from `KLIPY_API_KEY` when they're
-/// compiled; in development it can also come from `.env`.
 fn api_key() -> Result<String, KlipyError> {
     option_env!("KLIPY_API_KEY")
         .map(str::to_owned)
@@ -32,7 +29,6 @@ fn api_key() -> Result<String, KlipyError> {
         .ok_or(KlipyError::MissingApiKey)
 }
 
-/// Fetches one page (counting from 1) of trending or search results.
 pub async fn fetch_page(feed: Feed<'_>, page: u32) -> Result<GifPage, KlipyError> {
     let key = api_key()?;
     let (endpoint, search_query) = match feed {
@@ -57,7 +53,6 @@ pub async fn fetch_page(feed: Feed<'_>, page: u32) -> Result<GifPage, KlipyError
         .query(&query)
         .send()
         .await
-        // Without the URL: it contains the key.
         .map_err(|error| KlipyError::Network(error.without_url().to_string()))?;
 
     match response.status() {

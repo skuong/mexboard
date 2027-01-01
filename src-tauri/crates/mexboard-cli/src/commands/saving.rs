@@ -1,5 +1,3 @@
-//! `mxb pause`, `mxb resume` and `mxb skip-next`.
-
 use chrono::{DateTime, Local};
 use clap::Args;
 use mexboard_protocol::methods::saving::{ChangeSaving, SavingChange, SavingStatus};
@@ -35,7 +33,6 @@ pub fn change_saving(change: SavingChange, context: &Context) -> CliResult<()> {
     Ok(())
 }
 
-/// What Mexboard does with new copies, such as "paused until 10:45 PM".
 pub fn describe(status: SavingStatus) -> String {
     match status {
         SavingStatus::Saving => "saving new copies".to_string(),

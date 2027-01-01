@@ -15,7 +15,6 @@ use super::upload_files::{end_upload, upload_files, UploadStop};
 use super::views::{OutgoingStatus, OutgoingTransfer, TransferFile};
 use crate::sync_encryption::SyncEncryptionState;
 
-/// Sending goes on in the background after this returns.
 pub async fn send_files(
     app: &AppHandle,
     paths: Vec<String>,
@@ -48,7 +47,6 @@ pub async fn send_files(
     let transfer = SealedTransfer::new(&sync_key, files);
     let phone_ids = phones_to_offer(app, &recipients);
     if phone_ids.is_empty() {
-        // Before returning, so the Send dialog can show why the server refused.
         create_on_server(&api, &transfer, &to_device_ids).await?;
     }
 

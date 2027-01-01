@@ -3,23 +3,18 @@ use std::path::PathBuf;
 
 #[derive(Debug, PartialEq)]
 pub enum OfferedType {
-    /// Data under one MIME type, such as `text/uri-list`.
     Exact {
         mime_type: &'static str,
         data: Vec<u8>,
     },
-    /// Text under all the names apps ask for it by (`text/plain`,
-    /// `UTF8_STRING` and so on).
     Text(String),
 }
 
 const PORTAL_TRANSFER_MIME: &str = "application/vnd.portal.filetransfer";
 const URI_LIST_MIME: &str = "text/uri-list";
-/// What GNOME's and COSMIC's file managers read to paste copied files.
 const GNOME_COPIED_FILES_MIME: &str = "x-special/gnome-copied-files";
 const HTML_MIME: &str = "text/html";
 
-/// Every form of `offer`, in the order apps should prefer them.
 pub fn for_offer(
     offer: &FileOffer<'_>,
     portal_transfer_key: Option<&str>,
@@ -29,7 +24,6 @@ pub fn for_offer(
     if let Some(key) = portal_transfer_key {
         offered_types.push(exact(PORTAL_TRANSFER_MIME, key.to_string()));
     }
-    // RFC 2483 ends every line of a URI list with CRLF.
     let uri_list: String = file_uris.iter().map(|uri| format!("{uri}\r\n")).collect();
     offered_types.push(exact(URI_LIST_MIME, uri_list));
     offered_types.push(exact(

@@ -6,8 +6,6 @@ use crate::sync_encryption::state::SyncEncryptionState;
 
 use super::WaitingForApproval;
 
-/// The request this device is still waiting on, if it hasn't expired, so
-/// reopening the settings shows it again instead of asking a second time.
 #[command]
 #[specta::specta]
 pub fn current_sync_key_request(

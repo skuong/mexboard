@@ -84,8 +84,6 @@ fn ensure_user_allows_it(app: &AppHandle) -> Result<(), DeclineReason> {
     if !settings_registry::is_on(app, SettingKey::ShareFilesDirectly) {
         return Err("the setting is off".into());
     }
-    // Direct files save without asking. A user who wants to be asked gets the
-    // server's offer instead.
     if !downloads_small_files(app) {
         return Err("files wait for the user here".into());
     }

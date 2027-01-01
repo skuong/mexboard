@@ -1,13 +1,7 @@
-//! Which of a GIF's sizes gets pasted or dragged into other apps.
-
 use super::api::{Rendition, Sizes};
 
-/// GIFs above this are skipped for a smaller size where KLIPY has one, so
-/// they stay under chat apps' upload limits (Discord's free limit is 10 MB).
 const MAX_PASTE_BYTES: u64 = 8 * 1024 * 1024;
 
-/// The largest GIF file within the size limit, or the smallest one when all
-/// are over it. A file whose size KLIPY doesn't report counts as within it.
 pub fn gif_file_to_paste(sizes: &Sizes) -> Option<&Rendition> {
     let gif_files: Vec<&Rendition> = [&sizes.hd, &sizes.md, &sizes.sm]
         .into_iter()

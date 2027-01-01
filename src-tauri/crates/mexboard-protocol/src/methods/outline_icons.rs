@@ -1,5 +1,3 @@
-//! The parts of a deck outline that carry icons.
-
 use serde::{Deserialize, Serialize};
 
 /// A bullet's text, or its text with an icon in place of the dot.

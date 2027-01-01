@@ -1,8 +1,3 @@
-//! A copied 4K picture is 33 MB of pixels. After freeing one block that big,
-//! glibc stops giving such blocks back to the system and keeps them for
-//! later, so the app stayed as big as the largest pictures it ever read.
-//! Setting the threshold ourselves turns that off.
-
 const LARGE_BLOCK_BYTES: libc::c_int = 128 * 1024;
 
 pub fn give_large_blocks_back_when_freed() {

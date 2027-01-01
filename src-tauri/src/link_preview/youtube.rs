@@ -1,6 +1,3 @@
-//! YouTube links: their title, channel and thumbnail come from YouTube's
-//! public oEmbed address, which needs no API key.
-
 use reqwest::Url;
 use serde::Deserialize;
 
@@ -23,7 +20,6 @@ pub fn is_youtube_link(url: &Url) -> bool {
     matches!(host, "youtube.com" | "youtu.be" | "music.youtube.com")
 }
 
-/// The oEmbed address that describes the video at `url`.
 pub fn oembed_url(url: &Url) -> Url {
     let mut oembed = Url::parse(OEMBED_ADDRESS).expect("the oEmbed address is valid");
     oembed

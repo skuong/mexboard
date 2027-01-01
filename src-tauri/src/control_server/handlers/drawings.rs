@@ -1,6 +1,3 @@
-//! Drawings and slides. Listing and opening happen here; the rest is drawing
-//! work that a window does with Excalidraw, through `drawing_jobs`.
-
 use mexboard_protocol::methods::drawing::{
     DrawingList, DrawingSummary, GetDrawingParams, OpenDrawingParams, OpenedDrawing,
 };
@@ -69,7 +66,6 @@ pub async fn render(
     }
 }
 
-/// Shows the drawing in the Draw window, and starts presenting or rehearsing if asked.
 pub async fn open(
     app: &AppHandle,
     params: OpenDrawingParams,

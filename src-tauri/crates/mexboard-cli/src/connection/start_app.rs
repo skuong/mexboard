@@ -11,8 +11,6 @@ use crate::error::{CliError, CliResult};
 const START_WAIT: Duration = Duration::from_secs(5);
 const RETRY_EVERY: Duration = Duration::from_millis(100);
 
-/// Starts the app, which opens to the tray with no window, and connects once
-/// it's listening.
 pub fn start_and_wait(address: &ControlSocketAddress, timeout: Duration) -> CliResult<Streams> {
     let app = app_binary::find();
     spawn_outliving_mxb(&app).map_err(|error| {

@@ -1,6 +1,3 @@
-//! Settings > General > Downloads: shows the download folder, and lets the
-//! user choose their own or go back to Downloads.
-
 use serde::Serialize;
 use std::path::PathBuf;
 use tauri::{command, AppHandle};
@@ -13,11 +10,8 @@ use super::folder_picker::pick_folder;
 #[derive(Clone, Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct DownloadFolder {
-    /// The folder the user chose, or their Downloads folder.
     pub path: String,
-    /// False until the user chooses a folder of their own.
     pub is_chosen: bool,
-    /// The chosen folder was deleted or is on a drive that's gone.
     pub is_missing: bool,
 }
 
@@ -27,7 +21,6 @@ pub fn download_folder(app: AppHandle) -> Result<DownloadFolder, String> {
     describe(&app)
 }
 
-/// `None` if the user cancels.
 #[command]
 #[specta::specta]
 pub async fn choose_download_folder(app: AppHandle) -> Result<Option<DownloadFolder>, String> {

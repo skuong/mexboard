@@ -10,8 +10,6 @@ use super::state::FileTransfersState;
 use super::views::IncomingStatus;
 use crate::sync_encryption::SyncEncryptionState;
 
-/// Lists the offer for the window, and downloads it straight away when it's
-/// small and the user lets small files download on their own.
 pub fn handle_offer(app: &AppHandle, offer: &FileOffer) {
     let Some(key) = app.state::<SyncEncryptionState>().usable_key() else {
         return log::debug!("Ignored a file offer: this computer has no key yet");
@@ -36,7 +34,6 @@ pub fn handle_offer(app: &AppHandle, offer: &FileOffer) {
     }
 }
 
-/// Files that came directly are offered again when the phone missed the last answer.
 fn report_if_already_saved(app: &AppHandle, id: &str) {
     let state = app.state::<FileTransfersState>();
     let status = state.update_incoming(id, |entry| entry.view.status);

@@ -1,6 +1,3 @@
-//! `mxb mcp install`: shows how to add Mexboard to an agent, and writes the
-//! agent's config file after a yes.
-
 mod config_file;
 
 use std::path::PathBuf;
@@ -35,7 +32,6 @@ pub struct InstallArgs {
 pub fn run(args: &InstallArgs, context: &Context) -> CliResult<()> {
     let command = mxb_path()?;
     let Some(change) = ConfigChange::for_app(args.client, &command)? else {
-        // Claude Code keeps its config itself, so it gets a command to run.
         println!("Run this to add Mexboard to Claude Code for all your projects:\n");
         println!("  claude mcp add --scope user mexboard -- \"{command}\" mcp");
         return Ok(());
@@ -75,8 +71,6 @@ pub fn run(args: &InstallArgs, context: &Context) -> CliResult<()> {
     Ok(())
 }
 
-/// The full path to this mxb, because agents often start servers with a
-/// shorter PATH than your terminal.
 fn mxb_path() -> CliResult<String> {
     std::env::current_exe()
         .map(|path| path.display().to_string())

@@ -8,8 +8,6 @@ pub struct ModifierReader {
 }
 
 impl ModifierReader {
-    /// Only called outside Wayland: there an X connection goes to XWayland,
-    /// which only sees the keyboard while one of its own windows has focus.
     pub fn open() -> Option<Self> {
         let (connection, screen) = x11rb::connect(None).ok()?;
         let root = connection.setup().roots.get(screen)?.root;

@@ -24,7 +24,6 @@ pub fn setup() -> DesktopShortcutSetup {
     }
 }
 
-/// The keys of the desktop's shortcut, when Mexboard can read them.
 pub fn keys(action: GlobalShortcutAction) -> Option<String> {
     match setup() {
         DesktopShortcutSetup::Cosmic => cosmic::keys_for(action.subcommand()),
@@ -37,8 +36,6 @@ pub fn keys_description(action: GlobalShortcutAction) -> Option<String> {
     portal::keys_description(action)
 }
 
-/// With `take_keys`, a desktop shortcut that also uses the keys gives them
-/// up, where the desktop allows it.
 pub fn add(
     app: &AppHandle,
     action: GlobalShortcutAction,

@@ -1,16 +1,13 @@
 use rmcp::model::{ReadResourceResult, Resource, ResourceContents, ResourceTemplate};
 
-/// The guide for agents, bundled so it always matches this version of mxb.
 pub const AGENT_GUIDE: &str = include_str!("../../guide/agent-guide.md");
 pub const GUIDE_URI: &str = "mexboard://guide";
 
 pub const DECK_OUTLINE_GUIDE: &str = include_str!("../../guide/deck-outline.md");
 const DECK_OUTLINE_URI: &str = "mexboard://docs/deck-outline";
 
-/// One drawing's slides, read from the app when asked for.
 const DRAWING_URI_PREFIX: &str = "mexboard://drawings/";
 
-/// The guide's first paragraph: what Mexboard, mxb and the MCP server are.
 pub fn about_mexboard() -> &'static str {
     AGENT_GUIDE.split("\n\n").nth(1).unwrap_or_default()
 }
@@ -37,7 +34,6 @@ pub fn templates() -> Vec<ResourceTemplate> {
     ]
 }
 
-/// The bundled documents. Drawings are read from the app instead.
 pub fn read_bundled(uri: &str) -> Option<ReadResourceResult> {
     let text = match uri {
         GUIDE_URI => AGENT_GUIDE,
@@ -49,14 +45,12 @@ pub fn read_bundled(uri: &str) -> Option<ReadResourceResult> {
     )]))
 }
 
-/// The drawing a `mexboard://drawings/{name}` address names.
 pub fn drawing_name(uri: &str) -> Option<String> {
     let name = uri.strip_prefix(DRAWING_URI_PREFIX)?;
     let decoded = percent_decode(name);
     (!decoded.is_empty()).then_some(decoded)
 }
 
-/// Clients may percent-encode the name, such as `Q1%20roadmap`.
 fn percent_decode(text: &str) -> String {
     let bytes = text.as_bytes();
     let mut decoded = Vec::with_capacity(bytes.len());

@@ -1,6 +1,3 @@
-//! What every sharing command needs: the server, and this account's sharing
-//! key pair, made on first use.
-
 use tauri::{AppHandle, Manager};
 
 use super::api::SharedDecksApi;
@@ -19,8 +16,6 @@ pub struct SharingContext<'a> {
 }
 
 impl<'a> SharingContext<'a> {
-    /// Opens the account's sharing key, or makes one when the account has
-    /// none yet or the sync key that sealed it was replaced.
     pub async fn start(app: &AppHandle, server: &'a SyncServer) -> Result<Self, String> {
         let _sharing_pause = pause_sharing().await;
         let sync_key = app

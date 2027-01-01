@@ -18,8 +18,6 @@ pub fn get_sync_encryption_status(state: State<'_, SyncEncryptionState>) -> Sync
     SyncEncryptionStatus::of(&state)
 }
 
-/// Starts over with a new key, for when no device with the old one is left,
-/// or one was lost. Every other device then needs approval again.
 #[command]
 #[specta::specta]
 pub async fn reset_sync_key(
@@ -54,10 +52,6 @@ pub async fn reset_sync_key(
     Ok(encryption_status)
 }
 
-/// Turns encryption off for the account, or, when another device already did,
-/// agrees to it on this one. Only after this does this device send plain text.
-/// The key stays in the keyring, and the choice is kept there too, so the next
-/// start doesn't turn encryption back on.
 #[command]
 #[specta::specta]
 pub async fn turn_off_sync_encryption(

@@ -2,18 +2,14 @@ use std::os::fd::OwnedFd;
 
 use xkbcommon::xkb;
 
-/// Linux input keycodes are xkb keycodes minus this.
 const XKB_KEYCODE_OFFSET: u32 = 8;
 
-/// The seat's keymap, as `wl_keyboard.keymap` handed it over.
 pub struct SeatKeymap {
     pub format: u32,
     pub file: OwnedFd,
     pub size: u32,
 }
 
-/// The Linux input keycodes that type Ctrl and V in the seat's keymap, and
-/// Ctrl's bit in its modifier masks.
 pub struct PasteKeys {
     pub ctrl: u32,
     pub v: u32,
@@ -50,8 +46,6 @@ impl PasteKeys {
     }
 }
 
-/// The first key that types `keysym` without Shift, looking through the
-/// layouts in order, so V is the Latin V even while a Khmer layout is on.
 fn keycode_for(keymap: &xkb::Keymap, keysym: u32) -> Result<u32, String> {
     let keycodes = keymap.min_keycode().raw()..=keymap.max_keycode().raw();
     (0..keymap.num_layouts())

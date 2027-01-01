@@ -1,6 +1,3 @@
-//! Every setting that `mxb` and agents can read and change, each with its
-//! type and default, so a client never needs to know how the app stores it.
-
 pub(crate) mod definitions;
 mod parse_value;
 mod settings_file;
@@ -22,8 +19,6 @@ pub fn get(app: &AppHandle, name: &str) -> Result<SettingInfo, ResponseError> {
     Ok(info(app, find(name)?))
 }
 
-/// Changes a setting. `raw` is a JSON value of the setting's type, or text
-/// such as `true` that's read as that type.
 pub fn set(app: &AppHandle, name: &str, raw: &Value) -> Result<SettingInfo, ResponseError> {
     let key = find(name)?;
     let value = parse_value::parse(key, raw)?;
@@ -37,7 +32,6 @@ pub fn reset(app: &AppHandle, name: &str) -> Result<SettingInfo, ResponseError> 
     Ok(info(app, key))
 }
 
-/// The value of a true-or-false setting, or its default when the file holds something else.
 pub fn is_on(app: &AppHandle, key: SettingKey) -> bool {
     stored_value::read(app, key)
         .as_bool()

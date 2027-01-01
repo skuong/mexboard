@@ -1,5 +1,3 @@
-//! Checks that find out why something isn't working, each with its fix.
-
 use serde::{Deserialize, Serialize};
 
 use super::{Empty, Method};

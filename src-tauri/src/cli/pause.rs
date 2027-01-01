@@ -1,14 +1,10 @@
-//! `mexboard pause [--minutes N]`, which a desktop keyboard shortcut can run.
-
 use serde_json::Value;
 use tauri_plugin_cli::SubcommandMatches;
 
 use crate::clipboard::monitoring::SavingChange;
 
-/// Matches the `pause` subcommand's argument in tauri.conf.json.
 const MINUTES_ARGUMENT: &str = "minutes";
 
-/// A pause for the minutes given, or until `mexboard resume` without them.
 pub fn pause_change(pause: &SubcommandMatches) -> SavingChange {
     let minutes = pause
         .matches

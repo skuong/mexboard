@@ -13,8 +13,6 @@ use super::{receive_files, send_files};
 use crate::sync_encryption::server_api::SyncServer;
 use crate::websocket::sync_device_id;
 
-/// Run once sync connects: lets transfers reach the server, and fetches files
-/// sent while this computer was away.
 #[command]
 #[specta::specta]
 pub async fn start_file_transfers(app: AppHandle, server: SyncServer) -> Result<(), String> {
@@ -30,7 +28,6 @@ pub fn list_file_transfers(app: AppHandle) -> FileTransfers {
     app.state::<FileTransfersState>().snapshot()
 }
 
-/// Seals and uploads files for the chosen devices. Returns the transfer's id.
 #[command]
 #[specta::specta]
 pub async fn send_files_to_devices(
@@ -41,8 +38,6 @@ pub async fn send_files_to_devices(
     send_files::send_files(&app, paths, to_device_ids).await
 }
 
-/// Files another program asked to send, such as a file manager's
-/// "Send to device" menu, for the Send dialog. Each is handed over once.
 #[command]
 #[specta::specta]
 pub fn take_send_requests(app: AppHandle) -> Vec<String> {
@@ -55,8 +50,6 @@ pub async fn download_offered_files(app: AppHandle, id: String) -> Result<(), St
     receive_files::receive_files(&app, &id).await
 }
 
-/// "Not now": the sender is told, and the server deletes the files once no
-/// other device is waiting for them.
 #[command]
 #[specta::specta]
 pub async fn decline_offered_files(app: AppHandle, id: String) -> Result<(), String> {
@@ -70,8 +63,6 @@ pub async fn decline_offered_files(app: AppHandle, id: String) -> Result<(), Str
     Ok(())
 }
 
-/// Stops an upload or download. Files already sent but not yet received are
-/// taken back from the server.
 #[command]
 #[specta::specta]
 pub async fn cancel_file_transfer(app: AppHandle, id: String) -> Result<(), String> {
@@ -91,7 +82,6 @@ pub async fn cancel_file_transfer(app: AppHandle, id: String) -> Result<(), Stri
             entry.view.status
         })
         .ok_or("Mexboard has no transfer with this id.")?;
-    // An upload stops on its own before the next chunk; a finished one is taken back here.
     if status == OutgoingStatus::Sent {
         let api = state.api().ok_or("Connect to sync to take back files.")?;
         api.cancel(&id)

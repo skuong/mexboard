@@ -5,9 +5,6 @@ use drizzle::core::expr::{alias, count, eq};
 use drizzle::sqlite::prelude::*;
 
 impl Database {
-    /// One page of the history as the window lists it, plus the total number
-    /// of items: the newest item, then the favorites, then the rest. Favorites
-    /// and the rest are each newest first.
     pub fn get_all_pinned_first(
         &self,
         limit: u8,

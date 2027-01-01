@@ -6,8 +6,6 @@ use crate::error::CliResult;
 
 const CLI_VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// Prints both versions. The app's is missing when it isn't running, which
-/// isn't an error here.
 pub fn run(context: &Context) -> CliResult<()> {
     let app_version = context
         .connect_if_running()

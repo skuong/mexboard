@@ -1,42 +1,29 @@
-//! Limits on sending files. They mirror the server's file-transfer-limits.ts
-//! in skuong/mexboard.com and the phone app's file-transfer-limits.ts.
-
 use super::chunk_compression::FileEncoding;
 
-/// Before sealing.
 pub const FILE_CHUNK_SIZE: u64 = 4 * 1024 * 1024;
 
-/// Each sealed chunk adds a 24-byte nonce and a 16-byte tag.
 pub const SEALED_CHUNK_OVERHEAD: u64 = 24 + 16;
 
 pub const MAX_FILE_SIZE: u64 = 250 * 1000 * 1000;
 
 pub const MAX_FILES_PER_TRANSFER: usize = 20;
 
-/// Files this size or smaller are downloaded as soon as they are offered,
-/// when the user leaves that setting on.
 pub const AUTO_DOWNLOAD_MAX_SIZE: u64 = 25 * 1000 * 1000;
 
 pub fn fits_limits(file_sizes: impl ExactSizeIterator<Item = u64>) -> bool {
     file_sizes.len() <= MAX_FILES_PER_TRANSFER && file_sizes.max() <= Some(MAX_FILE_SIZE)
 }
 
-/// How many chunks a file of this size is sealed in. An empty file still has one.
 pub fn count_chunks(size: u64) -> u64 {
     size.div_ceil(FILE_CHUNK_SIZE).max(1)
 }
 
-/// A compressed file's chunks each start with a byte saying how the chunk is
-/// encoded (see chunk_compression.rs).
 pub const CHUNK_ENCODING_LENGTH: u64 = 1;
 
-/// The total size of a file's sealed chunks when it is sent as it is.
 pub fn sealed_size_of(size: u64) -> u64 {
     size + count_chunks(size) * SEALED_CHUNK_OVERHEAD
 }
 
-/// The most a file's sealed chunks can add up to. A compressed file's chunk
-/// that doesn't shrink is sent as it is, plus its encoding byte.
 pub fn largest_sealed_size_of(size: u64, encoding: Option<FileEncoding>) -> u64 {
     match encoding {
         None => sealed_size_of(size),
@@ -46,9 +33,6 @@ pub fn largest_sealed_size_of(size: u64, encoding: Option<FileEncoding>) -> u64 
     }
 }
 
-/// Whether a sealed chunk has a size its file's chunk can have:
-/// exactly the chunk sealed, or for a compressed file, no more than the
-/// chunk sealed with its encoding byte.
 pub fn fits_chunk(
     encoding: Option<FileEncoding>,
     sealed_length: u64,

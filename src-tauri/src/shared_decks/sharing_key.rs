@@ -1,7 +1,3 @@
-//! The account's key pair for receiving shared presentations. Every device of
-//! the account can open the private half, because it is sealed with the sync
-//! key they all hold. Senders seal deck keys to the public half.
-
 use chacha20poly1305::aead::{rand_core::RngCore, OsRng};
 use sha2::{Digest, Sha256};
 use x_wing::{DecapsulationKey, Decapsulator, KeyExport};
@@ -34,23 +30,19 @@ impl SharingKeyPair {
         &self.private_key
     }
 
-    /// The public half, in base64url, for senders to seal deck keys to.
     pub fn public_key(&self) -> String {
         base64url::encode(&self.private_key.encapsulation_key().to_bytes())
     }
 
-    /// A public fingerprint of the public key, so senders notice when it changes.
     pub fn key_id(&self) -> String {
         public_key_id(&self.public_key()).expect("our own public key is valid base64url")
     }
 
-    /// The private half sealed with the sync key, for the account's other devices.
     pub fn seal_private_key(&self, sync_key: &SyncKey) -> String {
         let seed = Zeroizing::new(base64url::encode(self.private_key.as_bytes()));
         seal_text(sync_key, SEALED_PURPOSE, &seed)
     }
 
-    /// Opens a private half another device of the account sealed.
     pub fn open_sealed(sync_key: &SyncKey, sealed: &str) -> Result<Self, SyncEncryptionError> {
         let seed_text = Zeroizing::new(open_text(sync_key, SEALED_PURPOSE, sealed)?);
         let seed = Zeroizing::new(base64url::decode(&seed_text)?);
@@ -62,7 +54,6 @@ impl SharingKeyPair {
     }
 }
 
-/// The first 16 bytes of the public key's SHA-256, in base64url.
 pub fn public_key_id(public_key: &str) -> Result<String, SyncEncryptionError> {
     let digest = Sha256::digest(base64url::decode(public_key)?);
     Ok(base64url::encode(&digest[..16]))

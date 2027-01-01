@@ -6,9 +6,6 @@ use super::InstalledFonts;
 
 const FONT_COLLECTION_SIGNATURE: &[u8] = b"ttcf";
 
-/// Serves an installed font's file on `installed-font://localhost/?family=<name>`.
-/// On macOS a canvas can't draw with fonts people installed themselves unless
-/// the page loads their files.
 pub fn font_file_protocol_handler(
     context: UriSchemeContext<'_, Wry>,
     request: Request<Vec<u8>>,
@@ -28,8 +25,6 @@ fn requested_family(request: &Request<Vec<u8>>) -> Option<String> {
         .map(|(_, family)| family.into_owned())
 }
 
-/// The family's regular style, or None when the family isn't installed or shares
-/// its file with other fonts, which a page can't load.
 fn font_file(fonts: &Database, family: &str) -> Option<Vec<u8>> {
     let regular_style = Query {
         families: &[Family::Name(family)],
@@ -56,7 +51,6 @@ fn font_response(file: Option<Vec<u8>>) -> Response<Vec<u8>> {
         .expect("static headers are always valid")
 }
 
-/// Only Mexboard's own pages may read the files, not sites it opens in a window.
 fn app_origin() -> &'static str {
     if tauri::is_dev() {
         "http://localhost:1420"

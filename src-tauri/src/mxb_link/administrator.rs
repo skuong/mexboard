@@ -4,7 +4,6 @@ use tokio::process::Command;
 const ADD_LINK: &str = include_str!("add_link.applescript");
 const REMOVE_LINK: &str = include_str!("remove_link.applescript");
 
-/// What osascript prints when the user closes the password prompt.
 const USER_CANCELED: &str = "(-128)";
 
 pub async fn add_link(bundled_mxb: &Path) -> Result<(), String> {

@@ -1,6 +1,3 @@
-//! What a drawing holds, as an agent reads it: slides and their text, not
-//! raw Excalidraw elements.
-
 use serde::{Deserialize, Serialize};
 
 use super::deck_outline::{SlideLayout, SlideTransition, TransitionEasing};

@@ -5,10 +5,8 @@ use tokio::sync::oneshot;
 
 use crate::window::KeepShowingForDialog;
 
-/// Opens in `start_in`. `None` if the user cancels.
 pub async fn pick_folder(app: &AppHandle, start_in: Option<PathBuf>) -> Option<PathBuf> {
     let main_window = app.get_webview_window("main");
-    // The picker takes focus, which would otherwise hide the window behind it.
     let _keep_showing = KeepShowingForDialog::start();
 
     let mut picker = app.dialog().file().set_title("Choose a download folder");

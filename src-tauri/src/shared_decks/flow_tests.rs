@@ -1,8 +1,3 @@
-//! Runs the whole sharing flow against a local server. Skipped unless
-//! MEXBOARD_TEST_API points at one, with sessions for owner@example.com
-//! (OWNER_TOKEN) and lina@example.com (LINA_TOKEN), who confirmed their emails,
-//! and one for any other account (KEY_RESET_TOKEN), whose sync key is replaced.
-
 use super::api_types::{ShareRole, SlidesShownInInvite};
 use super::deck_access::{open_deck_key, open_deck_title};
 use super::deck_key::DeckKey;
@@ -35,7 +30,6 @@ fn a_deck_reaches_the_person_it_was_shared_with_and_no_one_else() {
             .await
             .unwrap();
 
-        // Two chunks, so chunk order and the last-chunk flag are exercised.
         let content: Vec<u8> = (0..DECK_CHUNK_SIZE + 1000)
             .map(|i| (i % 251) as u8)
             .collect();
@@ -96,7 +90,6 @@ fn a_deck_reaches_the_person_it_was_shared_with_and_no_one_else() {
             .unwrap();
         assert!(lina_member.holds_current_deck_key);
 
-        // After removal, the owner sends a new version under a new deck key.
         owner
             .api
             .remove_member(&deck_id, &lina_member.id)

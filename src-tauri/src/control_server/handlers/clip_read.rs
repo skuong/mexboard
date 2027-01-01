@@ -47,8 +47,6 @@ pub fn list(app: &AppHandle, params: ListClipsParams) -> Result<ClipPage, Respon
     })
 }
 
-/// A secret clip's content is sent only when the client asks to reveal it,
-/// which `mxb` allows only for a person at a terminal, and never to an agent.
 pub fn get(
     app: &AppHandle,
     caller: &Caller,

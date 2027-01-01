@@ -1,6 +1,3 @@
-//! Reads a page's title, description and preview image from its `<head>`:
-//! Open Graph and Twitter tags first, then the plain `<title>`.
-
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct PageMeta {
     pub title: Option<String>,
@@ -26,7 +23,6 @@ pub fn read_page_meta(html: &str) -> PageMeta {
     }
 }
 
-/// Each `<meta>` tag's `property` or `name`, with its `content`.
 fn meta_tags(html: &str) -> Vec<(String, String)> {
     html.match_indices("<meta")
         .filter_map(|(start, _)| {

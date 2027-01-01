@@ -5,11 +5,8 @@ use super::api_types::{DeckMember, DeckSummary, NotEmailedReason, ShareRole};
 #[derive(Clone, Copy, Debug, Serialize, specta::Type, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub enum SharePersonState {
-    /// Holds the current deck key and can open the slides.
     Ready,
-    /// The email has no Mexboard account yet.
     WaitingForAccount,
-    /// Has an account, but no sharing key yet, or a new one since.
     WaitingForKey,
 }
 
@@ -37,9 +34,7 @@ pub struct DrawingShare {
 #[serde(rename_all = "camelCase")]
 pub struct InviteResult {
     pub share: DrawingShare,
-    /// People who were added, but got no email.
     pub not_emailed: Vec<String>,
-    /// Why they got no email, or null when everyone did.
     pub reason: Option<NotEmailedReason>,
 }
 
@@ -47,8 +42,6 @@ pub struct InviteResult {
 #[serde(rename_all = "camelCase")]
 pub struct ReceivedDecks {
     pub decks: Vec<ReceivedDeck>,
-    /// False while the account still has to confirm its email address, which
-    /// it needs before decks shared with that address show here.
     pub email_proven: bool,
 }
 
@@ -56,7 +49,6 @@ pub struct ReceivedDecks {
 #[serde(rename_all = "camelCase")]
 pub struct ReceivedDeck {
     pub deck_id: String,
-    /// Null while the deck key hasn't reached this account yet.
     pub title: Option<String>,
     pub owner_name: String,
     pub role: ShareRole,
@@ -74,7 +66,6 @@ pub struct OpenedSharedDeck {
     pub owner_name: String,
     pub role: ShareRole,
     pub version: u32,
-    /// The `.excalidraw` document.
     pub content: String,
 }
 

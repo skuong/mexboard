@@ -5,7 +5,6 @@ use serde_json::{json, Value};
 use super::{home_folder, AgentApp};
 use crate::error::{CliError, CliResult};
 
-/// The lines Mexboard adds to one agent's config file.
 pub struct ConfigChange {
     pub path: PathBuf,
     pub snippet: String,
@@ -13,16 +12,13 @@ pub struct ConfigChange {
 }
 
 enum Format {
-    /// Cursor's `mcp.json`, merged under `mcpServers`.
     Json(Value),
-    /// Codex's `config.toml`, added as a new table at the end.
     Toml,
 }
 
 const TOML_TABLE: &str = "[mcp_servers.mexboard]";
 
 impl ConfigChange {
-    /// The change for `app`, or `None` for Claude Code, which has its own command.
     pub fn for_app(app: AgentApp, command: &str) -> CliResult<Option<Self>> {
         let home = home_folder()?;
         Ok(match app {
@@ -67,7 +63,6 @@ impl ConfigChange {
     }
 }
 
-/// Adds Mexboard under `mcpServers` and keeps every other entry.
 fn merged_json(existing: &str, server: &Value) -> CliResult<String> {
     let mut config: Value = if existing.trim().is_empty() {
         json!({})

@@ -18,7 +18,6 @@ pub(crate) fn safe_file_name(file_name: &str) -> Result<String, String> {
     {
         return Err(invalid());
     }
-    // Keep an existing extension's casing so files created elsewhere round-trip.
     let (stem, extension) = if has_drawing_extension(Path::new(name)) {
         name.split_at(name.len() - EXTENSION.len() - 1)
     } else {

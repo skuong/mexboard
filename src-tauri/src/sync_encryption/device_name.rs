@@ -1,6 +1,3 @@
-//! The name other devices see when this computer asks for the sync key, so
-//! the approval prompt says which device is asking, such as "Pop!_OS 26.04".
-
 pub fn this_device_name() -> String {
     system_name().unwrap_or_else(|| FALLBACK_NAME.to_string())
 }
@@ -12,20 +9,17 @@ const FALLBACK_NAME: &str = "Windows PC";
 #[cfg(not(any(target_os = "linux", target_os = "windows")))]
 const FALLBACK_NAME: &str = "Mac";
 
-/// Such as "Pop!_OS 26.04", from the distribution's own release file.
 #[cfg(target_os = "linux")]
 fn system_name() -> Option<String> {
     let release = std::fs::read_to_string("/etc/os-release").ok()?;
     name_from_os_release(&release)
 }
 
-/// Such as "Windows 11 Home".
 #[cfg(target_os = "windows")]
 fn system_name() -> Option<String> {
     os_info::get().edition().map(str::to_string)
 }
 
-/// Such as "Mac with macOS 15".
 #[cfg(not(any(target_os = "linux", target_os = "windows")))]
 fn system_name() -> Option<String> {
     match os_info::get().version() {

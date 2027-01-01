@@ -8,8 +8,6 @@ use super::state::FileTransfersState;
 use super::views::IncomingStatus;
 use crate::downloads::received_files_folder;
 
-/// Downloads every file of an offer, then tells the sender they arrived.
-/// Cancelling puts the offer back as it was, so it can be downloaded later.
 pub async fn receive_files(app: &AppHandle, id: &str) -> Result<(), String> {
     let state = app.state::<FileTransfersState>();
     let api = state.api().ok_or("Connect to sync to download files.")?;
@@ -65,7 +63,6 @@ pub async fn receive_files(app: &AppHandle, id: &str) -> Result<(), String> {
                     DownloadStop::Failed(error) => (IncomingStatus::Failed, Some(error)),
                 };
                 state.update_incoming(id, |entry| {
-                    // A sender's take-back also cancels; keep showing that it was taken back.
                     if entry.view.status != IncomingStatus::Withdrawn {
                         entry.view.status = status;
                     }
@@ -89,7 +86,6 @@ pub async fn receive_files(app: &AppHandle, id: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// A transfer arrives whole or not at all, so files saved before a failure go too.
 async fn remove_saved(paths: &[String]) {
     for path in paths {
         let _ = tokio::fs::remove_file(path).await;

@@ -20,7 +20,6 @@ pub fn clip_not_found(which: &str) -> ResponseError {
     .with_hint("List the clips to see their ids, with `mxb clip list` or the list_clips tool.")
 }
 
-/// For the clipboard and paste helpers, which report errors as text.
 pub fn clipboard_failed(error: String) -> ResponseError {
     ResponseError::new(
         ErrorCode::ClipboardFailed,

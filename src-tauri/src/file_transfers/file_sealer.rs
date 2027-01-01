@@ -41,7 +41,6 @@ impl FileSealer {
             file_size: file.size,
             key: keyed.key,
             encoder: ChunkEncoder::new(file.encoding),
-            // Read no more than the size the manifest names, even if the file grew.
             reader: opened.take(file.size),
             next_chunk_index: 0,
         })

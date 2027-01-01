@@ -1,6 +1,3 @@
-//! Calls to the sync server's end-to-end encryption routes. The server only
-//! ever sees key ids, public keys and sealed keys, never the sync key.
-
 use reqwest::{Method, StatusCode};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -73,8 +70,6 @@ impl SyncServer {
         }
     }
 
-    /// Turns encryption on with this key id unless another device already did.
-    /// Returns the account's key id either way.
     pub async fn turn_on_encryption_if_off(&self, key_id: &str) -> Result<String, String> {
         let body = Some(json!({ "keyId": key_id }));
         let (status, response) = self

@@ -1,7 +1,3 @@
-//! Where downloads go: files from the user's devices and presentation
-//! exports. Until the user picks a folder in Settings, files go in a Mexboard
-//! folder inside Downloads and exports go in Downloads itself.
-
 use std::path::{Path, PathBuf};
 use tauri::{AppHandle, Manager};
 use tauri_plugin_store::StoreExt;
@@ -9,7 +5,6 @@ use tauri_plugin_store::StoreExt;
 use crate::file_transfers::safe_file_name::{safe_file_name, unique_file_name};
 use crate::settings;
 
-/// The field in the settings file. Only Rust reads and writes it.
 const STORE_KEY: &str = "downloadFolder";
 
 pub fn chosen_folder(app: &AppHandle) -> Option<PathBuf> {
@@ -32,8 +27,6 @@ pub fn forget_chosen_folder(app: &AppHandle) -> Result<(), String> {
     save_chosen_folder(app, None)
 }
 
-/// Writes and removes an empty file, since a folder's permissions alone don't
-/// tell whether this user can save in it.
 fn can_save_in(folder: &Path) -> bool {
     let probe = folder.join(format!(".mexboard-write-check-{}", std::process::id()));
     let wrote = std::fs::write(&probe, b"").is_ok();
@@ -76,8 +69,6 @@ pub fn exports_folder(app: &AppHandle) -> Result<PathBuf, String> {
     }
 }
 
-/// The chosen folder, unless it was deleted or is on a drive that's gone.
-/// Saving somewhere else instead would leave the user looking in the wrong place.
 fn still_there(folder: PathBuf) -> Result<PathBuf, String> {
     if folder.is_dir() {
         Ok(folder)
@@ -89,7 +80,6 @@ fn still_there(folder: PathBuf) -> Result<PathBuf, String> {
     }
 }
 
-/// A path in `folder` for `name`, made safe and numbered if the name is taken.
 pub fn free_path_in(folder: &Path, name: &str) -> PathBuf {
     let name = unique_file_name(&safe_file_name(name), |candidate| {
         folder.join(candidate).exists()

@@ -54,7 +54,6 @@ pub fn run(args: &GetArgs, context: &Context) -> CliResult<()> {
     Ok(())
 }
 
-/// Text as written, a PNG for images, and one path per line for files.
 fn content_bytes(content: &ClipContent) -> CliResult<Vec<u8>> {
     match content {
         ClipContent::Text { text } => Ok(text.as_bytes().to_vec()),
@@ -79,7 +78,6 @@ fn write_to_stdout(content: &ClipContent, bytes: &[u8]) -> CliResult<()> {
     stdout
         .write_all(bytes)
         .map_err(|error| CliError::internal(error.to_string()))?;
-    // A terminal prompt shouldn't start on the same line as the text.
     if is_terminal && !bytes.ends_with(b"\n") {
         stdout.write_all(b"\n").ok();
     }

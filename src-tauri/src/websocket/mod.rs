@@ -19,14 +19,10 @@ use tokio_tungstenite::{MaybeTlsStream, WebSocketStream};
 type Socket = WebSocketStream<MaybeTlsStream<TcpStream>>;
 type Writer = SplitSink<Socket, Message>;
 
-/// The sync server connection, shared as Tauri state. `writer` is `Some`
-/// exactly while connected.
 #[derive(Default)]
 pub struct WebSocketState {
     writer: std::sync::Arc<Mutex<Option<Writer>>>,
     reader: Mutex<Option<JoinHandle<()>>>,
-    /// When the newest synced clip was sent (ms since the epoch), so a
-    /// reconnect asks only for the clips missed since then. 0 until the first.
     newest_clip_at: AtomicI64,
 }
 
@@ -56,8 +52,6 @@ impl WebSocketState {
         self.newest_clip_at.fetch_max(created_at, Ordering::Relaxed);
     }
 
-    /// Where to start the catch-up: the newest clip seen, or now on the first
-    /// connection, so starting the app doesn't re-import old clips.
     fn catch_up_since(&self) -> i64 {
         let now = chrono::Utc::now().timestamp_millis();
         let newest = self.newest_clip_at.load(Ordering::Relaxed);

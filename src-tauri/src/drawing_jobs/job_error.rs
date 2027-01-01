@@ -9,7 +9,6 @@ pub struct DrawingJobError {
     pub hint: Option<String>,
 }
 
-/// The errors a window may report. Each maps to one protocol error code.
 #[derive(Debug, Clone, Copy, Deserialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub enum DrawingJobErrorCode {

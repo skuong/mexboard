@@ -1,9 +1,3 @@
-//! Registers Mexboard as the handler of its deep link scheme.
-//!
-//! Replaces the deep-link plugin's `register_all`, which always quotes the
-//! path in `Exec`. `xdg-open` keeps those quotes on desktops it doesn't know,
-//! such as COSMIC, and then opens the link in the browser.
-
 use std::{fs, process::Command};
 
 use tauri::{AppHandle, Manager};
@@ -12,7 +6,6 @@ use crate::utils::launcher_path::launcher_path;
 
 pub fn register(app: &AppHandle, scheme: &str) -> Result<(), Box<dyn std::error::Error>> {
     let current_exe = tauri::utils::platform::current_exe()?;
-    // Same name as the plugin's, to replace the file it wrote.
     let file_name = format!(
         "{}-handler.desktop",
         current_exe
@@ -67,7 +60,6 @@ const RESERVED_EXEC_CHARS: &[char] = &[
     '`',
 ];
 
-/// Quotes the path only when the desktop entry spec requires it.
 fn exec_argument(path: &str) -> String {
     let path = path.replace('%', "%%");
     if !path.contains(RESERVED_EXEC_CHARS) {

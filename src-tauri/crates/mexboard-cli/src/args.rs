@@ -55,8 +55,6 @@ pub struct GlobalOptions {
 }
 
 impl GlobalOptions {
-    /// The same options with at least this timeout, for slow work such as
-    /// laying out slides.
     pub fn with_timeout_at_least(&self, seconds: u64) -> Self {
         Self {
             timeout: self.timeout.max(seconds),
@@ -117,7 +115,6 @@ pub enum Command {
     },
     /// Print the CLI, app and protocol versions
     Version,
-    /// What the Windows installers run so that every terminal finds mxb
     #[cfg(windows)]
     #[command(subcommand, hide = true)]
     WindowsPath(WindowsPathCommand),

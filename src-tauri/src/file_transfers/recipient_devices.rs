@@ -11,7 +11,6 @@ pub struct RecipientDevice {
     platform: String,
     #[serde(default)]
     is_connected: bool,
-    /// False for apps from before compression, whose files are sent as they are.
     #[serde(default)]
     pub can_receive_compressed_files: bool,
 }
@@ -27,7 +26,6 @@ struct DevicesBody {
     devices: Vec<RecipientDevice>,
 }
 
-/// `None` when the server's device list can't be read or lacks one of them.
 pub async fn look_up_recipients(
     server: &SyncServer,
     to_device_ids: &[String],

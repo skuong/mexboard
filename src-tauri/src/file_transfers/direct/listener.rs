@@ -20,7 +20,6 @@ const MAX_CONNECTIONS: usize = 8;
 const HANDSHAKE_TIMEOUT: Duration = Duration::from_secs(5);
 const LAST_ANSWER_TIMEOUT: Duration = Duration::from_secs(5);
 
-/// Takes connections for one transfer only.
 pub struct DirectListener {
     listener: TcpListener,
     port: u16,

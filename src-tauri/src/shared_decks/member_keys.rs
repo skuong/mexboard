@@ -39,8 +39,6 @@ pub fn changes_for_new_people(
         .collect()
 }
 
-/// Changes that hand the current deck key to everyone who can take it now
-/// but doesn't hold it, such as someone who just set up Mexboard.
 pub fn changes_for_waiting_members(
     deck_key: &DeckKey,
     deck_id: &str,
@@ -54,8 +52,6 @@ pub fn changes_for_waiting_members(
         .collect()
 }
 
-/// Changes that give everyone but the removed person the new deck key. People
-/// who can't take it yet stay invited and get it later.
 pub fn changes_for_new_deck_key(
     deck_key: &DeckKey,
     deck_id: &str,

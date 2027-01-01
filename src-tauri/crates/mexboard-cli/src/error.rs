@@ -32,7 +32,6 @@ impl CliError {
         self.code.exit_code()
     }
 
-    /// The error as `--json` prints it.
     pub fn to_json(&self) -> serde_json::Value {
         json!({
             "error": {

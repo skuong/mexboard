@@ -6,8 +6,6 @@ use crate::args::GlobalOptions;
 use crate::connection::{AppConnection, Client, WhenNotRunning};
 use crate::error::CliError;
 
-/// Calls one app method as an agent named after the MCP client, such as
-/// "claude-code". The app's answer, or its error as text the agent can act on.
 pub async fn call<M>(
     options: &GlobalOptions,
     context: &RequestContext<RoleServer>,
@@ -34,7 +32,6 @@ fn agent_name(context: &RequestContext<RoleServer>) -> String {
         .map_or_else(|| "An agent".to_string(), |client| client.name)
 }
 
-/// Such as "AGENTS_TURNED_OFF: Agents can't use Mexboard right now. Turn on …"
 pub fn describe(error: &CliError) -> String {
     let code = serde_json::to_value(error.code)
         .ok()

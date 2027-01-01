@@ -21,7 +21,6 @@ pub fn show_end(app: &AppHandle, id: &str, end: ReceivingEnd) {
                     .collect();
             });
         }
-        // The sender now uses the server, whose offer gets a card of its own.
         ReceivingEnd::GivenUp => state.remove_unfinished_direct(id),
     }
     publish(app);

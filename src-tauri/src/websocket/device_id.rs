@@ -8,8 +8,6 @@ use crate::sync_encryption::base64url;
 
 const STORE_KEY: &str = "syncDeviceId";
 
-/// A random id for this install, kept in the settings store. The server uses
-/// it to tell this device's clips and connection apart from the others.
 pub fn sync_device_id(app: &AppHandle) -> Result<String, String> {
     let store = app
         .store(settings::file_name())

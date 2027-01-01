@@ -1,5 +1,3 @@
-//! `mxb slides`: make slides from an outline, and change one slide.
-
 mod apply;
 mod set;
 

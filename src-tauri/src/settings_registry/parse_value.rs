@@ -1,6 +1,3 @@
-//! Reads a value given for a setting as that setting's type. Text is
-//! accepted for every type, since that's what a shell passes.
-
 use std::path::Path;
 
 use mexboard_protocol::methods::settings::SettingType;
@@ -56,8 +53,6 @@ fn parse_per_page(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> 
     }
 }
 
-/// Checked again when the shortcut is registered, which also catches combos
-/// another app owns.
 fn parse_shortcut(key: SettingKey, raw: &Value) -> Result<Value, ResponseError> {
     match raw.as_str().map(str::trim) {
         Some(text) if !text.is_empty() => Ok(json!(text)),

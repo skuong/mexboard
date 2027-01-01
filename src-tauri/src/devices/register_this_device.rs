@@ -7,9 +7,6 @@ use crate::sync_encryption::server_api::SyncServer;
 use crate::sync_encryption::SyncEncryptionState;
 use crate::websocket::sync_device_id;
 
-/// Adds this computer to the account's device list, or updates its entry,
-/// with its name and the sync key it holds. Run after connecting and whenever
-/// the encryption status changes.
 #[command]
 #[specta::specta]
 pub async fn register_this_device(app: AppHandle, server: SyncServer) -> Result<(), String> {

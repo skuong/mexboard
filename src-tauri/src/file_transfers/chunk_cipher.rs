@@ -1,6 +1,3 @@
-//! Seals and opens the chunks of a file, each with the file's own key. Must
-//! match the phone app's file-chunk-cipher.ts.
-
 use chacha20poly1305::aead::{rand_core::RngCore, Aead, KeyInit, OsRng, Payload};
 use chacha20poly1305::{XChaCha20Poly1305, XNonce};
 
@@ -12,8 +9,6 @@ pub const FILE_KEY_LENGTH: usize = 32;
 
 pub type FileKey = [u8; FILE_KEY_LENGTH];
 
-/// Where a chunk sits, so a chunk can't be moved, reordered or cut off
-/// without it showing.
 #[derive(Clone, Copy, Debug)]
 pub struct ChunkPosition<'a> {
     pub transfer_id: &'a str,
@@ -40,14 +35,12 @@ pub fn generate_file_key() -> FileKey {
     key
 }
 
-/// Returns `nonce + ciphertext + tag`.
 pub fn seal_chunk(key: &FileKey, position: ChunkPosition, plaintext: &[u8]) -> Vec<u8> {
     let mut nonce = [0u8; NONCE_LENGTH];
     OsRng.fill_bytes(&mut nonce);
     seal_chunk_with_nonce(key, position, plaintext, nonce)
 }
 
-/// Only for tests, which need fixed output: a nonce must never be reused.
 fn seal_chunk_with_nonce(
     key: &FileKey,
     position: ChunkPosition,

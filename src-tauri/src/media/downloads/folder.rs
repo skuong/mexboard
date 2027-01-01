@@ -2,14 +2,9 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-/// Downloads older than this are deleted, so the folder doesn't keep every
-/// GIF ever pasted or dragged.
 const MAX_DOWNLOAD_AGE: Duration = Duration::from_secs(24 * 60 * 60);
 const CLEANUP_INTERVAL: Duration = Duration::from_secs(60 * 60);
 
-/// Where pasted and dragged media is downloaded to: the user's own cache
-/// folder (`~/.cache/mexboard/media` on Linux), not the shared temp folder,
-/// which other accounts on the computer can also write to.
 pub fn media_download_folder() -> PathBuf {
     dirs::cache_dir()
         .unwrap_or_else(std::env::temp_dir)
@@ -17,7 +12,6 @@ pub fn media_download_folder() -> PathBuf {
         .join("media")
 }
 
-/// Deletes old downloads in the background, at most once an hour.
 pub fn remove_old_downloads(folder: &Path) {
     static LAST_CLEANUP_SECS: AtomicU64 = AtomicU64::new(0);
     let now_secs = seconds_since_epoch(SystemTime::now());
@@ -34,8 +28,6 @@ pub fn remove_old_downloads(folder: &Path) {
     tokio::task::spawn_blocking(move || remove_entries_older_than(&folder, MAX_DOWNLOAD_AGE));
 }
 
-/// Removes each download (a folder per downloaded URL) last changed more than
-/// `max_age` ago.
 fn remove_entries_older_than(folder: &Path, max_age: Duration) {
     let Ok(entries) = std::fs::read_dir(folder) else {
         return;

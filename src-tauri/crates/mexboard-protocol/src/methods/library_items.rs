@@ -1,5 +1,3 @@
-//! The items in the person's Excalidraw library, as text and as a picture.
-
 use serde::{Deserialize, Serialize};
 
 use super::Method;
@@ -85,12 +83,9 @@ pub struct RenderLibraryItemsParams {
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct RenderedLibraryItems {
-    /// A PNG image, base64-encoded. Each item has its number under it.
     pub png_base64: String,
     pub width: u32,
     pub height: u32,
-    /// The items in the picture; the first one is number 1.
     pub items: Vec<LibraryItemView>,
-    /// How many items match in all. A picture holds up to 24.
     pub total: u32,
 }

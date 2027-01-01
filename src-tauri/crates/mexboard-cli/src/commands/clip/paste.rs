@@ -8,7 +8,6 @@ use crate::clip_ref::parse_clip_ref;
 use crate::commands::Context;
 use crate::error::CliResult;
 
-/// Images and files are pasted one after another, which takes a moment each.
 const SECONDS_PER_CLIP: u64 = 2;
 
 #[derive(Debug, Args)]

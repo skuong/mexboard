@@ -25,7 +25,6 @@ fn installed_beside_mxb() -> Option<PathBuf> {
 }
 
 fn installed_beside(mxb: &Path) -> Option<PathBuf> {
-    // On a Mac, `mxb` is the link's own path when it was started through a link.
     app_in_same_folder(mxb).or_else(|| app_in_same_folder(&mxb.canonicalize().ok()?))
 }
 

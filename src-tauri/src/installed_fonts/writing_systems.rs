@@ -1,8 +1,6 @@
 use fontdb::Database;
 use ttf_parser::Face;
 
-/// A letter, a stacked consonant's sign and two vowels. A font that lacks any of
-/// them can't draw everyday Khmer.
 const EVERYDAY_KHMER: [char; 4] = ['\u{1780}', '\u{17D2}', '\u{17B6}', '\u{17BB}'];
 const EVERYDAY_LATIN: [char; 4] = ['A', 'Z', 'a', 'z'];
 

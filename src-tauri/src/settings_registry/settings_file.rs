@@ -7,7 +7,6 @@ use tauri_plugin_store::StoreExt;
 use super::definitions::SettingKey;
 use super::tabs;
 
-/// The field in the settings file, shared with the frontend's stores.
 fn file_field(key: SettingKey) -> Option<&'static str> {
     match key {
         SettingKey::ClipsPerPage => Some("clipboardPerPageLimit"),

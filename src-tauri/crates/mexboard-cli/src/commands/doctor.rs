@@ -1,6 +1,3 @@
-//! `mxb doctor`: every check the app can run, or the few mxb can run alone
-//! when the app isn't running.
-
 use mexboard_protocol::methods::doctor::{Check, CheckStatus, DoctorReport, RunDoctor};
 use mexboard_protocol::methods::Empty;
 use mexboard_protocol::{control_socket_address, ErrorCode};

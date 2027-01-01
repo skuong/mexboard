@@ -2,7 +2,6 @@ use crate::clipboard::ClipboardsResponse;
 use crate::database::Database;
 use tauri::State;
 
-/// One page of the history: the newest clip, then the pinned ones, then the rest.
 #[tauri::command]
 #[specta::specta]
 pub fn get_all_clipboard_items(

@@ -1,4 +1,3 @@
-/// Plain text when colors are off.
 #[derive(Debug, Clone, Copy)]
 pub struct Style {
     enabled: bool,

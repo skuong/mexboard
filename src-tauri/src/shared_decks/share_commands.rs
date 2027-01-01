@@ -13,8 +13,6 @@ use crate::sync_encryption::server_api::SyncServer;
 
 pub const ONLY_VIEW_OR_COPY: &str = "People can view or copy a shared drawing; only you own it.";
 
-/// The drawing's share, or None when it isn't shared. Hands the deck key to
-/// anyone who has set up Mexboard since they were invited.
 #[command]
 #[specta::specta]
 pub async fn get_drawing_share(
@@ -37,8 +35,6 @@ pub async fn get_drawing_share(
     Ok(Some(to_drawing_share(&share, &drawing)))
 }
 
-/// Shares the drawing with these emails, starting a share when there is none,
-/// and has the server email the new people. `shown` is what the email may show.
 #[command]
 #[specta::specta]
 pub async fn share_drawing(
@@ -103,7 +99,6 @@ pub async fn send_drawing_update(
     Ok(to_drawing_share(&share, &drawing))
 }
 
-/// Stops sharing: the server deletes the deck, and nobody can download it again.
 #[command]
 #[specta::specta]
 pub async fn stop_sharing_drawing(

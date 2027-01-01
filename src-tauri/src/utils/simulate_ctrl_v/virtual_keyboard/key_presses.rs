@@ -19,12 +19,7 @@ const PRESSED: u32 = 1;
 const RELEASED: u32 = 0;
 
 pub enum KeymapChoice {
-    /// Type with the seat's keymap as it is, layout and all. COSMIC 1.11 and
-    /// later then work out Ctrl from its key, as for a real keyboard.
     SeatsOwn,
-    /// Hand the compositor a copy of the seat's keymap to type with. Such a
-    /// compositor keeps the virtual keyboard's modifiers apart, and is told
-    /// about Ctrl with the `modifiers` request too.
     CopyOfSeats,
 }
 
@@ -96,13 +91,10 @@ fn type_ctrl_v(
     let v_clicked = press(keys.ctrl, PRESSED)
         .and_then(|()| press(keys.v, PRESSED))
         .and_then(|()| press(keys.v, RELEASED));
-    // Let go of Ctrl even if V failed, or it stays down.
     let ctrl_released = press(keys.ctrl, RELEASED);
     v_clicked.and(ctrl_released)
 }
 
-/// A compositor without `no_keymap` takes the keys as sent before any keymap,
-/// and refuses them before typing anything.
 fn refused_keymap(interface: &str, code: u32) -> bool {
     interface == "zwp_virtual_keyboard_v1"
         && code == zwp_virtual_keyboard_v1::Error::NoKeymap as u32

@@ -1,9 +1,3 @@
-//! The local socket that `mxb` and, later, agents use to talk to the app.
-//!
-//! The app stays the only thing that reads or writes clips and settings:
-//! clients send JSON-RPC requests, one per line, and the app answers each.
-//! Only the user who runs Mexboard can connect.
-
 mod agent_policy;
 mod caller;
 mod connection;
@@ -25,11 +19,8 @@ use mexboard_protocol::methods::settings::SettingInfo;
 use tauri::{AppHandle, Emitter};
 
 const HISTORY_CHANGED_EVENT: &str = "clipboard::history-changed";
-/// Tells the main window which setting a client changed and its new value.
 const SETTING_CHANGED_EVENT: &str = "settings::changed";
 
-/// Starts listening in the background. Mexboard works without the socket,
-/// so a failure is only logged.
 pub fn start(app: &AppHandle) {
     let app = app.clone();
     tauri::async_runtime::spawn(async move {

@@ -1,7 +1,3 @@
-//! A timed pause is kept in the settings file, so a restart before it ends
-//! doesn't quietly start saving again. "Until I turn it back on" isn't kept:
-//! a restart ends it, as it always has.
-
 use super::SavingStatus;
 use serde_json::json;
 use tauri::{AppHandle, Runtime};

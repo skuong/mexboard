@@ -2,8 +2,6 @@ use crate::clipboard::ClipboardsResponse;
 use crate::database::Database;
 use tauri::State;
 
-/// One page of the clips whose text contains every word of `query`, newest
-/// first. With `pinned_only`, only the pinned ones.
 #[tauri::command]
 #[specta::specta]
 pub fn search_clipboard_items(

@@ -1,7 +1,3 @@
-//! "Send to device" in COSMIC Files' right-click menu, as one of the context
-//! actions it reads from its config folder (COSMIC 1.0.10 and newer). Files
-//! picks up the change while it runs. Older versions ignore the file.
-
 use std::fs;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
@@ -11,15 +7,9 @@ use tauri::{AppHandle, Manager};
 use super::cosmic_actions_list::{with_send_action, without_send_action, ActionsListError};
 use crate::utils::launcher_path::launcher_command;
 
-/// COSMIC Files' config, under the user's config folder.
 const FILES_CONFIG_FOLDER: &str = "cosmic/com.system76.CosmicFiles";
-/// A RON list that COSMIC Files reads but never writes.
 const ACTIONS_FILE: &str = "v1/context_actions";
-/// Written next to the actions file and renamed over it, so Files never
-/// reads half a list.
 const NEW_ACTIONS_FILE: &str = "context_actions.mexboard-new";
-/// The user's list as it was before Mexboard last changed it, in Mexboard's
-/// own data folder.
 const BACKUP_FILE: &str = "cosmic-files-context-actions.backup";
 
 pub fn add_send_action(app: &AppHandle) -> Result<(), String> {
@@ -38,8 +28,6 @@ pub fn remove_send_action(app: &AppHandle) -> Result<(), String> {
     update_actions(app, &files_config, without_send_action)
 }
 
-/// The folder exists once COSMIC Files has run, so there's nothing to add to
-/// on other desktops.
 fn files_config_folder(app: &AppHandle) -> Option<PathBuf> {
     let folder = app.path().config_dir().ok()?.join(FILES_CONFIG_FOLDER);
     folder.is_dir().then_some(folder)

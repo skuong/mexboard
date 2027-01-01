@@ -1,6 +1,3 @@
-//! Libraries of ready-made shapes from libraries.excalidraw.com, and adding
-//! one to the drawing tool.
-
 use serde::{Deserialize, Serialize};
 
 use super::library_items::LibraryItemView;

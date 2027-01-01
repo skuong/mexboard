@@ -5,11 +5,6 @@ use tokio::time::sleep;
 const MAX_ATTEMPTS: u32 = 3;
 const FIRST_RETRY_DELAY: Duration = Duration::from_millis(50);
 
-/// Runs `operation` on the system clipboard, retrying failures with
-/// exponential backoff and a fresh handle each time.
-///
-/// `ContentNotAvailable` is returned straight away: it only means the clipboard
-/// holds nothing of the requested type, which retrying won't change.
 pub async fn with_clipboard<T>(
     manager: &ClipboardManager,
     mut operation: impl FnMut(&mut arboard::Clipboard) -> Result<T, arboard::Error>,
@@ -32,8 +27,6 @@ pub async fn with_clipboard<T>(
     unreachable!("the last attempt always returns")
 }
 
-/// One attempt. Synchronous on purpose: the handle lock must not be held
-/// across an `.await`.
 fn run_once<T>(
     manager: &ClipboardManager,
     operation: &mut impl FnMut(&mut arboard::Clipboard) -> Result<T, arboard::Error>,

@@ -1,8 +1,5 @@
 use keyring_core::set_default_store;
 
-/// Saves secrets in the operating system's keyring: Keychain on macOS, the
-/// Credential Manager on Windows and the Secret Service on Linux. Call it
-/// once at startup, before any other keyring call.
 pub fn use_platform_store() -> Result<(), String> {
     #[cfg(target_os = "macos")]
     {

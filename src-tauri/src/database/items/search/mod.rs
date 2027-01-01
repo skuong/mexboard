@@ -15,13 +15,6 @@ enum SearchScope {
 }
 
 impl Database {
-    /// One page of the items whose text contains every word of `query`,
-    /// newest first, plus how many items match in total.
-    ///
-    /// Matching ignores case for English letters only, because SQLite's
-    /// `LOWER` leaves other letters as they are. Images have no text, so they
-    /// never match. A blank query matches nothing. The invisible spaces in
-    /// Khmer text make no difference.
     pub fn search(
         &self,
         query: &str,

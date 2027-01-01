@@ -1,10 +1,7 @@
-/// Each secret Mexboard keeps in the keyring. The service and account are
-/// what earlier versions saved them under, so renaming one loses that secret.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum KeyringItem {
     SessionToken,
     SyncKey,
-    /// Saved only after the user turned encryption off on this device.
     SyncEncryptionTurnedOffHere,
 }
 

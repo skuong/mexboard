@@ -1,5 +1,3 @@
-//! Icons and Excalidraw libraries, which agents put on slides.
-
 use mexboard_protocol::methods::icons::FindIcons;
 use mexboard_protocol::methods::library::{AddLibrary, FindLibraries};
 use mexboard_protocol::methods::library_items::{ListLibraryItems, RenderLibraryItems};

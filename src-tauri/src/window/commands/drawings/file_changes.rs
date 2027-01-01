@@ -1,7 +1,5 @@
 use std::path::{Path, PathBuf};
 
-/// Writes to a temp file and renames it into place, so a crash mid-write
-/// can't leave a corrupt file behind.
 pub(crate) fn write_atomically(path: &Path, bytes: &[u8]) -> Result<(), String> {
     let mut temp_name = path.as_os_str().to_owned();
     temp_name.push(".tmp");

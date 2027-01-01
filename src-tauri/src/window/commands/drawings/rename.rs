@@ -13,8 +13,6 @@ pub struct DrawingRenamed {
     pub to: String,
 }
 
-/// Renames a drawing and returns its new file name. Fails if another drawing
-/// already uses the new name.
 #[tauri::command]
 #[specta::specta]
 pub fn rename_drawing(
@@ -33,14 +31,11 @@ pub fn rename_drawing(
     if !from_path.is_file() {
         return Err(format!("\"{from}\" no longer exists"));
     }
-    // A case-only rename on a case-insensitive filesystem sees the source as
-    // the "existing" target; that's the same file, so let it through.
     let case_only = from.eq_ignore_ascii_case(&to);
     if to_path.exists() && !(case_only && cfg!(not(target_os = "linux"))) {
         return Err(format!("A drawing named \"{to}\" already exists"));
     }
     std::fs::rename(&from_path, &to_path).map_err(|error| error.to_string())?;
-    // Move the preview too; a missing one is fine.
     let from_preview = thumbnail_path(&app, &from)?;
     if from_preview.is_file() {
         if let Err(error) = std::fs::rename(&from_preview, thumbnail_path(&app, &to)?) {

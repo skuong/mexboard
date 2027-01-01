@@ -1,11 +1,3 @@
-//! The file transfer portal (`org.freedesktop.portal.FileTransfer`), which
-//! file managers and GTK apps use to let sandboxed apps open copied files.
-//!
-//! Mexboard registers the files and puts the returned key on the clipboard.
-//! The app that pastes hands the key to the portal and gets paths it is
-//! allowed to open. A transfer ends when the D-Bus connection that started it
-//! closes, so the connection is kept for as long as the files are offered.
-
 use dbus::arg::{OwnedFd, PropMap, RefArg, Variant};
 use dbus::blocking::Connection;
 use std::os::fd::IntoRawFd;
@@ -18,10 +10,8 @@ const PORTAL_SERVICE: &str = "org.freedesktop.portal.Documents";
 const PORTAL_PATH: &str = "/org/freedesktop/portal/documents";
 const FILE_TRANSFER_INTERFACE: &str = "org.freedesktop.portal.FileTransfer";
 const CALL_TIMEOUT: Duration = Duration::from_secs(3);
-/// D-Bus usually takes at most 16 file descriptors in one message.
 const FILES_PER_CALL: usize = 16;
 
-/// The session bus connection and the transfer whose key is on the clipboard.
 struct PortalSession {
     connection: Connection,
     transfer_key: Option<String>,
@@ -29,8 +19,6 @@ struct PortalSession {
 
 static SESSION: Mutex<Option<PortalSession>> = Mutex::new(None);
 
-/// Shares `paths` with the portal and returns the transfer's key. The
-/// previous transfer is stopped: its key is no longer on the clipboard.
 pub fn share_files(paths: &[PathBuf]) -> Result<String, String> {
     let mut session_slot = SESSION.lock().unwrap_or_else(PoisonError::into_inner);
     let session = match session_slot.as_mut() {
@@ -76,9 +64,6 @@ pub fn share_files(paths: &[PathBuf]) -> Result<String, String> {
     Ok(key)
 }
 
-/// Read-only access, and a transfer that stays open after the first paste:
-/// apps such as Telegram read the clipboard more than once per paste, and the
-/// same GIF can be pasted again.
 fn transfer_options() -> PropMap {
     let mut options = PropMap::new();
     options.insert(
@@ -92,8 +77,6 @@ fn transfer_options() -> PropMap {
     options
 }
 
-/// A path-only file descriptor, as GTK sends: the portal needs to know which
-/// file it is, not to read it.
 fn open_for_portal(path: &Path) -> Result<OwnedFd, String> {
     let file = std::fs::OpenOptions::new()
         .read(true)

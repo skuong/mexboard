@@ -1,6 +1,3 @@
-//! Sends each method to its handler. The protocol types fix every method's
-//! parameters and result, so a handler can't answer in the wrong shape.
-
 use mexboard_protocol::methods::app::{Hello, PasteNext, ShowWindow, Status};
 use mexboard_protocol::methods::clip::{GetClip, ListClips};
 use mexboard_protocol::methods::clip_actions::{
@@ -81,7 +78,6 @@ pub async fn dispatch(
     }
 }
 
-/// A missing `params` is read as `{}`, so methods with no parameters can leave it out.
 pub(super) fn parse<M: Method>(params: Value) -> Result<M::Params, ResponseError> {
     let params = if params.is_null() {
         Value::Object(Default::default())
