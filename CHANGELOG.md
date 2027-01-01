@@ -1,3 +1,15 @@
+# [1.45.0-beta.1](https://github.com/skuong/mexboard/compare/v1.44.1...v1.45.0-beta.1) (2027-01-01)
+
+
+### Features
+
+* **mcp:** give agents a slide design guide with the person's rules ([56d758d](https://github.com/skuong/mexboard/commit/56d758d3b9880023e6a69e3042ee7bcdc2295df5))
+* **settings:** describe Focus by its higher limits ([7a99b44](https://github.com/skuong/mexboard/commit/7a99b44e9c334bc9f859afbd12d345cdeebc9499))
+* **settings:** let people write their own rules for agents' slides ([ae11bce](https://github.com/skuong/mexboard/commit/ae11bced55430f20749027cc42d73eb6ef0f6944))
+* **settings:** show how much of the plan is used ([d0b2317](https://github.com/skuong/mexboard/commit/d0b23174abc674e734f0e32d4bc70c471440e41e))
+* **slides:** tell agents what to fix on the slides they make ([7c13030](https://github.com/skuong/mexboard/commit/7c13030f9a5943d37be046679d6a87c65f059ba5))
+* **sync:** follow the plan's limits for clips and files ([774eccd](https://github.com/skuong/mexboard/commit/774eccd4bc6e0f78f0a3393b36526e84e4bd3e19))
+
 ## [1.44.1](https://github.com/skuong/mexboard/compare/v1.44.0...v1.44.1) (2027-01-01)
 
 
