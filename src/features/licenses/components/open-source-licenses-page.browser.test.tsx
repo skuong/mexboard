@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
@@ -11,7 +12,11 @@ describe('Open source licenses in About', () => {
 	beforeEach(async () => {
 		installFakeTauri();
 		useSettingsViewStore.getState().openSection('about');
-		await render(<AboutSettings />);
+		await render(
+			<QueryClientProvider client={new QueryClient()}>
+				<AboutSettings />
+			</QueryClientProvider>,
+		);
 		await openSourceLicensesRow.click();
 	});
 
