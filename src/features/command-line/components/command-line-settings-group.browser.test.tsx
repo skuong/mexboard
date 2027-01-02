@@ -23,7 +23,6 @@ async function openCommandLineSettings({ status, addLink = () => 'ready' }: Fake
 	});
 	await render(
 		<QueryClientProvider client={new QueryClient()}>
-			<p>Settings</p>
 			<CommandLineSettingsGroup />
 		</QueryClientProvider>,
 	);
@@ -59,8 +58,8 @@ it('offers no button while another program has the name', async () => {
 	await expect.element(setUpButton()).not.toBeInTheDocument();
 });
 
-it('is hidden where installing Mexboard is enough', async () => {
+it('offers only the switch where installing Mexboard is enough', async () => {
 	await openCommandLineSettings({ status: null });
-	await expect.element(page.getByText('Settings')).toBeVisible();
-	await expect.element(page.getByText('Command line')).not.toBeInTheDocument();
+	await expect.element(page.getByRole('switch', { name: 'Allow the mxb command' })).toBeVisible();
+	await expect.element(page.getByText('mxb in your terminal')).not.toBeInTheDocument();
 });
