@@ -40,7 +40,9 @@ pub enum ServerMessage {
         payload: String,
     },
     SharedDecksChanged,
-    DeviceRemoved,
+    DeviceRemoved {
+        reason: Option<String>,
+    },
 }
 
 pub fn clip_frame(content: &str, encrypted: bool) -> String {
@@ -61,7 +63,7 @@ pub fn relay_frame(payload: &str, to_device_ids: Option<&[String]>) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::relay_frame;
+    use super::{relay_frame, ServerMessage};
     use serde_json::{json, Value};
 
     #[test]
@@ -72,5 +74,18 @@ mod tests {
         let phone = ["phone".to_string()];
         let to_phone: Value = serde_json::from_str(&relay_frame("sealed", Some(&phone))).unwrap();
         assert_eq!(to_phone["toDeviceIds"], json!(["phone"]));
+    }
+
+    #[test]
+    fn a_removal_says_when_the_whole_account_was_deleted() {
+        let read_reason = |frame: &str| match serde_json::from_str(frame).unwrap() {
+            ServerMessage::DeviceRemoved { reason } => reason,
+            _ => panic!("not a removal"),
+        };
+        assert_eq!(read_reason(r#"{"v":1,"type":"device-removed"}"#), None);
+        assert_eq!(
+            read_reason(r#"{"v":1,"type":"device-removed","reason":"account-deleted"}"#),
+            Some("account-deleted".to_string())
+        );
     }
 }

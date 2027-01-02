@@ -2,7 +2,7 @@ import { create } from 'zustand';
 
 export type SettingsSection = 'general' | 'cloud' | 'shortcuts' | 'about';
 
-export type CloudPage = 'overview' | 'encryption';
+export type CloudPage = 'overview' | 'encryption' | 'delete-account';
 
 export type ShortcutsPage = 'overview' | 'drawing';
 

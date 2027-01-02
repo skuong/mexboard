@@ -54,8 +54,8 @@ pub async fn handle_server_message(app: &AppHandle, frame: &str) {
         ServerMessage::SharedDecksChanged => {
             let _ = app.emit("shared-decks::changed", ());
         }
-        ServerMessage::DeviceRemoved => {
-            let _ = app.emit("sync::device-removed", ());
+        ServerMessage::DeviceRemoved { reason } => {
+            let _ = app.emit("sync::device-removed", reason);
         }
     }
 }
