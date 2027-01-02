@@ -31,7 +31,12 @@ impl OtherDevice {
     }
 
     pub fn extend_deadline(&self) {
-        *self.give_up_at() = Instant::now() + MAX_SILENCE;
+        self.keep_waiting_for(MAX_SILENCE);
+    }
+
+    pub fn keep_waiting_for(&self, max_wait: Duration) {
+        let mut give_up_at = self.give_up_at();
+        *give_up_at = (*give_up_at).max(Instant::now() + max_wait);
     }
 
     pub async fn wait_until_silent(&self) {
@@ -48,5 +53,20 @@ impl OtherDevice {
         self.give_up_at
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test(start_paused = true)]
+    async fn a_shorter_wait_never_replaces_a_longer_one() {
+        let (device, _) = OtherDevice::expect_within(Duration::from_secs(1));
+        let started_at = Instant::now();
+        device.extend_deadline();
+        device.keep_waiting_for(Duration::from_secs(5));
+        device.wait_until_silent().await;
+        assert_eq!(started_at.elapsed(), MAX_SILENCE);
     }
 }

@@ -11,7 +11,8 @@ use crate::file_transfers::direct::other_device::OtherDevice;
 use crate::file_transfers::direct::requests::{done, send_bytes, Answer, DirectSession, Refusal};
 use crate::file_transfers::sealed_transfer::SealedTransfer;
 
-const MAX_WAIT_FOR_PHONE: Duration = Duration::from_secs(3);
+const MAX_WAIT_FOR_SIGN_OF_PHONE: Duration = Duration::from_secs(4);
+const MAX_WAIT_WHILE_PHONE_TRIES: Duration = Duration::from_secs(10);
 
 const CANCELLED: Refusal = Refusal::new(StatusCode::GONE, "cancelled");
 
@@ -46,7 +47,7 @@ pub struct SendingSession {
 
 impl SendingSession {
     pub fn new(transfer: Arc<SealedTransfer>, card: Box<dyn SendingCard>) -> (Self, String) {
-        let (phone, token) = OtherDevice::expect_within(MAX_WAIT_FOR_PHONE);
+        let (phone, token) = OtherDevice::expect_within(MAX_WAIT_FOR_SIGN_OF_PHONE);
         let session = Self {
             phone,
             sealer: Mutex::new(TransferSealer::new(transfer)),
@@ -54,6 +55,10 @@ impl SendingSession {
             end: EndSignal::new(),
         };
         (session, token)
+    }
+
+    pub fn wait_while_phone_tries(&self) {
+        self.phone.keep_waiting_for(MAX_WAIT_WHILE_PHONE_TRIES);
     }
 
     async fn send_chunk(&self, file_index: usize, chunk_index: u64) -> Result<Answer, Refusal> {

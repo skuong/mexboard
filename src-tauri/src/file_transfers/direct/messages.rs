@@ -9,6 +9,7 @@ use crate::websocket::sync_device_id;
 
 pub const ASK_KIND: &str = "direct-files-ask";
 pub const DECLINE_KIND: &str = "direct-files-decline";
+pub const TRYING_KIND: &str = "direct-files-trying";
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -48,7 +49,7 @@ pub struct DirectAsk {
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct DirectDecline {
+pub struct ReplyToOffer {
     #[serde(flatten)]
     pub devices: Devices,
     pub transfer_id: String,

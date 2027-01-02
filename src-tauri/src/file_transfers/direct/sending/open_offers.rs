@@ -4,7 +4,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use tauri::{AppHandle, Manager};
 
 use super::session::SendingSession;
-use crate::file_transfers::direct::messages::DirectDecline;
+use crate::file_transfers::direct::messages::ReplyToOffer;
 use crate::file_transfers::direct::requests::DirectSession;
 
 #[derive(Clone, PartialEq, Eq, Hash)]
@@ -25,23 +25,43 @@ impl OpenOffers {
         self.lock().remove(id)
     }
 
+    fn find(&self, id: &OfferId) -> Option<Arc<SendingSession>> {
+        self.lock().get(id).cloned()
+    }
+
     fn lock(&self) -> MutexGuard<'_, HashMap<OfferId, Arc<SendingSession>>> {
         self.0.lock().unwrap_or_else(PoisonError::into_inner)
     }
 }
 
-pub fn handle_decline(app: &AppHandle, sender_named_by_server: &str, decline: &DirectDecline) {
-    if !decline
+pub fn handle_decline(app: &AppHandle, sender_named_by_server: &str, decline: &ReplyToOffer) {
+    let offer = offer_replied_to(app, sender_named_by_server, decline);
+    if let Some(session) = offer.and_then(|id| app.state::<OpenOffers>().take(&id)) {
+        tauri::async_runtime::spawn(async move { session.give_up().await });
+    }
+}
+
+pub fn handle_trying(app: &AppHandle, sender_named_by_server: &str, trying: &ReplyToOffer) {
+    let offer = offer_replied_to(app, sender_named_by_server, trying);
+    if let Some(session) = offer.and_then(|id| app.state::<OpenOffers>().find(&id)) {
+        session.wait_while_phone_tries();
+    }
+}
+
+fn offer_replied_to(
+    app: &AppHandle,
+    sender_named_by_server: &str,
+    reply: &ReplyToOffer,
+) -> Option<OfferId> {
+    if !reply
         .devices
         .are_as_named_by_server(app, sender_named_by_server)
     {
-        return log::warn!("Ignored an answer meant for other devices");
+        log::warn!("Ignored an answer meant for other devices");
+        return None;
     }
-    let id = OfferId {
-        transfer_id: decline.transfer_id.clone(),
-        phone_id: decline.devices.from_device_id.clone(),
-    };
-    if let Some(session) = app.state::<OpenOffers>().take(&id) {
-        tauri::async_runtime::spawn(async move { session.give_up().await });
-    }
+    Some(OfferId {
+        transfer_id: reply.transfer_id.clone(),
+        phone_id: reply.devices.from_device_id.clone(),
+    })
 }
