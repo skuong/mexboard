@@ -1,22 +1,22 @@
 use std::path::PathBuf;
 
-const APP_IDENTIFIER: &str = "com.mexboard";
+use mexboard_protocol::app_identifier;
 
 #[cfg(target_os = "linux")]
 pub fn data_folder() -> PathBuf {
-    folder_from("XDG_DATA_HOME", ".local/share").join(APP_IDENTIFIER)
+    folder_from("XDG_DATA_HOME", ".local/share").join(app_identifier())
 }
 
 #[cfg(target_os = "macos")]
 pub fn data_folder() -> PathBuf {
     home()
         .join("Library/Application Support")
-        .join(APP_IDENTIFIER)
+        .join(app_identifier())
 }
 
 #[cfg(target_os = "windows")]
 pub fn data_folder() -> PathBuf {
-    folder_from("APPDATA", "AppData/Roaming").join(APP_IDENTIFIER)
+    folder_from("APPDATA", "AppData/Roaming").join(app_identifier())
 }
 
 #[cfg(target_os = "linux")]
@@ -26,13 +26,13 @@ pub fn log_folder() -> PathBuf {
 
 #[cfg(target_os = "macos")]
 pub fn log_folder() -> PathBuf {
-    home().join("Library/Logs").join(APP_IDENTIFIER)
+    home().join("Library/Logs").join(app_identifier())
 }
 
 #[cfg(target_os = "windows")]
 pub fn log_folder() -> PathBuf {
     folder_from("LOCALAPPDATA", "AppData/Local")
-        .join(APP_IDENTIFIER)
+        .join(app_identifier())
         .join("logs")
 }
 

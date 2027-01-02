@@ -43,6 +43,7 @@ mod window;
 use clipboard::ClipboardManager;
 use commands::create_command_builder;
 use media::image_protocol_handler;
+use mexboard_protocol::app_identifier;
 use std::path::Path;
 use tauri::Manager;
 use tauri_plugin_store::StoreExt;
@@ -66,6 +67,9 @@ fn main() {
             concat!(env!("CARGO_MANIFEST_DIR"), "/../src/bindings.ts"),
         )
         .expect("failed to export specta bindings");
+
+    let mut context = tauri::generate_context!();
+    context.config_mut().identifier = app_identifier().to_string();
 
     tauri::Builder::default()
         .plugin(tauri_plugin_updater::Builder::new().build())
@@ -141,6 +145,6 @@ fn main() {
             Ok(())
         })
         .invoke_handler(command_builder.invoke_handler())
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("error while running tauri application");
 }
