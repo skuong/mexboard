@@ -23,6 +23,7 @@ mod klipy;
 mod link_preview;
 mod logging;
 mod media;
+mod microsoft_store;
 mod mxb_access;
 mod mxb_link;
 mod paste_sequence;
@@ -67,6 +68,8 @@ fn main() {
             concat!(env!("CARGO_MANIFEST_DIR"), "/../src/bindings.ts"),
         )
         .expect("failed to export specta bindings");
+
+    let copy_outcome = microsoft_store::copy_from_downloaded_app_once();
 
     let mut context = tauri::generate_context!();
     context.config_mut().identifier = app_identifier().to_string();
@@ -119,6 +122,7 @@ fn main() {
                 None,
                 &std::env::current_dir().unwrap_or_default(),
             );
+            microsoft_store::report_copy_outcome(app.handle(), &copy_outcome);
             keyring::use_platform_store()?;
             app.store(settings::file_name())?;
 
