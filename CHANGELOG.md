@@ -1,3 +1,10 @@
+# [1.46.0-beta.5](https://github.com/skuong/mexboard/compare/v1.46.0-beta.4...v1.46.0-beta.5) (2027-01-02)
+
+
+### Features
+
+* **clipboard:** keep pinned clips in time order on the main list ([c99735f](https://github.com/skuong/mexboard/commit/c99735fc7988f7574b7b3a7e816f12dc3a366a1b))
+
 # [1.46.0-beta.4](https://github.com/skuong/mexboard/compare/v1.46.0-beta.3...v1.46.0-beta.4) (2027-01-02)
 
 
