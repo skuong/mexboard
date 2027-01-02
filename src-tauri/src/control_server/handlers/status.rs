@@ -9,7 +9,7 @@ use crate::commands::{is_signed_in, is_wayland_session};
 use crate::database::Database;
 use crate::sync_encryption::status::SyncEncryptionStatus;
 use crate::sync_encryption::SyncEncryptionState;
-use crate::websocket::WebSocketState;
+use crate::websocket::{ConnectionStatus, WebSocketState};
 
 pub async fn status(app: &AppHandle) -> Result<AppStatus, ResponseError> {
     let (_, clip_count) = app
@@ -17,7 +17,7 @@ pub async fn status(app: &AppHandle) -> Result<AppStatus, ResponseError> {
         .get_all(1, 0)
         .map_err(from_database)?;
     let saving = app.state::<MonitorState>().status();
-    let sync_connected = app.state::<WebSocketState>().is_connected().await;
+    let sync_connected = app.state::<WebSocketState>().status() == ConnectionStatus::Connected;
     Ok(AppStatus {
         app_version: app_version(),
         release_channel: release_channel().to_string(),

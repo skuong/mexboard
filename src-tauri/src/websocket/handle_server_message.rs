@@ -2,7 +2,8 @@ use tauri::{AppHandle, Emitter, Manager};
 
 use super::daily_limit_notice::DAILY_LIMIT_REASON;
 use super::protocol::ServerMessage;
-use super::receive_clip::{receive_missed_clips, receive_new_clip};
+use super::receive_backlog::receive_backlog;
+use super::receive_clip::receive_new_clip;
 use super::WebSocketState;
 use crate::file_transfers::{handle_file_message, FileMessage};
 use crate::relay::receive_relay;
@@ -20,7 +21,7 @@ pub async fn handle_server_message(app: &AppHandle, frame: &str) {
     };
     match message {
         ServerMessage::Clip { clip } => receive_new_clip(app, clip).await,
-        ServerMessage::Backlog { clips } => receive_missed_clips(app, clips),
+        ServerMessage::Backlog { clips } => receive_backlog(app, clips),
         ServerMessage::Encryption { key_id } => {
             let state = app.state::<SyncEncryptionState>();
             if let Err(error) = record_account_key_id(&state, key_id).await {

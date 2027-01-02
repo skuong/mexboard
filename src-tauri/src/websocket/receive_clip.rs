@@ -19,10 +19,8 @@ pub async fn receive_new_clip(app: &AppHandle, clip: SyncedClip) {
     }
 }
 
-pub fn receive_missed_clips(app: &AppHandle, clips: Vec<SyncedClip>) {
-    for clip in clips {
-        save_clip(app, clip);
-    }
+pub fn receive_missed_clip(app: &AppHandle, clip: SyncedClip) {
+    save_clip(app, clip);
 }
 
 fn save_clip(app: &AppHandle, clip: SyncedClip) -> Option<String> {
@@ -74,6 +72,7 @@ mod tests {
             content: content.to_string(),
             encrypted,
             created_at: 1,
+            from_device_id: "phone".into(),
         }
     }
 

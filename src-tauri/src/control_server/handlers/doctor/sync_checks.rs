@@ -5,7 +5,7 @@ use crate::commands::is_signed_in;
 use crate::keyring::KeyringError;
 use crate::sync_encryption::status::SyncEncryptionStatus;
 use crate::sync_encryption::SyncEncryptionState;
-use crate::websocket::WebSocketState;
+use crate::websocket::{ConnectionStatus, WebSocketState};
 
 pub async fn all(app: &AppHandle) -> Vec<Check> {
     match is_signed_in().await {
@@ -19,18 +19,34 @@ pub async fn all(app: &AppHandle) -> Vec<Check> {
         CheckStatus::Pass,
         "Signed in to Mexboard.",
     );
-    if !app.state::<WebSocketState>().is_connected().await {
-        let offline = Check::new("sync.connected", "Sync is connected", CheckStatus::Warn, "Not connected right now.")
-            .with_fix("Connect from Settings > Cloud, or run `mxb settings set sync.connectAutomatically true`.");
-        return vec![signed_in, offline];
+    match app.state::<WebSocketState>().status() {
+        ConnectionStatus::Connected => vec![signed_in, connected(), encryption(app)],
+        ConnectionStatus::Connecting | ConnectionStatus::Reconnecting => {
+            vec![signed_in, reconnecting()]
+        }
+        ConnectionStatus::Off | ConnectionStatus::SignInEnded => vec![signed_in, turned_off()],
     }
-    let connected = Check::new(
-        "sync.connected",
-        "Sync is connected",
-        CheckStatus::Pass,
-        "Connected.",
-    );
-    vec![signed_in, connected, encryption(app)]
+}
+
+fn connected() -> Check {
+    sync_connection_check(CheckStatus::Pass, "Connected.")
+}
+
+fn reconnecting() -> Check {
+    sync_connection_check(
+        CheckStatus::Warn,
+        "No connection right now. Trying again by itself.",
+    )
+    .with_fix("Check this computer's internet connection, and a VPN if you use one.")
+}
+
+fn turned_off() -> Check {
+    sync_connection_check(CheckStatus::Warn, "Sync is off.")
+        .with_fix("Turn on Sync clips in Settings > Cloud, or run `mxb settings set sync.connectAutomatically true`.")
+}
+
+fn sync_connection_check(status: CheckStatus, summary: &str) -> Check {
+    Check::new("sync.connected", "Sync is connected", status, summary)
 }
 
 fn signed_out() -> Check {

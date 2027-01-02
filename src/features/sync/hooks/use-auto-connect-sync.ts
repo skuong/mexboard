@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
-import { authClient } from '@/features/auth/lib/better-auth-client';
+import { hasNoPlanForSync } from '@/features/sync/lib/has-no-plan-for-sync';
+import { startSync } from '@/features/sync/lib/start-and-stop-sync';
 import { isSyncTurnedOff } from '@/features/sync/lib/sync-turned-off';
 import { useAutoConnectSettingStore } from '@/features/sync/stores/auto-connect-setting-store';
-import { useSyncConnectionStore } from '@/features/sync/stores/sync-connection-store';
+import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 
 export function useAutoConnectSync() {
-	const { data: session } = authClient.useSession();
-	const sessionToken = session?.session.token ?? null;
+	const server = useSyncServer();
 	const { connectAutomatically, loaded, load } = useAutoConnectSettingStore();
 
 	useEffect(() => {
@@ -14,18 +14,14 @@ export function useAutoConnectSync() {
 	}, [load]);
 
 	useEffect(() => {
-		if (!sessionToken || !loaded || !connectAutomatically || isSyncTurnedOff()) return;
-		let cancelled = false;
-		void (async () => {
-			const { refresh, connect } = useSyncConnectionStore.getState();
-			await refresh();
-			if (cancelled || useSyncConnectionStore.getState().isConnected) return;
-			const { data: customer } = await authClient.customer.state();
-			if (cancelled || !customer?.activeSubscriptions.length) return;
-			await connect(sessionToken);
-		})();
+		if (!server || !loaded || !connectAutomatically || isSyncTurnedOff()) return;
+		let isCancelled = false;
+		void hasNoPlanForSync().then((hasNoPlan) => {
+			if (isCancelled || hasNoPlan || isSyncTurnedOff()) return;
+			void startSync(server);
+		});
 		return () => {
-			cancelled = true;
+			isCancelled = true;
 		};
-	}, [sessionToken, loaded, connectAutomatically]);
+	}, [server, loaded, connectAutomatically]);
 }

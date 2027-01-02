@@ -4,7 +4,6 @@ pub mod check_sync_key_request;
 pub mod confirm_approved_sync_key;
 pub mod current_sync_key_request;
 pub mod manage_sync_encryption;
-pub mod prepare_sync_encryption;
 
 pub use answer_key_requests::*;
 pub use ask_for_sync_key::*;
@@ -12,7 +11,6 @@ pub use check_sync_key_request::*;
 pub use confirm_approved_sync_key::*;
 pub use current_sync_key_request::*;
 pub use manage_sync_encryption::*;
-pub use prepare_sync_encryption::*;
 
 use tauri::{AppHandle, Emitter, Manager};
 

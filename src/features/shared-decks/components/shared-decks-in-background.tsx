@@ -1,18 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
-import { useSyncConnectionStore } from '@/features/sync/stores/sync-connection-store';
-import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
+import { useSyncConnectionStatus } from '@/features/sync/hooks/use-sync-connection-status';
 import { useSyncEncryptionStore } from '@/features/sync-encryption/stores/sync-encryption-store';
-import { RECEIVED_DECKS_QUERY_KEY, receivedDecksQuery } from '../hooks/use-received-decks';
-import { useSharedDecksChanges } from '../hooks/use-shared-decks-changes';
+import { SharedDecksReader } from './shared-decks-reader';
 
 export function SharedDecksInBackground() {
-	const isConnected = useSyncConnectionStore((state) => state.isConnected);
+	const isConnected = useSyncConnectionStatus() === 'connected';
 	const holdsKey = useSyncEncryptionStore((state) => state.status.state === 'on');
 	return isConnected && holdsKey ? <SharedDecksReader /> : null;
-}
-
-function SharedDecksReader() {
-	useQuery({ ...receivedDecksQuery(useSyncServer()), refetchOnWindowFocus: false });
-	useSharedDecksChanges(RECEIVED_DECKS_QUERY_KEY);
-	return null;
 }

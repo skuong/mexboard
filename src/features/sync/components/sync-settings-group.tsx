@@ -1,41 +1,33 @@
 import { RefreshCw, Zap } from 'lucide-react';
-import { useEffect } from 'react';
 import { Switch } from '@/components/ui/switch';
-import { authClient } from '@/features/auth/lib/better-auth-client';
 import { SettingsGroup } from '@/features/preferences/components/settings-group';
 import { SettingsRow } from '@/features/preferences/components/settings-row';
 import { useCustomerState } from '@/features/subscription/hooks/use-customer-state';
 import { describePlan } from '@/features/subscription/lib/describe-plan';
 import { CopyReceivedClipsRow } from '@/features/sync/components/copy-received-clips-row';
+import { useSyncConnectionStatus } from '@/features/sync/hooks/use-sync-connection-status';
+import { describeConnection, isSyncOn } from '@/features/sync/lib/describe-connection';
+import { startSync, stopSync } from '@/features/sync/lib/start-and-stop-sync';
 import { forgetSyncTurnedOff, rememberSyncTurnedOff } from '@/features/sync/lib/sync-turned-off';
 import { useAutoConnectSettingStore } from '@/features/sync/stores/auto-connect-setting-store';
-import { useSyncConnectionStore } from '@/features/sync/stores/sync-connection-store';
+import { useSyncServer } from '@/features/sync-encryption/hooks/use-sync-server';
 
 const NO_PLAN = "Your account has no plan yet, so sync can't start.";
 
-function describeConnection(isConnected: boolean, isConnecting: boolean): string {
-	if (isConnecting) return 'Connecting…';
-	return isConnected ? 'On. Clips you copy reach your other devices.' : 'Off';
-}
-
 export function SyncSettingsGroup() {
-	const { data: session } = authClient.useSession();
-	const { isConnected, isConnecting, connect, disconnect, refresh } = useSyncConnectionStore();
+	const server = useSyncServer();
+	const status = useSyncConnectionStatus();
 	const { connectAutomatically, setConnectAutomatically } = useAutoConnectSettingStore();
 	const { data: customerState, isSuccess } = useCustomerState();
-	const hasNoPlan = isSuccess && describePlan(customerState) === 'none' && !isConnected;
-
-	useEffect(() => {
-		void refresh();
-	}, [refresh]);
+	const hasNoPlan = isSuccess && describePlan(customerState) === 'none' && !isSyncOn(status);
 
 	const setSyncOn = (isOn: boolean) => {
 		if (!isOn) {
 			rememberSyncTurnedOff();
-			return void disconnect();
+			return void stopSync();
 		}
 		forgetSyncTurnedOff();
-		if (session) void connect(session.session.token);
+		if (server) void startSync(server);
 	};
 
 	return (
@@ -43,11 +35,11 @@ export function SyncSettingsGroup() {
 			<SettingsRow
 				icon={RefreshCw}
 				label="Sync clips"
-				description={hasNoPlan ? NO_PLAN : describeConnection(isConnected, isConnecting)}
+				description={hasNoPlan ? NO_PLAN : describeConnection(status)}
 			>
 				<Switch
-					checked={isConnected}
-					disabled={isConnecting || !session || hasNoPlan}
+					checked={isSyncOn(status)}
+					disabled={!server || hasNoPlan}
 					onCheckedChange={setSyncOn}
 					aria-label="Sync clips"
 					className="cursor-pointer"

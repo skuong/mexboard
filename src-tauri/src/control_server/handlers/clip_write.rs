@@ -27,9 +27,7 @@ pub async fn add(app: &AppHandle, params: AddClipParams) -> Result<ClipSummary, 
         ));
     }
     let hash = crypto::hash_bytes::hash(params.text.as_bytes());
-    record_and_share_text(app, params.text.clone())
-        .await
-        .map_err(from_database)?;
+    record_and_share_text(app, params.text.clone()).map_err(from_database)?;
     app.state::<ClipboardManager>()
         .write_text(params.text)
         .await
