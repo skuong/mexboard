@@ -1,3 +1,11 @@
+# [1.46.0-beta.4](https://github.com/skuong/mexboard/compare/v1.46.0-beta.3...v1.46.0-beta.4) (2027-01-02)
+
+
+### Features
+
+* **sync:** add a connection that comes back by itself ([9206334](https://github.com/skuong/mexboard/commit/9206334ed1681c77a0c76fa5823f73d7b0905ccc))
+* **sync:** keep sync on until the person turns it off ([412191b](https://github.com/skuong/mexboard/commit/412191ba1d9e061bbfba78a857a75f2787fcf7cf))
+
 # [1.46.0-beta.3](https://github.com/skuong/mexboard/compare/v1.46.0-beta.2...v1.46.0-beta.3) (2027-01-02)
 
 
