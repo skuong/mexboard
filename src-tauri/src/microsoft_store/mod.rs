@@ -1,3 +1,4 @@
+pub mod commands;
 mod copy_database;
 mod copy_files;
 mod copy_from_downloaded_app;

@@ -5,7 +5,7 @@ import { LegalPageRow } from '@/features/preferences/components/legal-page-row';
 import { SettingsGroup } from '@/features/preferences/components/settings-group';
 import { SettingsButtonRow } from '@/features/preferences/components/settings-row';
 import { useSettingsViewStore } from '@/features/preferences/stores/settings-view-store';
-import { AppUpdateCard } from '@/features/updates/components/app-update-card';
+import { UpdatesCard } from '@/features/updates/components/updates-card';
 
 const OpenSourceLicensesPage = lazy(
 	() => import('@/features/licenses/components/open-source-licenses-page'),
@@ -26,7 +26,7 @@ export function AboutSettings() {
 	return (
 		<>
 			<SettingsGroup title="Mexboard">
-				<AppUpdateCard />
+				<UpdatesCard />
 				<LegalPageRow label="Terms of use" url={TERMS_OF_USE_URL} />
 				<LegalPageRow label="Privacy policy" url={PRIVACY_POLICY_URL} />
 				<SettingsButtonRow

@@ -28,6 +28,7 @@ use crate::icons::thesvg::*;
 use crate::installed_fonts::*;
 use crate::klipy::*;
 use crate::link_preview::*;
+use crate::microsoft_store::commands::*;
 use crate::mxb_link::commands::*;
 use crate::paste_sequence::commands::*;
 use crate::public_decks::library_copy::*;
@@ -79,6 +80,7 @@ pub fn create_command_builder() -> Builder<tauri::Wry> {
             is_wayland_session,
             is_cosmic_data_control_enabled,
             restart_app,
+            is_microsoft_store_version,
             leave_app,
             refresh_hidden_window,
             get_system_theme,
