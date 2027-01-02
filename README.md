@@ -112,6 +112,13 @@ cd src-tauri
 cargo test
 ```
 
+#### Update the open source licenses
+After you add or update a dependency, update the notices shown in Settings > About, and commit `license-notices.json`.
+
+```bash
+pnpm write-license-notices
+```
+
 #### Build for production
 ```bash
 pnpm tauri build
