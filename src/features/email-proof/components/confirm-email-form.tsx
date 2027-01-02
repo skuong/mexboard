@@ -1,11 +1,7 @@
 import { type FormEvent, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { useEmailProof } from '../hooks/use-email-proof';
-
-const CODE_LENGTH = 6;
-
-const digitsOf = (text: string) => text.replace(/\D/g, '').slice(0, CODE_LENGTH);
+import { CODE_LENGTH, SixDigitCodeInput } from './six-digit-code-input';
 
 type ConfirmEmailFormProps = {
 	reason: string;
@@ -32,14 +28,7 @@ export function ConfirmEmailForm({ reason, onConfirmed }: ConfirmEmailFormProps)
 			<p>{sendCode.isSuccess ? 'Enter the code we emailed you.' : reason}</p>
 			{sendCode.isSuccess ? (
 				<form onSubmit={submitCode} className="flex flex-wrap items-center gap-2">
-					<Input
-						value={code}
-						onChange={(event) => setCode(digitsOf(event.target.value))}
-						inputMode="numeric"
-						autoComplete="one-time-code"
-						aria-label="6-digit code"
-						className="w-28 tabular-nums"
-					/>
+					<SixDigitCodeInput code={code} onCodeChange={setCode} />
 					<Button
 						type="submit"
 						disabled={code.length !== CODE_LENGTH || confirmCode.isPending || confirmCode.isSuccess}
