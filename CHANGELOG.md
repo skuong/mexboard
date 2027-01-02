@@ -1,3 +1,18 @@
+# [1.46.0-beta.3](https://github.com/skuong/mexboard/compare/v1.46.0-beta.2...v1.46.0-beta.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* **file-transfers:** wait longer for a phone that is trying to connect ([001a65a](https://github.com/skuong/mexboard/commit/001a65abf2fb6df2ef26e0954a1fa1512e50d160))
+
+
+### Features
+
+* **file-transfers:** say why files go through the server ([87c5d5b](https://github.com/skuong/mexboard/commit/87c5d5bc761194bdf0aa6fd044347421e53dc0b2))
+* **mxb:** refuse every mxb command until the person allows it ([5c0458f](https://github.com/skuong/mexboard/commit/5c0458fd91649fc182196f77fc0b231a0b5e752b))
+* **settings:** add a switch that allows the mxb command, off by default ([10900e7](https://github.com/skuong/mexboard/commit/10900e7073874102e4c28942c0174068694518bf))
+* **settings:** show the licenses of the open source software in the app ([459e917](https://github.com/skuong/mexboard/commit/459e917db5d74f08baa9a9bd2dc5588f2c0db12e))
+
 # [1.46.0-beta.2](https://github.com/skuong/mexboard/compare/v1.46.0-beta.1...v1.46.0-beta.2) (2027-01-02)
 
 
