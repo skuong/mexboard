@@ -16,12 +16,16 @@ function targetTriple() {
 	return host;
 }
 
+const RUN_WITHOUT_VISUAL_C_RUNTIME = '-C target-feature=+crt-static';
+
 const triple = targetTriple();
-const extension = triple.includes('windows') ? '.exe' : '';
+const isForWindows = triple.includes('windows');
+const extension = isForWindows ? '.exe' : '';
 
 execFileSync('cargo', ['build', '--release', '--package', 'mexboard-cli', '--target', triple], {
 	cwd: tauriDir,
 	stdio: 'inherit',
+	env: isForWindows ? { ...process.env, RUSTFLAGS: RUN_WITHOUT_VISUAL_C_RUNTIME } : process.env,
 });
 
 const built = join(tauriDir, 'target', triple, 'release', `mxb${extension}`);
