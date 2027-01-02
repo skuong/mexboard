@@ -83,6 +83,15 @@ The app checks `https://github.com/skuong/mexboard/releases/latest/download/late
 - The publish job runs `scripts/generate-updater-manifest.js`, which writes `latest.json` with each platform's download URL and signature. The release fails if the AppImage, NSIS installer or macOS bundle is missing or unsigned.
 - The app checks each download against the `pubkey` in `src-tauri/tauri.conf.json`, so the signing key secret must stay paired with that public key.
 
+### Microsoft Store Package
+
+Each release also builds `Mexboard_<version>_x64.msix` for the Microsoft Store. It holds the same `mexboard.exe` and `mxb.exe` as the installers. Find it on the release's workflow run, under **Artifacts > microsoft-store-package**. It isn't added to the GitHub release, because Windows only installs it once Microsoft has signed it.
+
+- **Identity:** `src-tauri/windows/microsoft-store/store-identity.json` holds the values from Partner Center, under **Product management > Product identity**. `packageName` is `Package/Identity/Name`, `publisher` is `Package/Identity/Publisher` and `publisherDisplayName` is `Package/Properties/PublisherDisplayName`. `reservedAppName` is the name you reserved. The Store refuses the package while the file says `PLACEHOLDER`.
+- **Version:** the Store wants four numbers and keeps the last one for itself, so `1.46.0` and `1.46.0-beta.3` both become `1.46.0.0`. Submit stable releases only, because the Store takes each number once.
+- **Updates:** the Store updates this version, so the app's own updater is off in it.
+- **Data:** the Store version keeps its data apart from the installer's version. On its first start it copies the history, settings and drawings of the installer's version, and never changes the originals. Windows deletes the Store version's data when someone uninstalls it.
+
 ## Workflow Details
 
 ### GitHub Actions Workflow
