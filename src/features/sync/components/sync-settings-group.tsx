@@ -6,7 +6,8 @@ import { useCustomerState } from '@/features/subscription/hooks/use-customer-sta
 import { describePlan } from '@/features/subscription/lib/describe-plan';
 import { CopyReceivedClipsRow } from '@/features/sync/components/copy-received-clips-row';
 import { useSyncConnectionStatus } from '@/features/sync/hooks/use-sync-connection-status';
-import { describeConnection, isSyncOn } from '@/features/sync/lib/describe-connection';
+import { describeConnectionStatus } from '@/features/sync/lib/describe-connection-status';
+import { isSyncOn } from '@/features/sync/lib/is-sync-on';
 import { startSync, stopSync } from '@/features/sync/lib/start-and-stop-sync';
 import { forgetSyncTurnedOff, rememberSyncTurnedOff } from '@/features/sync/lib/sync-turned-off';
 import { useAutoConnectSettingStore } from '@/features/sync/stores/auto-connect-setting-store';
@@ -16,18 +17,21 @@ const NO_PLAN = "Your account has no plan yet, so sync can't start.";
 
 export function SyncSettingsGroup() {
 	const server = useSyncServer();
-	const status = useSyncConnectionStatus();
+	const connectionStatus = useSyncConnectionStatus();
+	const isOn = isSyncOn(connectionStatus);
 	const { connectAutomatically, setConnectAutomatically } = useAutoConnectSettingStore();
 	const { data: customerState, isSuccess } = useCustomerState();
-	const hasNoPlan = isSuccess && describePlan(customerState) === 'none' && !isSyncOn(status);
+	const needsPlan = isSuccess && describePlan(customerState) === 'none' && !isOn;
 
-	const setSyncOn = (isOn: boolean) => {
-		if (!isOn) {
-			rememberSyncTurnedOff();
-			return void stopSync();
-		}
+	const turnSyncOn = () => {
+		if (!server) return;
 		forgetSyncTurnedOff();
-		if (server) void startSync(server);
+		void startSync(server);
+	};
+
+	const turnSyncOff = () => {
+		rememberSyncTurnedOff();
+		void stopSync();
 	};
 
 	return (
@@ -35,12 +39,12 @@ export function SyncSettingsGroup() {
 			<SettingsRow
 				icon={RefreshCw}
 				label="Sync clips"
-				description={hasNoPlan ? NO_PLAN : describeConnection(status)}
+				description={needsPlan ? NO_PLAN : describeConnectionStatus(connectionStatus)}
 			>
 				<Switch
-					checked={isSyncOn(status)}
-					disabled={!server || hasNoPlan}
-					onCheckedChange={setSyncOn}
+					checked={isOn}
+					disabled={!server || needsPlan}
+					onCheckedChange={(shouldBeOn) => (shouldBeOn ? turnSyncOn() : turnSyncOff())}
 					aria-label="Sync clips"
 					className="cursor-pointer"
 				/>

@@ -11,7 +11,7 @@ pub struct TestServer {
     listener: TcpListener,
 }
 
-pub struct ServerSide {
+pub struct ServerConnection {
     socket: WebSocketStream<TcpStream>,
 }
 
@@ -25,15 +25,15 @@ impl TestServer {
         format!("ws://{}", self.listener.local_addr().unwrap())
     }
 
-    pub async fn accept(&self) -> ServerSide {
+    pub async fn accept(&self) -> ServerConnection {
         let (stream, _) = self.listener.accept().await.unwrap();
         let socket = accept_async(stream).await.unwrap();
-        let mut server_side = ServerSide { socket };
-        assert_eq!(server_side.next_frame().await["type"], "hello");
-        server_side
+        let mut connection = ServerConnection { socket };
+        assert_eq!(connection.next_message().await["type"], "hello");
+        connection
     }
 
-    pub async fn refuse(&self, status: StatusCode) {
+    pub async fn refuse_connection(&self, status: StatusCode) {
         let (stream, _) = self.listener.accept().await.unwrap();
         #[allow(clippy::result_large_err)]
         let refusal = move |_: &Request, _: Response| {
@@ -45,19 +45,19 @@ impl TestServer {
     }
 }
 
-impl ServerSide {
-    pub async fn send_backlog(&mut self, own_clips: &[&str]) {
-        let frame = json!({ "type": "backlog", "ownClips": own_clips }).to_string();
-        self.socket.send(Message::text(frame)).await.unwrap();
+impl ServerConnection {
+    pub async fn list_clips_it_has(&mut self, own_clips: &[&str]) {
+        let message = json!({ "type": "backlog", "ownClips": own_clips }).to_string();
+        self.socket.send(Message::text(message)).await.unwrap();
     }
 
     pub async fn next_clip(&mut self) -> String {
-        let frame = self.next_frame().await;
-        assert_eq!(frame["type"], "clip");
-        frame["content"].as_str().unwrap().to_owned()
+        let message = self.next_message().await;
+        assert_eq!(message["type"], "clip");
+        message["content"].as_str().unwrap().to_owned()
     }
 
-    pub async fn next_frame(&mut self) -> Value {
+    pub async fn next_message(&mut self) -> Value {
         loop {
             if let Message::Text(frame) = self.socket.next().await.unwrap().unwrap() {
                 return serde_json::from_str(&frame).unwrap();
@@ -65,11 +65,11 @@ impl ServerSide {
         }
     }
 
-    pub async fn answer_checks_until_it_ends(mut self) {
+    pub async fn stay_quiet_but_answer_checks(mut self) {
         while let Some(Ok(_)) = self.socket.next().await {}
     }
 
-    pub async fn close(mut self, code: u16) {
+    pub async fn close_with_code(mut self, code: u16) {
         let reason = CloseFrame {
             code: code.into(),
             reason: "".into(),
