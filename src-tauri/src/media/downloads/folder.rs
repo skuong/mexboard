@@ -2,14 +2,17 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use crate::microsoft_store::path_other_apps_can_open;
+
 const MAX_DOWNLOAD_AGE: Duration = Duration::from_secs(24 * 60 * 60);
 const CLEANUP_INTERVAL: Duration = Duration::from_secs(60 * 60);
 
 pub fn media_download_folder() -> PathBuf {
-    dirs::cache_dir()
+    let folder = dirs::cache_dir()
         .unwrap_or_else(std::env::temp_dir)
         .join("mexboard")
-        .join("media")
+        .join("media");
+    path_other_apps_can_open(folder)
 }
 
 pub fn remove_old_downloads(folder: &Path) {
