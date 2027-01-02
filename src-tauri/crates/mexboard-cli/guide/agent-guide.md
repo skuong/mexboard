@@ -4,7 +4,7 @@ Mexboard is a clipboard manager for Linux, macOS and Windows that keeps everythi
 
 ## Before you start
 
-- Agents can use Mexboard only after the person turns on "Let agents use Mexboard" in Mexboard's Settings, under Agents. Until then every tool answers `AGENTS_TURNED_OFF`. Ask the person to turn it on. You can't turn it on yourself.
+- The person has to turn on two switches in Mexboard's Settings first: "Allow the mxb command", under Command line, and "Let agents use Mexboard", under Agents. Until then every tool answers `MXB_TURNED_OFF` or `AGENTS_TURNED_OFF`. Ask the person to turn on the one it names. You can't turn them on yourself, and running `mxb` in a shell instead isn't a way around them.
 - Call `get_status` first. It tells you the app version, whether sync is connected, the encryption state, how many clips there are and whether saving is paused, in `saving`.
 - Every error starts with a code such as `CLIP_NOT_FOUND`, then what happened, what to do, and a link to the docs.
 

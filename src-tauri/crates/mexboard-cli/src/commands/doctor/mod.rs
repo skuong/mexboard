@@ -1,22 +1,18 @@
+mod limited_reports;
+
 use mexboard_protocol::methods::doctor::{Check, CheckStatus, DoctorReport, RunDoctor};
 use mexboard_protocol::methods::Empty;
-use mexboard_protocol::{control_socket_address, ErrorCode};
+use mexboard_protocol::ErrorCode;
 
 use super::Context;
-use crate::error::{CliError, CliResult};
+use crate::connection::AppConnection;
+use crate::error::CliResult;
+use limited_reports::{not_running_report, turned_off_report};
 
 pub fn run(context: &Context) -> CliResult<u8> {
     let report = match context.connect_if_running() {
-        Ok(mut connection) => {
-            let mut report = connection.call::<RunDoctor>(&Empty::default())?;
-            let detail = format!("Mexboard {} answered.", connection.app_version);
-            report.checks.insert(
-                0,
-                Check::new("app.running", "App is running", CheckStatus::Pass, detail),
-            );
-            report
-        }
-        Err(error) if error.code == ErrorCode::AppNotRunning => offline_report(&error),
+        Ok(connection) => report_from_app(connection)?,
+        Err(error) if error.code == ErrorCode::AppNotRunning => not_running_report(&error),
         Err(error) => return Err(error),
     };
     if context.output.is_json() {
@@ -31,29 +27,16 @@ pub fn run(context: &Context) -> CliResult<u8> {
     Ok(u8::from(any_failed))
 }
 
-fn offline_report(error: &CliError) -> DoctorReport {
-    let address = control_socket_address();
-    let running = Check::new(
-        "app.running",
-        "App is running",
-        CheckStatus::Fail,
-        format!("Nothing answered at {address}."),
-    )
-    .with_fix(
-        error
-            .hint
-            .clone()
-            .unwrap_or_else(|| "Start Mexboard.".to_string()),
-    );
-    let rest = Check::new(
-        "app.checks",
-        "The app's own checks",
-        CheckStatus::Skip,
-        "They run once Mexboard is running.",
-    );
-    DoctorReport {
-        checks: vec![running, rest],
-    }
+fn report_from_app(mut connection: AppConnection) -> CliResult<DoctorReport> {
+    let detail = format!("Mexboard {} answered.", connection.app_version);
+    let running = Check::new("app.running", "App is running", CheckStatus::Pass, detail);
+    let mut report = match connection.call::<RunDoctor>(&Empty::default()) {
+        Ok(report) => report,
+        Err(error) if error.code == ErrorCode::MxbTurnedOff => turned_off_report(&error),
+        Err(error) => return Err(error),
+    };
+    report.checks.insert(0, running);
+    Ok(report)
 }
 
 fn print_report(report: &DoctorReport, context: &Context) {

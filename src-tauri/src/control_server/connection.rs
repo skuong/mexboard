@@ -3,7 +3,8 @@ use tauri::AppHandle;
 use tokio::io::{AsyncBufReadExt, AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt, BufReader};
 
 use super::caller::Caller;
-use super::{agent_policy, router};
+use super::{agent_policy, mxb_policy, router};
+use crate::mxb_access;
 
 pub async fn serve<R, W>(app: &AppHandle, reader: R, mut writer: W)
 where
@@ -54,7 +55,9 @@ async fn answer(app: &AppHandle, caller: &mut Caller, line: &str) -> Response {
     if let Some(introduced) = Caller::introduced_by(&request.method, &request.params) {
         *caller = introduced;
     }
-    if let Err(error) = agent_policy::check(app, caller, &request.method, &request.params) {
+    let permission = mxb_policy::check(mxb_access::is_allowed(app), &request.method)
+        .and_then(|()| agent_policy::check(app, caller, &request.method, &request.params));
+    if let Err(error) = permission {
         return Response::failure(Some(request.id), error);
     }
     match router::dispatch(app, caller, &request.method, request.params).await {

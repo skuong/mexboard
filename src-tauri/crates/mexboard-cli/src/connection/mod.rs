@@ -1,6 +1,7 @@
 mod app_binary;
 mod client;
 mod errors;
+pub mod saved_mxb_access;
 mod start_app;
 mod transport;
 
@@ -48,6 +49,7 @@ impl AppConnection {
         let streams = match transport::connect(&address, timeout) {
             Ok(streams) => streams,
             Err(_) if policy == WhenNotRunning::StartIt && !options.no_start => {
+                saved_mxb_access::refuse_if_off()?;
                 start_app::start_and_wait(&address, timeout)?
             }
             Err(_) => return Err(not_running_error(options.no_start)),

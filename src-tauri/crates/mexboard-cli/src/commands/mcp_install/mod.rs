@@ -64,8 +64,8 @@ pub fn run(args: &InstallArgs, context: &Context) -> CliResult<()> {
     }
     change.write()?;
     context.output.note(&format!(
-        "Added Mexboard to {}. Restart the agent, then turn on \"Let agents use \
-         Mexboard\" in Mexboard's Settings.",
+        "Added Mexboard to {}. Restart the agent, then turn on \"Allow the mxb command\" \
+         and \"Let agents use Mexboard\" in Mexboard's Settings.",
         change.path.display()
     ));
     Ok(())

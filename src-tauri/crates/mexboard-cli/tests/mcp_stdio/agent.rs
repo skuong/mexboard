@@ -60,6 +60,11 @@ impl Agent {
         )
     }
 
+    pub fn list_tools(&mut self) -> Vec<Value> {
+        let answer = self.request("tools/list", json!({}));
+        answer["result"]["tools"].as_array().unwrap().clone()
+    }
+
     fn request(&mut self, method: &str, mut params: Value) -> Value {
         if let Some(metadata) = &self.request_metadata {
             params["_meta"] = metadata.clone();

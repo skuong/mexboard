@@ -1,3 +1,4 @@
+mod app_folders;
 mod args;
 mod clip_ref;
 mod commands;
