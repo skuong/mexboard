@@ -57,6 +57,7 @@ mod platform {
 #[cfg(windows)]
 mod platform {
     use super::ControlSocketAddress;
+    use crate::is_microsoft_store_version;
     use std::ffi::OsString;
 
     pub fn from_override(custom: OsString) -> ControlSocketAddress {
@@ -65,6 +66,11 @@ mod platform {
 
     pub fn default_address() -> ControlSocketAddress {
         let user = std::env::var("USERNAME").unwrap_or_else(|_| "user".to_string());
-        ControlSocketAddress::NamedPipe(format!(r"\\.\pipe\mexboard-{user}"))
+        let app = if is_microsoft_store_version() {
+            "mexboard-store"
+        } else {
+            "mexboard"
+        };
+        ControlSocketAddress::NamedPipe(format!(r"\\.\pipe\{app}-{user}"))
     }
 }

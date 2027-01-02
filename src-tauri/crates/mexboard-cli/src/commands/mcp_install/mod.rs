@@ -1,4 +1,5 @@
 mod config_file;
+mod mxb_path;
 
 use std::path::PathBuf;
 
@@ -8,6 +9,7 @@ use crate::commands::Context;
 use crate::confirm::ask_before;
 use crate::error::{CliError, CliResult};
 use config_file::ConfigChange;
+use mxb_path::mxb_path;
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
 pub enum AgentApp {
@@ -69,12 +71,6 @@ pub fn run(args: &InstallArgs, context: &Context) -> CliResult<()> {
         change.path.display()
     ));
     Ok(())
-}
-
-fn mxb_path() -> CliResult<String> {
-    std::env::current_exe()
-        .map(|path| path.display().to_string())
-        .map_err(|error| CliError::internal(format!("Couldn't find mxb's own path: {error}")))
 }
 
 pub(super) fn home_folder() -> CliResult<PathBuf> {
