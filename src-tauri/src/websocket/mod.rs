@@ -1,6 +1,8 @@
 pub mod commands;
 pub use commands::*;
 
+#[allow(dead_code)]
+mod connection;
 mod daily_limit_notice;
 mod device_id;
 pub(crate) use device_id::sync_device_id;
