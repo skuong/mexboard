@@ -4,6 +4,7 @@ use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use serde_json::Value;
 use tauri::AppHandle;
 
+use super::problem::DirectProblem;
 use crate::file_transfers::protocol::SealedFileSize;
 use crate::websocket::sync_device_id;
 
@@ -53,6 +54,13 @@ pub struct ReplyToOffer {
     #[serde(flatten)]
     pub devices: Devices,
     pub transfer_id: String,
+    problem: Option<String>,
+}
+
+impl ReplyToOffer {
+    pub fn problem(&self) -> Option<DirectProblem> {
+        self.problem.as_deref().and_then(DirectProblem::named)
+    }
 }
 
 pub fn read<T: DeserializeOwned>(body: &Value, kind: &str) -> Option<T> {

@@ -37,16 +37,36 @@ fn reads_an_ask() {
     assert_eq!(ask.transfer.files[0].sealed_size, 45);
 }
 
+fn read_decline(body: &Value) -> ReplyToOffer {
+    read(body, DECLINE_KIND).unwrap()
+}
+
 #[test]
-fn reads_a_decline() {
+fn reads_why_the_phone_declined() {
+    let mut body = json!({
+        "kind": "direct-files-decline",
+        "fromDeviceId": "phone",
+        "toDeviceId": "desktop",
+        "transferId": "t",
+        "problem": "vpn-on-phone",
+    });
+    let decline = read_decline(&body);
+    assert_eq!(decline.transfer_id, "t");
+    assert_eq!(decline.problem(), Some(DirectProblem::VpnOnPhone));
+
+    body["problem"] = json!("a-reason-from-a-newer-phone");
+    assert_eq!(read_decline(&body).problem(), None);
+}
+
+#[test]
+fn reads_a_decline_from_a_phone_that_gives_no_reason() {
     let body = json!({
         "kind": "direct-files-decline",
         "fromDeviceId": "phone",
         "toDeviceId": "desktop",
         "transferId": "t",
     });
-    let decline: ReplyToOffer = read(&body, DECLINE_KIND).unwrap();
-    assert_eq!(decline.transfer_id, "t");
+    assert_eq!(read_decline(&body).problem(), None);
 }
 
 #[test]

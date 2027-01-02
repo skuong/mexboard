@@ -2,13 +2,13 @@ use std::sync::{atomic::AtomicBool, Arc};
 
 use tauri::{AppHandle, Manager};
 
-use super::direct::{offer_to_phone, SendingCard, SendingEnd};
+use super::direct::{offer_to_phone, DirectProblem, SendingCard, SendingEnd};
 use super::protocol::FileOfferOutcome;
 use super::publish::publish;
 use super::recipient_devices::RecipientDevice;
 use super::sealed_transfer::SealedTransfer;
 use super::state::{is_cancelled, FileTransfersState, OutgoingEntry};
-use super::views::Delivery;
+use super::views::{Delivery, DirectFailure};
 use crate::settings_registry::{self, SettingKey};
 
 pub fn phones_to_offer(app: &AppHandle, recipients: &[RecipientDevice]) -> Vec<String> {
@@ -33,7 +33,10 @@ pub async fn send_directly(
     let outcome = match offer_to_phone(app, transfer.clone(), phone_id, Box::new(card)).await {
         SendingEnd::Received => FileOfferOutcome::Received,
         SendingEnd::Declined => FileOfferOutcome::Declined,
-        SendingEnd::GivenUp => return false,
+        SendingEnd::GivenUp(problem) => {
+            show_problem(app, &transfer.id, phone_id, problem);
+            return false;
+        }
     };
     change_card(app, &transfer.id, |entry| {
         entry.view.deliveries.push(Delivery {
@@ -42,6 +45,16 @@ pub async fn send_directly(
         });
     });
     true
+}
+
+fn show_problem(app: &AppHandle, id: &str, phone_id: &str, problem: Option<DirectProblem>) {
+    let Some(problem) = problem else { return };
+    change_card(app, id, |entry| {
+        entry.view.direct_failures.push(DirectFailure {
+            device_id: phone_id.to_owned(),
+            problem,
+        });
+    });
 }
 
 fn change_card(app: &AppHandle, id: &str, change: impl FnOnce(&mut OutgoingEntry)) {

@@ -1,5 +1,6 @@
 use serde::Serialize;
 
+use super::direct::DirectProblem;
 use super::protocol::FileOfferOutcome;
 
 #[derive(Clone, Debug, Serialize, specta::Type)]
@@ -38,6 +39,13 @@ pub struct Delivery {
 
 #[derive(Clone, Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
+pub struct DirectFailure {
+    pub device_id: String,
+    pub problem: DirectProblem,
+}
+
+#[derive(Clone, Debug, Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
 pub struct OutgoingTransfer {
     pub id: String,
     pub to_device_ids: Vec<String>,
@@ -47,6 +55,7 @@ pub struct OutgoingTransfer {
     pub status: OutgoingStatus,
     pub is_direct: bool,
     pub deliveries: Vec<Delivery>,
+    pub direct_failures: Vec<DirectFailure>,
     pub error: Option<String>,
     pub started_at: f64,
 }
