@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
@@ -9,7 +10,11 @@ describe("Mexboard's legal pages in About", () => {
 
 	beforeEach(async () => {
 		openedUrls = installFakeTauri().openedUrls;
-		await render(<AboutSettings />);
+		await render(
+			<QueryClientProvider client={new QueryClient()}>
+				<AboutSettings />
+			</QueryClientProvider>,
+		);
 	});
 
 	it.each([

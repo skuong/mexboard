@@ -1,15 +1,16 @@
-import { getVersion } from '@tauri-apps/api/app';
 import { Download, LoaderCircle, RefreshCw, RotateCcw } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { type UpdateStatus, useAppUpdateStore } from '@/features/updates/stores/app-update-store';
+import { UpdateDownloadProgress } from '@/features/updates/components/update-download-progress';
+import { UpdatesHeading } from '@/features/updates/components/updates-heading';
+import { describeUpdateStatus } from '@/features/updates/lib/describe-update-status';
+import { useAppUpdateStore } from '@/features/updates/stores/app-update-store';
 
 export function AppUpdateCard() {
 	const status = useAppUpdateStore((state) => state.status);
 	const checkForUpdate = useAppUpdateStore((state) => state.checkForUpdate);
 	const downloadAndInstall = useAppUpdateStore((state) => state.downloadAndInstall);
 	const restartToFinish = useAppUpdateStore((state) => state.restartToFinish);
-	const installedVersion = useInstalledVersion();
 
 	useEffect(() => {
 		if (useAppUpdateStore.getState().status.step === 'idle') {
@@ -19,16 +20,10 @@ export function AppUpdateCard() {
 
 	return (
 		<div className="flex flex-col gap-3 p-3">
-			<div className="flex flex-col gap-0.5">
-				<span className="text-sm font-medium">Updates</span>
-				<span className="text-xs text-muted-foreground">
-					{installedVersion ? `Mexboard ${installedVersion}` : 'Mexboard'}
-				</span>
-			</div>
+			<UpdatesHeading />
+			<p className="text-xs text-muted-foreground">{describeUpdateStatus(status)}</p>
 
-			<p className="text-xs text-muted-foreground">{describeStatus(status)}</p>
-
-			{status.step === 'downloading' && <DownloadProgress status={status} />}
+			{status.step === 'downloading' && <UpdateDownloadProgress status={status} />}
 
 			{status.step === 'available' && status.update.body && (
 				<p className="max-h-32 overflow-y-auto whitespace-pre-wrap text-xs text-muted-foreground">
@@ -62,48 +57,4 @@ export function AppUpdateCard() {
 			</div>
 		</div>
 	);
-}
-
-function DownloadProgress({ status }: { status: Extract<UpdateStatus, { step: 'downloading' }> }) {
-	const percent = status.totalBytes
-		? Math.min(100, Math.round((status.downloadedBytes / status.totalBytes) * 100))
-		: null;
-	return (
-		<div className="h-1.5 overflow-hidden rounded-full bg-muted">
-			<div
-				className={
-					percent === null
-						? 'h-full w-1/3 animate-pulse bg-primary'
-						: 'h-full bg-primary transition-[width]'
-				}
-				style={percent === null ? undefined : { width: `${percent}%` }}
-			/>
-		</div>
-	);
-}
-
-function describeStatus(status: UpdateStatus): string {
-	switch (status.step) {
-		case 'idle':
-		case 'checking':
-			return 'Checking for updates…';
-		case 'up-to-date':
-			return "You're on the latest version.";
-		case 'available':
-			return `Version ${status.update.version} is available.`;
-		case 'downloading':
-			return `Downloading version ${status.update.version}…`;
-		case 'ready-to-restart':
-			return `Version ${status.update.version} is installed. Restart Mexboard to use it.`;
-		case 'failed':
-			return status.message;
-	}
-}
-
-function useInstalledVersion(): string | null {
-	const [installedVersion, setInstalledVersion] = useState<string | null>(null);
-	useEffect(() => {
-		getVersion().then(setInstalledVersion, () => setInstalledVersion(null));
-	}, []);
-	return installedVersion;
 }
