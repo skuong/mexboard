@@ -7,6 +7,7 @@ use super::errors::from_database;
 use crate::clipboard::monitoring::MonitorState;
 use crate::commands::{is_signed_in, is_wayland_session};
 use crate::database::Database;
+use crate::microsoft_store::path_other_apps_can_open;
 use crate::sync_encryption::status::SyncEncryptionStatus;
 use crate::sync_encryption::SyncEncryptionState;
 use crate::websocket::{ConnectionStatus, WebSocketState};
@@ -74,13 +75,14 @@ fn encryption_summary(app: &AppHandle) -> EncryptionSummary {
 
 fn paths(app: &AppHandle) -> AppPaths {
     let path = app.path();
-    let data_folder = path.app_data_dir().unwrap_or_default();
+    let data_folder = path_other_apps_can_open(path.app_data_dir().unwrap_or_default());
+    let log_folder = path_other_apps_can_open(path.app_log_dir().unwrap_or_default());
     AppPaths {
         settings_file: data_folder
             .join(crate::settings::file_name())
             .display()
             .to_string(),
         data_folder: data_folder.display().to_string(),
-        log_folder: path.app_log_dir().unwrap_or_default().display().to_string(),
+        log_folder: log_folder.display().to_string(),
     }
 }
