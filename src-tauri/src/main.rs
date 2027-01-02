@@ -44,7 +44,7 @@ mod window;
 use clipboard::ClipboardManager;
 use commands::create_command_builder;
 use media::image_protocol_handler;
-use mexboard_protocol::app_identifier;
+use mexboard_protocol::{app_identifier, is_microsoft_store_version};
 use std::path::Path;
 use tauri::Manager;
 use tauri_plugin_store::StoreExt;
@@ -75,7 +75,6 @@ fn main() {
     context.config_mut().identifier = app_identifier().to_string();
 
     tauri::Builder::default()
-        .plugin(tauri_plugin_updater::Builder::new().build())
         .register_asynchronous_uri_scheme_protocol("image", |context, request, responder| {
             image_protocol_handler(context, request, responder);
         })
@@ -123,6 +122,10 @@ fn main() {
                 &std::env::current_dir().unwrap_or_default(),
             );
             microsoft_store::report_copy_outcome(app.handle(), &copy_outcome);
+            if !is_microsoft_store_version() {
+                app.handle()
+                    .plugin(tauri_plugin_updater::Builder::new().build())?;
+            }
             keyring::use_platform_store()?;
             app.store(settings::file_name())?;
 

@@ -40,6 +40,7 @@ export const commands = {
 	isWaylandSession: () => __TAURI_INVOKE<boolean>("is_wayland_session"),
 	isCosmicDataControlEnabled: () => __TAURI_INVOKE<boolean>("is_cosmic_data_control_enabled"),
 	restartApp: () => __TAURI_INVOKE<void>("restart_app"),
+	isMicrosoftStoreVersion: () => __TAURI_INVOKE<boolean>("is_microsoft_store_version"),
 	leaveApp: (exit: AppExit) => __TAURI_INVOKE<void>("leave_app", { exit }),
 	refreshHiddenWindow: () => typedError<null, string>(__TAURI_INVOKE("refresh_hidden_window")),
 	getSystemTheme: () => __TAURI_INVOKE<string | null>("get_system_theme"),
