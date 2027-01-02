@@ -1,3 +1,19 @@
+# [1.46.0-beta.5](https://github.com/skuong/mexboard/compare/v1.46.0-beta.4...v1.46.0-beta.5) (2027-01-02)
+
+
+### Bug Fixes
+
+* **mxb:** run on a Windows PC without the Visual C++ runtime ([26b7fb5](https://github.com/skuong/mexboard/commit/26b7fb59d34e529ffca4aeedcfb747535b6edb89))
+
+
+### Features
+
+* **clipboard:** keep pinned clips in time order on the main list ([c99735f](https://github.com/skuong/mexboard/commit/c99735fc7988f7574b7b3a7e816f12dc3a366a1b))
+* **microsoft-store:** copy the history of the installer's version on the first start ([4975f0e](https://github.com/skuong/mexboard/commit/4975f0ef123a0b4b945734724e17e9fe2208ede4))
+* **microsoft-store:** give other apps paths that they can open ([7ef6f95](https://github.com/skuong/mexboard/commit/7ef6f95cf6e56cd69dbefd645e3f45541de44fa1))
+* **microsoft-store:** keep the Store version's data apart from the installer's version ([f352ba1](https://github.com/skuong/mexboard/commit/f352ba1194eb14270ac00f6edd3900344380dd78))
+* **updates:** leave updates to the Microsoft Store in its version ([7093966](https://github.com/skuong/mexboard/commit/7093966c6d026adf46c7c73d1c8ecf390ede6cd4))
+
 # [1.46.0-beta.4](https://github.com/skuong/mexboard/compare/v1.46.0-beta.3...v1.46.0-beta.4) (2027-01-02)
 
 
