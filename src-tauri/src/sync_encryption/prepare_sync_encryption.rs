@@ -1,22 +1,12 @@
-use tauri::{command, AppHandle, Emitter, Manager};
+use tauri::{AppHandle, Emitter, Manager};
 
-use crate::sync_encryption::account_key_id::record_account_key_id;
-use crate::sync_encryption::key_storage::{
-    delete_sync_key, load_sync_key, load_turned_off_here, save_sync_key,
-};
-use crate::sync_encryption::server_api::SyncServer;
-use crate::sync_encryption::state::SyncEncryptionState;
-use crate::sync_encryption::status::SyncEncryptionStatus;
-use crate::sync_encryption::SyncKey;
+use super::account_key_id::record_account_key_id;
+use super::commands::publish_status;
+use super::key_storage::{delete_sync_key, load_sync_key, load_turned_off_here, save_sync_key};
+use super::server_api::SyncServer;
+use super::{SyncEncryptionState, SyncKey};
 
-use super::publish_status;
-
-#[command]
-#[specta::specta]
-pub async fn prepare_sync_encryption(
-    app: AppHandle,
-    server: SyncServer,
-) -> Result<SyncEncryptionStatus, String> {
+pub async fn prepare_sync_encryption(app: &AppHandle, server: &SyncServer) -> Result<(), String> {
     let state = app.state::<SyncEncryptionState>();
     let stored_key = load_sync_key().await.map_err(|error| error.to_string())?;
     let had_stored_key = stored_key.is_some();
@@ -46,5 +36,6 @@ pub async fn prepare_sync_encryption(
     record_account_key_id(&state, account_key_id)
         .await
         .map_err(|error| error.to_string())?;
-    Ok(publish_status(&app))
+    publish_status(app);
+    Ok(())
 }

@@ -10,8 +10,7 @@ use crate::crypto;
 use crate::database::{self, Database};
 use crate::paste_sequence::{Observed, PasteSequence};
 use crate::settings_registry::{self, SettingKey};
-use crate::sync_encryption::SyncEncryptionState;
-use crate::websocket::{send_text_via_websocket, WebSocketState};
+use crate::websocket::WebSocketState;
 use tauri::{AppHandle, Manager};
 
 #[derive(PartialEq, Eq)]
@@ -43,7 +42,7 @@ pub async fn record_clipboard_contents(app: &AppHandle) -> ReadOutcome {
 
     match clipboard.read_text().await {
         Ok(Some(text)) if !is_new_content(app, text.as_bytes()) || take_skip_next_copy(app) => {}
-        Ok(Some(text)) => match record_and_share_text(app, text).await {
+        Ok(Some(text)) => match record_and_share_text(app, text) {
             Ok(_) => notify_history_changed(app),
             Err(error) => log::error!("Failed to save copied text: {error}"),
         },
@@ -80,18 +79,10 @@ fn take_skip_next_copy(app: &AppHandle) -> bool {
     is_skipping
 }
 
-pub async fn record_and_share_text(app: &AppHandle, text: String) -> database::Result<Recorded> {
+pub fn record_and_share_text(app: &AppHandle, text: String) -> database::Result<Recorded> {
     let recorded = record_copied_text(text.clone(), &app.state::<Database>())?;
     if recorded == Recorded::Added {
-        let sent = send_text_via_websocket(
-            app.state::<WebSocketState>(),
-            app.state::<SyncEncryptionState>(),
-            text,
-        )
-        .await;
-        if let Err(error) = sent {
-            log::debug!("Did not share copied text: {error}");
-        }
+        app.state::<WebSocketState>().share_clip(text);
     }
     Ok(recorded)
 }

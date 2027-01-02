@@ -11,7 +11,7 @@ static HTTP: LazyLock<reqwest::Client> = LazyLock::new(|| {
         .expect("a client with only a timeout set always builds")
 });
 
-#[derive(Clone, Deserialize, specta::Type)]
+#[derive(Clone, PartialEq, Eq, Deserialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct SyncServer {
     pub api_base_url: String,

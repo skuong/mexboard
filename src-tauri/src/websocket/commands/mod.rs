@@ -1,11 +1,8 @@
-pub mod connect_websocket;
-pub use connect_websocket::*;
+pub mod start_sync;
+pub use start_sync::*;
 
-pub mod disconnect_websocket;
-pub use disconnect_websocket::*;
+pub mod stop_sync;
+pub use stop_sync::*;
 
-pub mod is_websocket_connected;
-pub use is_websocket_connected::*;
-
-pub mod send_text_via_websocket;
-pub use send_text_via_websocket::*;
+pub mod sync_connection_status;
+pub use sync_connection_status::*;

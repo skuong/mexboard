@@ -3,8 +3,8 @@ import { authBearerTokenStore } from '@/features/auth/stores/auth-bearer-token-s
 import { readThisDeviceId } from '@/features/devices/lib/read-this-device-id';
 import { removeUserDevice } from '@/features/devices/lib/remove-user-device';
 import { useSettingsViewStore } from '@/features/preferences/stores/settings-view-store';
+import { stopSync } from '@/features/sync/lib/start-and-stop-sync';
 import { forgetSyncTurnedOff } from '@/features/sync/lib/sync-turned-off';
-import { useSyncConnectionStore } from '@/features/sync/stores/sync-connection-store';
 import { getSyncServer } from '@/features/sync-encryption/lib/sync-server';
 
 const LONGEST_WAIT_FOR_SERVER_MS = 3_000;
@@ -17,7 +17,7 @@ export async function signOut() {
 }
 
 export async function endSignInHere() {
-	await useSyncConnectionStore.getState().disconnect();
+	await stopSync();
 	forgetSyncTurnedOff();
 	useSettingsViewStore.getState().openCloudPage('overview');
 	await authClient.signOut().catch((error) => console.error('Could not end the session:', error));

@@ -1,69 +1,101 @@
 pub mod commands;
 pub use commands::*;
 
-#[allow(dead_code)]
+mod app_sync_device;
 mod connection;
+pub use connection::ConnectionStatus;
 mod daily_limit_notice;
 mod device_id;
 pub(crate) use device_id::sync_device_id;
 mod handle_server_message;
+mod outgoing_clip;
 mod protocol;
 pub(crate) use protocol::relay_frame;
+mod receive_backlog;
 mod receive_clip;
+mod running_sync;
 
-use futures_util::stream::SplitSink;
 use std::sync::atomic::{AtomicI64, Ordering};
-use tokio::net::TcpStream;
-use tokio::sync::Mutex;
-use tokio::task::JoinHandle;
-use tokio_tungstenite::tungstenite::protocol::Message;
-use tokio_tungstenite::{MaybeTlsStream, WebSocketStream};
+use std::sync::Arc;
 
-type Socket = WebSocketStream<MaybeTlsStream<TcpStream>>;
-type Writer = SplitSink<Socket, Message>;
+use app_sync_device::{show_status, AppSyncDevice};
+use connection::{SocketAddress, SyncLink};
+use running_sync::RunningSync;
+use tauri::AppHandle;
+use tokio::sync::Mutex;
+
+use crate::sync_encryption::sealed_clip::MAX_CLIP_BYTES;
+use crate::sync_encryption::server_api::SyncServer;
 
 #[derive(Default)]
 pub struct WebSocketState {
-    writer: std::sync::Arc<Mutex<Option<Writer>>>,
-    reader: Mutex<Option<JoinHandle<()>>>,
+    link: Arc<SyncLink>,
+    running: Mutex<Option<RunningSync>>,
     newest_clip_at: AtomicI64,
     daily_limit_notice: daily_limit_notice::DailyLimitNotice,
 }
 
 impl WebSocketState {
-    async fn close(&self) {
-        if let Some(reader) = self.reader.lock().await.take() {
-            reader.abort();
+    async fn start(
+        &self,
+        app: AppHandle,
+        websocket_url: String,
+        server: SyncServer,
+    ) -> Result<(), String> {
+        let mut running = self.running.lock().await;
+        if running.as_ref().is_some_and(|sync| sync.serves(&server)) {
+            return Ok(());
         }
-        *self.writer.lock().await = None;
+        if let Some(previous) = running.take() {
+            previous.stop().await;
+            self.link.turn_off();
+        }
+        self.remember_when_sync_first_started();
+        let address = SocketAddress {
+            server_url: websocket_url,
+            bearer_token: server.session_token.clone(),
+            device_id: sync_device_id(&app)?,
+        };
+        let device = AppSyncDevice { app, server };
+        *running = Some(RunningSync::start(device, self.link.clone(), address));
+        Ok(())
+    }
+
+    async fn stop(&self, app: &AppHandle) {
+        if let Some(running) = self.running.lock().await.take() {
+            running.stop().await;
+        }
+        self.link.turn_off();
+        show_status(app, ConnectionStatus::Off);
     }
 
     pub(crate) async fn send_frame(&self, frame: String) -> Result<(), String> {
-        use futures_util::SinkExt;
-        let mut writer = self.writer.lock().await;
-        let writer = writer.as_mut().ok_or("Not connected")?;
-        writer
-            .send(Message::text(frame))
-            .await
-            .map_err(|error| error.to_string())
+        self.link.send_frame(frame).await
     }
 
-    pub async fn is_connected(&self) -> bool {
-        self.writer.lock().await.is_some()
+    pub(crate) fn share_clip(&self, text: String) {
+        if self.status().is_on() && text.len() <= MAX_CLIP_BYTES {
+            self.link.unsent_clips.hold(text);
+        }
+    }
+
+    pub fn status(&self) -> ConnectionStatus {
+        self.link.status()
+    }
+
+    fn newest_clip_at(&self) -> i64 {
+        self.newest_clip_at.load(Ordering::Relaxed)
     }
 
     fn note_clip_received_at(&self, created_at: i64) {
         self.newest_clip_at.fetch_max(created_at, Ordering::Relaxed);
     }
 
-    fn catch_up_since(&self) -> i64 {
+    fn remember_when_sync_first_started(&self) {
         let now = chrono::Utc::now().timestamp_millis();
-        let newest = self.newest_clip_at.load(Ordering::Relaxed);
-        if newest == 0 {
-            self.newest_clip_at.store(now, Ordering::Relaxed);
-            return now;
-        }
-        newest
+        let _ = self
+            .newest_clip_at
+            .compare_exchange(0, now, Ordering::Relaxed, Ordering::Relaxed);
     }
 }
 
@@ -74,14 +106,24 @@ mod tests {
     #[test]
     fn the_first_connection_brings_in_no_old_clips() {
         let opened_at = chrono::Utc::now().timestamp_millis();
-        assert!(WebSocketState::default().catch_up_since() >= opened_at);
+        let state = WebSocketState::default();
+        state.remember_when_sync_first_started();
+        assert!(state.newest_clip_at() >= opened_at);
     }
 
     #[test]
     fn a_reconnect_asks_for_clips_since_the_newest_one() {
-        let connection = WebSocketState::default();
-        connection.note_clip_received_at(200);
-        connection.note_clip_received_at(100);
-        assert_eq!(connection.catch_up_since(), 200);
+        let state = WebSocketState::default();
+        state.note_clip_received_at(200);
+        state.note_clip_received_at(100);
+        state.remember_when_sync_first_started();
+        assert_eq!(state.newest_clip_at(), 200);
+    }
+
+    #[test]
+    fn clips_copied_while_sync_is_off_are_not_held_for_later() {
+        let state = WebSocketState::default();
+        state.share_clip("copied while off".into());
+        assert!(state.link.unsent_clips.is_empty());
     }
 }

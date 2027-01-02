@@ -62,12 +62,10 @@ export const commands = {
 	getSessionToken: () => typedError<string | null, string>(__TAURI_INVOKE("get_session_token")),
 	saveSessionToken: (token: string) => typedError<null, string>(__TAURI_INVOKE("save_session_token", { token })),
 	deleteSessionToken: () => typedError<null, string>(__TAURI_INVOKE("delete_session_token")),
-	isWebsocketConnected: () => typedError<boolean, string>(__TAURI_INVOKE("is_websocket_connected")),
-	connectWebsocket: (serverUrl: string, bearerToken: string) => typedError<null, string>(__TAURI_INVOKE("connect_websocket", { serverUrl, bearerToken })),
-	disconnectWebsocket: () => typedError<null, string>(__TAURI_INVOKE("disconnect_websocket")),
-	sendTextViaWebsocket: (message: string) => typedError<null, string>(__TAURI_INVOKE("send_text_via_websocket", { message })),
+	startSync: (websocketUrl: string, server: SyncServer) => typedError<null, string>(__TAURI_INVOKE("start_sync", { websocketUrl, server })),
+	stopSync: () => typedError<null, string>(__TAURI_INVOKE("stop_sync")),
+	syncConnectionStatus: () => __TAURI_INVOKE<ConnectionStatus>("sync_connection_status"),
 	sendRelayMessage: (body: string, toDeviceIds: string[] | null) => typedError<null, string>(__TAURI_INVOKE("send_relay_message", { body, toDeviceIds })),
-	prepareSyncEncryption: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("prepare_sync_encryption", { server })),
 	getSyncEncryptionStatus: () => __TAURI_INVOKE<SyncEncryptionStatus>("get_sync_encryption_status"),
 	askForSyncKey: (server: SyncServer) => typedError<WaitingForApproval, string>(__TAURI_INVOKE("ask_for_sync_key", { server })),
 	currentSyncKeyRequest: () => __TAURI_INVOKE<{
@@ -83,7 +81,6 @@ export const commands = {
 	resetSyncKey: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("reset_sync_key", { server })),
 	turnOffSyncEncryption: (server: SyncServer) => typedError<SyncEncryptionStatus, string>(__TAURI_INVOKE("turn_off_sync_encryption", { server })),
 	registerThisDevice: (server: SyncServer) => typedError<null, string>(__TAURI_INVOKE("register_this_device", { server })),
-	startFileTransfers: (server: SyncServer) => typedError<null, string>(__TAURI_INVOKE("start_file_transfers", { server })),
 	listFileTransfers: () => __TAURI_INVOKE<FileTransfers>("list_file_transfers"),
 	sendFilesToDevices: (paths: string[], toDeviceIds: string[]) => typedError<string, string>(__TAURI_INVOKE("send_files_to_devices", { paths, toDeviceIds })),
 	takeSendRequests: () => __TAURI_INVOKE<string[]>("take_send_requests"),
@@ -282,6 +279,8 @@ export type ComparedSide_Serialize = {
 	value?: string | null,
 	points?: string[],
 };
+
+export type ConnectionStatus = "off" | "connecting" | "connected" | "reconnecting" | "sign-in-ended";
 
 export type CopiedFileDetails = {
 	path: string,

@@ -22,10 +22,8 @@ vi.mock('@/features/devices/lib/read-this-device-id', () => ({
 }));
 vi.mock('@/features/devices/lib/remove-user-device', () => ({ removeUserDevice: vi.fn() }));
 vi.mock('@/features/sync/lib/sync-turned-off', () => ({ forgetSyncTurnedOff: vi.fn() }));
-vi.mock('@/features/sync/stores/sync-connection-store', () => ({
-	useSyncConnectionStore: {
-		getState: () => ({ disconnect: async () => void steps.push('stop syncing') }),
-	},
+vi.mock('@/features/sync/lib/start-and-stop-sync', () => ({
+	stopSync: async () => void steps.push('stop syncing'),
 }));
 vi.mock('@/features/sync-encryption/lib/sync-server', () => ({ getSyncServer: vi.fn() }));
 
