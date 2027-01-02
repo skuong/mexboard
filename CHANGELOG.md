@@ -1,3 +1,10 @@
+# [1.46.0-beta.2](https://github.com/skuong/mexboard/compare/v1.46.0-beta.1...v1.46.0-beta.2) (2027-01-02)
+
+
+### Features
+
+* **account:** delete the account from Settings with an emailed code ([8e5a6d0](https://github.com/skuong/mexboard/commit/8e5a6d05cfee092fa13e5367654f403f3d2ce9fe))
+
 # [1.46.0-beta.1](https://github.com/skuong/mexboard/compare/v1.45.0...v1.46.0-beta.1) (2027-01-01)
 
 
