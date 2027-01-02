@@ -24,6 +24,7 @@ pub enum ErrorCode {
     ClipboardFailed,
     NeedsConfirmation,
     NeedsTerminal,
+    MxbTurnedOff,
     AgentsTurnedOff,
     SecretHidden,
     NotAllowedForAgents,
@@ -53,6 +54,7 @@ impl ErrorCode {
             Self::NeedsConfirmation | Self::NeedsTerminal => 5,
             Self::AgentsTurnedOff | Self::SecretHidden | Self::NotAllowedForAgents => 5,
             Self::ShortcutUnavailable | Self::DrawingChanged | Self::DrawingNameTaken => 6,
+            Self::MxbTurnedOff => 7,
             Self::InvalidSettingValue | Self::DiagramNotUnderstood => 2,
             Self::ClipboardFailed | Self::DownloadFailed | Self::Internal => 1,
         }
@@ -84,6 +86,12 @@ mod tests {
             ErrorCode::AppNotRunning.docs_url(),
             "https://mexboard.com/docs/errors#app-not-running"
         );
+    }
+
+    #[test]
+    fn scripts_can_tell_that_mxb_is_off_from_every_other_error() {
+        assert_eq!(ErrorCode::MxbTurnedOff.exit_code(), 7);
+        assert_eq!(ErrorCode::AgentsTurnedOff.exit_code(), 5);
     }
 
     #[test]

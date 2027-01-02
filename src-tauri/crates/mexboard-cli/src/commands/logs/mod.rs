@@ -14,7 +14,7 @@ use crate::error::{CliError, CliResult};
 const TAIL_BYTES: u64 = 1024 * 1024;
 
 pub fn run(args: &LogsArgs, context: &Context) -> CliResult<()> {
-    let folder = log_folder::find(context);
+    let folder = log_folder::find(context)?;
     let file = newest_log_file(&folder)?;
     context
         .output

@@ -67,3 +67,17 @@ pub fn not_saved(problem: String) -> ResponseError {
         format!("The setting couldn't be saved: {problem}"),
     )
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mexboard_protocol::MXB_ALLOWED_FIELD;
+
+    #[test]
+    fn mxb_cannot_read_or_change_whether_it_is_allowed() {
+        assert!(SettingKey::from_name(MXB_ALLOWED_FIELD).is_none());
+        for key in SettingKey::available() {
+            assert_ne!(file_field(key), Some(MXB_ALLOWED_FIELD), "{}", key.name());
+        }
+    }
+}

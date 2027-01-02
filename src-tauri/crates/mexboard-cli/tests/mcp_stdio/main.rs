@@ -2,6 +2,8 @@
 
 mod agent;
 mod fake_app;
+#[path = "../fake_apps/turned_off_app.rs"]
+mod turned_off_app;
 
 use mexboard_protocol::methods::app::HelloParams;
 use mexboard_protocol::methods::saving::SavingChange;
@@ -9,6 +11,7 @@ use serde_json::{json, Value};
 
 use agent::Agent;
 use fake_app::{FakeApp, PERSONS_SLIDE_RULES};
+use turned_off_app::TurnedOffApp;
 
 fn name_the_app_hears(app: &FakeApp) -> String {
     let hello = app.requests.recv().unwrap();
@@ -85,4 +88,20 @@ fn gives_the_persons_slide_rules_together_with_the_design_guide() {
         .as_str()
         .unwrap()
         .starts_with("# Slide design guide"));
+}
+
+#[test]
+fn while_mxb_is_off_agents_see_the_tools_but_every_call_is_refused() {
+    let app = TurnedOffApp::start("mcp");
+    let mut agent = Agent::with_handshake(&app.socket);
+    assert!(agent.list_tools().len() > 20);
+    for tool in ["get_status", "list_clips", "get_slide_guide"] {
+        let answer = agent.call_tool(tool, json!({}));
+        let refusal = answer["result"]["content"][0]["text"].as_str().unwrap();
+        assert_eq!(answer["result"]["isError"], true, "{tool}");
+        assert!(
+            refusal.starts_with("MXB_TURNED_OFF: mxb is turned off"),
+            "{tool}"
+        );
+    }
 }

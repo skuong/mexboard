@@ -25,6 +25,7 @@ use crate::global_options::GlobalOptions;
 #[command(after_help = "Examples:\n  mxb status\n  mxb clip list --limit 5\n  \
     wl-paste | mxb clip add -\n  mxb settings set sync.connectAutomatically false\n  \
     mxb slides apply Roadmap outline.json\n\n\
+    mxb is off until you turn on \"Allow the mxb command\" in Mexboard's Settings.\n\n\
     Docs: https://mexboard.com/docs/cli")]
 pub struct CliArgs {
     #[command(flatten)]
