@@ -58,5 +58,5 @@ function ClipboardWindow() {
 }
 
 export function listedTexts() {
-	return Array.from(document.querySelectorAll('ul h2, ul pre'), (element) => element.textContent);
+	return Array.from(document.querySelectorAll('ul pre'), (element) => element.textContent);
 }

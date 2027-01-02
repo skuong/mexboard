@@ -10,6 +10,6 @@ pub fn get_all_clipboard_items(
     database: State<'_, Database>,
 ) -> Result<ClipboardsResponse, String> {
     Ok(ClipboardsResponse::from_page(
-        database.get_all_pinned_first(limit, offset)?,
+        database.get_all(limit, offset)?,
     ))
 }

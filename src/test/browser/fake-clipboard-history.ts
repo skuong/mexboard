@@ -15,12 +15,6 @@ export function installFakeClipboardHistory(
 	const pastedTogether: PasteTogetherArgs[] = [];
 	const linedUpIds: number[] = [];
 	const pinned = () => clips.filter((clip) => clip.is_favorite);
-	const [newestId] = clips.map((clip) => clip.id);
-	const pinnedFirst = () => [
-		...clips.filter((clip) => clip.id === newestId),
-		...pinned().filter((clip) => clip.id !== newestId),
-		...clips.filter((clip) => clip.id !== newestId && !clip.is_favorite),
-	];
 	const readPage = async (listed: FakeClip[], request: PageArgs) => {
 		await beforeRead(request);
 		const { limit, offset } = request;
@@ -37,7 +31,7 @@ export function installFakeClipboardHistory(
 			const args = payload as PageArgs & PasteTogetherArgs & { id: number };
 			switch (command) {
 				case 'get_all_clipboard_items':
-					return readPage(pinnedFirst(), args);
+					return readPage(clips, args);
 				case 'get_pinned_clipboard_items':
 					return readPage(pinned(), args);
 				case 'search_clipboard_items': {
