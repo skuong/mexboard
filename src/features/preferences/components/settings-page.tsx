@@ -26,6 +26,7 @@ export function SettingsPage() {
 	const section = useSettingsViewStore((state) => state.section);
 	const openSection = useSettingsViewStore((state) => state.openSection);
 	const shortcutsPage = useSettingsViewStore((state) => state.shortcutsPage);
+	const aboutPage = useSettingsViewStore((state) => state.aboutPage);
 	useCloseSettingsOnEscape();
 
 	return (
@@ -74,7 +75,7 @@ export function SettingsPage() {
 				<TabsContent key={shortcutsPage} value="shortcuts" className={SECTION_CONTENT_CLASS_NAME}>
 					<ShortcutsSettings />
 				</TabsContent>
-				<TabsContent value="about" className={SECTION_CONTENT_CLASS_NAME}>
+				<TabsContent key={aboutPage} value="about" className={SECTION_CONTENT_CLASS_NAME}>
 					<AboutSettings />
 				</TabsContent>
 			</Tabs>
