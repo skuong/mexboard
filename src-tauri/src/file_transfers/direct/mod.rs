@@ -18,6 +18,8 @@ pub fn handle_relay_message(app: &AppHandle, sender_named_by_server: &str, body:
         receiving::answer_ask(app, sender_named_by_server, ask);
     } else if let Some(decline) = messages::read(body, messages::DECLINE_KIND) {
         sending::handle_decline(app, sender_named_by_server, &decline);
+    } else if let Some(trying) = messages::read(body, messages::TRYING_KIND) {
+        sending::handle_trying(app, sender_named_by_server, &trying);
     } else {
         return false;
     }

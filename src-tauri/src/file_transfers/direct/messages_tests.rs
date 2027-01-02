@@ -45,8 +45,21 @@ fn reads_a_decline() {
         "toDeviceId": "desktop",
         "transferId": "t",
     });
-    let decline: DirectDecline = read(&body, DECLINE_KIND).unwrap();
+    let decline: ReplyToOffer = read(&body, DECLINE_KIND).unwrap();
     assert_eq!(decline.transfer_id, "t");
+}
+
+#[test]
+fn reads_that_the_phone_is_trying_to_connect() {
+    let body = json!({
+        "kind": "direct-files-trying",
+        "fromDeviceId": "phone",
+        "toDeviceId": "desktop",
+        "transferId": "t",
+    });
+    let trying: ReplyToOffer = read(&body, TRYING_KIND).unwrap();
+    assert_eq!(trying.transfer_id, "t");
+    assert!(read::<ReplyToOffer>(&body, DECLINE_KIND).is_none());
 }
 
 #[test]

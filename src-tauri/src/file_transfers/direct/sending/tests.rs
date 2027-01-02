@@ -4,6 +4,7 @@ use std::sync::Arc;
 
 use reqwest::{Client, Method, Response, StatusCode};
 use tokio::task::JoinHandle;
+use tokio::time::Instant;
 
 use super::session::{SendingCard, SendingEnd, SendingSession};
 use crate::file_transfers::chunk_cipher::{open_chunk, ChunkPosition};
@@ -42,6 +43,7 @@ struct Transfer {
     client: Client,
     url: String,
     token: String,
+    session: Arc<SendingSession>,
     end: JoinHandle<SendingEnd>,
 }
 
@@ -61,6 +63,7 @@ impl Transfer {
 
         let card = Arc::new(FakeCard::default());
         let (session, token) = SendingSession::new(sealed.clone(), Box::new(card.clone()));
+        let session = Arc::new(session);
         let listener = DirectListener::open().await.unwrap();
         let endpoint = listener.endpoint(token);
         Self {
@@ -74,7 +77,8 @@ impl Transfer {
                 .unwrap(),
             url: format!("https://127.0.0.1:{}", endpoint.port),
             token: endpoint.token,
-            end: tokio::spawn(listener.serve(Arc::new(session))),
+            session: session.clone(),
+            end: tokio::spawn(listener.serve(session)),
         }
     }
 
@@ -191,5 +195,16 @@ async fn a_file_that_changed_ends_the_transfer() {
 #[tokio::test(start_paused = true)]
 async fn stops_listening_when_the_phone_never_comes() {
     let mut transfer = Transfer::offer("silence", &[b"hi"]).await;
+    let offered_at = Instant::now();
     assert_eq!(transfer.end().await, SendingEnd::GivenUp);
+    assert_eq!(offered_at.elapsed().as_secs(), 4);
+}
+
+#[tokio::test(start_paused = true)]
+async fn waits_longer_for_a_phone_that_is_trying_to_connect() {
+    let mut transfer = Transfer::offer("trying", &[b"hi"]).await;
+    let offered_at = Instant::now();
+    transfer.session.wait_while_phone_tries();
+    assert_eq!(transfer.end().await, SendingEnd::GivenUp);
+    assert_eq!(offered_at.elapsed().as_secs(), 10);
 }
