@@ -1,0 +1,69 @@
+name: Try Microsoft Store package
+
+on:
+  push:
+    branches:
+      - try/microsoft-store-package
+
+jobs:
+  store-app:
+    runs-on: windows-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: 53285867002
+          github-token: ${{ github.token }}
+          name: windows-programs
+          path: src-tauri
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: 53285867002
+          github-token: ${{ github.token }}
+          name: mexboard-windows
+          path: artifacts
+      - run: node scripts/microsoft-store/build-store-package.ts 1.46.0-beta.4
+      - run: scripts/microsoft-store/check-store-package.ps1 -ExpectedMxbVersion 1.46.0-beta.4
+        shell: pwsh
+      - run: Copy-Item src-tauri/target/release/bundle/microsoft-store/*.msix artifacts
+        shell: pwsh
+      - run: npm install --no-save --prefix .github/try playwright@1.66.1
+      - run: .github/try/try-store-app.ps1
+        shell: pwsh
+        timeout-minutes: 12
+  certification:
+    runs-on: windows-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: 53285867002
+          github-token: ${{ github.token }}
+          name: windows-programs
+          path: src-tauri
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: 53285867002
+          github-token: ${{ github.token }}
+          name: mexboard-windows
+          path: artifacts
+      - run: node scripts/microsoft-store/build-store-package.ts 1.46.0-beta.4
+      - run: scripts/microsoft-store/check-store-package.ps1 -ExpectedMxbVersion 1.46.0-beta.4
+        shell: pwsh
+      - run: Copy-Item src-tauri/target/release/bundle/microsoft-store/*.msix artifacts
+        shell: pwsh
+      - run: .github/try/certify.ps1
+        shell: pwsh
+        timeout-minutes: 15
