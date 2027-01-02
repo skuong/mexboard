@@ -1,0 +1,39 @@
+name: Build Microsoft Store package
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+
+jobs:
+  build-microsoft-store-package:
+    name: Build Microsoft Store package
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Download the programs of the Windows build
+        uses: actions/download-artifact@v8
+        with:
+          name: windows-programs
+          path: src-tauri
+
+      - name: Build the package
+        run: node scripts/microsoft-store/build-store-package.ts "${{ inputs.version }}"
+
+      - name: Check the package on this computer
+        shell: pwsh
+        run: scripts/microsoft-store/check-store-package.ps1 -ExpectedMxbVersion "${{ inputs.version }}"
+
+      - name: Upload the package
+        uses: actions/upload-artifact@v6
+        with:
+          name: microsoft-store-package
+          path: src-tauri/target/release/bundle/microsoft-store/*.msix
+          if-no-files-found: error

@@ -149,6 +149,16 @@ jobs:
       version: ${{ needs.plan-release.outputs.version }}
     secrets: inherit
 
+  microsoft-store-package:
+    name: Microsoft Store Package
+    needs:
+      - plan-release
+      - release-windows
+    if: needs.release-windows.result == 'success'
+    uses: ./.github/workflows/build-microsoft-store-package.yml
+    with:
+      version: ${{ needs.plan-release.outputs.version }}
+
   release-macos:
     name: Release Build (macOS)
     needs:
