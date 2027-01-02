@@ -1,16 +1,12 @@
-use std::fmt;
-
-#[derive(Debug, PartialEq, Eq)]
 pub enum ConnectionEnd {
-    Lost(String),
+    Lost { reason: String },
     SignInEnded,
 }
 
-impl fmt::Display for ConnectionEnd {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Lost(reason) => write!(formatter, "{reason}"),
-            Self::SignInEnded => write!(formatter, "the server no longer accepts this sign-in"),
+impl ConnectionEnd {
+    pub fn lost(reason: impl ToString) -> Self {
+        Self::Lost {
+            reason: reason.to_string(),
         }
     }
 }

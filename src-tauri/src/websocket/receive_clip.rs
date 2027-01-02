@@ -25,7 +25,7 @@ pub fn receive_missed_clip(app: &AppHandle, clip: SyncedClip) {
 
 fn save_clip(app: &AppHandle, clip: SyncedClip) -> Option<String> {
     app.state::<WebSocketState>()
-        .note_clip_received_at(clip.created_at);
+        .remember_clip_time(clip.created_at);
     let text = readable_text(&app.state::<SyncEncryptionState>(), clip)?;
     if let Err(error) = record_copied_text(text.clone(), &app.state::<Database>()) {
         log::error!("Failed to save text received from the server: {error}");
@@ -72,7 +72,7 @@ mod tests {
             content: content.to_string(),
             encrypted,
             created_at: 1,
-            from_device_id: "phone".into(),
+            from_device_id: Some("phone".into()),
         }
     }
 

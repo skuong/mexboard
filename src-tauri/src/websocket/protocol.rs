@@ -10,8 +10,7 @@ pub struct SyncedClip {
     #[serde(default)]
     pub encrypted: bool,
     pub created_at: i64,
-    #[serde(default)]
-    pub from_device_id: String,
+    pub from_device_id: Option<String>,
 }
 
 #[derive(Deserialize)]

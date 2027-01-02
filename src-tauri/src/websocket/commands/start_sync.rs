@@ -10,5 +10,5 @@ pub async fn start_sync(
     websocket_url: String,
     server: SyncServer,
 ) -> Result<(), String> {
-    state.start(app, websocket_url, server).await
+    state.start_sync(app, websocket_url, server).await
 }

@@ -1,22 +1,28 @@
-mod carry_messages;
+mod clip_arrival_ping;
+mod clips_to_send;
 mod connection_end;
-mod keep_connected;
+mod live_connection;
 mod open_socket;
-mod retry_waits;
+mod retry_delay;
+mod server_check;
 mod status;
-mod sync_device;
-mod sync_link;
-mod timings;
-mod unsent_clips;
+mod stay_connected;
+mod sync_connection;
+mod sync_timings;
+mod syncing_app;
 
+#[cfg(test)]
+mod clip_delivery_tests;
 #[cfg(test)]
 mod reconnect_tests;
 #[cfg(test)]
+mod test_app;
+#[cfg(test)]
 mod test_server;
 
-pub use keep_connected::keep_connected;
-pub use open_socket::SocketAddress;
+pub use open_socket::ServerAddress;
 pub use status::ConnectionStatus;
-pub use sync_device::{OutgoingClip, SyncDevice};
-pub use sync_link::SyncLink;
-pub use timings::SyncTimings;
+pub use stay_connected::stay_connected;
+pub use sync_connection::SyncConnection;
+pub use sync_timings::SyncTimings;
+pub use syncing_app::{SealedClip, SyncingApp};
