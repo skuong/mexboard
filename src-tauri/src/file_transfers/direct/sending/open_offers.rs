@@ -5,7 +5,6 @@ use tauri::{AppHandle, Manager};
 
 use super::session::SendingSession;
 use crate::file_transfers::direct::messages::ReplyToOffer;
-use crate::file_transfers::direct::requests::DirectSession;
 
 #[derive(Clone, PartialEq, Eq, Hash)]
 pub struct OfferId {
@@ -37,7 +36,8 @@ impl OpenOffers {
 pub fn handle_decline(app: &AppHandle, sender_named_by_server: &str, decline: &ReplyToOffer) {
     let offer = offer_replied_to(app, sender_named_by_server, decline);
     if let Some(session) = offer.and_then(|id| app.state::<OpenOffers>().take(&id)) {
-        tauri::async_runtime::spawn(async move { session.give_up().await });
+        let problem = decline.problem();
+        tauri::async_runtime::spawn(async move { session.stop_waiting_for_phone(problem).await });
     }
 }
 

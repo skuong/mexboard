@@ -9,6 +9,7 @@ use tokio::time::Instant;
 use super::session::{SendingCard, SendingEnd, SendingSession};
 use crate::file_transfers::chunk_cipher::{open_chunk, ChunkPosition};
 use crate::file_transfers::direct::listener::DirectListener;
+use crate::file_transfers::direct::problem::DirectProblem;
 use crate::file_transfers::files_to_send::files_to_send;
 use crate::file_transfers::limits::FILE_CHUNK_SIZE;
 use crate::file_transfers::sealed_transfer::SealedTransfer;
@@ -154,7 +155,7 @@ async fn the_user_can_stop_the_files_on_the_phone() {
 
 async fn assert_gives_up(transfer: &mut Transfer, method: Method, path: &str, status: StatusCode) {
     assert_eq!(transfer.request(method, path).await.status(), status);
-    assert_eq!(transfer.end().await, SendingEnd::GivenUp);
+    assert_eq!(transfer.end().await, SendingEnd::GivenUp(None));
 }
 
 #[tokio::test]
@@ -196,7 +197,7 @@ async fn a_file_that_changed_ends_the_transfer() {
 async fn stops_listening_when_the_phone_never_comes() {
     let mut transfer = Transfer::offer("silence", &[b"hi"]).await;
     let offered_at = Instant::now();
-    assert_eq!(transfer.end().await, SendingEnd::GivenUp);
+    assert_eq!(transfer.end().await, SendingEnd::GivenUp(None));
     assert_eq!(offered_at.elapsed().as_secs(), 4);
 }
 
@@ -205,6 +206,14 @@ async fn waits_longer_for_a_phone_that_is_trying_to_connect() {
     let mut transfer = Transfer::offer("trying", &[b"hi"]).await;
     let offered_at = Instant::now();
     transfer.session.wait_while_phone_tries();
-    assert_eq!(transfer.end().await, SendingEnd::GivenUp);
+    assert_eq!(transfer.end().await, SendingEnd::GivenUp(None));
     assert_eq!(offered_at.elapsed().as_secs(), 10);
+}
+
+#[tokio::test]
+async fn ends_with_the_reason_that_the_phone_gives() {
+    let mut transfer = Transfer::offer("reason", &[b"hi"]).await;
+    let problem = Some(DirectProblem::VpnOnPhone);
+    transfer.session.stop_waiting_for_phone(problem).await;
+    assert_eq!(transfer.end().await, SendingEnd::GivenUp(problem));
 }

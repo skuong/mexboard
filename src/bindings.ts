@@ -329,6 +329,13 @@ export type DesignRule = "missingTitle" | "longTitle" | "topicTitle" | "tooManyB
 
 export type DesktopShortcutSetup = "cosmic" | "portal" | "gnomeSettings" | "byHand";
 
+export type DirectFailure = {
+	deviceId: string,
+	problem: DirectProblem,
+};
+
+export type DirectProblem = "vpn-on-phone" | "another-network" | "no-answer" | "broken-off";
+
 export type DownloadFolder = {
 	path: string,
 	isChosen: boolean,
@@ -755,6 +762,7 @@ export type OutgoingTransfer = {
 	status: OutgoingStatus,
 	isDirect: boolean,
 	deliveries: Delivery[],
+	directFailures: DirectFailure[],
 	error: string | null,
 	startedAt: number | null,
 };

@@ -8,6 +8,7 @@ use tokio::sync::Mutex;
 use super::transfer_sealer::{SealError, TransferSealer};
 use crate::file_transfers::direct::end_signal::EndSignal;
 use crate::file_transfers::direct::other_device::OtherDevice;
+use crate::file_transfers::direct::problem::DirectProblem;
 use crate::file_transfers::direct::requests::{done, send_bytes, Answer, DirectSession, Refusal};
 use crate::file_transfers::sealed_transfer::SealedTransfer;
 
@@ -26,7 +27,7 @@ pub trait SendingCard: Send + Sync + 'static {
 pub enum SendingEnd {
     Received,
     Declined,
-    GivenUp,
+    GivenUp(Option<DirectProblem>),
 }
 
 impl From<SealError> for Refusal {
@@ -59,6 +60,10 @@ impl SendingSession {
 
     pub fn wait_while_phone_tries(&self) {
         self.phone.keep_waiting_for(MAX_WAIT_WHILE_PHONE_TRIES);
+    }
+
+    pub async fn stop_waiting_for_phone(&self, problem: Option<DirectProblem>) {
+        self.end_unless_ended(SendingEnd::GivenUp(problem)).await;
     }
 
     async fn send_chunk(&self, file_index: usize, chunk_index: u64) -> Result<Answer, Refusal> {
@@ -124,7 +129,7 @@ impl DirectSession for SendingSession {
     }
 
     async fn give_up(&self) {
-        self.end_unless_ended(SendingEnd::GivenUp).await;
+        self.end_unless_ended(SendingEnd::GivenUp(None)).await;
     }
 
     async fn wait_for_end(&self) -> SendingEnd {

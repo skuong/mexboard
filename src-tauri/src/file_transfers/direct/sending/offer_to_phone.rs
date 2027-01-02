@@ -26,7 +26,7 @@ pub async fn offer_to_phone(
     app.state::<OpenOffers>().take(&id);
     end.unwrap_or_else(|error| {
         log::warn!("Could not offer files directly: {error}");
-        SendingEnd::GivenUp
+        SendingEnd::GivenUp(None)
     })
 }
 

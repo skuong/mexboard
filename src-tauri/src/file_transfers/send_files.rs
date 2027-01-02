@@ -158,6 +158,7 @@ fn outgoing_view(transfer: &SealedTransfer, to_device_ids: Vec<String>) -> Outgo
         status: OutgoingStatus::Uploading,
         is_direct: false,
         deliveries: vec![],
+        direct_failures: vec![],
         error: None,
         started_at: chrono::Utc::now().timestamp_millis() as f64,
     }

@@ -1,5 +1,6 @@
 import { commands, type OutgoingTransfer } from '@/bindings';
 import { Button } from '@/components/ui/button';
+import { ServerRouteNotes } from '@/features/file-transfers/components/server-route-notes';
 import { TransferCard } from '@/features/file-transfers/components/transfer-card';
 import { TransferProgress } from '@/features/file-transfers/components/transfer-progress';
 import { useDeviceName } from '@/features/file-transfers/hooks/use-receiving-devices';
@@ -15,7 +16,15 @@ export function OutgoingTransferCard({ transfer }: { transfer: OutgoingTransfer 
 	if (transfer.status === 'uploading') {
 		const route = transfer.isDirect ? ' on your network' : '';
 		return (
-			<TransferCard files={transfer.files} summary={`Sending to ${recipients}${route}`}>
+			<TransferCard
+				files={transfer.files}
+				summary={
+					<>
+						{`Sending to ${recipients}${route}`}
+						<ServerRouteNotes transfer={transfer} />
+					</>
+				}
+			>
 				<TransferProgress doneBytes={transfer.sentBytes} totalBytes={transfer.totalBytes} />
 				<Button variant="outline" size="xs" className="self-end cursor-pointer" onClick={cancel}>
 					Cancel
@@ -25,9 +34,17 @@ export function OutgoingTransferCard({ transfer }: { transfer: OutgoingTransfer 
 	}
 
 	if (transfer.status === 'sent') {
-		const summary = describeDeliveries(transfer, deviceName);
 		return (
-			<TransferCard files={transfer.files} summary={summary} onDismiss={dismiss}>
+			<TransferCard
+				files={transfer.files}
+				summary={
+					<>
+						{describeDeliveries(transfer, deviceName)}
+						<ServerRouteNotes transfer={transfer} />
+					</>
+				}
+				onDismiss={dismiss}
+			>
 				{waitingCount > 0 && (
 					<Button variant="outline" size="xs" className="self-end cursor-pointer" onClick={cancel}>
 						Take back
